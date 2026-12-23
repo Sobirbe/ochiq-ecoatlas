@@ -1,0 +1,113 @@
+region_en,region_ru_as_printed,land_cover_class_en,land_cover_class_ru_as_printed,evi_trend_per_year_2000_2014,unit,is_total_row,qa_flag
+Karakalpakstan,Республика Каракалпакстан,tree_vegetation,Древесная растительность,0.000579,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Karakalpakstan,Республика Каракалпакстан,shrub_vegetation,Кустарниковая растительность,-0.00013,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Karakalpakstan,Республика Каракалпакстан,grassland_vegetation,Травянистая растительность,-0.00027,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Karakalpakstan,Республика Каракалпакстан,cropland,Пашня,0.000931,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Karakalpakstan,Республика Каракалпакстан,built_up_territories,Застроенные территории,0.000496,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Karakalpakstan,Республика Каракалпакстан,bare_surface,Незадернованная поверхность,-0.0003,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Karakalpakstan,Республика Каракалпакстан,water_bodies,Водные объекты,0.000184,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Karakalpakstan,Республика Каракалпакстан,wetlands,Водно-болотные угодья,0.000466,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Khorezm,Хорезмская,tree_vegetation,Древесная растительность,0.001491,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Khorezm,Хорезмская,shrub_vegetation,Кустарниковая растительность,0.001216,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Khorezm,Хорезмская,grassland_vegetation,Травянистая растительность,0.001158,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Khorezm,Хорезмская,cropland,Пашня,0.001528,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Khorezm,Хорезмская,built_up_territories,Застроенные территории,0.000408,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Khorezm,Хорезмская,bare_surface,Незадернованная поверхность,0.000216,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Khorezm,Хорезмская,water_bodies,Водные объекты,0.000387,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Khorezm,Хорезмская,wetlands,Водно-болотные угодья,0.002224,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Navoi,Навоийская,tree_vegetation,Древесная растительность,0.000804,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Navoi,Навоийская,shrub_vegetation,Кустарниковая растительность,3.16e-05,EVI units/year (unit not printed in table; inferred from trend definition),false,Scientific notation in source converted to decimal.
+Navoi,Навоийская,grassland_vegetation,Травянистая растительность,-4.7e-05,EVI units/year (unit not printed in table; inferred from trend definition),false,Scientific notation in source converted to decimal.
+Navoi,Навоийская,cropland,Пашня,0.000847,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Navoi,Навоийская,built_up_territories,Застроенные территории,0.000144,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Navoi,Навоийская,bare_surface,Незадернованная поверхность,-0.00026,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Navoi,Навоийская,water_bodies,Водные объекты,0.000209,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Navoi,Навоийская,wetlands,Водно-болотные угодья,0.002655,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Bukhara,Бухарская,tree_vegetation,Древесная растительность,0.000795,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Bukhara,Бухарская,shrub_vegetation,Кустарниковая растительность,0.000295,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Bukhara,Бухарская,grassland_vegetation,Травянистая растительность,-0.00023,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Bukhara,Бухарская,cropland,Пашня,0.000949,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Bukhara,Бухарская,built_up_territories,Застроенные территории,0.000196,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Bukhara,Бухарская,bare_surface,Незадернованная поверхность,-4.5e-05,EVI units/year (unit not printed in table; inferred from trend definition),false,Scientific notation in source converted to decimal.
+Bukhara,Бухарская,water_bodies,Водные объекты,0.00045,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Bukhara,Бухарская,wetlands,Водно-болотные угодья,-0.00096,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Samarkand,Самаркандская,tree_vegetation,Древесная растительность,0.001384,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Samarkand,Самаркандская,shrub_vegetation,Кустарниковая растительность,0.000195,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Samarkand,Самаркандская,grassland_vegetation,Травянистая растительность,0.001008,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Samarkand,Самаркандская,cropland,Пашня,0.000523,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Samarkand,Самаркандская,built_up_territories,Застроенные территории,0.000346,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Samarkand,Самаркандская,bare_surface,Незадернованная поверхность,-0.00016,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Samarkand,Самаркандская,water_bodies,Водные объекты,0.000133,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Samarkand,Самаркандская,wetlands,Водно-болотные угодья,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Kashkadarya,Кашкадарьинская,tree_vegetation,Древесная растительность,0.000516,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Kashkadarya,Кашкадарьинская,shrub_vegetation,Кустарниковая растительность,-0.00054,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Kashkadarya,Кашкадарьинская,grassland_vegetation,Травянистая растительность,0.000538,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Kashkadarya,Кашкадарьинская,cropland,Пашня,0.000895,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Kashkadarya,Кашкадарьинская,built_up_territories,Застроенные территории,0.000143,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Kashkadarya,Кашкадарьинская,bare_surface,Незадернованная поверхность,-0.00028,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Kashkadarya,Кашкадарьинская,water_bodies,Водные объекты,0.000152,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Kashkadarya,Кашкадарьинская,wetlands,Водно-болотные угодья,-0.00285,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Surkhandarya,Сурхандарьинская,tree_vegetation,Древесная растительность,0.000603,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Surkhandarya,Сурхандарьинская,shrub_vegetation,Кустарниковая растительность,0.000511,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Surkhandarya,Сурхандарьинская,grassland_vegetation,Травянистая растительность,-0.00038,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Surkhandarya,Сурхандарьинская,cropland,Пашня,0.00146,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Surkhandarya,Сурхандарьинская,built_up_territories,Застроенные территории,0.000474,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Surkhandarya,Сурхандарьинская,bare_surface,Незадернованная поверхность,-0.00027,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Surkhandarya,Сурхандарьинская,water_bodies,Водные объекты,-0.00028,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Surkhandarya,Сурхандарьинская,wetlands,Водно-болотные угодья,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Jizzakh,Джизакская,tree_vegetation,Древесная растительность,0.000516,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Jizzakh,Джизакская,shrub_vegetation,Кустарниковая растительность,3.5e-05,EVI units/year (unit not printed in table; inferred from trend definition),false,Scientific notation in source converted to decimal.
+Jizzakh,Джизакская,grassland_vegetation,Травянистая растительность,0.00023,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Jizzakh,Джизакская,cropland,Пашня,0.000533,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Jizzakh,Джизакская,built_up_territories,Застроенные территории,-6.3e-05,EVI units/year (unit not printed in table; inferred from trend definition),false,Scientific notation in source converted to decimal.
+Jizzakh,Джизакская,bare_surface,Незадернованная поверхность,-0.00019,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Jizzakh,Джизакская,water_bodies,Водные объекты,0.000323,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Jizzakh,Джизакская,wetlands,Водно-болотные угодья,0.000277,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Syrdarya,Сырдарьинская,tree_vegetation,Древесная растительность,0.000656,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Syrdarya,Сырдарьинская,shrub_vegetation,Кустарниковая растительность,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Syrdarya,Сырдарьинская,grassland_vegetation,Травянистая растительность,0.000333,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Syrdarya,Сырдарьинская,cropland,Пашня,0.000707,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Syrdarya,Сырдарьинская,built_up_territories,Застроенные территории,0.000634,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Syrdarya,Сырдарьинская,bare_surface,Незадернованная поверхность,-0.00084,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Syrdarya,Сырдарьинская,water_bodies,Водные объекты,-0.00384,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Syrdarya,Сырдарьинская,wetlands,Водно-болотные угодья,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Tashkent region,Ташкентская,tree_vegetation,Древесная растительность,0.000173,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Tashkent region,Ташкентская,shrub_vegetation,Кустарниковая растительность,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Tashkent region,Ташкентская,grassland_vegetation,Травянистая растительность,0.00029,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Tashkent region,Ташкентская,cropland,Пашня,-0.00012,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Tashkent region,Ташкентская,built_up_territories,Застроенные территории,-0.00084,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Tashkent region,Ташкентская,bare_surface,Незадернованная поверхность,0.000193,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Tashkent region,Ташкентская,water_bodies,Водные объекты,-0.00079,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Tashkent region,Ташкентская,wetlands,Водно-болотные угодья,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Andijan,Андижанская,tree_vegetation,Древесная растительность,0.000363,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Andijan,Андижанская,shrub_vegetation,Кустарниковая растительность,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Andijan,Андижанская,grassland_vegetation,Травянистая растительность,-0.00044,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Andijan,Андижанская,cropland,Пашня,0.001003,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Andijan,Андижанская,built_up_territories,Застроенные территории,-0.00056,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Andijan,Андижанская,bare_surface,Незадернованная поверхность,-0.00039,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Andijan,Андижанская,water_bodies,Водные объекты,-0.001,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Andijan,Андижанская,wetlands,Водно-болотные угодья,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Namangan,Наманганская,tree_vegetation,Древесная растительность,0.00094,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Namangan,Наманганская,shrub_vegetation,Кустарниковая растительность,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Namangan,Наманганская,grassland_vegetation,Травянистая растительность,8.43e-05,EVI units/year (unit not printed in table; inferred from trend definition),false,Scientific notation in source converted to decimal.
+Namangan,Наманганская,cropland,Пашня,0.001075,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Namangan,Наманганская,built_up_territories,Застроенные территории,-0.00063,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Namangan,Наманганская,bare_surface,Незадернованная поверхность,-0.00043,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Namangan,Наманганская,water_bodies,Водные объекты,-0.00025,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Namangan,Наманганская,wetlands,Водно-болотные угодья,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Fergana,Ферганская,tree_vegetation,Древесная растительность,0.001976,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Fergana,Ферганская,shrub_vegetation,Кустарниковая растительность,0,EVI units/year (unit not printed in table; inferred from trend definition),false,Printed as 0 in source (class absent or zero trend not distinguished).
+Fergana,Ферганская,grassland_vegetation,Травянистая растительность,0.000612,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Fergana,Ферганская,cropland,Пашня,0.000836,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Fergana,Ферганская,built_up_territories,Застроенные территории,0.000297,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Fergana,Ферганская,bare_surface,Незадернованная поверхность,-4.1e-05,EVI units/year (unit not printed in table; inferred from trend definition),false,Scientific notation in source converted to decimal.
+Fergana,Ферганская,water_bodies,Водные объекты,-0.00193,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Fergana,Ферганская,wetlands,Водно-болотные угодья,-0.00051,EVI units/year (unit not printed in table; inferred from trend definition),false,
+Uzbekistan,Узбекистан,tree_vegetation,Древесная растительность,0.000646,EVI units/year (unit not printed in table; inferred from trend definition),true,
+Uzbekistan,Узбекистан,shrub_vegetation,Кустарниковая растительность,-2.4e-05,EVI units/year (unit not printed in table; inferred from trend definition),true,Scientific notation in source converted to decimal.
+Uzbekistan,Узбекистан,grassland_vegetation,Травянистая растительность,-0.00016,EVI units/year (unit not printed in table; inferred from trend definition),true,
+Uzbekistan,Узбекистан,cropland,Пашня,0.000916,EVI units/year (unit not printed in table; inferred from trend definition),true,
+Uzbekistan,Узбекистан,built_up_territories,Застроенные территории,0.000175,EVI units/year (unit not printed in table; inferred from trend definition),true,
+Uzbekistan,Узбекистан,bare_surface,Незадернованная поверхность,-5.1e-05,EVI units/year (unit not printed in table; inferred from trend definition),true,Scientific notation in source converted to decimal.
+Uzbekistan,Узбекистан,water_bodies,Водные объекты,0.000252,EVI units/year (unit not printed in table; inferred from trend definition),true,
+Uzbekistan,Узбекистан,wetlands,Водно-болотные угодья,0.000375,EVI units/year (unit not printed in table; inferred from trend definition),true,

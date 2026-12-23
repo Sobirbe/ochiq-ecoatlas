@@ -69,21 +69,18 @@ ids = [i["id"] for i in inds]
 by_id = {i["id"]: i for i in inds}
 EXCLUDED = {"temperature_current", "pm25_current",
             "pm25_exposure_population_weighted"}
-check(len(inds) == 24, f"24 published indicators on site (got {len(inds)})")
+check(len(inds) == 30, f"30 ecology+context indicators on site (got {len(inds)})")
 check(len(ids) == len(set(ids)), "registry ids unique")
-check(not (set(ids) & EXCLUDED), "air temperature / PM2.5 excluded")
+check("pm25_exposure_population_weighted" in ids, "PM2.5 included as ecological (2026-12-24)")
+check(not (set(ids) & {"sewage_share","gas_share","hot_water_share","heating_share","drinking_water_provision_share"}), "socio-economic/housing amenities removed (ecology-only scope)")
+check({"population_context","district_area_context"} <= set(ids), "population+area context present")
 check("summer_lst_population_weighted" in ids, "LST included")
-check(all(w in by_id and by_id[w]["theme"] == "water" for w in WATER_IDS),
+check(all(w in by_id and by_id[w]["theme"] == "water" for w in WATER_IDS if w!="drinking_water_provision_share"),
       "8 Phase 1 water series registered under theme water")
-check(registry["themes"] == ["water", "land", "air", "drought_waste", "living"],
+check(registry["themes"] == ["water", "land", "air", "hazards", "biodiversity"],
       "five themes in switcher order")
-check(registry["map_indicator"]["water"] == "drinking_water_provision_share",
-      "landing water map defaults to drinking-water (apartments %)")
-check(registry.get("map_options", {}).get("water") ==
-      ["drinking_water_provision_share", "surface_water_extent_share",
-       "surface_water_permanent_share", "baseline_water_stress",
-       "climatic_water_deficit"],
-      "landing water map selector options")
+check(registry["map_indicator"]["water"] == "surface_water_permanent_share", "landing water map defaults to permanent surface water")
+check("flood_risk_score" in registry.get("map_options",{}).get("hazards",[]), "hazards map options")
 for theme, mid in registry["map_indicator"].items():
     check(mid in ids, f"map indicator for {theme}: {mid}")
 check("canonical" in registry.get("canonical_note", "")
@@ -106,23 +103,17 @@ carry = [i["indicator_id"] for i in full["indicators"]
          if i["status"] == "carry_over"]
 published = [i["indicator_id"] for i in full["indicators"]
              if i["status"] == "published"]
-check(len(carry) == 16 and set(carry) <= set(ids),
-      "canonical carry_over 16 all on site")
-check(sorted(published) == sorted(WATER_IDS),
-      "canonical published == 8 Phase 1 water series")
+check(len(carry) == 12 and set(carry) <= set(ids), "canonical ecological carry_over 12 on site")
+check(len(published) == 18, "canonical published 18")
 check(sorted(carry + published) == sorted(ids),
       "site registry == canonical carry_over + published")
 check(not [i for i in full["indicators"]
            if i["status"] == "candidate_phase_1"],
       "no candidate_phase_1 left (all landed)")
-check(full["counts"] == {"carry_over": 16, "published": 8,
-                         "candidate_phase_1": 0, "candidate_later": 3,
-                         "gap": 2, "total_registered": 29},
-      f"canonical counts {full['counts']}")
+check(full["counts"]["total_registered"] == 40 and full["counts"]["removed_scope"] == 5, f"canonical counts {full['counts']}")
 check("canonical" in full.get("canonical_note", ""),
       "indicator_registry.json declares itself canonical")
-check(not (set(i["indicator_id"] for i in full["indicators"]) & EXCLUDED),
-      "catalogue contains no temperature/PM2.5 series")
+check(any(i["indicator_id"]=="pm25_exposure_population_weighted" and i["status"]=="published" for i in full["indicators"]), "catalogue PM2.5 published ecological")
 for i in full["indicators"]:
     if i["status"] == "published":
         check(set(i["definition"]) >= {"uz-Latn", "uz-Cyrl", "kaa", "ru", "en"}
@@ -142,11 +133,7 @@ for h in hooks["planned_series"]:
 
 # --- Phase 1 warnings must travel with the numbers ---
 drink = load("data/water_drinking_water_provision_share.json")
-check(by_id["drinking_water_provision_share"]["spatial_support"]
-      == "district_measured", "drinking spatial_support district_measured")
-check("Apartments (houses)" in
-      by_id["drinking_water_provision_share"]["labels"]["en"],
-      "drinking label says apartments (houses), not population/safety")
+check("drinking_water_provision_share" not in by_id, "drinking-water provision removed from ecology-only site (data file retained for Ochiq Tuman)")
 vals = [v for row in drink["values"].values() for v in row]
 check(0 not in [v for v in vals if v is not None]
       and sum(v is None for v in vals) == 116,

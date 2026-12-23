@@ -23,13 +23,13 @@ const fmtInd = (m, v) => v == null || Number.isNaN(v) ? "—"
     : fmt.format(v);
 const whenLabel = (m, l) => /^\d{4}$/.test(String(l.when)) ? String(l.when) : periodOf(m);
 const qs = new URLSearchParams(location.search);
-const THEMES = ["water", "land", "air", "drought_waste", "living"];
+const THEMES = ["water", "land", "air", "hazards", "biodiversity"];
 const PALETTES = {
   water: ["#e3f0f7", "#9cc8e2", "#4a90c2", "#1d5f8a"],
   land: ["#eef3e2", "#b5d99c", "#5da85f", "#1e6b34"],
   air: ["#f3e8f7", "#d3a6e0", "#9b59b6", "#5e2a72"],
-  drought_waste: ["#fdf0c0", "#f5c04e", "#e07b2a", "#a8321e"],
-  living: ["#e2f0f4", "#9fd0dd", "#3d93ad", "#155e75"],
+  hazards: ["#fdf0c0", "#f5c04e", "#e07b2a", "#a8321e"],
+  biodiversity: ["#e6f4ea", "#8fd0a0", "#3d9970", "#14532d"],
 };
 const IND_PALETTES = {  /* higher = worse stays warm even in the water theme */
   baseline_water_stress: ["#fdf0c0", "#f5c04e", "#e07b2a", "#a8321e"],
@@ -263,7 +263,7 @@ function drawChoropleth(svg, m, s, w = 860, h = 500) {
 
 /* ---------- chrome ---------- */
 function renderChrome(active) {
-  const nav = [["index.html", "home"], ["aral.html", "atlas"],
+  const nav = [["index.html", "home"], ["aral.html", "atlas"], ["plates.html", "plates"],
                ["data.html", "data_centre"]]
     .map(([href, k]) =>
       `<a href="${href}?lang=${LANG}"${active === href ? ' aria-current="page"' : ""}>${esc(T(k))}</a>`)
@@ -429,7 +429,7 @@ const WATER_ORDER = ["drinking_water_provision_share", "surface_water_extent_sha
   "sewage_share", "water_withdrawal_by_sector"];
 const themeIndicators = theme =>
   REGISTRY.indicators
-    .filter(m => (m.theme === theme || m.also_in.includes(theme))
+    .filter(m => (m.theme === theme || (m.also_in||[]).includes(theme))
                  && m.show_in_profile !== false)
     .sort((a, b) => theme === "water"
       ? WATER_ORDER.indexOf(a.id) - WATER_ORDER.indexOf(b.id)
@@ -580,9 +580,9 @@ function drawLocator(code, regionCode) {
 }
 
 /* ---------- district / region profile ---------- */
-const HEADLINE = ["drinking_water_provision_share", "baseline_water_stress",
-                  "vegetation_fraction_sentinel", "summer_lst_population_weighted",
-                  "sewage_share", "built_up_share_ghsl"];
+const HEADLINE = ["population_context", "district_area_context",
+                  "pm25_exposure_population_weighted", "baseline_water_stress",
+                  "land_degradation_share_sdg1531", "flood_risk_score"];
 async function profile(code) {
   renderChrome("index.html");
   const isDistrict = code.length === 7;
@@ -623,6 +623,22 @@ async function profile(code) {
         ? `<div class="meta">${esc(T("lst_note"))}</div>` : "") + `</div>`;
   }))).join("");
 
+  /* temperature context tile (allowed context, live Open-Meteo point) */
+  if (isDistrict) {
+    const feat = GEO.features.find(f => f.properties.map_group.split("+").includes(code));
+    if (feat) {
+      const ring = rings(feat.geometry)[0];
+      const lat = ring.reduce((a,p)=>a+p[1],0)/ring.length;
+      const lon = ring.reduce((a,p)=>a+p[0],0)/ring.length;
+      $("tiles").insertAdjacentHTML("beforeend",
+        `<div class="tile"><div class="lab">${esc(T("context_temp"))}</div><strong id="ctemp">—</strong><div class="meta">Open-Meteo</div></div>`);
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=Asia%2FTashkent`)
+        .then(r=>r.json()).then(d=>{ const el=$("ctemp");
+          if (el && Number.isFinite(d.current?.temperature_2m))
+            el.innerHTML = fmt.format(d.current.temperature_2m) + " <small>°C</small>"; })
+        .catch(()=>{});
+    }
+  }
   async function showTab(theme) {
     document.querySelectorAll("[data-tab]").forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.tab === theme)));
@@ -639,7 +655,7 @@ async function profile(code) {
   await showTab("water");
 
   if (!isDistrict) {
-    const cols = ["vegetation_fraction_sentinel", "climatic_water_deficit", "sewage_share"];
+    const cols = ["vegetation_fraction_sentinel", "climatic_water_deficit", "land_degradation_share_sdg1531"];
     const data = await Promise.all(cols.map(async id =>
       latestAll(await series(id))));
     const rows = NAMES.districts.filter(d => d.region_code === regionCode)
@@ -742,6 +758,32 @@ function aralChartSvg(krav, chang) {
     grid + line(krav, "#1d5f8a", false) + line(chang, "#c96a1e", true) + legend + `</svg>`;
 }
 
+
+/* ---------- atlas plates (mirror UNEP/IMRS chapters) ---------- */
+async function plates() {
+  renderChrome("plates.html");
+  document.title = `${T("plates")} — ${T("site_name")}`;
+  const chapters = [
+    ["plate_water", "surface_water_permanent_share", "Aral, runoff formation, withdrawal limits, reservoir forecasts (UNEP Tables 6-8 digitised)."],
+    ["plate_land", "land_degradation_share_sdg1531", "Cropland/pasture degradation, salinity, SOC (UNEP Tables 9-16; SDG 15.3.1 district)."],
+    ["plate_forest", "tree_cover_ge30_share_2000", "Closed forest 2000/2010, forest degradation (UNEP Tables 17-19; Hansen district)."],
+    ["plate_biodiversity", "biodiversity_intactness_msa", "Protected-area EVI trends (UNEP Table 20); GLOBIO MSA modelled district."],
+    ["plate_hazards", "flood_risk_score", "Seismic recurrence by city (UNEP Table 21); Aqueduct flood + landslide district."],
+    ["plate_air", "pm25_exposure_population_weighted", "PM2.5 ecological exposure 2015-2024; dust-storm frequency queued (IMRS/HSE source 5)."],
+  ];
+  let html = `<h1>${esc(T("plates"))}</h1><p class="tagline">${esc(T("plates_intro"))}</p>`;
+  for (const [key, id, note] of chapters) {
+    const m = meta(id);
+    html += `<section class="plate"><h2>${esc(T(key))}</h2><p>${esc(note)}</p>` +
+      `<p><a href="index.html?theme=${m.theme}&lang=${LANG}">${esc(indLabel(m))}</a> · ${esc(m.source)}</p></section>`;
+  }
+  html += `<h2>${esc(T("downloads"))}</h2><p class="note">` +
+    ["provenance.json","qa_checks.json"].map(f=>`<a href="data/atlas/${f}" download>${f}</a>`).join(" · ") +
+    ` · <a href="docs/ECOATLAS_SOURCE.md">ECOATLAS_SOURCE.md</a> · <a href="docs/IMRS_HSE_ATLAS_SOURCES.md">IMRS_HSE_ATLAS_SOURCES.md</a></p>` +
+    `<p class="note">${esc(T("unep_attribution"))}</p>`;
+  $("app").innerHTML = html;
+}
+
 /* ---------- data centre ---------- */
 async function dataCentre() {
   renderChrome("data.html");
@@ -789,7 +831,7 @@ async function dataCentre() {
     `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${LANG}">${esc(T("see_tuman"))}</a></p>`;
   function render(filter) {
     $("catalogue").innerHTML = REGISTRY.indicators
-      .filter(m => !filter || m.theme === filter || m.also_in.includes(filter))
+      .filter(m => !filter || m.theme === filter || (m.also_in||[]).includes(filter))
       .map(m => `<tr><td>${esc(indLabel(m))}` +
         (m.note_key ? `<div class="meta">${esc(T(m.note_key))}</div>` : "") +
         (m.id === "summer_lst_population_weighted"
@@ -811,6 +853,7 @@ window.OIApp = {
       await loadCore();
       if (kind === "aral") return aral();
       if (kind === "data") return dataCentre();
+      if (kind === "plates") return plates();
       const soato = qs.get("soato") || qs.get("region") || "";
       if (/^\d{7}$/.test(soato) && districtObj(soato)) return profile(soato);
       if (/^\d{4}$/.test(soato) && regionObj(soato)) return profile(soato);

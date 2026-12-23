@@ -1,0 +1,19 @@
+country_en,country_ru_as_printed,basin,volume_km3_per_year,share_pct_of_basin,is_total_row,value_status
+Uzbekistan,Узбекистан,Amu Darya,29.6,48.2,false,printed
+Uzbekistan,Узбекистан,Syr Darya,10.48,46.19,false,printed
+Uzbekistan,Узбекистан,Amu+Syr total,40.08,47.6,false,printed
+Tajikistan,Таджикистан,Amu Darya,9.5,15.4,false,printed
+Tajikistan,Таджикистан,Syr Darya,1.81,7.98,false,printed
+Tajikistan,Таджикистан,Amu+Syr total,11.31,13.4,false,printed
+Kyrgyzstan,Кыргызстан,Amu Darya,0.4,0.6,false,printed
+Kyrgyzstan,Кыргызстан,Syr Darya,0.39,1.72,false,printed
+Kyrgyzstan,Кыргызстан,Amu+Syr total,0.79,0.9,false,printed
+Turkmenistan,Туркменистан,Amu Darya,22.0,35.8,false,printed
+Turkmenistan,Туркменистан,Syr Darya,,,false,dash_in_source_not_applicable
+Turkmenistan,Туркменистан,Amu+Syr total,22,26.1,false,printed
+Kazakhstan,Казахстан,Amu Darya,,,false,dash_in_source_not_applicable
+Kazakhstan,Казахстан,Syr Darya,10.01,44.12,false,printed
+Kazakhstan,Казахстан,Amu+Syr total,10.01,11.9,false,printed
+Total,Всего,Amu Darya,61.5,100,true,printed
+Total,Всего,Syr Darya,22.69,100,true,printed
+Total,Всего,Amu+Syr total,84.19,100,true,printed

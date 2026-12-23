@@ -1,0 +1,2228 @@
+{
+ "description": "Arithmetic spot-checks: printed totals/shares vs recomputed from transcribed values. status=flag means source inconsistency or rounding beyond tolerance — see note; transcription itself was verified against PDF text layer + rendered pages.",
+ "checks": [
+  {
+   "check": "Table 6 runoff formation: sum of countries, Amu Darya km3",
+   "printed": 78.46,
+   "computed": 78.46,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 6 runoff formation: sum of countries, Syr Darya km3",
+   "printed": 37.14,
+   "computed": 37.14,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 6 runoff formation: sum of countries, total km3",
+   "printed": 115.6,
+   "computed": 115.6,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 6 runoff formation: sum of country shares, Amu %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.06,
+   "status": "pass",
+   "note": "rounding"
+  },
+  {
+   "check": "Table 6 runoff formation: sum of country shares, Syr %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.06,
+   "status": "pass",
+   "note": "rounding"
+  },
+  {
+   "check": "Table 6 runoff formation: sum of country shares, total %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.06,
+   "status": "pass",
+   "note": "rounding"
+  },
+  {
+   "check": "Table 6 runoff formation: Uzbekistan Amu+Syr = total km3",
+   "printed": 8.84,
+   "computed": 8.84,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 6 runoff formation: Tajikistan Amu+Syr = total km3",
+   "printed": 64.0,
+   "computed": 64.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 6 runoff formation: Kyrgyzstan Amu+Syr = total km3",
+   "printed": 29.3,
+   "computed": 29.3,
+   "diff_computed_minus_printed": -0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 6 runoff formation: Turkmenistan Amu+Syr = total km3",
+   "printed": 2.78,
+   "computed": 2.78,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 6 runoff formation: Kazakhstan Amu+Syr = total km3",
+   "printed": 4.5,
+   "computed": 4.5,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 6 runoff formation: Afghanistan Amu+Syr = total km3",
+   "printed": 6.18,
+   "computed": 6.18,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 withdrawal limits: sum of countries, Amu Darya km3",
+   "printed": 61.5,
+   "computed": 61.5,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 withdrawal limits: sum of countries, Syr Darya km3",
+   "printed": 22.69,
+   "computed": 22.69,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 withdrawal limits: sum of countries, total km3",
+   "printed": 84.19,
+   "computed": 84.19,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 withdrawal limits: sum of country shares, Amu %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.06,
+   "status": "pass",
+   "note": "rounding"
+  },
+  {
+   "check": "Table 7 withdrawal limits: sum of country shares, Syr %",
+   "printed": 100,
+   "computed": 100.01,
+   "diff_computed_minus_printed": 0.01,
+   "tolerance": 0.06,
+   "status": "pass",
+   "note": "rounding"
+  },
+  {
+   "check": "Table 7 withdrawal limits: sum of country shares, total %",
+   "printed": 100,
+   "computed": 99.9,
+   "diff_computed_minus_printed": -0.1,
+   "tolerance": 0.06,
+   "status": "flag",
+   "note": "rounding"
+  },
+  {
+   "check": "Table 7 withdrawal limits: Uzbekistan Amu+Syr = total km3",
+   "printed": 40.08,
+   "computed": 40.08,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 withdrawal limits: Tajikistan Amu+Syr = total km3",
+   "printed": 11.31,
+   "computed": 11.31,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 withdrawal limits: Kyrgyzstan Amu+Syr = total km3",
+   "printed": 0.79,
+   "computed": 0.79,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 withdrawal limits: Turkmenistan Amu+Syr = total km3",
+   "printed": 22,
+   "computed": 22.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 withdrawal limits: Kazakhstan Amu+Syr = total km3",
+   "printed": 10.01,
+   "computed": 10.01,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.011,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 7 vs atlas text p.52: total consumption stated in prose (km3)",
+   "printed": 84.9,
+   "computed": 84.19,
+   "diff_computed_minus_printed": -0.71,
+   "tolerance": 0.011,
+   "status": "flag",
+   "note": "Prose says 84.9 km3; table total is 84.19. Flagged, table preserved."
+  },
+  {
+   "check": "Table 6 vs atlas text p.52: Tajikistan Amu runoff in prose (km3)",
+   "printed": 62.8,
+   "computed": 62.9,
+   "diff_computed_minus_printed": 0.1,
+   "tolerance": 0.011,
+   "status": "flag",
+   "note": "Prose rounds/differs: 62.8 vs table 62.90."
+  },
+  {
+   "check": "Table 8: Nurek inflow-source shares sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": -0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 8: Toktogul inflow-source shares sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 8: Andijan inflow-source shares sum %",
+   "printed": 100,
+   "computed": 100.1,
+   "diff_computed_minus_printed": 0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 8: Charvak inflow-source shares sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Karakalpakstan salinity classes sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Khorezm salinity classes sum %",
+   "printed": 100,
+   "computed": 100.1,
+   "diff_computed_minus_printed": 0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Bukhara salinity classes sum %",
+   "printed": 100,
+   "computed": 100.1,
+   "diff_computed_minus_printed": 0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Navoi salinity classes sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Samarkand salinity classes sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Kashkadarya salinity classes sum %",
+   "printed": 100,
+   "computed": 99.8,
+   "diff_computed_minus_printed": -0.2,
+   "tolerance": 0.15,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Surkhandarya salinity classes sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Jizzakh salinity classes sum %",
+   "printed": 100,
+   "computed": 99.9,
+   "diff_computed_minus_printed": -0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Syrdarya salinity classes sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": -0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Tashkent region salinity classes sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Fergana salinity classes sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Namangan salinity classes sum %",
+   "printed": 100,
+   "computed": 99.9,
+   "diff_computed_minus_printed": -0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Andijan salinity classes sum %",
+   "printed": 100,
+   "computed": 99.9,
+   "diff_computed_minus_printed": -0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 9: Uzbekistan salinity classes sum %",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Karakalpakstan weak+medium+strong ha vs printed area ha",
+   "printed": 271662,
+   "computed": 271661,
+   "diff_computed_minus_printed": -1,
+   "tolerance": 271.662,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Karakalpakstan weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Karakalpakstan weak pct recomputed from ha",
+   "printed": 27.8,
+   "computed": 27.837902,
+   "diff_computed_minus_printed": 0.037902,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Karakalpakstan medium pct recomputed from ha",
+   "printed": 43.9,
+   "computed": 43.886521,
+   "diff_computed_minus_printed": -0.013479,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Karakalpakstan strong pct recomputed from ha",
+   "printed": 28.3,
+   "computed": 28.27521,
+   "diff_computed_minus_printed": -0.02479,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Khorezm weak+medium+strong ha vs printed area ha",
+   "printed": 233302,
+   "computed": 233302,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 233.302,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Khorezm weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Khorezm weak pct recomputed from ha",
+   "printed": 24.2,
+   "computed": 24.156244,
+   "diff_computed_minus_printed": -0.043756,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Khorezm medium pct recomputed from ha",
+   "printed": 39.5,
+   "computed": 39.544453,
+   "diff_computed_minus_printed": 0.044453,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Khorezm strong pct recomputed from ha",
+   "printed": 36.3,
+   "computed": 36.299303,
+   "diff_computed_minus_printed": -0.000697,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Bukhara weak+medium+strong ha vs printed area ha",
+   "printed": 262048,
+   "computed": 262048,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 262.048,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Bukhara weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Bukhara weak pct recomputed from ha",
+   "printed": 38.3,
+   "computed": 38.274286,
+   "diff_computed_minus_printed": -0.025714,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Bukhara medium pct recomputed from ha",
+   "printed": 44.2,
+   "computed": 44.212511,
+   "diff_computed_minus_printed": 0.012511,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Bukhara strong pct recomputed from ha",
+   "printed": 17.5,
+   "computed": 17.513204,
+   "diff_computed_minus_printed": 0.013204,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Navoi weak+medium+strong ha vs printed area ha",
+   "printed": 109584,
+   "computed": 109584,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 109.584,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Navoi weak+medium+strong pct",
+   "printed": 100,
+   "computed": 99.9,
+   "diff_computed_minus_printed": -0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Navoi weak pct recomputed from ha",
+   "printed": 40.2,
+   "computed": 40.242189,
+   "diff_computed_minus_printed": 0.042189,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Navoi medium pct recomputed from ha",
+   "printed": 42.4,
+   "computed": 42.449628,
+   "diff_computed_minus_printed": 0.049628,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Navoi strong pct recomputed from ha",
+   "printed": 17.3,
+   "computed": 17.308184,
+   "diff_computed_minus_printed": 0.008184,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Samarkand weak+medium+strong ha vs printed area ha",
+   "printed": 429333,
+   "computed": 429333,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 429.333,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Samarkand weak+medium+strong pct",
+   "printed": 100,
+   "computed": 99.9,
+   "diff_computed_minus_printed": -0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Samarkand weak pct recomputed from ha",
+   "printed": 46.8,
+   "computed": 46.842661,
+   "diff_computed_minus_printed": 0.042661,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Samarkand medium pct recomputed from ha",
+   "printed": 41.2,
+   "computed": 41.217889,
+   "diff_computed_minus_printed": 0.017889,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Samarkand strong pct recomputed from ha",
+   "printed": 11.9,
+   "computed": 11.93945,
+   "diff_computed_minus_printed": 0.03945,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Kashkadarya weak+medium+strong ha vs printed area ha",
+   "printed": 483002,
+   "computed": 483002,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 483.002,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Kashkadarya weak+medium+strong pct",
+   "printed": 100,
+   "computed": 99.9,
+   "diff_computed_minus_printed": -0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Kashkadarya weak pct recomputed from ha",
+   "printed": 40.9,
+   "computed": 40.949934,
+   "diff_computed_minus_printed": 0.049934,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Kashkadarya medium pct recomputed from ha",
+   "printed": 39.3,
+   "computed": 39.311638,
+   "diff_computed_minus_printed": 0.011638,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Kashkadarya strong pct recomputed from ha",
+   "printed": 19.7,
+   "computed": 19.738428,
+   "diff_computed_minus_printed": 0.038428,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Surkhandarya weak+medium+strong ha vs printed area ha",
+   "printed": 315188,
+   "computed": 315188,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 315.188,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Surkhandarya weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": -0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Surkhandarya weak pct recomputed from ha",
+   "printed": 44.3,
+   "computed": 44.291344,
+   "diff_computed_minus_printed": -0.008656,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Surkhandarya medium pct recomputed from ha",
+   "printed": 43.4,
+   "computed": 43.44423,
+   "diff_computed_minus_printed": 0.04423,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Surkhandarya strong pct recomputed from ha",
+   "printed": 12.3,
+   "computed": 12.264426,
+   "diff_computed_minus_printed": -0.035574,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Jizzakh weak+medium+strong ha vs printed area ha",
+   "printed": 418246,
+   "computed": 418245,
+   "diff_computed_minus_printed": -1,
+   "tolerance": 418.246,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Jizzakh weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Jizzakh weak pct recomputed from ha",
+   "printed": 38.0,
+   "computed": 38.029533,
+   "diff_computed_minus_printed": 0.029533,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Jizzakh medium pct recomputed from ha",
+   "printed": 40.5,
+   "computed": 40.458486,
+   "diff_computed_minus_printed": -0.041514,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Jizzakh strong pct recomputed from ha",
+   "printed": 21.5,
+   "computed": 21.511742,
+   "diff_computed_minus_printed": 0.011742,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Syrdarya weak+medium+strong ha vs printed area ha",
+   "printed": 202411,
+   "computed": 202411,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 202.411,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Syrdarya weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Syrdarya weak pct recomputed from ha",
+   "printed": 41.5,
+   "computed": 41.506637,
+   "diff_computed_minus_printed": 0.006637,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Syrdarya medium pct recomputed from ha",
+   "printed": 39.0,
+   "computed": 38.958851,
+   "diff_computed_minus_printed": -0.041149,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Syrdarya strong pct recomputed from ha",
+   "printed": 19.5,
+   "computed": 19.534511,
+   "diff_computed_minus_printed": 0.034511,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Tashkent region weak+medium+strong ha vs printed area ha",
+   "printed": 349778,
+   "computed": 349778,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 349.778,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Tashkent region weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Tashkent region weak pct recomputed from ha",
+   "printed": 58.8,
+   "computed": 58.787288,
+   "diff_computed_minus_printed": -0.012712,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Tashkent region medium pct recomputed from ha",
+   "printed": 29.1,
+   "computed": 29.145344,
+   "diff_computed_minus_printed": 0.045344,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Tashkent region strong pct recomputed from ha",
+   "printed": 12.1,
+   "computed": 12.067368,
+   "diff_computed_minus_printed": -0.032632,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Andijan weak+medium+strong ha vs printed area ha",
+   "printed": 241626,
+   "computed": 241626,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 241.626,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Andijan weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Andijan weak pct recomputed from ha",
+   "printed": 73.3,
+   "computed": 73.336065,
+   "diff_computed_minus_printed": 0.036065,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Andijan medium pct recomputed from ha",
+   "printed": 19.5,
+   "computed": 19.468104,
+   "diff_computed_minus_printed": -0.031896,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Andijan strong pct recomputed from ha",
+   "printed": 7.2,
+   "computed": 7.195832,
+   "diff_computed_minus_printed": -0.004168,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Fergana weak+medium+strong ha vs printed area ha",
+   "printed": 314043,
+   "computed": 314044,
+   "diff_computed_minus_printed": 1,
+   "tolerance": 314.043,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Fergana weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Fergana weak pct recomputed from ha",
+   "printed": 54.0,
+   "computed": 53.969361,
+   "diff_computed_minus_printed": -0.030639,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Fergana medium pct recomputed from ha",
+   "printed": 28.5,
+   "computed": 28.541314,
+   "diff_computed_minus_printed": 0.041314,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Fergana strong pct recomputed from ha",
+   "printed": 17.5,
+   "computed": 17.489643,
+   "diff_computed_minus_printed": -0.010357,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Namangan weak+medium+strong ha vs printed area ha",
+   "printed": 230336,
+   "computed": 230336,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 230.336,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Namangan weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Namangan weak pct recomputed from ha",
+   "printed": 53.2,
+   "computed": 53.187952,
+   "diff_computed_minus_printed": -0.012048,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Namangan medium pct recomputed from ha",
+   "printed": 32.7,
+   "computed": 32.691807,
+   "diff_computed_minus_printed": -0.008193,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Namangan strong pct recomputed from ha",
+   "printed": 14.1,
+   "computed": 14.120242,
+   "diff_computed_minus_printed": 0.020242,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Uzbekistan weak+medium+strong ha vs printed area ha",
+   "printed": 3860559,
+   "computed": 3860559,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 3860.559,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Uzbekistan weak+medium+strong pct",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": -0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Uzbekistan weak pct recomputed from ha",
+   "printed": 44.9,
+   "computed": 44.88394,
+   "diff_computed_minus_printed": -0.01606,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Uzbekistan medium pct recomputed from ha",
+   "printed": 37.3,
+   "computed": 37.290377,
+   "diff_computed_minus_printed": -0.009623,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: Uzbekistan strong pct recomputed from ha",
+   "printed": 17.8,
+   "computed": 17.825683,
+   "diff_computed_minus_printed": 0.025683,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: sum of regions area vs printed Uzbekistan total",
+   "printed": 3860559,
+   "computed": 3860559,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 3860.559,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: sum of regions weak ha vs printed Uzbekistan total",
+   "printed": 1732771,
+   "computed": 1732772,
+   "diff_computed_minus_printed": 1,
+   "tolerance": 1732.771,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: sum of regions medium ha vs printed Uzbekistan total",
+   "printed": 1439617,
+   "computed": 1439616,
+   "diff_computed_minus_printed": -1,
+   "tolerance": 1439.617,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 11-12 cropland: sum of regions strong ha vs printed Uzbekistan total",
+   "printed": 688171,
+   "computed": 688170,
+   "diff_computed_minus_printed": -1,
+   "tolerance": 688.171,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Karakalpakstan weak+medium+strong ha vs pasture area ha",
+   "printed": 5175600,
+   "computed": 5257301,
+   "diff_computed_minus_printed": 81701,
+   "tolerance": 5175.6,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Karakalpakstan pct sum",
+   "printed": 100,
+   "computed": 101.7,
+   "diff_computed_minus_printed": 1.7,
+   "tolerance": 0.2,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Khorezm weak+medium+strong ha vs pasture area ha",
+   "printed": 109300,
+   "computed": 109301,
+   "diff_computed_minus_printed": 1,
+   "tolerance": 600,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Khorezm pct sum",
+   "printed": 100,
+   "computed": 100.1,
+   "diff_computed_minus_printed": 0.1,
+   "tolerance": 0.2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Bukhara weak+medium+strong ha vs pasture area ha",
+   "printed": 2558100,
+   "computed": 2558100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 2558.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Bukhara pct sum",
+   "printed": 100,
+   "computed": 100.1,
+   "diff_computed_minus_printed": 0.1,
+   "tolerance": 0.2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Navoi weak+medium+strong ha vs pasture area ha",
+   "printed": 8762300,
+   "computed": 8893300,
+   "diff_computed_minus_printed": 131000,
+   "tolerance": 8762.300000000001,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Navoi pct sum",
+   "printed": 100,
+   "computed": 101.4,
+   "diff_computed_minus_printed": 1.4,
+   "tolerance": 0.2,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Samarkand weak+medium+strong ha vs pasture area ha",
+   "printed": 797100,
+   "computed": 796800,
+   "diff_computed_minus_printed": -300,
+   "tolerance": 797.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Samarkand pct sum",
+   "printed": 100,
+   "computed": 99.9,
+   "diff_computed_minus_printed": -0.1,
+   "tolerance": 0.2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Kashkadarya weak+medium+strong ha vs pasture area ha",
+   "printed": 1406800,
+   "computed": 1406799,
+   "diff_computed_minus_printed": -1,
+   "tolerance": 1406.8,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Kashkadarya pct sum",
+   "printed": 100,
+   "computed": 100.1,
+   "diff_computed_minus_printed": 0.1,
+   "tolerance": 0.2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Surkhandarya weak+medium+strong ha vs pasture area ha",
+   "printed": 826500,
+   "computed": 825800,
+   "diff_computed_minus_printed": -700,
+   "tolerance": 826.5,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Surkhandarya pct sum",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Jizzakh weak+medium+strong ha vs pasture area ha",
+   "printed": 726700,
+   "computed": 736499,
+   "diff_computed_minus_printed": 9799,
+   "tolerance": 726.7,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Jizzakh pct sum",
+   "printed": 100,
+   "computed": 101.3,
+   "diff_computed_minus_printed": 1.3,
+   "tolerance": 0.2,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Syrdarya weak+medium+strong ha vs pasture area ha",
+   "printed": 20500,
+   "computed": 19900,
+   "diff_computed_minus_printed": -600,
+   "tolerance": 600,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Syrdarya pct sum",
+   "printed": 100,
+   "computed": 97.1,
+   "diff_computed_minus_printed": -2.9,
+   "tolerance": 0.2,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Tashkent region weak+medium+strong ha vs pasture area ha",
+   "printed": 437600,
+   "computed": 445700,
+   "diff_computed_minus_printed": 8100,
+   "tolerance": 600,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Tashkent region pct sum",
+   "printed": 100,
+   "computed": 101.8,
+   "diff_computed_minus_printed": 1.8,
+   "tolerance": 0.2,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Andijan weak+medium+strong ha vs pasture area ha",
+   "printed": 21100,
+   "computed": 21099,
+   "diff_computed_minus_printed": -1,
+   "tolerance": 600,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Andijan pct sum",
+   "printed": 100,
+   "computed": 100.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Fergana weak+medium+strong ha vs pasture area ha",
+   "printed": 23400,
+   "computed": 23500,
+   "diff_computed_minus_printed": 100,
+   "tolerance": 600,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Fergana pct sum",
+   "printed": 100,
+   "computed": 100.4,
+   "diff_computed_minus_printed": 0.4,
+   "tolerance": 0.2,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Namangan weak+medium+strong ha vs pasture area ha",
+   "printed": 150800,
+   "computed": 150199,
+   "diff_computed_minus_printed": -601,
+   "tolerance": 600,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Namangan pct sum",
+   "printed": 100,
+   "computed": 99.6,
+   "diff_computed_minus_printed": -0.4,
+   "tolerance": 0.2,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Uzbekistan weak+medium+strong ha vs pasture area ha",
+   "printed": 21015800,
+   "computed": 21244299,
+   "diff_computed_minus_printed": 228499,
+   "tolerance": 21015.8,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14 pasture RS: Uzbekistan pct sum",
+   "printed": 100,
+   "computed": 101.1,
+   "diff_computed_minus_printed": 1.1,
+   "tolerance": 0.2,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14: sum regions pasture thousand ha vs printed total",
+   "printed": 21015.8,
+   "computed": 21015.8,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14: sum regions weak ha vs printed total",
+   "printed": 8388280,
+   "computed": 8388280,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14: sum regions medium ha vs printed total",
+   "printed": 5712212,
+   "computed": 5712212,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Tables 13-14: sum regions strong ha vs printed total",
+   "printed": 7143807,
+   "computed": 7143806,
+   "diff_computed_minus_printed": -1,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: Республика Каракалпакстан degraded share recomputed %",
+   "printed": 30.2,
+   "computed": 30.263158,
+   "diff_computed_minus_printed": 0.063158,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: Навоийская degraded share recomputed %",
+   "printed": 46.7,
+   "computed": 46.718327,
+   "diff_computed_minus_printed": 0.018327,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: Бухарская degraded share recomputed %",
+   "printed": 39.8,
+   "computed": 39.834252,
+   "diff_computed_minus_printed": 0.034252,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: Джизакская degraded share recomputed %",
+   "printed": 23.1,
+   "computed": 23.173249,
+   "diff_computed_minus_printed": 0.073249,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: Кашкадарьинская degraded share recomputed %",
+   "printed": 23.1,
+   "computed": 13.200171,
+   "diff_computed_minus_printed": -9.899829,
+   "tolerance": 0.15,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Table 15: Самаркандская degraded share recomputed %",
+   "printed": 14.7,
+   "computed": 14.715845,
+   "diff_computed_minus_printed": 0.015845,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: Сурхандарьинская degraded share recomputed %",
+   "printed": 24.9,
+   "computed": 24.888082,
+   "diff_computed_minus_printed": -0.011918,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: Узбекистан degraded share recomputed %",
+   "printed": 36.8,
+   "computed": 36.814299,
+   "diff_computed_minus_printed": 0.014299,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: sum listed pasture thousand ha vs printed total",
+   "printed": 20253.0,
+   "computed": 20253.1,
+   "diff_computed_minus_printed": 0.1,
+   "tolerance": 0.15,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 15: sum listed degraded thousand ha vs printed total",
+   "printed": 7456.0,
+   "computed": 7356.0,
+   "diff_computed_minus_printed": -100.0,
+   "tolerance": 0.15,
+   "status": "flag",
+   "note": "diff -100.0: source inconsistency"
+  },
+  {
+   "check": "Table 15 vs prose: mean productivity decline %",
+   "printed": 25.6,
+   "computed": 23.5,
+   "diff_computed_minus_printed": -2.1,
+   "tolerance": 0.05,
+   "status": "flag",
+   "note": "prose p.112 says 25.6%, table total 23.5%"
+  },
+  {
+   "check": "Table 16: rows sorted ascending by EVI trend (1=yes)",
+   "printed": 1,
+   "computed": 1,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Karakalpakstan share 2000 recomputed %",
+   "printed": 0.25,
+   "computed": 0.252156,
+   "diff_computed_minus_printed": 0.002156,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Karakalpakstan share 2010 recomputed %",
+   "printed": 0.12,
+   "computed": 0.116068,
+   "diff_computed_minus_printed": -0.003932,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Khorezm share 2000 recomputed %",
+   "printed": 0.25,
+   "computed": 0.249872,
+   "diff_computed_minus_printed": -0.000128,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Khorezm share 2010 recomputed %",
+   "printed": 0.01,
+   "computed": 0.00576,
+   "diff_computed_minus_printed": -0.00424,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Bukhara share 2000 recomputed %",
+   "printed": 0.29,
+   "computed": 0.289328,
+   "diff_computed_minus_printed": -0.000672,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Bukhara share 2010 recomputed %",
+   "printed": 0.01,
+   "computed": 0.009028,
+   "diff_computed_minus_printed": -0.000972,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Navoi share 2000 recomputed %",
+   "printed": 0.09,
+   "computed": 0.093752,
+   "diff_computed_minus_printed": 0.003752,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Navoi share 2010 recomputed %",
+   "printed": 0.03,
+   "computed": 0.034124,
+   "diff_computed_minus_printed": 0.004124,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Samarkand share 2000 recomputed %",
+   "printed": 0.67,
+   "computed": 1.800502,
+   "diff_computed_minus_printed": 1.130502,
+   "tolerance": 0.02,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Samarkand share 2010 recomputed %",
+   "printed": 0.31,
+   "computed": 0.314905,
+   "diff_computed_minus_printed": 0.004905,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Kashkadarya share 2000 recomputed %",
+   "printed": 0.92,
+   "computed": 0.917855,
+   "diff_computed_minus_printed": -0.002145,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Kashkadarya share 2010 recomputed %",
+   "printed": 0.21,
+   "computed": 0.2059,
+   "diff_computed_minus_printed": -0.0041,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Surkhandarya share 2000 recomputed %",
+   "printed": 1.17,
+   "computed": 1.166554,
+   "diff_computed_minus_printed": -0.003446,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Surkhandarya share 2010 recomputed %",
+   "printed": 0.22,
+   "computed": 0.222978,
+   "diff_computed_minus_printed": 0.002978,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Jizzakh share 2000 recomputed %",
+   "printed": 2.2,
+   "computed": 2.202697,
+   "diff_computed_minus_printed": 0.002697,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Jizzakh share 2010 recomputed %",
+   "printed": 1.76,
+   "computed": 1.757722,
+   "diff_computed_minus_printed": -0.002278,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Syrdarya share 2000 recomputed %",
+   "printed": 1.19,
+   "computed": 1.185198,
+   "diff_computed_minus_printed": -0.004802,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Syrdarya share 2010 recomputed %",
+   "printed": 1.89,
+   "computed": 1.886026,
+   "diff_computed_minus_printed": -0.003974,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Tashkent region share 2000 recomputed %",
+   "printed": 4.75,
+   "computed": 4.754129,
+   "diff_computed_minus_printed": 0.004129,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Tashkent region share 2010 recomputed %",
+   "printed": 2.29,
+   "computed": 2.292311,
+   "diff_computed_minus_printed": 0.002311,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Andijan share 2000 recomputed %",
+   "printed": 0.37,
+   "computed": 0.371437,
+   "diff_computed_minus_printed": 0.001437,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Andijan share 2010 recomputed %",
+   "printed": 0.45,
+   "computed": 0.453064,
+   "diff_computed_minus_printed": 0.003064,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Fergana share 2000 recomputed %",
+   "printed": 0.13,
+   "computed": 0.132502,
+   "diff_computed_minus_printed": 0.002502,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Fergana share 2010 recomputed %",
+   "printed": 0.1,
+   "computed": 0.10445,
+   "diff_computed_minus_printed": 0.00445,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Namangan share 2000 recomputed %",
+   "printed": 0.36,
+   "computed": 0.361992,
+   "diff_computed_minus_printed": 0.001992,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Namangan share 2010 recomputed %",
+   "printed": 0.16,
+   "computed": 0.158206,
+   "diff_computed_minus_printed": -0.001794,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Uzbekistan share 2000 recomputed %",
+   "printed": 0.6,
+   "computed": 0.604782,
+   "diff_computed_minus_printed": 0.004782,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: Uzbekistan share 2010 recomputed %",
+   "printed": 0.28,
+   "computed": 0.276133,
+   "diff_computed_minus_printed": -0.003867,
+   "tolerance": 0.02,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 17: sum of 13 regions region area ha vs printed Uzbekistan total",
+   "printed": 44722580,
+   "computed": 44722580,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": "Region-area sum excludes Tashkent city (no row); forest sums may still match if city forest ~0/not counted."
+  },
+  {
+   "check": "Table 17: sum of 13 regions closed forest 2000 ha vs printed Uzbekistan total",
+   "printed": 270474,
+   "computed": 270474,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": "Region-area sum excludes Tashkent city (no row); forest sums may still match if city forest ~0/not counted."
+  },
+  {
+   "check": "Table 17: sum of 13 regions closed forest 2010 ha vs printed Uzbekistan total",
+   "printed": 123494,
+   "computed": 123494,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": "Region-area sum excludes Tashkent city (no row); forest sums may still match if city forest ~0/not counted."
+  },
+  {
+   "check": "Table 18: Karakalpakstan degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Khorezm degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Bukhara degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Navoi degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Samarkand degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Kashkadarya degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Surkhandarya degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Jizzakh degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Syrdarya degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Tashkent region degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Andijan degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Fergana degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Namangan degradation pct sum",
+   "printed": 100,
+   "computed": 100,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: Uzbekistan degradation pct sum",
+   "printed": 100,
+   "computed": 100.05,
+   "diff_computed_minus_printed": 0.05,
+   "tolerance": 0.1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: sum regions forest+shrub area ha vs printed total",
+   "printed": 3434654,
+   "computed": 3434654,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 18: area-weighted national weak % vs printed Uzbekistan row",
+   "printed": 39.89,
+   "computed": 39.88588,
+   "diff_computed_minus_printed": -0.00412,
+   "tolerance": 0.6,
+   "status": "pass",
+   "note": "regional % rounded to whole numbers"
+  },
+  {
+   "check": "Table 18: area-weighted national medium % vs printed Uzbekistan row",
+   "printed": 47.16,
+   "computed": 47.163036,
+   "diff_computed_minus_printed": 0.003036,
+   "tolerance": 0.6,
+   "status": "pass",
+   "note": "regional % rounded to whole numbers"
+  },
+  {
+   "check": "Table 18: area-weighted national strong % vs printed Uzbekistan row",
+   "printed": 13.0,
+   "computed": 12.951084,
+   "diff_computed_minus_printed": -0.048916,
+   "tolerance": 0.6,
+   "status": "pass",
+   "note": "regional % rounded to whole numbers"
+  },
+  {
+   "check": "Table 20: protected-area rows transcribed",
+   "printed": 58,
+   "computed": 58,
+   "diff_computed_minus_printed": 0,
+   "tolerance": 0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 20: max EVI growth (Vardonze, Bukhara)",
+   "printed": 0.01833,
+   "computed": 0.01833,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Table 20: min EVI growth (Kara-Kir, Bukhara)",
+   "printed": -0.01676,
+   "computed": -0.01676,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5 (existing data file): sum regions built_up_1970s_km2 vs printed Uzbekistan",
+   "printed": 8646.0,
+   "computed": 8645.0,
+   "diff_computed_minus_printed": -1.0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5 (existing data file): sum regions built_up_2023_km2 vs printed Uzbekistan",
+   "printed": 19426.0,
+   "computed": 19426.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5 (existing data file): sum regions stable_settlements_km2 vs printed Uzbekistan",
+   "printed": 313.0,
+   "computed": 314.0,
+   "diff_computed_minus_printed": 1.0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5 (existing data file): sum regions new_settlements_km2 vs printed Uzbekistan",
+   "printed": 1003.0,
+   "computed": 1003.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5 (existing data file): sum regions disappeared_settlements_km2 vs printed Uzbekistan",
+   "printed": 100.0,
+   "computed": 101.0,
+   "diff_computed_minus_printed": 1.0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5 (existing data file): sum regions expanded_settlements_km2 vs printed Uzbekistan",
+   "printed": 18110.0,
+   "computed": 18111.0,
+   "diff_computed_minus_printed": 1.0,
+   "tolerance": 1,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Andijan growth % recomputed",
+   "printed": 236.0,
+   "computed": 236.349206,
+   "diff_computed_minus_printed": 0.349206,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Andijan stable+new+expanded vs 2023 km2",
+   "printed": 2119.0,
+   "computed": 2119.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Bukhara growth % recomputed",
+   "printed": 162.0,
+   "computed": 162.271062,
+   "diff_computed_minus_printed": 0.271062,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Bukhara stable+new+expanded vs 2023 km2",
+   "printed": 1432.0,
+   "computed": 1432.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Fergana growth % recomputed",
+   "printed": 49.0,
+   "computed": 49.350649,
+   "diff_computed_minus_printed": 0.350649,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Fergana stable+new+expanded vs 2023 km2",
+   "printed": 1150.0,
+   "computed": 1150.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Jizzakh growth % recomputed",
+   "printed": 228.0,
+   "computed": 232.901554,
+   "diff_computed_minus_printed": 4.901554,
+   "tolerance": 1.0,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Jizzakh stable+new+expanded vs 2023 km2",
+   "printed": 1285.0,
+   "computed": 1286.0,
+   "diff_computed_minus_printed": 1.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Namangan growth % recomputed",
+   "printed": 115.0,
+   "computed": 115.027829,
+   "diff_computed_minus_printed": 0.027829,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Namangan stable+new+expanded vs 2023 km2",
+   "printed": 1159.0,
+   "computed": 1160.0,
+   "diff_computed_minus_printed": 1.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Navoi growth % recomputed",
+   "printed": 159.0,
+   "computed": 161.162791,
+   "diff_computed_minus_printed": 2.162791,
+   "tolerance": 1.0,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Navoi stable+new+expanded vs 2023 km2",
+   "printed": 1123.0,
+   "computed": 1123.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Karakalpakstan growth % recomputed",
+   "printed": 91.0,
+   "computed": 96.014493,
+   "diff_computed_minus_printed": 5.014493,
+   "tolerance": 1.0,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Karakalpakstan stable+new+expanded vs 2023 km2",
+   "printed": 1623.0,
+   "computed": 1623.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Kashkadarya growth % recomputed",
+   "printed": 134.0,
+   "computed": 133.727175,
+   "diff_computed_minus_printed": -0.272825,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Kashkadarya stable+new+expanded vs 2023 km2",
+   "printed": 2176.0,
+   "computed": 2176.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Samarkand growth % recomputed",
+   "printed": 127.0,
+   "computed": 127.04826,
+   "diff_computed_minus_printed": 0.04826,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Samarkand stable+new+expanded vs 2023 km2",
+   "printed": 2023.0,
+   "computed": 2022.0,
+   "diff_computed_minus_printed": -1.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Syrdarya growth % recomputed",
+   "printed": 111.0,
+   "computed": 112.457912,
+   "diff_computed_minus_printed": 1.457912,
+   "tolerance": 1.0,
+   "status": "flag",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Syrdarya stable+new+expanded vs 2023 km2",
+   "printed": 631.0,
+   "computed": 630.0,
+   "diff_computed_minus_printed": -1.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Surkhandarya growth % recomputed",
+   "printed": 156.0,
+   "computed": 156.617647,
+   "diff_computed_minus_printed": 0.617647,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Surkhandarya stable+new+expanded vs 2023 km2",
+   "printed": 1745.0,
+   "computed": 1745.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Tashkent city and region combined growth % recomputed",
+   "printed": 73.0,
+   "computed": 73.928571,
+   "diff_computed_minus_printed": 0.928571,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Tashkent city and region combined stable+new+expanded vs 2023 km2",
+   "printed": 1948.0,
+   "computed": 1949.0,
+   "diff_computed_minus_printed": 1.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Khorezm growth % recomputed",
+   "printed": 69.0,
+   "computed": 69.514238,
+   "diff_computed_minus_printed": 0.514238,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Khorezm stable+new+expanded vs 2023 km2",
+   "printed": 1012.0,
+   "computed": 1013.0,
+   "diff_computed_minus_printed": 1.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Uzbekistan growth % recomputed",
+   "printed": 125.0,
+   "computed": 124.681934,
+   "diff_computed_minus_printed": -0.318066,
+   "tolerance": 1.0,
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "check": "Built-up Table 5: Uzbekistan stable+new+expanded vs 2023 km2",
+   "printed": 19426.0,
+   "computed": 19426.0,
+   "diff_computed_minus_printed": 0.0,
+   "tolerance": 2,
+   "status": "pass",
+   "note": ""
+  }
+ ]
+}
