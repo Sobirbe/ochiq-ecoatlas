@@ -1,4 +1,4 @@
-/* Ochiq Iqlim front end. Map machinery (projector, regional-border
+/* Ochiq EcoAtlas front end. Map machinery (projector, regional-border
    overlay, Aral/rivers overlay, locator hierarchy) adapted from Ochiq
    Tuman index.html / language.js. Data is lazy JSON: core files load
    once; each indicator series loads on first use from data/series/.
@@ -268,7 +268,7 @@ function renderChrome(active) {
     .map(([href, k]) =>
       `<a href="${href}?lang=${LANG}"${active === href ? ' aria-current="page"' : ""}>${esc(T(k))}</a>`)
     .join("");
-  const langs = window.OI_LANGS.map(([code, label]) =>
+  const langs = window.OE_LANGS.map(([code, label]) =>
     `<button type="button" data-lang="${code}" aria-pressed="${code === LANG}">${esc(label)}</button>`).join("");
   $("chrome").innerHTML =
     `<header class="top"><a class="brand" href="index.html?lang=${LANG}">${esc(T("site_name"))}</a>` +

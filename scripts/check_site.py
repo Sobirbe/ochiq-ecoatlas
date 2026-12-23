@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ochiq Iqlim site checker. Exit 1 on any failure.
+"""Ochiq EcoAtlas site checker. Exit 1 on any failure.
 
 Checks: required files, JSON validity, 16 carry-over + 8 Phase 1 water
 series published (24 on site) with temperature/PM2.5 excluded and LST
@@ -278,6 +278,20 @@ for stale in ["lands in Phase 1", "pending_phase1", "No numbers here yet",
     check(stale not in site_text, f"no stale text: {stale!r}")
 for doc in ["README.md", "docs/METHODS.md", "docs/SITE_SKELETON.md"]:
     check("canonical" in text(doc), f"{doc} states canonical registry")
+
+# Rename guard (2026-12-23): Ochiq EcoAtlas everywhere user-facing;
+# old name only as former-name note in README/version/ROADMAP.
+check('"Ochiq EcoAtlas", "Очиқ EcoAtlas", "Ashıq EcoAtlas", "Открытый EcoAtlas"' in lang_js,
+      "site_name Ochiq EcoAtlas in five languages")
+check("Ochiq Iqlim" not in site_text and "ochiq-iqlim" not in site_text,
+      "no old brand in site files")
+check("SOATO code" not in lang_js and "SOATO kodi" not in lang_js,
+      "search placeholder carries no SOATO code")
+ver = load("version.json")
+check(ver["repository"].endswith("/ochiq-ecoatlas")
+      and ver["site"].endswith("/ochiq-ecoatlas/")
+      and "Pages setup pending" not in ver["status"],
+      "version.json new repo/site, live status")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

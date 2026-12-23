@@ -1,4 +1,4 @@
-# Methods — Ochiq Iqlim
+# Methods — Ochiq EcoAtlas
 
 How a figure earns its place here, what its geography badge means, and under
 what terms the underlying data may be reused.
@@ -11,7 +11,7 @@ licence and update path there first, before any page shows it.
 
 ## Scope decisions (23 December 2026)
 
-- **Name:** Ochiq Iqlim — environment and climate of Uzbekistan's districts
+- **Name:** Ochiq EcoAtlas — environment and climate of Uzbekistan's districts
   and regions. Sister site to Ochiq Tuman and Ochiq Mahalla.
 - **Land-surface temperature (LST) is in scope.** It is a surface
   temperature, not air temperature, and is always labelled
@@ -19,7 +19,7 @@ licence and update path there first, before any page shows it.
   Heat-exposure derivatives (population in high-LST areas, urban
   heat-island intensity) may follow in Phase 4.
 - **Air temperature is excluded.** Current temperature stays a headline on
-  Ochiq Tuman; Ochiq Iqlim links to it and never duplicates it.
+  Ochiq Tuman; Ochiq EcoAtlas links to it and never duplicates it.
   Air-temperature series (normals, anomalies, degree-days, heatwave days)
   are excluded even where gridded sources would make them easy to build.
 - **PM2.5 is excluded.** Current PM2.5 and the 2015–2024
@@ -60,7 +60,7 @@ Standing rules, inherited from Ochiq Tuman:
   derivative — not official boundaries. Area/density derived from them
   inherit that status.
 - One shared pipeline writes the environmental JSON for both Ochiq Tuman
-  and Ochiq Iqlim; no figure is computed twice, and a checker fails if the
+  and Ochiq EcoAtlas; no figure is computed twice, and a checker fails if the
   two sites' values for a shared indicator diverge.
 
 ## Admission test
@@ -96,7 +96,7 @@ site before it is reported done.
 
 ## Licences and source terms
 
-Code is MIT (`LICENSE`). The Ochiq Iqlim data compilation is CC BY 4.0
+Code is MIT (`LICENSE`). The Ochiq EcoAtlas data compilation is CC BY 4.0
 (`LICENSE-DATA.md`). Underlying sources keep their own terms; the registry
 records the terms per indicator. Summary:
 

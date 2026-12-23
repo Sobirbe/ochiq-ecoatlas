@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "project": "Ochiq Iqlim",
+ "project": "Ochiq EcoAtlas",
  "subtitle": {
   "uz-Latn": "O‘zbekiston tumanlari va hududlarining atrof-muhit va iqlimi",
   "uz-Cyrl": "Ўзбекистон туманлари ва ҳудудларининг атроф-муҳити ва иқлими",
@@ -10,7 +10,7 @@
  },
  "version": "0.2.0",
  "generated": "2026-12-23",
- "status": "pre-release registry: 16 carry-over + 8 Phase 1 water series published on Ochiq Iqlim (local, not announced); later candidates and gaps registered with status",
+ "status": "pre-release registry: 16 carry-over + 8 Phase 1 water series published on Ochiq EcoAtlas (local, not announced); later candidates and gaps registered with status",
  "languages": [
   "uz-Latn",
   "uz-Cyrl",
@@ -47,7 +47,7 @@
  ],
  "scope_decisions": {
   "decided": "2026-12-23",
-  "name": "Ochiq Iqlim",
+  "name": "Ochiq EcoAtlas",
   "included": [
    "summer_lst_population_weighted — land-surface temperature is in scope, always labelled 'surface temperature — not air temperature'; heat-exposure derivatives may follow in Phase 4"
   ],
@@ -75,7 +75,7 @@
   "gap": 2,
   "total_registered": 29
  },
- "notes": "Missing values stay missing, never zero. Regional/national values are never substituted for district values or used to rank districts. Modelled values are labelled modelled wherever the number travels. One shared pipeline writes Ochiq Tuman and Ochiq Iqlim environmental JSON; no figure is computed twice. See docs/METHODS.md, docs/GAPS.md, docs/ROADMAP.md, LICENSE-DATA.md.",
+ "notes": "Missing values stay missing, never zero. Regional/national values are never substituted for district values or used to rank districts. Modelled values are labelled modelled wherever the number travels. One shared pipeline writes Ochiq Tuman and Ochiq EcoAtlas environmental JSON; no figure is computed twice. See docs/METHODS.md, docs/GAPS.md, docs/ROADMAP.md, LICENSE-DATA.md.",
  "indicators": [
   {
    "indicator_id": "sewage_share",
@@ -378,7 +378,7 @@
    },
    "update_frequency": "as source layers refresh",
    "update_path": "shared satellite-environment pipeline; publish only after review",
-   "scope_note": "Included by decision 2026-12-23: land-surface temperature is in scope for Ochiq Iqlim and must always be labelled 'surface temperature — not air temperature'. Air temperature stays on Ochiq Tuman.",
+   "scope_note": "Included by decision 2026-12-23: land-surface temperature is in scope for Ochiq EcoAtlas and must always be labelled 'surface temperature — not air temperature'. Air temperature stays on Ochiq Tuman.",
    "labels": {
     "uz-Latn": "Yozgi yer sirt harorati (aholi bilan vaznlangan)",
     "uz-Cyrl": "Ёзги ер сирт ҳарорати (аҳоли билан вазнланган)",
@@ -391,7 +391,7 @@
     "uz-Cyrl": "«Ёзги ер сирт ҳарорати (аҳоли билан вазнланган)» туман чегаралари бўйича панжара/моделлаштирилган маълумотлардан йиғилади (205 гуруҳ; Наманган шаҳри ва тумани бирлаштирилган). Бу бевосита ўлчов эмас. Ўлчов бирлиги — °C.",
     "kaa": "«Jazǵı jer beti temperaturası (xalıq penen salmaqlanǵan)» rayon shegaraları boyınsha tor/modellestirilgen maǵlıwmatlardan jıynaladı (205 topar; Namangan qalası hám rayonı birlestirilgen). Bul tikkeley ólshew emes. Ólshew birligi — °C.",
     "ru": "«Летняя температура поверхности (взвеш. по населению)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — °C.",
-    "en": "“Summer land-surface temperature (population-weighted)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: °C. Surface temperature — not air temperature. Air temperature is excluded from Ochiq Iqlim by decision and remains on Ochiq Tuman."
+    "en": "“Summer land-surface temperature (population-weighted)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: °C. Surface temperature — not air temperature. Air temperature is excluded from Ochiq EcoAtlas by decision and remains on Ochiq Tuman."
    },
    "theme": "environment",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",

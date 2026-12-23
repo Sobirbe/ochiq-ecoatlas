@@ -1,11 +1,11 @@
-# Roadmap — Ochiq Iqlim
+# Roadmap — Ochiq EcoAtlas
 
 Phases 0–8. Each phase: registry first, five-language labels/definitions,
 honest-geography badges, QA in every language as it actually renders, and
 deploy verified live before the phase is reported done. Data changes never
 merge without explicit approval; approval cards are batched.
 
-Scope fixed on 23 December 2026: **name Ochiq Iqlim; land-surface
+Scope fixed on 23 December 2026: **name Ochiq EcoAtlas (renamed from Ochiq Iqlim on 23 December 2026); land-surface
 temperature in** (always labelled "surface temperature — not air
 temperature"); **air temperature and PM2.5 excluded** — they stay on
 Ochiq Tuman and are linked, never duplicated. Other pollutants remain

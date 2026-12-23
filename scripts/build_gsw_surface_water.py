@@ -1,4 +1,4 @@
-"""Ochiq Iqlim Phase 1: JRC Global Surface Water district aggregation.
+"""Ochiq EcoAtlas Phase 1: JRC Global Surface Water district aggregation.
 
 Version: GSW v1.5 (1984-2024), the current release linked from
 https://global-surface-water.appspot.com/download (file listing on
@@ -73,7 +73,7 @@ def download(layer, tile):
     if path.exists() and path.stat().st_size > 0:
         return path
     req = urllib.request.Request(tile_url(layer, tile),
-                                 headers={"User-Agent": "Ochiq Iqlim research/1.0"})
+                                 headers={"User-Agent": "Ochiq EcoAtlas research/1.0"})
     tmp = path.with_suffix(".part")
     with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
         while True:

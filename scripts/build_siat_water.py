@@ -1,4 +1,4 @@
-"""Ochiq Iqlim Phase 1: SIAT water datasets.
+"""Ochiq EcoAtlas Phase 1: SIAT water datasets.
 
 - 2631 drinking-water provision of apartments (houses), %: district rows
   (206 SOATO codes) plus region/national context rows, kept labelled and
@@ -24,7 +24,7 @@ from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
 TUMAN = ROOT.parent / "ochiq-tuman"
-UA = {"User-Agent": "Ochiq Iqlim research/1.0"}
+UA = {"User-Agent": "Ochiq EcoAtlas research/1.0"}
 REGION_CODES = {"1735", "1703", "1706", "1708", "1710", "1712", "1714",
                 "1718", "1722", "1724", "1727", "1730", "1733", "1726"}
 

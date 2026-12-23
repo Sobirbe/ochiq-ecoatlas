@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: >-
-  If you use Ochiq Iqlim data, please cite it as below and also cite the
+  If you use Ochiq EcoAtlas data, please cite it as below and also cite the
   underlying source of each figure (SIAT/stat.uz, JRC Global Surface
   Water, WRI Aqueduct, Ochiq Mahalla, etc.) with the indicator year, unit
   and spatial-support class from the registry.
-title: "Ochiq Iqlim — Environment and climate of Uzbekistan's districts and regions"
+title: "Ochiq EcoAtlas — Environment and climate of Uzbekistan's districts and regions"
 abstract: >-
   Environmental and climate observatory for the districts and regions of
   Uzbekistan, sister site to Ochiq Tuman: water and the Aral Sea, land and
@@ -19,11 +19,11 @@ abstract: >-
   foundations.
 # Author is the project name; the site carries no personal author credit.
 authors:
-  - name: "Ochiq Iqlim project"
+  - name: "Ochiq EcoAtlas project"
 version: "0.1.0"
 date-released: "2026-12-23"
-url: "https://sobirbe.github.io/ochiq-iqlim/"
-repository-code: "https://github.com/Sobirbe/ochiq-iqlim"
+url: "https://sobirbe.github.io/ochiq-ecoatlas/"
+repository-code: "https://github.com/Sobirbe/ochiq-ecoatlas"
 keywords:
   - Uzbekistan
   - districts
