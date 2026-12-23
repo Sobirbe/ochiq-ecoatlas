@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Ochiq Iqlim site checker. Exit 1 on any failure.
+
+Checks: required files, JSON validity, 16 carry-over + 8 Phase 1 water
+series published (24 on site) with temperature/PM2.5 excluded and LST
+present, canonical-catalogue consistency (data/indicator_registry.json
+is canonical; data/registry.json is the published site view;
+data/water_phase1_hooks.json is status-only, all live), Phase 1 water
+warnings carried in metadata/labels/notes (drinking % of apartments +
+2020 break + placeholder zeros null, withdrawal national-only with
+residual/memo, GSW v1.5 ever vs permanent, Aral two published series
+not spliced + GSW window labelled, Aqueduct modelled basin), spot
+values, five-language parity, names/boundaries, centred/mobile CSS,
+no author credit, no stale "Phase 1 pending" text.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FAIL = []
+
+
+def check(cond, msg):
+    print(("ok  " if cond else "FAIL") + " " + msg)
+    if not cond:
+        FAIL.append(msg)
+
+
+def load(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def text(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+        return fh.read()
+
+
+WATER_IDS = ["drinking_water_provision_share", "surface_water_extent_share",
+             "surface_water_permanent_share", "baseline_water_stress",
+             "water_withdrawal_by_sector",
+             "aral_sea_remaining_water_area_kravtsova_2005",
+             "aral_sea_remaining_water_area_chang_2025",
+             "aral_exposed_bed_area"]
+REQUIRED = ["index.html", "aral.html", "data.html", "profile.html",
+            "assets/style.css", "assets/language.js", "assets/app.js",
+            "data/district_names.json", "data/boundaries.geojson",
+            "data/aral_rivers.json", "data/registry.json",
+            "data/indicator_registry.json", "data/environment.csv",
+            "data/water_phase1_hooks.json", "scripts/build_data.py",
+            "data/siat_drinking_water.csv", "data/siat_drinking_water.json",
+            "data/siat_water_withdrawal_national.csv",
+            "data/siat_water_withdrawal_national.json",
+            "data/gsw_district_surface_water.csv",
+            "data/gsw_district_surface_water.json",
+            "data/aqueduct_district_water_stress.csv",
+            "data/aqueduct_district_water_stress.json",
+            "data/aral_area_published.csv", "data/aral_area_published.json",
+            "data/aral_gsw_window.csv", "data/aral_gsw_window.json",
+            "docs/WATER.md"]
+for rel in REQUIRED:
+    check(os.path.isfile(os.path.join(ROOT, rel)), f"exists {rel}")
+
+registry = load("data/registry.json")
+inds = registry["indicators"]
+ids = [i["id"] for i in inds]
+by_id = {i["id"]: i for i in inds}
+EXCLUDED = {"temperature_current", "pm25_current",
+            "pm25_exposure_population_weighted"}
+check(len(inds) == 24, f"24 published indicators on site (got {len(inds)})")
+check(len(ids) == len(set(ids)), "registry ids unique")
+check(not (set(ids) & EXCLUDED), "air temperature / PM2.5 excluded")
+check("summer_lst_population_weighted" in ids, "LST included")
+check(all(w in by_id and by_id[w]["theme"] == "water" for w in WATER_IDS),
+      "8 Phase 1 water series registered under theme water")
+check(registry["themes"] == ["water", "land", "air", "drought_waste", "living"],
+      "five themes in switcher order")
+check(registry["map_indicator"]["water"] == "drinking_water_provision_share",
+      "landing water map defaults to drinking-water (apartments %)")
+check(registry.get("map_options", {}).get("water") ==
+      ["drinking_water_provision_share", "surface_water_extent_share",
+       "surface_water_permanent_share", "baseline_water_stress",
+       "climatic_water_deficit"],
+      "landing water map selector options")
+for theme, mid in registry["map_indicator"].items():
+    check(mid in ids, f"map indicator for {theme}: {mid}")
+check("canonical" in registry.get("canonical_note", "")
+      and "indicator_registry.json" in registry["canonical_note"],
+      "registry.json carries canonical-registry note")
+for m in inds:
+    check(set(m["labels"]) >= {"uz-Latn", "uz-Cyrl", "kaa", "ru", "en"}
+          and all(m["labels"].values()),
+          f"{m['id']} labels in five languages")
+    s = load(m["series_file"])
+    if m["id"] == "aral_exposed_bed_area":
+        check(s["record"]["ever_water_minus_seasonality_any_km2"] > 40000,
+              "aral_exposed_bed_area window proxy value present")
+    else:
+        check(s["id"] == m["id"] and bool(s["values"]),
+              f"{m['id']} series file has values")
+
+full = load("data/indicator_registry.json")
+carry = [i["indicator_id"] for i in full["indicators"]
+         if i["status"] == "carry_over"]
+published = [i["indicator_id"] for i in full["indicators"]
+             if i["status"] == "published"]
+check(len(carry) == 16 and set(carry) <= set(ids),
+      "canonical carry_over 16 all on site")
+check(sorted(published) == sorted(WATER_IDS),
+      "canonical published == 8 Phase 1 water series")
+check(sorted(carry + published) == sorted(ids),
+      "site registry == canonical carry_over + published")
+check(not [i for i in full["indicators"]
+           if i["status"] == "candidate_phase_1"],
+      "no candidate_phase_1 left (all landed)")
+check(full["counts"] == {"carry_over": 16, "published": 8,
+                         "candidate_phase_1": 0, "candidate_later": 3,
+                         "gap": 2, "total_registered": 29},
+      f"canonical counts {full['counts']}")
+check("canonical" in full.get("canonical_note", ""),
+      "indicator_registry.json declares itself canonical")
+check(not (set(i["indicator_id"] for i in full["indicators"]) & EXCLUDED),
+      "catalogue contains no temperature/PM2.5 series")
+for i in full["indicators"]:
+    if i["status"] == "published":
+        check(set(i["definition"]) >= {"uz-Latn", "uz-Cyrl", "kaa", "ru", "en"}
+              and all(i["definition"].values()),
+              f"{i['indicator_id']} definition in five languages")
+        check(i["series_file"] == by_id[i["indicator_id"]]["series_file"],
+              f"{i['indicator_id']} series_file agrees site/canonical")
+
+hooks = load("data/water_phase1_hooks.json")
+check(hooks["status"] == "live", "water hooks manifest status live")
+check(sorted(h["id"] for h in hooks["planned_series"]) == sorted(WATER_IDS),
+      "hook ids == published water ids")
+for h in hooks["planned_series"]:
+    check(h["status"] == "live" and os.path.isfile(os.path.join(ROOT, h["file"])),
+          f"hook {h['id']} live -> {h['file']}")
+    check("values" not in h, f"hook {h['id']} carries no values (status only)")
+
+# --- Phase 1 warnings must travel with the numbers ---
+drink = load("data/water_drinking_water_provision_share.json")
+check(by_id["drinking_water_provision_share"]["spatial_support"]
+      == "district_measured", "drinking spatial_support district_measured")
+check("Apartments (houses)" in
+      by_id["drinking_water_provision_share"]["labels"]["en"],
+      "drinking label says apartments (houses), not population/safety")
+vals = [v for row in drink["values"].values() for v in row]
+check(0 not in [v for v in vals if v is not None]
+      and sum(v is None for v in vals) == 116,
+      "drinking placeholder zeros are null (116 cells, no 0% shown)")
+check(drink["values"]["1735401"][-1] == 97.6, "Nukus drinking 2025 = 97.6%")
+qam = drink["values"]["1710220"]
+check(qam[drink["years"].index(2019)] == 95.6
+      and qam[drink["years"].index(2020)] == 10.8,
+      "Qamashi 2019->2020 break present in data (95.6 -> 10.8)")
+
+wd = load("data/water_water_withdrawal_by_sector.json")
+check(by_id["water_withdrawal_by_sector"]["spatial_support"]
+      == "national_context" and list(wd["values"]) == ["1700"],
+      "withdrawal by sector is national only (1700)")
+i25 = wd["years"].index(2025)
+resid = (wd["values"]["1700"][i25]
+         - wd["sectors"]["water_withdrawal_irrigation"][i25]
+         - wd["sectors"]["water_withdrawal_industrial_communal_technical"][i25])
+check(abs(resid - (-16.4)) < 0.01, f"withdrawal 2025 residual {resid:.1f} (unlisted)")
+check(wd["sectors"]["water_withdrawal_energy_total"][i25] == 3614.6,
+      "energy total memo item present (never added)")
+check(abs(wd["sectors"]["water_withdrawal_irrigation"][i25]
+          / wd["values"]["1700"][i25] * 100 - 89.3) < 0.05,
+      "irrigation share 2025 = 89.3%")
+
+for wid, nukus in [("surface_water_extent_share", 4.4732),
+                   ("surface_water_permanent_share", 1.653),
+                   ("baseline_water_stress", 2.95372)]:
+    s = load(by_id[wid]["series_file"])
+    check(len(s["values"]) == 205 and "1714401+1714212" in s["values"],
+          f"{wid}: 205 groups, Namangan combined")
+    check(abs(s["values"]["1735401"][0] - nukus) < 1e-9,
+          f"Nukus {wid} = {nukus}")
+check("v1.5" in by_id["surface_water_extent_share"]["source"]
+      and "1984" in by_id["surface_water_extent_share"]["period"],
+      "GSW extent labelled v1.5 ever-water 1984-2024")
+check(by_id["surface_water_permanent_share"]["period"] == "2022–2024",
+      "GSW permanent labelled 2022-2024 epoch")
+check(by_id["baseline_water_stress"]["spatial_support"]
+      == "district_aggregated_modelled_basin"
+      and "modelled" in by_id["baseline_water_stress"]["labels"]["en"],
+      "Aqueduct labelled modelled basin")
+aq = load("data/aqueduct_district_water_stress.json")
+nuk = [r for r in aq["records"] if r["map_group"] == "1735401"][0]
+check(nuk["bws_cat_dominant"] == 2, "Nukus Aqueduct dominant cat medium-high")
+
+krav = load("data/water_aral_sea_remaining_water_area_kravtsova_2005.json")
+chang = load("data/water_aral_sea_remaining_water_area_chang_2025.json")
+check(krav["values"]["aral"][0] == 67100 and krav["values"]["aral"][-1] == 19370,
+      "Kravtsova series 1957 67,100 -> 2003 19,370 km2")
+check(chang["values"]["aral"][0] == 25722.76
+      and chang["values"]["aral"][-1] == 7168.68,
+      "Chang series 2000 25,722.76 -> 2019 7,168.68 km2")
+check(krav["id"] != chang["id"], "Aral published series kept separate (not spliced)")
+win = load("data/aral_gsw_window.json")["record"]
+check(abs(win["ever_water_minus_seasonality_any_km2"] - 45127.477) < 0.01
+      and abs(win["seasonality_permanent12_km2"] - 5810.121) < 0.01,
+      "GSW window exposed proxy 45,127 / permanent 5,810 km2")
+check(by_id["aral_exposed_bed_area"]["spatial_support"] == "aral_window_context",
+      "exposed bed badge is Aral+delta window, not sea-only")
+
+app = text("assets/app.js")
+for needle, msg in [
+        ("aralChartSvg", "Aral plate published-series chart"),
+        ("aral_gsw_window.json", "Aral plate GSW window metrics"),
+        ("sectorTable", "withdrawal sector hierarchy table"),
+        ("residual_unlisted", "withdrawal residual row"),
+        ("memo_not_added", "energy memo labelled not added"),
+        ("breakYear", "drinking 2020 break marker"),
+        ("aqueduct_district_water_stress.json", "Aqueduct dominant category"),
+        ("CAT_KEYS", "modelled-basin category labels"),
+        ("map_options", "landing water map selector"),
+        ("combined_namangan", "combined Namangan badge"),
+        ("note_key", "per-indicator warning notes rendered")]:
+    check(needle in app, f"front end: {msg}")
+check("baseline_water_stress\" ? null : rankOf" in app,
+      "Aqueduct districts are not ranked")
+
+names = load("data/district_names.json")
+check(len(names["districts"]) == 206 and len(names["regions"]) == 14,
+      "206 districts / 14 regions")
+check(all(d["name_kaa_lat"] is None for d in names["districts"]),
+      "Karakalpak district names unsourced -> Uzbek fallback (never invented)")
+geo = load("data/boundaries.geojson")
+check(len(geo["features"]) == 205, "205 boundary map groups")
+check(any("+" in f["properties"]["map_group"] for f in geo["features"]),
+      "combined Namangan group present")
+aral = load("data/aral_rivers.json")
+check(bool(aral["aral"]["water"]) and bool(aral["aral"]["dry"])
+      and bool(aral["rivers"]["amu"]) and bool(aral["rivers"]["syr"]),
+      "Aral water/dry rings + Amu/Syr lines present")
+
+lang_js = text("assets/language.js")
+rows = re.findall(r'^\["([a-z0-9_]+)",', lang_js, re.M)
+check(len(rows) == len(set(rows)) and len(rows) >= 100,
+      f"language rows unique ({len(rows)} keys)")
+for code in ['"uz"', '"uz-Cyrl"', '"kaa"', '"ru"', '"en"']:
+    check(code in lang_js, f"language {code} offered")
+for key in ["geo_district_aggregated_modelled_basin", "geo_aral_window_context",
+            "note_drinking", "note_surface_extent", "note_surface_permanent",
+            "note_baseline_stress", "note_withdrawal_sector",
+            "note_aral_published", "note_aral_window", "aral_chart_title",
+            "aral_window_title", "sector_irrigation", "cat_extreme"]:
+    check(f'["{key}",' in lang_js, f"language key {key}")
+for m in inds:
+    if m.get("note_key"):
+        check(f'["{m["note_key"]}",' in lang_js,
+              f"{m['id']} note_key {m['note_key']} translated")
+    check(f'["geo_{m["spatial_support"]}",' in lang_js,
+          f"{m['id']} geography badge translated")
+
+css = text("assets/style.css")
+check("h1,h2,h3{text-align:center" in css, "centred titles")
+check("overflow-x:hidden" in css and "@media(max-width:640px)" in css,
+      "mobile no-overflow guards")
+for page in ["index.html", "aral.html", "data.html"]:
+    html = text(page)
+    check('name="viewport"' in html and "assets/app.js" in html
+          and "assets/language.js" in html, f"{page} shell wired")
+check("?soato=" in app and "locator" in app, "profile ?soato= + locator")
+check("sobirbe.github.io/ochiq-tuman" in app,
+      "temperature/PM2.5 link out to Ochiq Tuman")
+site_text = "".join(text(p) for p in
+                    ["index.html", "aral.html", "data.html",
+                     "assets/app.js", "assets/language.js"])
+check("Sobir" not in site_text, "no author credit on the site")
+for stale in ["lands in Phase 1", "pending_phase1", "No numbers here yet",
+              "16 published series", "Catalogue of 16"]:
+    check(stale not in site_text, f"no stale text: {stale!r}")
+for doc in ["README.md", "docs/METHODS.md", "docs/SITE_SKELETON.md"]:
+    check("canonical" in text(doc), f"{doc} states canonical registry")
+
+print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
+sys.exit(1 if FAIL else 0)

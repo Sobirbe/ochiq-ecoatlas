@@ -1,0 +1,1413 @@
+{
+ "schema_version": 1,
+ "project": "Ochiq Iqlim",
+ "subtitle": {
+  "uz-Latn": "O‘zbekiston tumanlari va hududlarining atrof-muhit va iqlimi",
+  "uz-Cyrl": "Ўзбекистон туманлари ва ҳудудларининг атроф-муҳити ва иқлими",
+  "kaa": "Ózbekstan rayonları hám aymaqlarınıń qorshaǵan ortalıǵı hám klimatı",
+  "ru": "Окружающая среда и климат районов и регионов Узбекистана",
+  "en": "Environment and climate of Uzbekistan's districts and regions"
+ },
+ "version": "0.2.0",
+ "generated": "2026-12-23",
+ "status": "pre-release registry: 16 carry-over + 8 Phase 1 water series published on Ochiq Iqlim (local, not announced); later candidates and gaps registered with status",
+ "languages": [
+  "uz-Latn",
+  "uz-Cyrl",
+  "kaa",
+  "ru",
+  "en"
+ ],
+ "language_note": "Five languages from launch. Karakalpak labels/definitions are drafts pending native review; Karakalpak district names remain unsourced (0/206) and fall back to Uzbek Latin — never invented.",
+ "district_universe": 206,
+ "district_groups_note": "Grid-aggregated series use 205 district groups: Namangan city + Namangan district combined, never split. Boundaries are candidate research geometry (OSM admin_level=6 + HDX COD-AB gap assignment, ODbL derivative), not official.",
+ "spatial_support_classes": [
+  "district_measured",
+  "district_aggregated_grid",
+  "district_aggregated_modelled_basin",
+  "aral_window_context",
+  "point_station",
+  "feature_polygon",
+  "regional_context",
+  "national_context"
+ ],
+ "tiers": [
+  "core",
+  "extended",
+  "context",
+  "document"
+ ],
+ "statuses": [
+  "carry_over",
+  "published",
+  "candidate_phase_1",
+  "candidate_later",
+  "watch",
+  "gap"
+ ],
+ "scope_decisions": {
+  "decided": "2026-12-23",
+  "name": "Ochiq Iqlim",
+  "included": [
+   "summer_lst_population_weighted — land-surface temperature is in scope, always labelled 'surface temperature — not air temperature'; heat-exposure derivatives may follow in Phase 4"
+  ],
+  "excluded": [
+   {
+    "indicator_id": "temperature_current",
+    "reason": "air temperature excluded by decision; stays on Ochiq Tuman as a headline, linked never duplicated"
+   },
+   {
+    "indicator_id": "pm25_current",
+    "reason": "PM2.5 excluded by decision; stays on Ochiq Tuman, linked never duplicated"
+   },
+   {
+    "indicator_id": "pm25_exposure_population_weighted",
+    "reason": "PM2.5 exposure excluded by decision; stays on Ochiq Tuman, linked never duplicated"
+   }
+  ],
+  "note": "Other air pollutants (PM10, NO2, SO2, O3, CO, dust, aerosol optical depth) remain candidates for Phase 3. Air-temperature series (normals, anomalies, degree-days, heatwave days) are excluded even where gridded sources would make them easy."
+ },
+ "counts": {
+  "carry_over": 16,
+  "published": 8,
+  "candidate_phase_1": 0,
+  "candidate_later": 3,
+  "gap": 2,
+  "total_registered": 29
+ },
+ "notes": "Missing values stay missing, never zero. Regional/national values are never substituted for district values or used to rank districts. Modelled values are labelled modelled wherever the number travels. One shared pipeline writes Ochiq Tuman and Ochiq Iqlim environmental JSON; no figure is computed twice. See docs/METHODS.md, docs/GAPS.md, docs/ROADMAP.md, LICENSE-DATA.md.",
+ "indicators": [
+  {
+   "indicator_id": "sewage_share",
+   "subtheme": "living_conditions",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1242/"
+   ],
+   "calculation": "published SIAT series, unmodified; 2010-2015 all-zero placeholder years dropped",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review; data changes never merge without approval",
+   "labels": {
+    "uz-Latn": "Kanalizatsiya ta’minoti (%)",
+    "uz-Cyrl": "Канализация таъминоти (%)",
+    "kaa": "Kanalizaciya menen támiyinlew (%)",
+    "ru": "Жильё с канализацией (%)",
+    "en": "Dwellings with sewage"
+   },
+   "definition": {
+    "uz-Latn": "«Kanalizatsiya ta’minoti (%)» O‘zbekistonning har bir tumani va shahri bo‘yicha e’lon qilinadigan rasmiy ko‘rsatkich. O‘lchov birligi — %.",
+    "uz-Cyrl": "«Канализация таъминоти (%)» Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича эълон қилинадиган расмий кўрсаткич. Ўлчов бирлиги — %.",
+    "kaa": "«Kanalizaciya menen támiyinlew (%)» Ózbekstannıń hár bir rayonı hám qalası boyınsha járiyalanatuǵın rásmiy kórsetkish. Ólshew birligi — %.",
+    "ru": "«Жильё с канализацией (%)» — официальный показатель, публикуемый по каждому району и городу Узбекистана. Единица измерения — %.",
+    "en": "“Dwellings with sewage” is an official indicator published for each district and district-level city of Uzbekistan. Unit: %."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "gas_share",
+   "subtheme": "living_conditions",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1243/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3296,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Tabiiy gaz ta’minoti (%)",
+    "uz-Cyrl": "Табиий газ таъминоти (%)",
+    "kaa": "Tábiyiy gaz benen támiyinlew (%)",
+    "ru": "Жильё с природным газом (%)",
+    "en": "Dwellings with natural gas"
+   },
+   "definition": {
+    "uz-Latn": "«Tabiiy gaz ta’minoti (%)» O‘zbekistonning har bir tumani va shahri bo‘yicha e’lon qilinadigan rasmiy ko‘rsatkich. O‘lchov birligi — %.",
+    "uz-Cyrl": "«Табиий газ таъминоти (%)» Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича эълон қилинадиган расмий кўрсаткич. Ўлчов бирлиги — %.",
+    "kaa": "«Tábiyiy gaz benen támiyinlew (%)» Ózbekstannıń hár bir rayonı hám qalası boyınsha járiyalanatuǵın rásmiy kórsetkish. Ólshew birligi — %.",
+    "ru": "«Жильё с природным газом (%)» — официальный показатель, публикуемый по каждому району и городу Узбекистана. Единица измерения — %.",
+    "en": "“Dwellings with natural gas” is an official indicator published for each district and district-level city of Uzbekistan. Unit: %."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "hot_water_share",
+   "subtheme": "living_conditions",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3196/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Issiq suv ta’minoti (%)",
+    "uz-Cyrl": "Иссиқ сув таъминоти (%)",
+    "kaa": "Íssı suw menen támiyinlew (%)",
+    "ru": "Жильё с горячим водоснабжением (%)",
+    "en": "Dwellings with hot water"
+   },
+   "definition": {
+    "uz-Latn": "«Issiq suv ta’minoti (%)» O‘zbekistonning har bir tumani va shahri bo‘yicha e’lon qilinadigan rasmiy ko‘rsatkich. O‘lchov birligi — %.",
+    "uz-Cyrl": "«Иссиқ сув таъминоти (%)» Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича эълон қилинадиган расмий кўрсаткич. Ўлчов бирлиги — %.",
+    "kaa": "«Íssı suw menen támiyinlew (%)» Ózbekstannıń hár bir rayonı hám qalası boyınsha járiyalanatuǵın rásmiy kórsetkish. Ólshew birligi — %.",
+    "ru": "«Жильё с горячим водоснабжением (%)» — официальный показатель, публикуемый по каждому району и городу Узбекистана. Единица измерения — %.",
+    "en": "“Dwellings with hot water” is an official indicator published for each district and district-level city of Uzbekistan. Unit: %."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "heating_share",
+   "subtheme": "living_conditions",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3197/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Isitish ta’minoti (%)",
+    "uz-Cyrl": "Иситиш таъминоти (%)",
+    "kaa": "Jılıtıw menen támiyinlew (%)",
+    "ru": "Жильё с отоплением (%)",
+    "en": "Dwellings with heating"
+   },
+   "definition": {
+    "uz-Latn": "«Isitish ta’minoti (%)» O‘zbekistonning har bir tumani va shahri bo‘yicha e’lon qilinadigan rasmiy ko‘rsatkich. O‘lchov birligi — %.",
+    "uz-Cyrl": "«Иситиш таъминоти (%)» Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича эълон қилинадиган расмий кўрсаткич. Ўлчов бирлиги — %.",
+    "kaa": "«Jılıtıw menen támiyinlew (%)» Ózbekstannıń hár bir rayonı hám qalası boyınsha járiyalanatuǵın rásmiy kórsetkish. Ólshew birligi — %.",
+    "ru": "«Жильё с отоплением (%)» — официальный показатель, публикуемый по каждому району и городу Узбекистана. Единица измерения — %.",
+    "en": "“Dwellings with heating” is an official indicator published for each district and district-level city of Uzbekistan. Unit: %."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "vegetation_fraction_sentinel",
+   "subtheme": "land",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "modelled",
+   "source": "Sentinel-2 vegetation fraction via Ochiq Mahalla stage 11.2b3 (20/100 m sampling); includes crops",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, area-weighted (shared pipeline with Ochiq Tuman)",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2025,
+     2025
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "shared satellite-environment pipeline; publish only after review",
+   "labels": {
+    "uz-Latn": "O‘simlik qoplami ulushi (Sentinel-2, yoz)",
+    "uz-Cyrl": "Ўсимлик қоплами улуши (Sentinel-2, ёз)",
+    "kaa": "Ósimlik qaplamı úlesi (Sentinel-2, jaz)",
+    "ru": "Доля растительного покрова (Sentinel-2, лето)",
+    "en": "Vegetation cover share (Sentinel-2, summer)"
+   },
+   "definition": {
+    "uz-Latn": "«O‘simlik qoplami ulushi (Sentinel-2, yoz)» tuman chegaralari bo‘yicha panjara/modellashtirilgan ma’lumotlardan yig‘iladi (205 guruh; Namangan shahri va tumani birlashtirilgan). Bu bevosita o‘lchov emas. O‘lchov birligi — %.",
+    "uz-Cyrl": "«Ўсимлик қоплами улуши (Sentinel-2, ёз)» туман чегаралари бўйича панжара/моделлаштирилган маълумотлардан йиғилади (205 гуруҳ; Наманган шаҳри ва тумани бирлаштирилган). Бу бевосита ўлчов эмас. Ўлчов бирлиги — %.",
+    "kaa": "«Ósimlik qaplamı úlesi (Sentinel-2, jaz)» rayon shegaraları boyınsha tor/modellestirilgen maǵlıwmatlardan jıynaladı (205 topar; Namangan qalası hám rayonı birlestirilgen). Bul tikkeley ólshew emes. Ólshew birligi — %.",
+    "ru": "«Доля растительного покрова (Sentinel-2, лето)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — %.",
+    "en": "“Vegetation cover share (Sentinel-2, summer)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: %. Includes cropland; it is not a forest or greening-only measure."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "vegetation_change",
+   "subtheme": "land",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "percentage points",
+   "polarity": "higher_better",
+   "quality_flag": "modelled",
+   "source": "Sentinel-2 vegetation fraction change via Ochiq Mahalla stage 11.2b4; includes crops",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, area-weighted (shared pipeline with Ochiq Tuman)",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2019,
+     2026
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "shared satellite-environment pipeline; publish only after review",
+   "labels": {
+    "uz-Latn": "O‘simlik qoplami o‘zgarishi",
+    "uz-Cyrl": "Ўсимлик қоплами ўзгариши",
+    "kaa": "Ósimlik qaplamı ózgerisi",
+    "ru": "Изменение растительного покрова",
+    "en": "Vegetation cover change"
+   },
+   "definition": {
+    "uz-Latn": "«O‘simlik qoplami o‘zgarishi» tuman chegaralari bo‘yicha panjara/modellashtirilgan ma’lumotlardan yig‘iladi (205 guruh; Namangan shahri va tumani birlashtirilgan). Bu bevosita o‘lchov emas. O‘lchov birligi — percentage points.",
+    "uz-Cyrl": "«Ўсимлик қоплами ўзгариши» туман чегаралари бўйича панжара/моделлаштирилган маълумотлардан йиғилади (205 гуруҳ; Наманган шаҳри ва тумани бирлаштирилган). Бу бевосита ўлчов эмас. Ўлчов бирлиги — percentage points.",
+    "kaa": "«Ósimlik qaplamı ózgerisi» rayon shegaraları boyınsha tor/modellestirilgen maǵlıwmatlardan jıynaladı (205 topar; Namangan qalası hám rayonı birlestirilgen). Bul tikkeley ólshew emes. Ólshew birligi — percentage points.",
+    "ru": "«Изменение растительного покрова» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — percentage points.",
+    "en": "“Vegetation cover change” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: percentage points. Change over the stated period, in percentage points; includes cropland."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "summer_lst_population_weighted",
+   "subtheme": "heat",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "°C",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "Landsat summer land-surface temperature (mean of pixel temporal medians) via Ochiq Mahalla stage 11.2b3; surface, not air, temperature",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, population-weighted (shared pipeline with Ochiq Tuman); coverage gate applied in source build",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 177,
+    "district_groups": 205,
+    "districts_total": 206,
+    "observations": 177,
+    "years": [
+     2025,
+     2025
+    ],
+    "note": "177 of 205 district groups pass the coverage gate; the rest stay missing, never zero"
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "shared satellite-environment pipeline; publish only after review",
+   "scope_note": "Included by decision 2026-12-23: land-surface temperature is in scope for Ochiq Iqlim and must always be labelled 'surface temperature — not air temperature'. Air temperature stays on Ochiq Tuman.",
+   "labels": {
+    "uz-Latn": "Yozgi yer sirt harorati (aholi bilan vaznlangan)",
+    "uz-Cyrl": "Ёзги ер сирт ҳарорати (аҳоли билан вазнланган)",
+    "kaa": "Jazǵı jer beti temperaturası (xalıq penen salmaqlanǵan)",
+    "ru": "Летняя температура поверхности (взвеш. по населению)",
+    "en": "Summer land-surface temperature (population-weighted)"
+   },
+   "definition": {
+    "uz-Latn": "«Yozgi yer sirt harorati (aholi bilan vaznlangan)» tuman chegaralari bo‘yicha panjara/modellashtirilgan ma’lumotlardan yig‘iladi (205 guruh; Namangan shahri va tumani birlashtirilgan). Bu bevosita o‘lchov emas. O‘lchov birligi — °C.",
+    "uz-Cyrl": "«Ёзги ер сирт ҳарорати (аҳоли билан вазнланган)» туман чегаралари бўйича панжара/моделлаштирилган маълумотлардан йиғилади (205 гуруҳ; Наманган шаҳри ва тумани бирлаштирилган). Бу бевосита ўлчов эмас. Ўлчов бирлиги — °C.",
+    "kaa": "«Jazǵı jer beti temperaturası (xalıq penen salmaqlanǵan)» rayon shegaraları boyınsha tor/modellestirilgen maǵlıwmatlardan jıynaladı (205 topar; Namangan qalası hám rayonı birlestirilgen). Bul tikkeley ólshew emes. Ólshew birligi — °C.",
+    "ru": "«Летняя температура поверхности (взвеш. по населению)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — °C.",
+    "en": "“Summer land-surface temperature (population-weighted)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: °C. Surface temperature — not air temperature. Air temperature is excluded from Ochiq Iqlim by decision and remains on Ochiq Tuman."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "built_up_share_ghsl",
+   "subtheme": "land",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "%",
+   "polarity": "neutral",
+   "quality_flag": "modelled",
+   "source": "GHSL GHS-BUILT-S 2025 built surface via Ochiq Mahalla stage 10.8d; modelled estimate",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, built_share-weighted (shared pipeline with Ochiq Tuman)",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2025,
+     2025
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "shared satellite-environment pipeline; publish only after review",
+   "labels": {
+    "uz-Latn": "Qurilgan hudud ulushi (GHSL)",
+    "uz-Cyrl": "Қурилган ҳудуд улуши (GHSL)",
+    "kaa": "Qurılǵan aymaq úlesi (GHSL)",
+    "ru": "Доля застроенной территории (GHSL)",
+    "en": "Built-up area share (GHSL)"
+   },
+   "definition": {
+    "uz-Latn": "«Qurilgan hudud ulushi (GHSL)» tuman chegaralari bo‘yicha panjara/modellashtirilgan ma’lumotlardan yig‘iladi (205 guruh; Namangan shahri va tumani birlashtirilgan). Bu bevosita o‘lchov emas. O‘lchov birligi — %.",
+    "uz-Cyrl": "«Қурилган ҳудуд улуши (GHSL)» туман чегаралари бўйича панжара/моделлаштирилган маълумотлардан йиғилади (205 гуруҳ; Наманган шаҳри ва тумани бирлаштирилган). Бу бевосита ўлчов эмас. Ўлчов бирлиги — %.",
+    "kaa": "«Qurılǵan aymaq úlesi (GHSL)» rayon shegaraları boyınsha tor/modellestirilgen maǵlıwmatlardan jıynaladı (205 topar; Namangan qalası hám rayonı birlestirilgen). Bul tikkeley ólshew emes. Ólshew birligi — %.",
+    "ru": "«Доля застроенной территории (GHSL)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — %.",
+    "en": "“Built-up area share (GHSL)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: %."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "climatic_water_deficit",
+   "subtheme": "water",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "mm/year",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "TerraClimate climatic water deficit via Ochiq Mahalla stage 10.7; modelled water balance, not irrigation/drinking-water availability",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, area-weighted (shared pipeline with Ochiq Tuman); 1991-2020 normal",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     1991,
+     2020
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "shared satellite-environment pipeline; Phase 4 extends to a trend series",
+   "labels": {
+    "uz-Latn": "Iqlimiy suv tanqisligi (1991–2020)",
+    "uz-Cyrl": "Иқлимий сув танқислиги (1991–2020)",
+    "kaa": "Klimatlıq suw jetispewshiligi (1991–2020)",
+    "ru": "Климатический дефицит воды (1991–2020)",
+    "en": "Climatic water deficit (1991–2020)"
+   },
+   "definition": {
+    "uz-Latn": "«Iqlimiy suv tanqisligi (1991–2020)» tuman chegaralari bo‘yicha panjara/modellashtirilgan ma’lumotlardan yig‘iladi (205 guruh; Namangan shahri va tumani birlashtirilgan). Bu bevosita o‘lchov emas. O‘lchov birligi — mm/year.",
+    "uz-Cyrl": "«Иқлимий сув танқислиги (1991–2020)» туман чегаралари бўйича панжара/моделлаштирилган маълумотлардан йиғилади (205 гуруҳ; Наманган шаҳри ва тумани бирлаштирилган). Бу бевосита ўлчов эмас. Ўлчов бирлиги — mm/year.",
+    "kaa": "«Klimatlıq suw jetispewshiligi (1991–2020)» rayon shegaraları boyınsha tor/modellestirilgen maǵlıwmatlardan jıynaladı (205 topar; Namangan qalası hám rayonı birlestirilgen). Bul tikkeley ólshew emes. Ólshew birligi — mm/year.",
+    "ru": "«Климатический дефицит воды (1991–2020)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — mm/year.",
+    "en": "“Climatic water deficit (1991–2020)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: mm/year. A modelled climatic water-balance normal; it does not measure irrigation or drinking-water availability."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "air_pollutant_emissions",
+   "subtheme": "air",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand tons",
+   "polarity": "higher_worse",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1569/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Atmosferaga chiqarilgan ifloslantiruvchi moddalar",
+    "uz-Cyrl": "Атмосферага чиқарилган ифлослантирувчи моддалар",
+    "kaa": "Atmosferaǵa shıǵarılǵan pataslandırıwshı zatlar",
+    "ru": "Выбросы загрязняющих веществ в атмосферу",
+    "en": "Pollutants released into the atmosphere"
+   },
+   "definition": {
+    "uz-Latn": "«Atmosferaga chiqarilgan ifloslantiruvchi moddalar» faqat hudud darajasida e’lon qilinadi; bu hududiy kontekst, tuman qiymati emas va tumanlarni reytinglashda ishlatilmaydi. O‘lchov birligi — thousand tons.",
+    "uz-Cyrl": "«Атмосферага чиқарилган ифлослантирувчи моддалар» фақат ҳудуд даражасида эълон қилинади; бу ҳудудий контекст, туман қиймати эмас ва туманларни рейтинглашда ишлатилмайди. Ўлчов бирлиги — thousand tons.",
+    "kaa": "«Atmosferaǵa shıǵarılǵan pataslandırıwshı zatlar» tek aymaq dárejesinde járiyalanadı; bul aymaq kontekstı, rayon mánisi emes hám rayonlardı reytinglewde qollanılmaydı. Ólshew birligi — thousand tons.",
+    "ru": "«Выбросы загрязняющих веществ в атмосферу» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — thousand tons.",
+    "en": "“Pollutants released into the atmosphere” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: thousand tons."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "protected_areas",
+   "subtheme": "land",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand hectares",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1570/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Muhofaza etiladigan tabiiy hududlar",
+    "uz-Cyrl": "Муҳофаза этиладиган табиий ҳудудлар",
+    "kaa": "Qorǵalatuǵın tábiyiy aymaqlar",
+    "ru": "Охраняемые природные территории",
+    "en": "Protected natural areas"
+   },
+   "definition": {
+    "uz-Latn": "«Muhofaza etiladigan tabiiy hududlar» faqat hudud darajasida e’lon qilinadi; bu hududiy kontekst, tuman qiymati emas va tumanlarni reytinglashda ishlatilmaydi. O‘lchov birligi — thousand hectares.",
+    "uz-Cyrl": "«Муҳофаза этиладиган табиий ҳудудлар» фақат ҳудуд даражасида эълон қилинади; бу ҳудудий контекст, туман қиймати эмас ва туманларни рейтинглашда ишлатилмайди. Ўлчов бирлиги — thousand hectares.",
+    "kaa": "«Qorǵalatuǵın tábiyiy aymaqlar» tek aymaq dárejesinde járiyalanadı; bul aymaq kontekstı, rayon mánisi emes hám rayonlardı reytinglewde qollanılmaydı. Ólshew birligi — thousand hectares.",
+    "ru": "«Охраняемые природные территории» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — thousand hectares.",
+    "en": "“Protected natural areas” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: thousand hectares."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "forest_area",
+   "subtheme": "land",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand hectares",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3502/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 143,
+    "years": [
+     2013,
+     2023
+    ],
+    "note": "13 regions in the published series; ends 2023 — stale layer, badge the year"
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "O‘rmon maydoni",
+    "uz-Cyrl": "Ўрмон майдони",
+    "kaa": "Toǵay maydanı",
+    "ru": "Площадь лесов",
+    "en": "Forest area"
+   },
+   "definition": {
+    "uz-Latn": "«O‘rmon maydoni» faqat hudud darajasida e’lon qilinadi; bu hududiy kontekst, tuman qiymati emas va tumanlarni reytinglashda ishlatilmaydi. O‘lchov birligi — thousand hectares.",
+    "uz-Cyrl": "«Ўрмон майдони» фақат ҳудуд даражасида эълон қилинади; бу ҳудудий контекст, туман қиймати эмас ва туманларни рейтинглашда ишлатилмайди. Ўлчов бирлиги — thousand hectares.",
+    "kaa": "«Toǵay maydanı» tek aymaq dárejesinde járiyalanadı; bul aymaq kontekstı, rayon mánisi emes hám rayonlardı reytinglewde qollanılmaydı. Ólshew birligi — thousand hectares.",
+    "ru": "«Площадь лесов» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — thousand hectares.",
+    "en": "“Forest area” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: thousand hectares."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "solid_waste_removed",
+   "subtheme": "waste",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand cubic meters",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3748/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Olib chiqilgan qattiq maishiy chiqindilar",
+    "uz-Cyrl": "Олиб чиқилган қаттиқ маиший чиқиндилар",
+    "kaa": "Alıp shıǵılǵan qattı turmıs shıǵındıları",
+    "ru": "Вывезено твёрдых бытовых отходов",
+    "en": "Solid household waste removed"
+   },
+   "definition": {
+    "uz-Latn": "«Olib chiqilgan qattiq maishiy chiqindilar» faqat hudud darajasida e’lon qilinadi; bu hududiy kontekst, tuman qiymati emas va tumanlarni reytinglashda ishlatilmaydi. O‘lchov birligi — thousand cubic meters.",
+    "uz-Cyrl": "«Олиб чиқилган қаттиқ маиший чиқиндилар» фақат ҳудуд даражасида эълон қилинади; бу ҳудудий контекст, туман қиймати эмас ва туманларни рейтинглашда ишлатилмайди. Ўлчов бирлиги — thousand cubic meters.",
+    "kaa": "«Alıp shıǵılǵan qattı turmıs shıǵındıları» tek aymaq dárejesinde járiyalanadı; bul aymaq kontekstı, rayon mánisi emes hám rayonlardı reytinglewde qollanılmaydı. Ólshew birligi — thousand cubic meters.",
+    "ru": "«Вывезено твёрдых бытовых отходов» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — thousand cubic meters.",
+    "en": "“Solid household waste removed” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: thousand cubic meters."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "waste_to_recycling",
+   "subtheme": "waste",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "tonne",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3744/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Qayta ishlash zavodlariga olib borilgan chiqindilar",
+    "uz-Cyrl": "Қайта ишлаш заводларига олиб борилган чиқиндилар",
+    "kaa": "Qayta islew zavodlarına alıp barılǵan shıǵındılar",
+    "ru": "Отходы, вывезенные на перерабатывающие заводы",
+    "en": "Waste taken to recycling plants"
+   },
+   "definition": {
+    "uz-Latn": "«Qayta ishlash zavodlariga olib borilgan chiqindilar» faqat hudud darajasida e’lon qilinadi; bu hududiy kontekst, tuman qiymati emas va tumanlarni reytinglashda ishlatilmaydi. O‘lchov birligi — tonne.",
+    "uz-Cyrl": "«Қайта ишлаш заводларига олиб борилган чиқиндилар» фақат ҳудуд даражасида эълон қилинади; бу ҳудудий контекст, туман қиймати эмас ва туманларни рейтинглашда ишлатилмайди. Ўлчов бирлиги — tonne.",
+    "kaa": "«Qayta islew zavodlarına alıp barılǵan shıǵındılar» tek aymaq dárejesinde járiyalanadı; bul aymaq kontekstı, rayon mánisi emes hám rayonlardı reytinglewde qollanılmaydı. Ólshew birligi — tonne.",
+    "ru": "«Отходы, вывезенные на перерабатывающие заводы» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — tonne.",
+    "en": "“Waste taken to recycling plants” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: tonne."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "waste_collection_points",
+   "subtheme": "waste",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "units",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3753/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 154,
+    "years": [
+     2015,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Chiqindi to‘plash shoxobchalari soni",
+    "uz-Cyrl": "Чиқинди тўплаш шохобчалари сони",
+    "kaa": "Shıǵındı jıynaw punktleri sanı",
+    "ru": "Число пунктов сбора отходов",
+    "en": "Number of waste collection points"
+   },
+   "definition": {
+    "uz-Latn": "«Chiqindi to‘plash shoxobchalari soni» faqat hudud darajasida e’lon qilinadi; bu hududiy kontekst, tuman qiymati emas va tumanlarni reytinglashda ishlatilmaydi. O‘lchov birligi — units.",
+    "uz-Cyrl": "«Чиқинди тўплаш шохобчалари сони» фақат ҳудуд даражасида эълон қилинади; бу ҳудудий контекст, туман қиймати эмас ва туманларни рейтинглашда ишлатилмайди. Ўлчов бирлиги — units.",
+    "kaa": "«Shıǵındı jıynaw punktleri sanı» tek aymaq dárejesinde járiyalanadı; bul aymaq kontekstı, rayon mánisi emes hám rayonlardı reytinglewde qollanılmaydı. Ólshew birligi — units.",
+    "ru": "«Число пунктов сбора отходов» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — units.",
+    "en": "“Number of waste collection points” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: units."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "water_withdrawal_total",
+   "subtheme": "water",
+   "status": "carry_over",
+   "phase": 0,
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "million cubic meters",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3505/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 13,
+    "years": [
+     2013,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "shared pipeline with Ochiq Tuman (SIAT environment build); publish only after review",
+   "labels": {
+    "uz-Latn": "Jami suv olish",
+    "uz-Cyrl": "Жами сув олиш",
+    "kaa": "Ulıwma suw alıw",
+    "ru": "Общий водозабор",
+    "en": "Total water withdrawal"
+   },
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially. Karakalpak label corrected in draft from the Ochiq Tuman registry wording — confirm in native review",
+   "definition": {
+    "uz-Latn": "«Jami suv olish» faqat milliy darajada beriladi; bu milliy kontekst, tuman yoki hudud qiymati emas. O‘lchov birligi — million cubic meters.",
+    "uz-Cyrl": "«Жами сув олиш» фақат миллий даражада берилади; бу миллий контекст, туман ёки ҳудуд қиймати эмас. Ўлчов бирлиги — million cubic meters.",
+    "kaa": "«Ulıwma suw alıw» tek milliy dárejede beriledi; bul milliy kontekst, rayon yaki aymaq mánisi emes. Ólshew birligi — million cubic meters.",
+    "ru": "«Общий водозабор» приводится только на национальном уровне; это национальный контекст, а не районное или региональное значение. Единица измерения — million cubic meters.",
+    "en": "“Total water withdrawal” is given only at national level; it is national context, not a district or regional value. Unit: million cubic meters."
+   },
+   "theme": "environment",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "drinking_water_provision_share",
+   "subtheme": "water",
+   "status": "published",
+   "phase": 1,
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT 2631 — National Statistics Committee of Uzbekistan (primary source: O‘zsuvta’minot)",
+   "source_urls": [
+    "https://siat.stat.uz/data/2631/"
+   ],
+   "calculation": "SIAT 2631 district series as published; placeholder 0% for newly created districts set to null (116 cells), reported 0 kept in siat_drinking_water.json. 2020 break flagged, not adjusted.",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3180,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_water.py; re-check placeholder zeros and 2020 break each release",
+   "labels": {
+    "uz-Latn": "Ichimlik suvi bilan ta’minlangan kvartiralar (uylar) ulushi",
+    "uz-Cyrl": "Ичимлик суви билан таъминланган квартиралар (уйлар) улуши",
+    "kaa": "Ishimlik suwı menen támiyinlengen kvartiralar (úyler) úlesi",
+    "ru": "Доля квартир (домов), обеспеченных питьевой водой",
+    "en": "Apartments (houses) provided with drinking water"
+   },
+   "definition": {
+    "uz-Latn": "Yil oxirida ichimlik suvi bilan ta’minlangan kvartiralar (uylar) ulushi, %. Aholi ulushi ham, suv sifati/xavfsizligi ham emas: markazlashgan tarmoqqa ulanish (uy ichida yoki uy yaqinidagi ko‘cha tarmog‘i, ~15 m), ko‘cha ustuni yoki avtotransport bilan yetkazib berish hisobga olinadi. Yangi tumanlarning 0% «joy tutuvchi» qiymatlari yo‘q deb olingan (null). 2020-yilda keskin uzilish bor — 2010–2019 va 2020–2025 to‘g‘ridan-to‘g‘ri taqqoslanmaydi.",
+    "uz-Cyrl": "Йил охирида ичимлик суви билан таъминланган квартиралар (уйлар) улуши, %. Аҳоли улуши ҳам, сув сифати/хавфсизлиги ҳам эмас: марказлашган тармоққа уланиш (уй ичида ёки уй яқинидаги кўча тармоғи, ~15 м), кўча устуни ёки автотранспорт билан етказиб бериш ҳисобга олинади. Янги туманларнинг 0% «жой тутувчи» қийматлари йўқ деб олинган (null). 2020-йилда кескин узилиш бор — 2010–2019 ва 2020–2025 тўғридан-тўғри таққосланмайди.",
+    "kaa": "Jıl aqırında ishimlik suwı menen támiyinlengen kvartiralar (úyler) úlesi, %. Xalıq úlesi de, suw sapası/qáwipsizligi de emes: oraylastırılǵan tarmaqqa jalǵanıw (úy ishinde yaki úy janındaǵı kóshe tarmaǵı, ~15 m), kóshe baǵanası yaki avtotransport penen jetkizip beriw esapqa alınadı. Jańa rayonlardıń 0% «orın tutıwshı» mánisleri joq dep alınǵan (null). 2020-jılda keskin úzilis bar — 2010–2019 hám 2020–2025 tikkeley salıstırılmaydı.",
+    "ru": "Доля квартир (домов), обеспеченных питьевой водой на конец года, %. Это не доля населения и не качество/безопасность воды: учитываются подключение к централизованной сети (в доме или уличная сеть рядом с домом, ~15 м), уличная колонка или подвоз автотранспортом. Нулевые «заполнители» новых районов приняты за отсутствие данных (null). В 2020 году резкий разрыв — 2010–2019 и 2020–2025 напрямую не сравниваются.",
+    "en": "Share of apartments (houses) provided with drinking water at year end, %. Not a population share and not water quality/safety: a centralised connection (in the house or street network near the house, ~15 m), a street standpipe, or delivery by motor transport all count. Placeholder 0% values for newly created districts are treated as missing (null). There is a sharp 2020 break — 2010–2019 and 2020–2025 are not cleanly comparable."
+   },
+   "theme": "water",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
+   "series_file": "data/water_drinking_water_provision_share.json",
+   "note_key": "note_drinking"
+  },
+  {
+   "indicator_id": "surface_water_extent_share",
+   "subtheme": "water",
+   "status": "published",
+   "phase": 1,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "% of district area",
+   "polarity": "neutral",
+   "quality_flag": "modelled",
+   "source": "EC JRC / Google Global Surface Water v1.5 (1984–2024, ~30 m); Source: EC JRC/Google",
+   "source_urls": [
+    "https://global-surface-water.appspot.com/download"
+   ],
+   "calculation": "JRC GSW v1.5 extent layer, pixel-centre zonal statistics over 205 boundary groups, spherical pixel areas; ever-water 1984-2024.",
+   "licence": "Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     1984,
+     2024
+    ]
+   },
+   "update_frequency": "on new JRC GSW editions",
+   "update_path": "scripts/build_gsw_surface_water.py + build_water_series_hooks.py",
+   "labels": {
+    "uz-Latn": "Tuman maydonida 1984–2024-yillarda kamida bir marta suv bo‘lgan ulush",
+    "uz-Cyrl": "Туман майдонида 1984–2024-йилларда камида бир марта сув бўлган улуш",
+    "kaa": "Rayon maydanında 1984–2024-jıllarda keminde bir márte suw bolǵan úles",
+    "ru": "Доля площади района, где вода была хотя бы раз в 1984–2024 гг.",
+    "en": "Share of district area with water at least once, 1984–2024"
+   },
+   "definition": {
+    "uz-Latn": "Tuman maydonining 1984–2024-yillarda kamida bir marta suv aniqlangan ulushi (JRC Global Surface Water v1.5, ~30 m; 205 guruh, Namangan birlashtirilgan). Bir martalik toshqinlar ham kiradi — bu hozirgi suv emas. Sug‘oriladigan yerlarning suv bosishi ham «suv» bo‘lib ko‘rinishi mumkin.",
+    "uz-Cyrl": "Туман майдонининг 1984–2024-йилларда камида бир марта сув аниқланган улуши (JRC Global Surface Water v1.5, ~30 м; 205 гуруҳ, Наманган бирлаштирилган). Бир марталик тошқинлар ҳам киради — бу ҳозирги сув эмас. Суғориладиган ерларнинг сув босиши ҳам «сув» бўлиб кўриниши мумкин.",
+    "kaa": "Rayon maydanınıń 1984–2024-jıllarda keminde bir márte suw anıqlanǵan úlesi (JRC Global Surface Water v1.5, ~30 m; 205 topar, Namangan birlestirilgen). Bir márte tasqınlar da kiredi — bul házirgi suw emes. Suwǵarılatuǵın jerlerdiń suw basıwı da «suw» bolıp kóriniwi múmkin.",
+    "ru": "Доля площади района, где вода обнаруживалась хотя бы раз в 1984–2024 гг. (JRC Global Surface Water v1.5, ~30 м; 205 групп, Наманган объединён). Включает разовые паводки — это не текущая вода. Затопление орошаемых земель тоже может выглядеть как «вода».",
+    "en": "Share of district area where water was detected at least once in 1984–2024 (JRC Global Surface Water v1.5, ~30 m; 205 groups, Namangan combined). Includes one-off floods — this is not current water. Flooded irrigated land can also appear as “water”."
+   },
+   "theme": "water",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
+   "series_file": "data/water_surface_water_extent_share.json",
+   "note_key": "note_surface_extent"
+  },
+  {
+   "indicator_id": "surface_water_permanent_share",
+   "subtheme": "water",
+   "status": "published",
+   "phase": 1,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "% of district area",
+   "polarity": "neutral",
+   "quality_flag": "modelled",
+   "source": "EC JRC / Google Global Surface Water v1.5 seasonality epoch 2022–2024 (~30 m); Source: EC JRC/Google",
+   "source_urls": [
+    "https://global-surface-water.appspot.com/download"
+   ],
+   "calculation": "JRC GSW v1.5 seasonality layer (2022-2024 epoch), 12-month class, pixel-centre zonal statistics over 205 boundary groups.",
+   "licence": "Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2022,
+     2024
+    ]
+   },
+   "update_frequency": "on new JRC GSW editions (seasonality epoch)",
+   "update_path": "scripts/build_gsw_surface_water.py + build_water_series_hooks.py",
+   "labels": {
+    "uz-Latn": "Doimiy suv ulushi (2022–2024, yilning 12 oyi)",
+    "uz-Cyrl": "Доимий сув улуши (2022–2024, йилнинг 12 ойи)",
+    "kaa": "Turaqlı suw úlesi (2022–2024, jıldıń 12 ayı)",
+    "ru": "Доля постоянных вод (2022–2024, 12 месяцев в году)",
+    "en": "Permanent water share (2022–2024, 12 months a year)"
+   },
+   "definition": {
+    "uz-Latn": "Tuman maydonining 2022–2024-davrda yilning barcha 12 oyida suv bo‘lgan ulushi (JRC GSW v1.5 mavsumiylik) — hozirgi doimiy suvga eng yaqin ko‘rsatkich. 205 guruh; Namangan birlashtirilgan.",
+    "uz-Cyrl": "Туман майдонининг 2022–2024-даврда йилнинг барча 12 ойида сув бўлган улуши (JRC GSW v1.5 мавсумийлик) — ҳозирги доимий сувга энг яқин кўрсаткич. 205 гуруҳ; Наманган бирлаштирилган.",
+    "kaa": "Rayon maydanınıń 2022–2024-dáwirde jıldıń barlıq 12 ayında suw bolǵan úlesi (JRC GSW v1.5 máwsimlik) — házirgi turaqlı suwǵa eń jaqın kórsetkish. 205 topar; Namangan birlestirilgen.",
+    "ru": "Доля площади района с водой во все 12 месяцев года в эпоху 2022–2024 (сезонность JRC GSW v1.5) — ближайший показатель к текущей постоянной воде. 205 групп; Наманган объединён.",
+    "en": "Share of district area with water in all 12 months of the year in the 2022–2024 epoch (JRC GSW v1.5 seasonality) — the closest measure to current permanent water. 205 groups; Namangan combined."
+   },
+   "theme": "water",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
+   "series_file": "data/water_surface_water_permanent_share.json",
+   "note_key": "note_surface_permanent"
+  },
+  {
+   "indicator_id": "baseline_water_stress",
+   "subtheme": "water",
+   "status": "published",
+   "phase": 1,
+   "tier": "context",
+   "spatial_support": "district_aggregated_modelled_basin",
+   "unit": "score 0-5",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "WRI Aqueduct 4.0 baseline annual, HydroBASINS level 6 (modelled 1979–2019, PCR-GLOBWB 2); Source: WRI Aqueduct",
+   "source_urls": [
+    "https://www.wri.org/data/aqueduct-global-maps-40-data"
+   ],
+   "calculation": "WRI Aqueduct 4.0 baseline_annual HydroBASINS-6 exact intersection with 205 district groups, area-weighted bws_score; sentinel 9999/-9999 excluded from raw means, capped share reported in dataset.",
+   "licence": "CC BY 4.0 (WRI Aqueduct); attribution: Source: WRI Aqueduct, accessed 2026-12-23",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     1979,
+     2019
+    ]
+   },
+   "update_frequency": "on new Aqueduct editions",
+   "update_path": "scripts/build_aqueduct_water_stress.py + build_water_series_hooks.py",
+   "labels": {
+    "uz-Latn": "Bazaviy suv stressi balli (0–5, modellashtirilgan havza)",
+    "uz-Cyrl": "Базавий сув стресси балли (0–5, моделлаштирилган ҳавза)",
+    "kaa": "Bazalıq suw stressi ballı (0–5, modellestirilgen basseyn)",
+    "ru": "Балл базового водного стресса (0–5, модельный бассейн)",
+    "en": "Baseline water stress score (0–5, modelled basin)"
+   },
+   "definition": {
+    "uz-Latn": "WRI Aqueduct 4.0 bazaviy suv stressi balli (0–5): suv olishning mavjud qayta tiklanadigan ko‘k suvga nisbati, HydroBASINS-6 havzalarida 1979–2019 uchun modellashtirilgan va tumanlarga maydon bo‘yicha taqsimlangan. Tumanda o‘lchangan qiymat emas; reyting faqat shu belgi bilan.",
+    "uz-Cyrl": "WRI Aqueduct 4.0 базавий сув стресси балли (0–5): сув олишнинг мавжуд қайта тикланадиган кўк сувга нисбати, HydroBASINS-6 ҳавзаларида 1979–2019 учун моделлаштирилган ва туманларга майдон бўйича тақсимланган. Туманда ўлчанган қиймат эмас; рейтинг фақат шу белги билан.",
+    "kaa": "WRI Aqueduct 4.0 bazalıq suw stressi ballı (0–5): suw alıwdıń bar qayta tiklenetuǵın kók suwǵa qatnası, HydroBASINS-6 basseynlerinde 1979–2019 ushın modellestirilgen hám rayonlarǵa maydan boyınsha bólistirilgen. Rayonda ólshengen mánis emes; reyting tek usı belgi menen.",
+    "ru": "Балл базового водного стресса WRI Aqueduct 4.0 (0–5): водозабор к доступной возобновляемой «голубой» воде, смоделировано для бассейнов HydroBASINS-6 за 1979–2019 и распределено по районам по площади. Это не измерение в районе; ранжирование только с этой пометкой.",
+    "en": "WRI Aqueduct 4.0 baseline water stress score (0–5): withdrawals relative to available renewable blue water, modelled for HydroBASINS-6 sub-basins over 1979–2019 and allocated to districts by area. Not measured in the district; rank only with this label attached."
+   },
+   "theme": "water",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
+   "series_file": "data/water_baseline_water_stress.json",
+   "note_key": "note_baseline_stress"
+  },
+  {
+   "indicator_id": "water_withdrawal_by_sector",
+   "subtheme": "water",
+   "status": "published",
+   "phase": 1,
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "million cubic meters",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT 3505–3513 — National Statistics Committee of Uzbekistan (preparer: Ministry of Water Resources)",
+   "source_urls": [
+    "https://siat.stat.uz/data/3505/",
+    "https://siat.stat.uz/data/3506/",
+    "https://siat.stat.uz/data/3507/",
+    "https://siat.stat.uz/data/3508/",
+    "https://siat.stat.uz/data/3509/",
+    "https://siat.stat.uz/data/3510/",
+    "https://siat.stat.uz/data/3511/",
+    "https://siat.stat.uz/data/3512/",
+    "https://siat.stat.uz/data/3513/"
+   ],
+   "calculation": "SIAT 3505-3513 national series as published, hierarchy reconciled arithmetically; residual and memo energy total flagged, not adjusted.",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 13,
+    "years": [
+     2013,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_water.py; re-check residual/memo/breaks each release",
+   "labels": {
+    "uz-Latn": "Sohalar bo‘yicha suv olish (milliy)",
+    "uz-Cyrl": "Соҳалар бўйича сув олиш (миллий)",
+    "kaa": "Tarawlar boyınsha suw alıw (milliy)",
+    "ru": "Водозабор по секторам (национальный)",
+    "en": "Water withdrawal by sector (national)"
+   },
+   "definition": {
+    "uz-Latn": "Faqat milliy daraja (SIAT 3505–3513, mln m³, yanvar–dekabr); tuman/hudud qatorlari yo‘q va taqsimlanmaydi. Jami sug‘orish + sanoat/kommunal/texnik yig‘indisidan ko‘p: ro‘yxatda yo‘q qoldiq bor, ulushlar 100% ga yig‘ilmaydi. «Energetika uchun jami» kesishuvchi eslatma (memo) — qo‘shilmaydi. 2022 va 2025 da tarkib ayniyati buziladi (qayta tasnif/uzilish).",
+    "uz-Cyrl": "Фақат миллий даража (SIAT 3505–3513, млн м³, январ–декабр); туман/ҳудуд қаторлари йўқ ва тақсимланмайди. Жами суғориш + саноат/коммунал/техник йиғиндисидан кўп: рўйхатда йўқ қолдиқ бор, улушлар 100% га йиғилмайди. «Энергетика учун жами» кесишувчи эслатма (memo) — қўшилмайди. 2022 ва 2025 да таркиб айнияти бузилади (қайта тасниф/узилиш).",
+    "kaa": "Tek milliy dáreje (SIAT 3505–3513, mln m³, yanvar–dekabr); rayon/aymaq qatarları joq hám bólistirilmeydi. Jámi suwǵarıw + sanaat/kommunal/texnik jıyındısınan kóp: dizimde joq qaldıq bar, úlesler 100% ǵa jıynalmaydı. «Energetika ushın jámi» kesilisiwshi esletpe (memo) — qosılmaydı. 2022 hám 2025 te quram teńligi buzıladı (qayta klassifikaciya/úzilis).",
+    "ru": "Только национальный уровень (SIAT 3505–3513, млн м³, январь–декабрь); районных/региональных рядов нет, они не распределяются. Итого больше суммы орошения и промышленно-коммунально-технических нужд: есть неучтённый остаток, доли не суммируются в 100%. «Всего для энергетики» — пересекающаяся справочная статья (memo), не прибавляется. В 2022 и 2025 тождество компонентов нарушается (переклассификация/разрыв).",
+    "en": "National level only (SIAT 3505–3513, million m³, January–December); no district/region rows exist and none are allocated. The total exceeds irrigation plus industrial/communal/technical needs: there is an unlisted residual, so shares do not sum to 100%. “Total for energy” is an overlapping memo item — never added. The component identity breaks in 2022 and 2025 (reclassification/break)."
+   },
+   "theme": "water",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
+   "series_file": "data/water_water_withdrawal_by_sector.json",
+   "note_key": "note_withdrawal_sector"
+  },
+  {
+   "indicator_id": "aral_sea_remaining_water_area_kravtsova_2005",
+   "subtheme": "water",
+   "status": "published",
+   "phase": 1,
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "km2",
+   "polarity": "higher_better",
+   "quality_flag": "modelled",
+   "source": "Kravtsova (2005), shoreline interpretation from space images, ISPRS Table 1 — published series, not spliced with Chang et al.",
+   "source_urls": [
+    "https://www.isprs.org/proceedings/2005/ISRSE/html/papers/264.pdf"
+   ],
+   "calculation": "Transcribed published Table 1 values (15 cuts); not spliced with Chang et al. 2025.",
+   "licence": "Published values transcribed with citation (Kravtsova 2005, ISPRS)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 15,
+    "years": [
+     1957,
+     2003
+    ]
+   },
+   "update_frequency": "static published series",
+   "update_path": "scripts/build_aral_published.py; annual GSW shoreline still a gap (GEE/FTP)",
+   "labels": {
+    "uz-Latn": "Orol dengizi suv maydoni (Kravtsova 2005)",
+    "uz-Cyrl": "Орол денгизи сув майдони (Kravtsova 2005)",
+    "kaa": "Aral teńizi suw maydanı (Kravtsova 2005)",
+    "ru": "Площадь воды Аральского моря (Kravtsova 2005)",
+    "en": "Aral Sea water area (Kravtsova 2005)"
+   },
+   "definition": {
+    "uz-Latn": "Nashr qilingan qator: Kravtsova (2005) kosmik suratlardan qirg‘oq chizig‘i talqini, 1957–2003 dagi 15 kesim, km². Chang va boshq. (2025) qatori bilan birlashtirilmaydi — usullar farq qiladi, kesishgan yillarda ~1 000–1 200 km² farq bor.",
+    "uz-Cyrl": "Нашр қилинган қатор: Kravtsova (2005) космик суратлардан қирғоқ чизиғи талқини, 1957–2003 даги 15 кесим, км². Chang ва бошқ. (2025) қатори билан бирлаштирилмайди — усуллар фарқ қилади, кесишган йилларда ~1 000–1 200 км² фарқ бор.",
+    "kaa": "Járiyalanǵan qatar: Kravtsova (2005) kosmoslıq súwretlerden jaǵa sızıǵı túsindirmesi, 1957–2003 tegi 15 kesim, km². Chang hám basq. (2025) qatarı menen birlestirilmeydi — usıllar parıq qıladı, kesilisken jıllarda ~1 000–1 200 km² parıq bar.",
+    "ru": "Опубликованный ряд: Kravtsova (2005), интерпретация береговой линии по космическим снимкам, 15 срезов 1957–2003, км². Не сшивается с рядом Chang и др. (2025) — методы различаются, в пересекающиеся годы расхождение ~1 000–1 200 км².",
+    "en": "Published series: Kravtsova (2005) shoreline interpretation from space images, 15 cuts 1957–2003, km². Not spliced with the Chang et al. (2025) series — methods differ and overlap years disagree by ~1,000–1,200 km²."
+   },
+   "theme": "water",
+   "series_file": "data/water_aral_sea_remaining_water_area_kravtsova_2005.json",
+   "note_key": "note_aral_published",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending"
+  },
+  {
+   "indicator_id": "aral_sea_remaining_water_area_chang_2025",
+   "subtheme": "water",
+   "status": "published",
+   "phase": 1,
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "km2",
+   "polarity": "higher_better",
+   "quality_flag": "modelled",
+   "source": "Chang et al. (2025), Landsat-7 water extraction via Google Earth Engine, Water 17, 804, Table 1 — published series, not spliced with Kravtsova",
+   "source_urls": [
+    "https://doi.org/10.3390/w17060804"
+   ],
+   "calculation": "Transcribed published Table 1 values (2000-2019); not spliced with Kravtsova 2005.",
+   "licence": "CC BY 4.0 article; values transcribed with citation (Chang et al. 2025)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 6,
+    "years": [
+     2000,
+     2019
+    ]
+   },
+   "update_frequency": "static published series",
+   "update_path": "scripts/build_aral_published.py; annual GSW shoreline still a gap (GEE/FTP)",
+   "labels": {
+    "uz-Latn": "Orol dengizi suv maydoni (Chang va boshq. 2025)",
+    "uz-Cyrl": "Орол денгизи сув майдони (Chang ва бошқ. 2025)",
+    "kaa": "Aral teńizi suw maydanı (Chang hám basq. 2025)",
+    "ru": "Площадь воды Аральского моря (Chang и др. 2025)",
+    "en": "Aral Sea water area (Chang et al. 2025)"
+   },
+   "definition": {
+    "uz-Latn": "Nashr qilingan qator: Chang va boshq. (2025) Landsat-7 dan suv ajratib olish, 2000–2019, km². Kravtsova (2005) qatori bilan birlashtirilmaydi — usullar farq qiladi, kesishgan yillarda ~1 000–1 200 km² farq bor.",
+    "uz-Cyrl": "Нашр қилинган қатор: Chang ва бошқ. (2025) Landsat-7 дан сув ажратиб олиш, 2000–2019, км². Kravtsova (2005) қатори билан бирлаштирилмайди — усуллар фарқ қилади, кесишган йилларда ~1 000–1 200 км² фарқ бор.",
+    "kaa": "Járiyalanǵan qatar: Chang hám basq. (2025) Landsat-7 den suw ajıratıp alıw, 2000–2019, km². Kravtsova (2005) qatarı menen birlestirilmeydi — usıllar parıq qıladı, kesilisken jıllarda ~1 000–1 200 km² parıq bar.",
+    "ru": "Опубликованный ряд: Chang и др. (2025), выделение воды по Landsat-7, 2000–2019, км². Не сшивается с рядом Kravtsova (2005) — методы различаются, в пересекающиеся годы расхождение ~1 000–1 200 км².",
+    "en": "Published series: Chang et al. (2025) Landsat-7 water extraction, 2000–2019, km². Not spliced with the Kravtsova (2005) series — methods differ and overlap years disagree by ~1,000–1,200 km²."
+   },
+   "theme": "water",
+   "series_file": "data/water_aral_sea_remaining_water_area_chang_2025.json",
+   "note_key": "note_aral_published",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending"
+  },
+  {
+   "indicator_id": "aral_exposed_bed_area",
+   "subtheme": "water",
+   "status": "published",
+   "phase": 1,
+   "tier": "context",
+   "spatial_support": "aral_window_context",
+   "unit": "km2",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "EC JRC / Google Global Surface Water v1.5 window metrics (57.0–62.5E, 43.2–47.0N); Source: EC JRC/Google",
+   "source_urls": [
+    "https://global-surface-water.appspot.com/download"
+   ],
+   "calculation": "GSW v1.5 window (57.0-62.5E, 43.2-47.0N): maximum extent 1984-2024 minus any-month water 2022-2024 = 45,127 km2 proxy; includes delta water bodies.",
+   "licence": "Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 1,
+    "years": [
+     1984,
+     2024
+    ]
+   },
+   "update_frequency": "on new JRC GSW editions",
+   "update_path": "scripts/build_gsw_surface_water.py (window metrics)",
+   "labels": {
+    "uz-Latn": "Orol+delta oynasida ochilgan tub proksisi (GSW)",
+    "uz-Cyrl": "Орол+delta ойнасида очилган туб проксиси (GSW)",
+    "kaa": "Aral+delta aynasında ashılǵan túbi proksisi (GSW)",
+    "ru": "Прокси обнажившегося дна в окне Арал+дельта (GSW)",
+    "en": "Exposed-bed proxy in the Aral+delta window (GSW)"
+   },
+   "definition": {
+    "uz-Latn": "GSW v1.5 oynasi (57,0–62,5°E, 43,2–47,0°N; Orol + Amudaryo deltasi) ichida: 1984–2024 maksimal suv maydoni minus 2022–2024 da istalgan oyda suv bo‘lgan maydon. Delta suv havzalari ham kiradi — bu faqat dengiz maydoni emas, «oyna» deb belgilanadi.",
+    "uz-Cyrl": "GSW v1.5 ойнаси (57,0–62,5°E, 43,2–47,0°N; Орол + Амударё дельтаси) ичида: 1984–2024 максимал сув майдони минус 2022–2024 да исталган ойда сув бўлган майдон. Дельта сув ҳавзалари ҳам киради — бу фақат денгиз майдони эмас, «ойна» деб белгиланади.",
+    "kaa": "GSW v1.5 aynası (57,0–62,5°E, 43,2–47,0°N; Aral + Ámiwdárya deltası) ishinde: 1984–2024 maksimal suw maydanı minus 2022–2024 te qálegen ayda suw bolǵan maydan. Delta suw háwizleri de kiredi — bul tek teńiz maydanı emes, «ayna» dep belgilenedi.",
+    "ru": "В окне GSW v1.5 (57,0–62,5°E, 43,2–47,0°N; Арал + дельта Амударьи): максимальный охват воды 1984–2024 минус вода в любом месяце 2022–2024. Водоёмы дельты включены — это не только море, помечается как «окно».",
+    "en": "Inside the GSW v1.5 window (57.0–62.5E, 43.2–47.0N; Aral + Amu Darya delta): maximum water extent 1984–2024 minus water in any month of 2022–2024. Delta water bodies are included — this is not sea-only and is labelled as a window."
+   },
+   "theme": "water",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
+   "series_file": "data/aral_gsw_window.json",
+   "note_key": "note_aral_window"
+  },
+  {
+   "indicator_id": "reservoir_lake_area_change",
+   "subtheme": "water",
+   "status": "candidate_later",
+   "phase": null,
+   "priority": 2,
+   "effort": "M",
+   "tier": "context",
+   "spatial_support": "feature_polygon",
+   "unit": "km² (and % change)",
+   "polarity": "neutral",
+   "quality_flag": "modelled",
+   "source": "JRC Global Surface Water / Sentinel-2, major water bodies",
+   "source_urls": [],
+   "calculation": "planned: annual area per named reservoir/lake polygon; water-body list to be fixed and published at build",
+   "licence": "JRC Global Surface Water: free, no restriction; cite EC JRC/Google (see LICENSE-DATA.md); Copernicus Sentinel data free with attribution",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": null,
+    "years": [
+     1984,
+     null
+    ]
+   },
+   "update_frequency": "annual",
+   "update_path": "after Phase 1; publish only after review",
+   "labels": {
+    "uz-Latn": "Suv omborlari va ko‘llar maydoni o‘zgarishi",
+    "uz-Cyrl": "Сув омборлари ва кўллар майдони ўзгариши",
+    "kaa": "Suw saqlaǵıshlar hám kóller maydanınıń ózgerisi",
+    "ru": "Изменение площади водохранилищ и озёр",
+    "en": "Reservoir and lake area change"
+   },
+   "definition": {
+    "uz-Latn": "«Suv omborlari va ko‘llar maydoni o‘zgarishi» alohida suv obyekti (poligon) bo‘yicha beriladi; tuman qiymati emas. O‘lchov birligi — km² (and % change). Holati: nomzod, hali e’lon qilinmagan.",
+    "uz-Cyrl": "«Сув омборлари ва кўллар майдони ўзгариши» алоҳида сув объекти (полигон) бўйича берилади; туман қиймати эмас. Ўлчов бирлиги — km² (and % change). Ҳолати: номзод, ҳали эълон қилинмаган.",
+    "kaa": "«Suw saqlaǵıshlar hám kóller maydanınıń ózgerisi» ayırım suw obyekti (poligon) boyınsha beriledi; rayon mánisi emes. Ólshew birligi — km² (and % change). Jaǵdayı: kandidat, ele járiyalanbaǵan.",
+    "ru": "«Изменение площади водохранилищ и озёр» приводится по отдельному водному объекту (полигону), а не по району. Единица измерения — km² (and % change). Статус: кандидат, ещё не публикуется.",
+    "en": "“Reservoir and lake area change” is given for an individual water body (polygon), not for a district. Unit: km² (and % change). Status: candidate, not yet published."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "water_depletion_seasonal_variability",
+   "subtheme": "water",
+   "status": "candidate_later",
+   "phase": null,
+   "priority": 2,
+   "effort": "S",
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "score/category (confirm at build)",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "WRI Aqueduct 4.0 (HydroBASINS-6; baseline + futures)",
+   "source_urls": [],
+   "calculation": "planned: basin values mapped to districts, labelled modelled basin context",
+   "licence": "CC BY 4.0 (WRI Aqueduct); attribution required",
+   "coverage": {
+    "districts_with_data": null,
+    "districts_total": 206,
+    "observations": null,
+    "years": [
+     1979,
+     2019
+    ]
+   },
+   "update_frequency": "on new Aqueduct editions",
+   "update_path": "with/after baseline_water_stress; publish only after review",
+   "labels": {
+    "uz-Latn": "Suv kamayishi va mavsumiy o‘zgaruvchanlik",
+    "uz-Cyrl": "Сув камайиши ва мавсумий ўзгарувчанлик",
+    "kaa": "Suw azayıwı hám máwsimlik ózgeriwshenlik",
+    "ru": "Истощение воды и сезонная изменчивость",
+    "en": "Water depletion and seasonal variability"
+   },
+   "definition": {
+    "uz-Latn": "«Suv kamayishi va mavsumiy o‘zgaruvchanlik» tuman chegaralari bo‘yicha panjara/modellashtirilgan ma’lumotlardan yig‘iladi (205 guruh; Namangan shahri va tumani birlashtirilgan). Bu bevosita o‘lchov emas. O‘lchov birligi — score/category (confirm at build). Holati: nomzod, hali e’lon qilinmagan.",
+    "uz-Cyrl": "«Сув камайиши ва мавсумий ўзгарувчанлик» туман чегаралари бўйича панжара/моделлаштирилган маълумотлардан йиғилади (205 гуруҳ; Наманган шаҳри ва тумани бирлаштирилган). Бу бевосита ўлчов эмас. Ўлчов бирлиги — score/category (confirm at build). Ҳолати: номзод, ҳали эълон қилинмаган.",
+    "kaa": "«Suw azayıwı hám máwsimlik ózgeriwshenlik» rayon shegaraları boyınsha tor/modellestirilgen maǵlıwmatlardan jıynaladı (205 topar; Namangan qalası hám rayonı birlestirilgen). Bul tikkeley ólshew emes. Ólshew birligi — score/category (confirm at build). Jaǵdayı: kandidat, ele járiyalanbaǵan.",
+    "ru": "«Истощение воды и сезонная изменчивость» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — score/category (confirm at build). Статус: кандидат, ещё не публикуется.",
+    "en": "“Water depletion and seasonal variability” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: score/category (confirm at build). Status: candidate, not yet published."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "irrigated_area_share",
+   "subtheme": "water",
+   "status": "candidate_later",
+   "phase": null,
+   "priority": 2,
+   "effort": "M",
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "%",
+   "polarity": "neutral",
+   "quality_flag": "modelled",
+   "source": "ESA WorldCover cropland + irrigation maps (source and licence to verify before admission)",
+   "source_urls": [],
+   "calculation": "planned: zonal statistics over district polygons once an irrigation source passes the admission test; cropland share alone is not irrigated area",
+   "licence": "ESA WorldCover CC BY 4.0; irrigation-map terms unverified — do not publish until verified",
+   "coverage": {
+    "districts_with_data": null,
+    "districts_total": 206,
+    "observations": null,
+    "years": [
+     2020,
+     2021
+    ]
+   },
+   "update_frequency": "on new source editions",
+   "update_path": "Phase 2 land build at earliest; publish only after review",
+   "labels": {
+    "uz-Latn": "Sug‘oriladigan yerlar ulushi",
+    "uz-Cyrl": "Суғориладиган ерлар улуши",
+    "kaa": "Suwǵarılatuǵın jerler úlesi",
+    "ru": "Доля орошаемых земель",
+    "en": "Irrigated area share"
+   },
+   "definition": {
+    "uz-Latn": "«Sug‘oriladigan yerlar ulushi» tuman chegaralari bo‘yicha panjara/modellashtirilgan ma’lumotlardan yig‘iladi (205 guruh; Namangan shahri va tumani birlashtirilgan). Bu bevosita o‘lchov emas. O‘lchov birligi — %. Holati: nomzod, hali e’lon qilinmagan.",
+    "uz-Cyrl": "«Суғориладиган ерлар улуши» туман чегаралари бўйича панжара/моделлаштирилган маълумотлардан йиғилади (205 гуруҳ; Наманган шаҳри ва тумани бирлаштирилган). Бу бевосита ўлчов эмас. Ўлчов бирлиги — %. Ҳолати: номзод, ҳали эълон қилинмаган.",
+    "kaa": "«Suwǵarılatuǵın jerler úlesi» rayon shegaraları boyınsha tor/modellestirilgen maǵlıwmatlardan jıynaladı (205 topar; Namangan qalası hám rayonı birlestirilgen). Bul tikkeley ólshew emes. Ólshew birligi — %. Jaǵdayı: kandidat, ele járiyalanbaǵan.",
+    "ru": "«Доля орошаемых земель» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — %. Статус: кандидат, ещё не публикуется.",
+    "en": "“Irrigated area share” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: %. Status: candidate, not yet published."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "groundwater_level_salinity",
+   "subtheme": "water",
+   "status": "gap",
+   "phase": null,
+   "priority": 3,
+   "effort": "L",
+   "tier": "context",
+   "spatial_support": "point_station",
+   "unit": "m / g/L (no series)",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "National groundwater monitoring (no open structured source found)",
+   "source_urls": [],
+   "calculation": "none — documented gap; never filled by invention or substitution",
+   "licence": "no reuse terms available; negotiate before any use",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 0,
+    "years": null
+   },
+   "update_frequency": "none",
+   "update_path": "docs/GAPS.md; revisit only if an open structured source with reuse terms appears",
+   "labels": {
+    "uz-Latn": "Yer osti suvlari sathi va sho‘rlanishi",
+    "uz-Cyrl": "Ер ости сувлари сатҳи ва шўрланиши",
+    "kaa": "Jer astı suwlarınıń dárejesi hám shorlanıwı",
+    "ru": "Уровень и засолённость грунтовых вод",
+    "en": "Groundwater level and salinity"
+   },
+   "definition": {
+    "uz-Latn": "«Yer osti suvlari sathi va sho‘rlanishi» alohida nuqta/stansiya qiymati; tuman o‘rtachasi emas. O‘lchov birligi — m / g/L (no series). Holati: hujjatlashtirilgan bo‘shliq, ochiq manba yo‘q.",
+    "uz-Cyrl": "«Ер ости сувлари сатҳи ва шўрланиши» алоҳида нуқта/станция қиймати; туман ўртачаси эмас. Ўлчов бирлиги — m / g/L (no series). Ҳолати: ҳужжатлаштирилган бўшлиқ, очиқ манба йўқ.",
+    "kaa": "«Jer astı suwlarınıń dárejesi hám shorlanıwı» ayırım noqat/stanciya mánisi; rayon ortashası emes. Ólshew birligi — m / g/L (no series). Jaǵdayı: hújjetlestirilgen boslıq, ashıq derek joq.",
+    "ru": "«Уровень и засолённость грунтовых вод» — значение отдельной точки/станции, а не среднее по району. Единица измерения — m / g/L (no series). Статус: документированный пробел, открытого источника нет.",
+    "en": "“Groundwater level and salinity” is a single point/station value, not a district mean. Unit: m / g/L (no series). Status: documented gap, no open source."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "river_flow_gauges",
+   "subtheme": "water",
+   "status": "gap",
+   "phase": null,
+   "priority": 3,
+   "effort": "L",
+   "tier": "context",
+   "spatial_support": "point_station",
+   "unit": "m³/s (no series)",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "Uzhydromet / CAWater Amu Darya and Syr Darya gauges",
+   "source_urls": [],
+   "calculation": "none — documented gap; station flow is not a district value",
+   "licence": "no reuse terms published; negotiate, do not scrape silently",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 0,
+    "years": null
+   },
+   "update_frequency": "none",
+   "update_path": "docs/GAPS.md; revisit only with published reuse terms or a data agreement",
+   "labels": {
+    "uz-Latn": "Daryo oqimi (gidropostlar)",
+    "uz-Cyrl": "Дарё оқими (гидропостлар)",
+    "kaa": "Dárya aǵımı (gidropostlar)",
+    "ru": "Речной сток (гидропосты)",
+    "en": "River flow (gauging stations)"
+   },
+   "definition": {
+    "uz-Latn": "«Daryo oqimi (gidropostlar)» alohida nuqta/stansiya qiymati; tuman o‘rtachasi emas. O‘lchov birligi — m³/s (no series). Holati: hujjatlashtirilgan bo‘shliq, ochiq manba yo‘q.",
+    "uz-Cyrl": "«Дарё оқими (гидропостлар)» алоҳида нуқта/станция қиймати; туман ўртачаси эмас. Ўлчов бирлиги — m³/s (no series). Ҳолати: ҳужжатлаштирилган бўшлиқ, очиқ манба йўқ.",
+    "kaa": "«Dárya aǵımı (gidropostlar)» ayırım noqat/stanciya mánisi; rayon ortashası emes. Ólshew birligi — m³/s (no series). Jaǵdayı: hújjetlestirilgen boslıq, ashıq derek joq.",
+    "ru": "«Речной сток (гидропосты)» — значение отдельной точки/станции, а не среднее по району. Единица измерения — m³/s (no series). Статус: документированный пробел, открытого источника нет.",
+    "en": "“River flow (gauging stations)” is a single point/station value, not a district mean. Unit: m³/s (no series). Status: documented gap, no open source."
+   },
+   "theme": "environment",
+   "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  }
+ ],
+ "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is only an integration-status manifest and carries no values. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win."
+}

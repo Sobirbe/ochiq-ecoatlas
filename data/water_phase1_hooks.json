@@ -1,0 +1,62 @@
+{
+ "status": "live",
+ "note": "Phase 1 water integration manifest: all series landed and registered (theme 'water') in data/registry.json and as status 'published' in the canonical data/indicator_registry.json. This file carries status only, no values. Aral remaining-water is two published method series, never spliced; exposed bed is the GSW Aral+delta window proxy.",
+ "planned_series": [
+  {
+   "id": "drinking_water_provision_share",
+   "file": "data/water_drinking_water_provision_share.json",
+   "source": "SIAT 2631 — National Statistics Committee of Uzbekistan (primary source: O‘zsuvta’minot)",
+   "spatial_support": "district_measured",
+   "status": "live"
+  },
+  {
+   "id": "surface_water_extent_share",
+   "file": "data/water_surface_water_extent_share.json",
+   "source": "EC JRC / Google Global Surface Water v1.5 (1984–2024, ~30 m); Source: EC JRC/Google",
+   "spatial_support": "district_aggregated_grid",
+   "status": "live"
+  },
+  {
+   "id": "surface_water_permanent_share",
+   "file": "data/water_surface_water_permanent_share.json",
+   "source": "EC JRC / Google Global Surface Water v1.5 seasonality epoch 2022–2024 (~30 m); Source: EC JRC/Google",
+   "spatial_support": "district_aggregated_grid",
+   "status": "live"
+  },
+  {
+   "id": "baseline_water_stress",
+   "file": "data/water_baseline_water_stress.json",
+   "source": "WRI Aqueduct 4.0 baseline annual, HydroBASINS level 6 (modelled 1979–2019, PCR-GLOBWB 2); Source: WRI Aqueduct",
+   "spatial_support": "district_aggregated_modelled_basin",
+   "status": "live"
+  },
+  {
+   "id": "water_withdrawal_by_sector",
+   "file": "data/water_water_withdrawal_by_sector.json",
+   "source": "SIAT 3505–3513 — National Statistics Committee of Uzbekistan (preparer: Ministry of Water Resources)",
+   "spatial_support": "national_context",
+   "status": "live"
+  },
+  {
+   "id": "aral_sea_remaining_water_area_kravtsova_2005",
+   "file": "data/water_aral_sea_remaining_water_area_kravtsova_2005.json",
+   "source": "Kravtsova (2005), shoreline interpretation from space images, ISPRS Table 1 — published series, not spliced with Chang et al.",
+   "spatial_support": "national_context",
+   "status": "live"
+  },
+  {
+   "id": "aral_sea_remaining_water_area_chang_2025",
+   "file": "data/water_aral_sea_remaining_water_area_chang_2025.json",
+   "source": "Chang et al. (2025), Landsat-7 water extraction via Google Earth Engine, Water 17, 804, Table 1 — published series, not spliced with Kravtsova",
+   "spatial_support": "national_context",
+   "status": "live"
+  },
+  {
+   "id": "aral_exposed_bed_area",
+   "file": "data/aral_gsw_window.json",
+   "source": "EC JRC / Google Global Surface Water v1.5 window metrics (57.0–62.5E, 43.2–47.0N); Source: EC JRC/Google",
+   "spatial_support": "aral_window_context",
+   "status": "live"
+  }
+ ]
+}

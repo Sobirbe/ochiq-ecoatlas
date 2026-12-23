@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  If you use Ochiq Iqlim data, please cite it as below and also cite the
+  underlying source of each figure (SIAT/stat.uz, JRC Global Surface
+  Water, WRI Aqueduct, Ochiq Mahalla, etc.) with the indicator year, unit
+  and spatial-support class from the registry.
+title: "Ochiq Iqlim — Environment and climate of Uzbekistan's districts and regions"
+abstract: >-
+  Environmental and climate observatory for the districts and regions of
+  Uzbekistan, sister site to Ochiq Tuman: water and the Aral Sea, land and
+  vegetation, air (excluding PM2.5), drought and dust, waste and emissions,
+  and living conditions, in five languages (Uzbek Latin, Uzbek Cyrillic,
+  Karakalpak, Russian, English). Air temperature and PM2.5 are excluded by
+  design and remain on Ochiq Tuman; land-surface temperature is included
+  and labelled as surface, not air, temperature. Every figure carries its
+  source, year and spatial-support class; missing values stay missing, and
+  regional or national values are never presented as district values.
+  Pre-release version 0.1.0: registry and documentation, Phase 0
+  foundations.
+# Author is the project name; the site carries no personal author credit.
+authors:
+  - name: "Ochiq Iqlim project"
+version: "0.1.0"
+date-released: "2026-12-23"
+url: "https://sobirbe.github.io/ochiq-iqlim/"
+repository-code: "https://github.com/Sobirbe/ochiq-iqlim"
+keywords:
+  - Uzbekistan
+  - districts
+  - environment
+  - climate
+  - Aral Sea
+  - water
+  - open data
+  - SIAT
+  - Karakalpak
+license: >-
+  Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE);
+  boundary GeoJSON ODbL derivative. Mixed underlying sources as documented
+  in LICENSE-DATA.md, docs/METHODS.md and the per-indicator licence field
+  in data/indicator_registry.json.

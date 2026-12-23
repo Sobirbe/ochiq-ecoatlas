@@ -1,0 +1,38 @@
+{
+ "source": "EC JRC / Google Global Surface Water v1.5 (1984-2024)",
+ "attribution": "Source: EC JRC/Google",
+ "retrieved": "2026-12-23",
+ "window_bbox": [
+  57.0,
+  43.2,
+  62.5,
+  47.0
+ ],
+ "record": {
+  "window": "57.0-62.5E, 43.2-47.0N (Aral + Amu delta window, not sea-only)",
+  "area_km2": 182394.136,
+  "nodata_share_pct": 0.0,
+  "occurrence_mean_pct": 10.2926,
+  "occurrence_weighted_water_km2": 18773.168,
+  "ever_water_km2": 54688.573,
+  "ever_water_share_pct": 29.9837,
+  "occurrence_ge50_km2": 12962.242,
+  "occurrence_ge50_share_pct": 7.1067,
+  "occurrence_ge90_km2": 5938.205,
+  "occurrence_ge90_share_pct": 3.2557,
+  "seasonality_any_km2": 9561.096,
+  "seasonality_any_share_pct": 5.242,
+  "seasonality_permanent12_km2": 5810.121,
+  "seasonality_permanent12_share_pct": 3.1855,
+  "seasonality_seasonal1_11_km2": 3750.974,
+  "seasonality_seasonal1_11_share_pct": 2.0565,
+  "transition_first_year_water_km2": 47471.337,
+  "transition_last_year_water_km2": 9533.382,
+  "transition_lost_permanent_km2": 34427.685,
+  "transition_new_permanent_km2": 159.056,
+  "transition_lost_seasonal_km2": 6561.873,
+  "transition_new_seasonal_km2": 2892.546,
+  "ever_water_minus_seasonality_any_km2": 45127.477,
+  "note": "Exposed-bed proxy = maximum extent 1984-2024 minus water in any month of 2022-2024 epoch, inside the window. Includes delta water bodies; do not label as Aral Sea area. Sea-only annual areas: aral_area_published.csv."
+ }
+}

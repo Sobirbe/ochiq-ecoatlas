@@ -1,0 +1,1070 @@
+{
+ "generated_from": "16 carry-over series from Ochiq Tuman data/environment_dashboard.json via scripts/build_data.py + 8 Phase 1 water series (docs/WATER.md)",
+ "excluded_by_decision": [
+  "pm25_current",
+  "pm25_exposure_population_weighted",
+  "temperature_current"
+ ],
+ "excluded_note": "Air temperature and PM2.5 stay on Ochiq Tuman; this site links to them, never duplicates them. LST is included.",
+ "themes": [
+  "water",
+  "land",
+  "air",
+  "drought_waste",
+  "living"
+ ],
+ "map_indicator": {
+  "water": "drinking_water_provision_share",
+  "land": "vegetation_fraction_sentinel",
+  "air": "air_pollutant_emissions",
+  "drought_waste": "summer_lst_population_weighted",
+  "living": "sewage_share"
+ },
+ "indicators": [
+  {
+   "id": "sewage_share",
+   "theme": "living",
+   "also_in": [
+    "water"
+   ],
+   "labels": {
+    "uz-Latn": "Kanalizatsiya ta’minoti (%)",
+    "uz-Cyrl": "Канализация таъминоти (%)",
+    "kaa": "Kanalizaciya menen támiyinlew (%)",
+    "ru": "Жильё с канализацией (%)",
+    "en": "Dwellings with sewage"
+   },
+   "unit": "%",
+   "spatial_support": "district_measured",
+   "quality_flag": "official",
+   "polarity": "higher_better",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1242/"
+   ],
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2016–2025",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "series_file": "data/series/sewage_share.json",
+   "map_eligible": true
+  },
+  {
+   "id": "gas_share",
+   "theme": "living",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Tabiiy gaz ta’minoti (%)",
+    "uz-Cyrl": "Табиий газ таъминоти (%)",
+    "kaa": "Tábiyiy gaz benen támiyinlew (%)",
+    "ru": "Жильё с природным газом (%)",
+    "en": "Dwellings with natural gas"
+   },
+   "unit": "%",
+   "spatial_support": "district_measured",
+   "quality_flag": "official",
+   "polarity": "higher_better",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1243/"
+   ],
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2010–2025",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3296,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "series_file": "data/series/gas_share.json"
+  },
+  {
+   "id": "hot_water_share",
+   "theme": "living",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Issiq suv ta’minoti (%)",
+    "uz-Cyrl": "Иссиқ сув таъминоти (%)",
+    "kaa": "Íssı suw menen támiyinlew (%)",
+    "ru": "Жильё с горячим водоснабжением (%)",
+    "en": "Dwellings with hot water"
+   },
+   "unit": "%",
+   "spatial_support": "district_measured",
+   "quality_flag": "official",
+   "polarity": "higher_better",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3196/"
+   ],
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2016–2025",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "series_file": "data/series/hot_water_share.json"
+  },
+  {
+   "id": "heating_share",
+   "theme": "living",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Isitish ta’minoti (%)",
+    "uz-Cyrl": "Иситиш таъминоти (%)",
+    "kaa": "Jılıtıw menen támiyinlew (%)",
+    "ru": "Жильё с отоплением (%)",
+    "en": "Dwellings with heating"
+   },
+   "unit": "%",
+   "spatial_support": "district_measured",
+   "quality_flag": "official",
+   "polarity": "higher_better",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3197/"
+   ],
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2016–2025",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "series_file": "data/series/heating_share.json"
+  },
+  {
+   "id": "air_pollutant_emissions",
+   "theme": "air",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Atmosferaga chiqarilgan ifloslantiruvchi moddalar",
+    "uz-Cyrl": "Атмосферага чиқарилган ифлослантирувчи моддалар",
+    "kaa": "Atmosferaǵa shıǵarılǵan pataslandırıwshı zatlar",
+    "ru": "Выбросы загрязняющих веществ в атмосферу",
+    "en": "Pollutants released into the atmosphere"
+   },
+   "unit": "thousand tons",
+   "spatial_support": "regional_context",
+   "quality_flag": "official",
+   "polarity": "higher_worse",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1569/"
+   ],
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2010–2025",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "series_file": "data/series/air_pollutant_emissions.json"
+  },
+  {
+   "id": "protected_areas",
+   "theme": "land",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Muhofaza etiladigan tabiiy hududlar",
+    "uz-Cyrl": "Муҳофаза этиладиган табиий ҳудудлар",
+    "kaa": "Qorǵalatuǵın tábiyiy aymaqlar",
+    "ru": "Охраняемые природные территории",
+    "en": "Protected natural areas"
+   },
+   "unit": "thousand hectares",
+   "spatial_support": "regional_context",
+   "quality_flag": "official",
+   "polarity": "higher_better",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1570/"
+   ],
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2010–2025",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "series_file": "data/series/protected_areas.json"
+  },
+  {
+   "id": "forest_area",
+   "theme": "land",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "O‘rmon maydoni",
+    "uz-Cyrl": "Ўрмон майдони",
+    "kaa": "Toǵay maydanı",
+    "ru": "Площадь лесов",
+    "en": "Forest area"
+   },
+   "unit": "thousand hectares",
+   "spatial_support": "regional_context",
+   "quality_flag": "official",
+   "polarity": "higher_better",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3502/"
+   ],
+   "years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "period": "2013–2023",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 143,
+    "years": [
+     2013,
+     2023
+    ]
+   },
+   "series_file": "data/series/forest_area.json"
+  },
+  {
+   "id": "solid_waste_removed",
+   "theme": "drought_waste",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Olib chiqilgan qattiq maishiy chiqindilar",
+    "uz-Cyrl": "Олиб чиқилган қаттиқ маиший чиқиндилар",
+    "kaa": "Alıp shıǵılǵan qattı turmıs shıǵındıları",
+    "ru": "Вывезено твёрдых бытовых отходов",
+    "en": "Solid household waste removed"
+   },
+   "unit": "thousand cubic meters",
+   "spatial_support": "regional_context",
+   "quality_flag": "official",
+   "polarity": "neutral",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3748/"
+   ],
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2010–2025",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "series_file": "data/series/solid_waste_removed.json"
+  },
+  {
+   "id": "waste_to_recycling",
+   "theme": "drought_waste",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Qayta ishlash zavodlariga olib borilgan chiqindilar",
+    "uz-Cyrl": "Қайта ишлаш заводларига олиб борилган чиқиндилар",
+    "kaa": "Qayta islew zavodlarına alıp barılǵan shıǵındılar",
+    "ru": "Отходы, вывезенные на перерабатывающие заводы",
+    "en": "Waste taken to recycling plants"
+   },
+   "unit": "tonne",
+   "spatial_support": "regional_context",
+   "quality_flag": "official",
+   "polarity": "neutral",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3744/"
+   ],
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2010–2025",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "series_file": "data/series/waste_to_recycling.json"
+  },
+  {
+   "id": "waste_collection_points",
+   "theme": "drought_waste",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Chiqindi to‘plash shoxobchalari soni",
+    "uz-Cyrl": "Чиқинди тўплаш шохобчалари сони",
+    "kaa": "Shıǵındı jıynaw punktleri sanı",
+    "ru": "Число пунктов сбора отходов",
+    "en": "Number of waste collection points"
+   },
+   "unit": "units",
+   "spatial_support": "regional_context",
+   "quality_flag": "official",
+   "polarity": "neutral",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3753/"
+   ],
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2015–2025",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 154,
+    "years": [
+     2015,
+     2025
+    ]
+   },
+   "series_file": "data/series/waste_collection_points.json"
+  },
+  {
+   "id": "water_withdrawal_total",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Jami suv olish",
+    "uz-Cyrl": "Жами сув олиш",
+    "kaa": "Jalǵız suw alıw",
+    "ru": "Общий водозабор",
+    "en": "Total water withdrawal"
+   },
+   "unit": "million cubic meters",
+   "spatial_support": "national_context",
+   "quality_flag": "official",
+   "polarity": "neutral",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3505/"
+   ],
+   "years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2013–2025",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 13,
+    "years": [
+     2013,
+     2025
+    ]
+   },
+   "series_file": "data/series/water_withdrawal_total.json",
+   "show_in_profile": false,
+   "superseded_in_profile_by": "water_withdrawal_by_sector"
+  },
+  {
+   "id": "vegetation_fraction_sentinel",
+   "theme": "land",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "O‘simlik qoplami ulushi (Sentinel-2, yoz)",
+    "uz-Cyrl": "Ўсимлик қоплами улуши (Sentinel-2, ёз)",
+    "kaa": "Ósimlik qaplamı úlesi (Sentinel-2, jaz)",
+    "ru": "Доля растительного покрова (Sentinel-2, лето)",
+    "en": "Vegetation cover share (Sentinel-2, summer)"
+   },
+   "unit": "%",
+   "spatial_support": "district_aggregated_grid",
+   "quality_flag": "modelled",
+   "polarity": "higher_better",
+   "source": "Sentinel-2 vegetation fraction via Ochiq Mahalla stage 11.2b3 (20/100 m sampling); includes crops",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "years": [],
+   "period": "summer 2025",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2025,
+     2025
+    ]
+   },
+   "series_file": "data/series/vegetation_fraction_sentinel.json"
+  },
+  {
+   "id": "vegetation_change",
+   "theme": "land",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "O‘simlik qoplami o‘zgarishi",
+    "uz-Cyrl": "Ўсимлик қоплами ўзгариши",
+    "kaa": "Ósimlik qaplamı ózgerisi",
+    "ru": "Изменение растительного покрова",
+    "en": "Vegetation cover change"
+   },
+   "unit": "percentage points",
+   "spatial_support": "district_aggregated_grid",
+   "quality_flag": "modelled",
+   "polarity": "higher_better",
+   "source": "Sentinel-2 vegetation fraction change via Ochiq Mahalla stage 11.2b4; includes crops",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "years": [],
+   "period": "2019–20 vs 2024–26",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2019,
+     2026
+    ]
+   },
+   "series_file": "data/series/vegetation_change.json"
+  },
+  {
+   "id": "summer_lst_population_weighted",
+   "theme": "drought_waste",
+   "also_in": [
+    "land"
+   ],
+   "labels": {
+    "uz-Latn": "Yozgi yer sirt harorati (aholi bilan vaznlangan)",
+    "uz-Cyrl": "Ёзги ер сирт ҳарорати (аҳоли билан вазнланган)",
+    "kaa": "Jazǵı jer beti temperaturası (xalıq penen salmaqlanǵan)",
+    "ru": "Летняя температура поверхности (взвеш. по населению)",
+    "en": "Summer land-surface temperature (population-weighted)"
+   },
+   "unit": "°C",
+   "spatial_support": "district_aggregated_grid",
+   "quality_flag": "modelled",
+   "polarity": "higher_worse",
+   "source": "Landsat summer land-surface temperature (mean of pixel temporal medians) via Ochiq Mahalla stage 11.2b3; surface, not air, temperature",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "years": [],
+   "period": "summer 2025",
+   "coverage": {
+    "districts_with_data": 177,
+    "districts_total": 206,
+    "observations": 177,
+    "years": [
+     2025,
+     2025
+    ]
+   },
+   "series_file": "data/series/summer_lst_population_weighted.json",
+   "note": "Land-surface temperature, not air temperature (Sobir's ruling: LST in, air temperature out)."
+  },
+  {
+   "id": "built_up_share_ghsl",
+   "theme": "land",
+   "also_in": [
+    "living"
+   ],
+   "labels": {
+    "uz-Latn": "Qurilgan hudud ulushi (GHSL)",
+    "uz-Cyrl": "Қурилган ҳудуд улуши (GHSL)",
+    "kaa": "Qurılǵan aymaq úlesi (GHSL)",
+    "ru": "Доля застроенной территории (GHSL)",
+    "en": "Built-up area share (GHSL)"
+   },
+   "unit": "%",
+   "spatial_support": "district_aggregated_grid",
+   "quality_flag": "modelled",
+   "polarity": "neutral",
+   "source": "GHSL GHS-BUILT-S 2025 built surface via Ochiq Mahalla stage 10.8d; modelled estimate",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "years": [],
+   "period": "2025",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2025,
+     2025
+    ]
+   },
+   "series_file": "data/series/built_up_share_ghsl.json"
+  },
+  {
+   "id": "climatic_water_deficit",
+   "theme": "water",
+   "also_in": [
+    "drought_waste"
+   ],
+   "labels": {
+    "uz-Latn": "Iqlimiy suv tanqisligi (1991–2020)",
+    "uz-Cyrl": "Иқлимий сув танқислиги (1991–2020)",
+    "kaa": "Klimatlıq suw jetispewshiligi (1991–2020)",
+    "ru": "Климатический дефицит воды (1991–2020)",
+    "en": "Climatic water deficit (1991–2020)"
+   },
+   "unit": "mm/year",
+   "spatial_support": "district_aggregated_grid",
+   "quality_flag": "modelled",
+   "polarity": "higher_worse",
+   "source": "TerraClimate climatic water deficit via Ochiq Mahalla stage 10.7; modelled water balance, not irrigation/drinking-water availability",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "years": [],
+   "period": "1991–2020 baseline",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     1991,
+     2020
+    ]
+   },
+   "series_file": "data/series/climatic_water_deficit.json",
+   "note_key": "note_climatic_deficit",
+   "map_eligible": true
+  },
+  {
+   "id": "drinking_water_provision_share",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Ichimlik suvi bilan ta’minlangan kvartiralar (uylar) ulushi",
+    "uz-Cyrl": "Ичимлик суви билан таъминланган квартиралар (уйлар) улуши",
+    "kaa": "Ishimlik suwı menen támiyinlengen kvartiralar (úyler) úlesi",
+    "ru": "Доля квартир (домов), обеспеченных питьевой водой",
+    "en": "Apartments (houses) provided with drinking water"
+   },
+   "unit": "%",
+   "spatial_support": "district_measured",
+   "quality_flag": "official",
+   "polarity": "higher_better",
+   "source": "SIAT 2631 — National Statistics Committee of Uzbekistan (primary source: O‘zsuvta’minot)",
+   "source_urls": [
+    "https://siat.stat.uz/data/2631/"
+   ],
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2010–2025",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3180,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "series_file": "data/water_drinking_water_provision_share.json",
+   "note_key": "note_drinking",
+   "status": "published",
+   "map_eligible": true
+  },
+  {
+   "id": "surface_water_extent_share",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Tuman maydonida 1984–2024-yillarda kamida bir marta suv bo‘lgan ulush",
+    "uz-Cyrl": "Туман майдонида 1984–2024-йилларда камида бир марта сув бўлган улуш",
+    "kaa": "Rayon maydanında 1984–2024-jıllarda keminde bir márte suw bolǵan úles",
+    "ru": "Доля площади района, где вода была хотя бы раз в 1984–2024 гг.",
+    "en": "Share of district area with water at least once, 1984–2024"
+   },
+   "unit": "% of district area",
+   "spatial_support": "district_aggregated_grid",
+   "quality_flag": "modelled",
+   "polarity": "neutral",
+   "source": "EC JRC / Google Global Surface Water v1.5 (1984–2024, ~30 m); Source: EC JRC/Google",
+   "source_urls": [
+    "https://global-surface-water.appspot.com/download"
+   ],
+   "years": [
+    2024
+   ],
+   "period": "1984–2024",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     1984,
+     2024
+    ]
+   },
+   "series_file": "data/water_surface_water_extent_share.json",
+   "note_key": "note_surface_extent",
+   "status": "published",
+   "map_eligible": true
+  },
+  {
+   "id": "surface_water_permanent_share",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Doimiy suv ulushi (2022–2024, yilning 12 oyi)",
+    "uz-Cyrl": "Доимий сув улуши (2022–2024, йилнинг 12 ойи)",
+    "kaa": "Turaqlı suw úlesi (2022–2024, jıldıń 12 ayı)",
+    "ru": "Доля постоянных вод (2022–2024, 12 месяцев в году)",
+    "en": "Permanent water share (2022–2024, 12 months a year)"
+   },
+   "unit": "% of district area",
+   "spatial_support": "district_aggregated_grid",
+   "quality_flag": "modelled",
+   "polarity": "neutral",
+   "source": "EC JRC / Google Global Surface Water v1.5 seasonality epoch 2022–2024 (~30 m); Source: EC JRC/Google",
+   "source_urls": [
+    "https://global-surface-water.appspot.com/download"
+   ],
+   "years": [
+    2024
+   ],
+   "period": "2022–2024",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2022,
+     2024
+    ]
+   },
+   "series_file": "data/water_surface_water_permanent_share.json",
+   "note_key": "note_surface_permanent",
+   "status": "published",
+   "map_eligible": true
+  },
+  {
+   "id": "baseline_water_stress",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Bazaviy suv stressi balli (0–5, modellashtirilgan havza)",
+    "uz-Cyrl": "Базавий сув стресси балли (0–5, моделлаштирилган ҳавза)",
+    "kaa": "Bazalıq suw stressi ballı (0–5, modellestirilgen basseyn)",
+    "ru": "Балл базового водного стресса (0–5, модельный бассейн)",
+    "en": "Baseline water stress score (0–5, modelled basin)"
+   },
+   "unit": "score 0-5",
+   "spatial_support": "district_aggregated_modelled_basin",
+   "quality_flag": "modelled",
+   "polarity": "higher_worse",
+   "source": "WRI Aqueduct 4.0 baseline annual, HydroBASINS level 6 (modelled 1979–2019, PCR-GLOBWB 2); Source: WRI Aqueduct",
+   "source_urls": [
+    "https://www.wri.org/data/aqueduct-global-maps-40-data"
+   ],
+   "years": [
+    2019
+   ],
+   "period": "1979–2019 baseline",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     1979,
+     2019
+    ]
+   },
+   "series_file": "data/water_baseline_water_stress.json",
+   "note_key": "note_baseline_stress",
+   "status": "published",
+   "map_eligible": true
+  },
+  {
+   "id": "water_withdrawal_by_sector",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Sohalar bo‘yicha suv olish (milliy)",
+    "uz-Cyrl": "Соҳалар бўйича сув олиш (миллий)",
+    "kaa": "Tarawlar boyınsha suw alıw (milliy)",
+    "ru": "Водозабор по секторам (национальный)",
+    "en": "Water withdrawal by sector (national)"
+   },
+   "unit": "million cubic meters",
+   "spatial_support": "national_context",
+   "quality_flag": "official",
+   "polarity": "neutral",
+   "source": "SIAT 3505–3513 — National Statistics Committee of Uzbekistan (preparer: Ministry of Water Resources)",
+   "source_urls": [
+    "https://siat.stat.uz/data/3505/",
+    "https://siat.stat.uz/data/3506/",
+    "https://siat.stat.uz/data/3507/",
+    "https://siat.stat.uz/data/3508/",
+    "https://siat.stat.uz/data/3509/",
+    "https://siat.stat.uz/data/3510/",
+    "https://siat.stat.uz/data/3511/",
+    "https://siat.stat.uz/data/3512/",
+    "https://siat.stat.uz/data/3513/"
+   ],
+   "years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "period": "2013–2025",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 13,
+    "years": [
+     2013,
+     2025
+    ]
+   },
+   "series_file": "data/water_water_withdrawal_by_sector.json",
+   "note_key": "note_withdrawal_sector",
+   "status": "published",
+   "map_eligible": false
+  },
+  {
+   "id": "aral_sea_remaining_water_area_kravtsova_2005",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Orol dengizi suv maydoni (Kravtsova 2005)",
+    "uz-Cyrl": "Орол денгизи сув майдони (Kravtsova 2005)",
+    "kaa": "Aral teńizi suw maydanı (Kravtsova 2005)",
+    "ru": "Площадь воды Аральского моря (Kravtsova 2005)",
+    "en": "Aral Sea water area (Kravtsova 2005)"
+   },
+   "unit": "km2",
+   "spatial_support": "national_context",
+   "quality_flag": "modelled",
+   "polarity": "higher_better",
+   "source": "Kravtsova (2005), shoreline interpretation from space images, ISPRS Table 1 — published series, not spliced with Chang et al.",
+   "source_urls": [
+    "https://www.isprs.org/proceedings/2005/ISRSE/html/papers/264.pdf"
+   ],
+   "years": [
+    1957,
+    1961,
+    1977,
+    1984,
+    1989,
+    1991,
+    1993,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003
+   ],
+   "period": "1957–2003",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 15,
+    "years": [
+     1957,
+     2003
+    ]
+   },
+   "series_file": "data/water_aral_sea_remaining_water_area_kravtsova_2005.json",
+   "note_key": "note_aral_published",
+   "status": "published",
+   "map_eligible": false,
+   "show_in_profile": false
+  },
+  {
+   "id": "aral_sea_remaining_water_area_chang_2025",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Orol dengizi suv maydoni (Chang va boshq. 2025)",
+    "uz-Cyrl": "Орол денгизи сув майдони (Chang ва бошқ. 2025)",
+    "kaa": "Aral teńizi suw maydanı (Chang hám basq. 2025)",
+    "ru": "Площадь воды Аральского моря (Chang и др. 2025)",
+    "en": "Aral Sea water area (Chang et al. 2025)"
+   },
+   "unit": "km2",
+   "spatial_support": "national_context",
+   "quality_flag": "modelled",
+   "polarity": "higher_better",
+   "source": "Chang et al. (2025), Landsat-7 water extraction via Google Earth Engine, Water 17, 804, Table 1 — published series, not spliced with Kravtsova",
+   "source_urls": [
+    "https://doi.org/10.3390/w17060804"
+   ],
+   "years": [
+    2000,
+    2003,
+    2005,
+    2010,
+    2015,
+    2019
+   ],
+   "period": "2000–2019",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 6,
+    "years": [
+     2000,
+     2019
+    ]
+   },
+   "series_file": "data/water_aral_sea_remaining_water_area_chang_2025.json",
+   "note_key": "note_aral_published",
+   "status": "published",
+   "map_eligible": false,
+   "show_in_profile": false
+  },
+  {
+   "id": "aral_exposed_bed_area",
+   "theme": "water",
+   "also_in": [],
+   "labels": {
+    "uz-Latn": "Orol+delta oynasida ochilgan tub proksisi (GSW)",
+    "uz-Cyrl": "Орол+delta ойнасида очилган туб проксиси (GSW)",
+    "kaa": "Aral+delta aynasında ashılǵan túbi proksisi (GSW)",
+    "ru": "Прокси обнажившегося дна в окне Арал+дельта (GSW)",
+    "en": "Exposed-bed proxy in the Aral+delta window (GSW)"
+   },
+   "unit": "km2",
+   "spatial_support": "aral_window_context",
+   "quality_flag": "modelled",
+   "polarity": "higher_worse",
+   "source": "EC JRC / Google Global Surface Water v1.5 window metrics (57.0–62.5E, 43.2–47.0N); Source: EC JRC/Google",
+   "source_urls": [
+    "https://global-surface-water.appspot.com/download"
+   ],
+   "years": [
+    2024
+   ],
+   "period": "1984–2024 vs 2022–2024",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 1,
+    "years": [
+     1984,
+     2024
+    ]
+   },
+   "series_file": "data/aral_gsw_window.json",
+   "note_key": "note_aral_window",
+   "status": "published",
+   "map_eligible": false,
+   "show_in_profile": false
+  }
+ ],
+ "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is only an integration-status manifest and carries no values. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win.",
+ "map_options": {
+  "water": [
+   "drinking_water_provision_share",
+   "surface_water_extent_share",
+   "surface_water_permanent_share",
+   "baseline_water_stress",
+   "climatic_water_deficit"
+  ]
+ }
+}

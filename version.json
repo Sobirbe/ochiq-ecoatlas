@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-23",
+ "district_groups_grid_aggregated": 205,
+ "districts": 206,
+ "gaps": "docs/GAPS.md",
+ "indicators_candidate_later": 3,
+ "indicators_candidate_phase_1": 0,
+ "indicators_carry_over": 16,
+ "indicators_gap": 2,
+ "indicators_registered": 29,
+ "languages": [
+  "uz-Latn",
+  "uz-Cyrl",
+  "kaa",
+  "ru",
+  "en"
+ ],
+ "licence": "Data compilation CC BY 4.0; code MIT; boundary GeoJSON ODbL (see LICENSE-DATA.md)",
+ "limitations": [
+  "Karakalpak native review pending; Karakalpak district names not yet sourced (0/206), Uzbek Latin fallback",
+  "Boundaries are candidate research geometry, not official",
+  "Drinking-water % is apartments (houses), not population or safety; 2020 break; placeholder zeros are null",
+  "Withdrawal by sector is national only with an unlisted residual and an overlapping energy memo item",
+  "GSW ever-water (1984-2024) is not current water; permanent share is the 2022-2024 epoch; Aral published series are not spliced and GSW window metrics include the delta",
+  "Aqueduct water stress is modelled basin context allocated by area, not district measurement",
+  "Summer land-surface temperature covers 177 of 205 district groups; forest area is regional, 13 regions, to 2023",
+  "Groundwater and river-flow series are documented gaps"
+ ],
+ "methods": "docs/METHODS.md",
+ "name": "Ochiq Iqlim — Environment and climate of Uzbekistan's districts and regions",
+ "regions": 14,
+ "registry": "data/indicator_registry.json",
+ "repository": "https://github.com/Sobirbe/ochiq-iqlim",
+ "roadmap": "docs/ROADMAP.md",
+ "scope": {
+  "air_temperature": "excluded by decision 2026-12-23; stays on Ochiq Tuman, linked never duplicated",
+  "land_surface_temperature": "included, always labelled 'surface temperature — not air temperature'",
+  "pm25": "excluded by decision 2026-12-23; stays on Ochiq Tuman, linked never duplicated"
+ },
+ "site": "https://sobirbe.github.io/ochiq-iqlim/",
+ "status": "pre-release: Phase 0 foundations + Phase 1 water integrated locally; repository/Pages setup pending (docs/REPO_SETUP.md); nothing announced",
+ "version": "0.2.0",
+ "indicators_published": 8,
+ "indicators_on_site": 24
+}
