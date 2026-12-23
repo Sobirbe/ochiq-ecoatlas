@@ -1,12 +1,12 @@
-# Data licence — Ochiq Iqlim
+# Data licence — Ochiq EcoAtlas
 
-The Ochiq Iqlim **data compilation** — the indicator registry, codebook,
+The Ochiq EcoAtlas **data compilation** — the indicator registry, codebook,
 derived tables, documentation and the selection/arrangement of published
 tables — is licensed under the **Creative Commons Attribution 4.0
 International (CC BY 4.0)** licence:
 https://creativecommons.org/licenses/by/4.0/
 
-Attribution: cite **"Ochiq Iqlim project (2026), Ochiq Iqlim — Environment
+Attribution: cite **"Ochiq EcoAtlas project (2026), Ochiq EcoAtlas — Environment
 and climate of Uzbekistan's districts and regions, version 0.1.0"** with
 the site/repository URL, and cite the underlying source of each figure
 (named in the registry) with its year, unit and spatial-support class.

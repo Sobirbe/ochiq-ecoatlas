@@ -1,4 +1,4 @@
-# Gaps register — Ochiq Iqlim
+# Gaps register — Ochiq EcoAtlas
 
 Indicators that are not published here, and why. A gap is documented, never
 filled by invention, interpolation or a substituted regional value. In the
@@ -9,7 +9,7 @@ recorded here until a candidate is concrete enough to register.
 ## Excluded by decision (not gaps)
 
 These exist and are published — on Ochiq Tuman, by decision of
-23 December 2026. Ochiq Iqlim links to them and never duplicates them, so
+23 December 2026. Ochiq EcoAtlas links to them and never duplicates them, so
 the two sites cannot drift apart on the same figure.
 
 | Indicator | Where it lives | Note |

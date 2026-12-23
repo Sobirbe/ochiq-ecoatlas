@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Ochiq Iqlim data files from the Ochiq Tuman workspace copy.
+"""Build Ochiq EcoAtlas data files from the Ochiq Tuman workspace copy.
 
 Carry-over: the 16 environmental series that remain after Sobir's
 2026-12-23 scope decision excludes air temperature and PM2.5

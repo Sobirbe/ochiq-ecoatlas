@@ -1,4 +1,4 @@
-/* Ochiq Iqlim language system — same pattern as Ochiq Tuman language.js:
+/* Ochiq EcoAtlas language system — same pattern as Ochiq Tuman language.js:
    rows are [key, uz-Latn, uz-Cyrl, kaa, ru, en]. Karakalpak strings and
    district names are native-review pending; district names fall back to
    Uzbek Latin (never invented). Language codes: uz, uz-Cyrl, kaa, ru, en
@@ -7,18 +7,18 @@
 const LANGS = [["uz", "🇺🇿 O‘zbekcha"], ["uz-Cyrl", "🇺🇿 Ўзбекча"],
                ["kaa", "Qaraqalpaqsha"], ["ru", "🇷🇺 Русский"], ["en", "🇬🇧 English"]];
 const ROWS = [
-["site_name", "Ochiq Iqlim", "Очиқ Иқлим", "Ashıq Klimat", "Открытый климат", "Ochiq Iqlim"],
+["site_name", "Ochiq EcoAtlas", "Очиқ EcoAtlas", "Ashıq EcoAtlas", "Открытый EcoAtlas", "Ochiq EcoAtlas"],
 ["tagline",
  "O‘zbekistonning 206 tumani va 14 hududi atrof-muhiti va iqlimi — suv, yer, havo, qurg‘oqchilik, chiqindilar va yashash sharoitlari; har bir raqam manbai, yili va aniq geografiyasi bilan.",
  "Ўзбекистоннинг 206 тумани ва 14 ҳудуди атроф-муҳити ва иқлими — сув, ер, ҳаво, қурғоқчилик, чиқиндилар ва яшаш шароитлари; ҳар бир рақам манбаи, йили ва аниқ географияси билан.",
  "Ózbekstannıń 206 rayonı hám 14 aymaǵınıń qorshaǵan ortalıǵı hám klimatı — suw, jer, hawa, qurǵaqshılıq, shıǵındılar hám jasaw sharayatları; hár bir san deregi, jılı hám anıq geografiyası menen.",
  "Окружающая среда и климат 206 районов и 14 регионов Узбекистана — вода, земля, воздух, засуха, отходы и условия жизни; каждая цифра с источником, годом и честной географией.",
  "Environment and climate of Uzbekistan’s 206 districts and 14 regions — water, land, air, drought, waste and living conditions, every figure with its source, year and honest geography."],
-["search_ph", "Tuman yoki hudud qidiring — istalgan yozuvda, yoki SOATO kodi",
- "Туман ёки ҳудуд қидиринг — исталган ёзувда, ёки SOATO коди",
- "Rayon yaki aymaq izleń — qálegen jazıwda, yaki SOATO kodı",
- "Найдите район или регион — в любой письменности, или код СОАТО",
- "Search a district or region — any script, or SOATO code"],
+["search_ph", "Tuman yoki hudud qidiring — istalgan yozuvda",
+ "Туман ёки ҳудуд қидиринг — исталган ёзувда",
+ "Rayon yaki aymaq izleń — qálegen jazıwda",
+ "Найдите район или регион — в любой письменности",
+ "Search a district or region — any script"],
 ["theme_water", "Suv", "Сув", "Suw", "Вода", "Water"],
 ["theme_land", "Yer", "Ер", "Jer", "Земля", "Land"],
 ["theme_air", "Havo (PM2.5siz)", "Ҳаво (PM2.5сиз)", "Hawa (PM2.5siz)", "Воздух (без PM2.5)", "Air (ex-PM2.5)"],
@@ -280,17 +280,17 @@ function normLang(l) {
   if (l === "cy") l = "uz-Cyrl";
   return IDX[l] ? l : "uz";
 }
-window.OI_LANGS = LANGS;
+window.OE_LANGS = LANGS;
 window.OI = {
   lang: normLang(new URLSearchParams(location.search).get("lang") ||
-                 localStorage.getItem("oi-lang") || "uz"),
+                 (localStorage.getItem("oe-lang") || localStorage.getItem("oi-lang")) || "uz"),
   t(key) {
     const row = DICT[key];
     return row ? (row[IDX[this.lang]] || row[5] || key) : key;
   },
   setLang(l) {
     this.lang = normLang(l);
-    localStorage.setItem("oi-lang", this.lang);
+    localStorage.setItem("oe-lang", this.lang);
     const u = new URL(location.href);
     u.searchParams.set("lang", this.lang);
     location.href = u.toString();

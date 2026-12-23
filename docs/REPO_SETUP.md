@@ -1,4 +1,4 @@
-# Repository setup — Ochiq Iqlim
+# Repository setup — Ochiq EcoAtlas
 
 Exact manual steps to take this folder live. They are manual because the
 Muse GitHub App cannot create repositories, change app installations, or
@@ -6,15 +6,15 @@ create/update workflow files (it does not request the Workflows
 permission). Everything else — registry, docs, site, data — can be pushed
 through the app once the repository exists and the app is added to it.
 
-Target: **github.com/Sobirbe/ochiq-iqlim**, public, GitHub Pages via
-GitHub Actions, live at **https://sobirbe.github.io/ochiq-iqlim/**.
+Target: **github.com/Sobirbe/ochiq-ecoatlas**, public, GitHub Pages via
+GitHub Actions, live at **https://sobirbe.github.io/ochiq-ecoatlas/**.
 
 ## 1. Create the repository
 
 1. Go to https://github.com/new (signed in as Sobirbe).
-2. Repository name: `ochiq-iqlim`
+2. Repository name: `ochiq-ecoatlas`
 3. Description (optional):
-   `Ochiq Iqlim — environment and climate of Uzbekistan's districts and regions`
+   `Ochiq EcoAtlas — environment and climate of Uzbekistan's districts and regions`
 4. Visibility: **Public**.
 5. Do **not** initialise with a README, .gitignore or licence — this
    folder already contains `README.md`, `LICENSE` and `LICENSE-DATA.md`,
@@ -28,7 +28,7 @@ GitHub Actions, live at **https://sobirbe.github.io/ochiq-iqlim/**.
    (Direct route: GitHub → Settings → Applications → Installed GitHub
    Apps → Muse → Configure.)
 2. Under **Repository access**, keep "Only select repositories" and add
-   **Sobirbe/ochiq-iqlim** to the selected list (alongside the existing
+   **Sobirbe/ochiq-ecoatlas** to the selected list (alongside the existing
    repositories — do not remove them).
 3. Click **Save**.
 4. Note: this does not grant workflow-file access. The app still cannot
@@ -80,20 +80,20 @@ empty site.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**
    (not "Deploy from a branch").
 3. No custom domain. The site address will be
-   https://sobirbe.github.io/ochiq-iqlim/ .
+   https://sobirbe.github.io/ochiq-ecoatlas/ .
 
 ## 6. First deploy and verification
 
-1. Repository → **Actions** tab → **Deploy Ochiq Iqlim** workflow.
+1. Repository → **Actions** tab → **Deploy Ochiq EcoAtlas** workflow.
    The push from step 4 should already have triggered a run; if not,
    use **Run workflow** (`workflow_dispatch` is enabled).
 2. Wait for the run to succeed — a merged commit is not live until the
    deploy run succeeds.
-3. Open https://sobirbe.github.io/ochiq-iqlim/ and check:
+3. Open https://sobirbe.github.io/ochiq-ecoatlas/ and check:
    - the landing page loads in all five languages;
-   - `https://sobirbe.github.io/ochiq-iqlim/version.json` returns
+   - `https://sobirbe.github.io/ochiq-ecoatlas/version.json` returns
      version `0.1.0`;
-   - `https://sobirbe.github.io/ochiq-iqlim/data/indicator_registry.json`
+   - `https://sobirbe.github.io/ochiq-ecoatlas/data/indicator_registry.json`
      loads (16 carry-over + 8 published Phase 1 water + candidates/gaps; canonical catalogue);
    - no data file 404s in the browser console. If one does, the file is
      missing from the repository or from the workflow copy list — fix the
@@ -111,4 +111,4 @@ empty site.
 - Every merge is followed by checking the Actions deploy run and the live
   page before reporting the change done.
 - The site carries no personal author credit; citation author is
-  "Ochiq Iqlim project" (`CITATION.cff`).
+  "Ochiq EcoAtlas project" (`CITATION.cff`).

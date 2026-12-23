@@ -1,4 +1,4 @@
-"""Ochiq Iqlim Phase 1: WRI Aqueduct 4.0 baseline water stress by district.
+"""Ochiq EcoAtlas Phase 1: WRI Aqueduct 4.0 baseline water stress by district.
 
 Source: https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip
 (261,527,511 bytes, CC BY 4.0; landing page
@@ -48,7 +48,7 @@ def download():
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / "aqueduct-4-0-water-risk-data.zip"
     if not path.exists() or path.stat().st_size == 0:
-        req = urllib.request.Request(URL, headers={"User-Agent": "Ochiq Iqlim research/1.0"})
+        req = urllib.request.Request(URL, headers={"User-Agent": "Ochiq EcoAtlas research/1.0"})
         tmp = path.with_suffix(".part")
         with urllib.request.urlopen(req, timeout=600) as r, open(tmp, "wb") as f:
             while True:

@@ -2,11 +2,14 @@
  "date": "2026-12-23",
  "district_groups_grid_aggregated": 205,
  "districts": 206,
+ "former_name": "Ochiq Iqlim (until 2026-12-23)",
  "gaps": "docs/GAPS.md",
  "indicators_candidate_later": 3,
  "indicators_candidate_phase_1": 0,
  "indicators_carry_over": 16,
  "indicators_gap": 2,
+ "indicators_on_site": 24,
+ "indicators_published": 8,
  "indicators_registered": 29,
  "languages": [
   "uz-Latn",
@@ -27,19 +30,17 @@
   "Groundwater and river-flow series are documented gaps"
  ],
  "methods": "docs/METHODS.md",
- "name": "Ochiq Iqlim — Environment and climate of Uzbekistan's districts and regions",
+ "name": "Ochiq EcoAtlas — Environment and climate of Uzbekistan's districts and regions",
  "regions": 14,
  "registry": "data/indicator_registry.json",
- "repository": "https://github.com/Sobirbe/ochiq-iqlim",
+ "repository": "https://github.com/Sobirbe/ochiq-ecoatlas",
  "roadmap": "docs/ROADMAP.md",
  "scope": {
   "air_temperature": "excluded by decision 2026-12-23; stays on Ochiq Tuman, linked never duplicated",
   "land_surface_temperature": "included, always labelled 'surface temperature — not air temperature'",
   "pm25": "excluded by decision 2026-12-23; stays on Ochiq Tuman, linked never duplicated"
  },
- "site": "https://sobirbe.github.io/ochiq-iqlim/",
- "status": "pre-release: Phase 0 foundations + Phase 1 water integrated locally; repository/Pages setup pending (docs/REPO_SETUP.md); nothing announced",
- "version": "0.2.0",
- "indicators_published": 8,
- "indicators_on_site": 24
+ "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
+ "status": "pre-release: Phase 0 foundations + Phase 1 water live at sobirbe.github.io/ochiq-ecoatlas; renamed from Ochiq Iqlim on 2026-12-23; nothing announced",
+ "version": "0.2.0"
 }

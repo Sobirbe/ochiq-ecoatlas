@@ -1,6 +1,6 @@
-# Ochiq Iqlim Phase 1 — Water data
+# Ochiq EcoAtlas Phase 1 — Water data
 
-Built 2026-12-23. Scope per Sobir's decisions: name Ochiq Iqlim, LST in,
+Built 2026-12-23. Scope per Sobir's decisions: name Ochiq EcoAtlas, LST in,
 air temperature and PM2.5 excluded (this workstream is water only).
 Boundaries/names shared with Ochiq Tuman: 205 boundary groups / 206 SOATO
 codes (`ochiq-tuman/data/boundary_source.geojson`, candidate not

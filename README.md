@@ -1,4 +1,6 @@
-# Ochiq Iqlim
+# Ochiq EcoAtlas
+
+Renamed from **Ochiq Iqlim** on 23 December 2026; repository and site moved to `ochiq-ecoatlas` (GitHub redirects the old repository URL).
 
 **O‘zbekiston tumanlari va hududlarining atrof-muhit va iqlimi**
 **Ўзбекистон туманлари ва ҳудудларининг атроф-муҳити ва иқлими**
@@ -15,7 +17,7 @@ figure carrying its source, year and honest geography.
 Sister site to [Ochiq Tuman](https://sobirbe.github.io/ochiq-tuman/)
 (district data observatory) and Ochiq Mahalla. Ochiq Tuman keeps the
 summary — including current air temperature and PM2.5, which are
-**excluded from Ochiq Iqlim by design** and linked, never duplicated.
+**excluded from Ochiq EcoAtlas by design** and linked, never duplicated.
 Land-surface temperature is included here and always labelled
 "surface temperature — not air temperature".
 
