@@ -247,7 +247,7 @@ for m in inds:
 
 css = text("assets/style.css")
 check("h1,h2,h3{text-align:center" in css, "centred titles")
-check("overflow-x:hidden" in css and "@media(max-width:640px)" in css,
+check("overflow-x:hidden" in css and "@media(max-width:700px)" in css,
       "mobile no-overflow guards")
 for page in ["index.html", "aral.html", "data.html"]:
     html = text(page)
@@ -279,6 +279,30 @@ check(ver["repository"].endswith("/ochiq-ecoatlas")
       and ver["site"].endswith("/ochiq-ecoatlas/")
       and "Pages setup pending" not in ver["status"],
       "version.json new repo/site, live status")
+
+# Atlas-cover redesign guard (approved wireframe 2026-12-24): deletion
+# list stays deleted, plain chrome/themes, locator v5, contents plates.
+for gone in ["hookbox", "waterHookBox", "phase1_water", "air_future",
+             "map_click_hint", 'class="cards"', 'class="tile"',
+             'T("headline")', "loc-region-cap", "loc-district-cap",
+             '["index.html", "home"]', '["aral.html", "atlas"]']:
+    check(gone not in app, f"redesign deletion stays gone: {gone}")
+for needle, msg in [
+        ('[["plates.html", "plates"], ["data.html", "data_short"]]', "chrome nav Plates + Data only"),
+        ('class="timeline"', "landing thin timeline"),
+        ('class="contents"', "plates contents page"),
+        ('plate-map-', "one map per plate"),
+        ('class="context" id="tiles"', "profile context strip"),
+        ('"population_context", "district_area_context"', "context pop+area"),
+        ('<details><summary>', "indicator details behind tap"),
+        ('class="rows"', "indicator rows not cards")]:
+    check(needle in app, f"redesign: {msg}")
+check("🇺🇿" not in lang_js and '"QAA"' in lang_js, "language row plain codes, no flags")
+check("background:#15344e" not in css and ".themes button[aria-pressed" in css
+      and "border-bottom-color:#5b9bd5" in css, "no dark header/pills; plain theme row")
+check(".mapframe{max-width:980px" in css and "border:1px solid #8aa0b2;border-radius:6px;background:#ede9df" not in css,
+      "map large, no beige box")
+check(ver["version"] == "0.4.0", "version 0.4.0 atlas-cover redesign")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)
