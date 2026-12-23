@@ -1,0 +1,15 @@
+region_en,region_ru_as_printed,irrigated_share_of_agricultural_land_pct,nonsaline_pct_of_irrigated,weakly_saline_pct_of_irrigated,medium_saline_pct_of_irrigated,strongly_saline_pct_of_irrigated,is_total_row,qa_flag
+Karakalpakstan,Республика Каракалпакстан,22.5,22.7,28.9,38.9,9.5,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Khorezm,Хорезмская,96.1,0.0,54.1,33.1,12.9,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Bukhara,Бухарская,8.9,13.4,59.8,23.5,3.4,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Navoi,Навоийская,3.0,12.7,71.2,14.0,2.1,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Samarkand,Самаркандская,25.2,98.5,1.4,0.1,0.0,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Kashkadarya,Кашкадарьинская,23.1,52.9,35.3,9.3,2.3,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Surkhandarya,Сурхандарьинская,26.8,68.4,21.7,9.6,0.3,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Jizzakh,Джизакская,23.4,21.1,52.4,24.4,2.0,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Syrdarya,Сырдарьинская,93.3,1.6,80.7,16.4,1.3,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Tashkent region,Ташкентская,58.4,97.7,1.9,0.4,0.0,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Fergana,Ферганская,95.1,52.2,36.0,10.7,1.1,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Namangan,Наманганская,82.6,90.9,6.2,2.5,0.3,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Andijan,Андижанская,91.7,95.6,2.3,2.0,0.0,false,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.
+Uzbekistan,Узбекистан,23.8,51.0,31.6,14.5,2.9,true,Reference year not stated in table; Tashkent = region (no Tashkent city row). Source fn45 in atlas.

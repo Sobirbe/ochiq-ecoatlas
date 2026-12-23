@@ -1,0 +1,243 @@
+{
+ "dataset": "UNEP Atlas of Environmental Change — Republic of Uzbekistan (2025), digitised tables for Ochiq EcoAtlas",
+ "source": {
+  "citation": "United Nations Environment Programme (2025). Atlas of Environmental Change — Republic of Uzbekistan. Geneva. ISBN 978-92-807-4242-8; DOI 10.59117/20.500.11822/48932; https://wedocs.unep.org/20.500.11822/48932",
+  "copy_used": "https://www.cawater-info.net/library/rus/ecoatlas-uz.pdf (Russian edition, 221 pp., A3, PDF created 2025-11-20)",
+  "licence": "© 2025 UNEP. Reproduction in whole or in part for educational or non-commercial purposes without special permission, provided source is acknowledged; no resale/commercial use without prior written UNEP permission. Photographs (Shutterstock/ISS) NOT reproduced. Ochiq EcoAtlas is non-commercial and must carry attribution; it is not a UNEP publication.",
+  "attribution_line": "Source: United Nations Environment Programme (2025). Atlas of Environmental Change — Republic of Uzbekistan. Geneva. https://wedocs.unep.org/20.500.11822/48932 — reproduced for non-commercial educational purposes with acknowledgement, per the publication's licence. Ochiq EcoAtlas is not a UNEP publication.",
+  "underlying_data_warning": "Many tables redraw third-party products (ERA5/TerraClimate, Global Forest Change, World Bank/Agostini et al. 2024, Immerzeel et al. 2012, national coordinators). Underlying licences/methods still apply; prefer replicating from open products for maintained district series."
+ },
+ "digitisation": {
+  "date": "2026-12-23",
+  "method": "PDF text layer extracted with pdftotext -layout per page; values transcribed into tidy CSVs (decimal commas converted to points, thousand separators removed, scientific notation expanded); rendered-page visual spot-checks for PDF pp.18, 112, 145, 182; arithmetic QA (row/column sums, % recomputation) in qa_checks.json.",
+  "conventions": [
+   "Values preserved AS PRINTED including suspected source errors; errors flagged in qa_flag / qa_checks.json, never silently corrected.",
+   "Dash in source = blank value + value_status, never zero-filled.",
+   "Region names in English match data/unep_atlas2025_built_up_area_region.csv; 'Tashkent region' distinguishes oblast from Tashkent city (atlas tables have no separate city row except built-up Table 5 combined and climate Table 2 expected-precip max).",
+   "Derived columns are suffixed _derived and documented; all other columns are as printed.",
+   "Air-temperature values from climate Table 2 deliberately NOT transcribed (EcoAtlas scope); excluded row titles recorded in that table's provenance note."
+  ],
+  "page_numbering": "pdf_page = PDF page (1-based in the 221-page file); printed_page = folio printed on page (≈ pdf_page − 4)."
+ },
+ "built_up_table5_check": {
+  "status": "Already digitised before this task; NOT duplicated here.",
+  "existing_file": "data/unep_atlas2025_built_up_area_region.csv (14 rows: 13 regions with Tashkent city+region combined, + Uzbekistan; atlas Table 5, PDF p.44)",
+  "verification": "Transcription matches printed table exactly (checked against PDF p.44 text layer). Column sums match printed Uzbekistan totals. stable+new+expanded = 2023 area within rounding for all rows. BUT printed growth % does not recompute from printed km2 for Jizzakh (228 vs 232.9), Navoi (159 vs 161.2), Karakalpakstan (91 vs 96.0), Syrdarya (111 vs 112.5) — source inconsistency; recommend recomputing growth from km2 on site or footnoting. Existing file left unedited per task scope."
+ },
+ "tables": [
+  {
+   "file": "table02_climate_trends_precip_deficit_snow.csv",
+   "atlas_table": "Table 2 (climate; note duplicate numbering — population table on PDF p.42 is also 'Table 2')",
+   "pdf_page": 18,
+   "printed_page": 14,
+   "title_ru": "Тренды климатических показателей в Республике Узбекистан и ее регионах",
+   "geography": "Uzbekistan national mean + region attaining max/min (not all regions)",
+   "units": "mm/year; % of 1970-2000 baseline for 2040 precip",
+   "period": "1960-2023, 1990-2023, snow 1960-2024/1990-2024, expected 2040 vs 1970-2000",
+   "notes": "AIR-TEMPERATURE ROWS EXCLUDED per EcoAtlas scope (temperature stays on Ochiq Tuman): excluded rows are mean-annual temp trend 1960-2023 & 1990-2023, max temp trend 1960-2023, warm-period temp trend 1960-2023 & 1990-2023, expected temp change by 2040 — values NOT transcribed here; see atlas PDF p.18 if needed. Snow-cover and expected-precipitation rows included as non-temperature. Underlying: ERA5-Land / TerraClimate / HadGEM3-GC31-LL SSP1-2.6 per plate texts.",
+   "rows": 21,
+   "sha256": "a424d19934b9c6293878cdb6ece76b202e3c14ca1ea3928534bffe62d951c518"
+  },
+  {
+   "file": "table06_aral_runoff_formation_by_country.csv",
+   "atlas_table": "Table 6",
+   "pdf_page": 52,
+   "printed_page": 48,
+   "title_ru": "Формирование поверхностного стока в бассейне Аральского моря",
+   "geography": "Country x basin (Amu Darya, Syr Darya, total)",
+   "units": "km3/year and % of basin runoff",
+   "period": "Long-term mean (reference period not stated in table)",
+   "notes": "Dash = country does not form runoff in that basin (blank, not zero-filled).",
+   "rows": 21,
+   "sha256": "7034215d2a0d441d5decd6eee8459d966338d2194ec1ab82fd6f371918b1b63f"
+  },
+  {
+   "file": "table07_aral_withdrawal_limits_by_country.csv",
+   "atlas_table": "Table 7",
+   "pdf_page": 52,
+   "printed_page": 48,
+   "title_ru": "Согласованные лимиты водозаборов из речного стока между странами Центральной Азии (без учета возвратных вод)",
+   "geography": "Country x basin",
+   "units": "km3/year and % of basin limit",
+   "period": "Agreed limits (Soviet-era allocation; year not stated in table)",
+   "notes": "Excludes return flows, excludes Afghanistan. Prose total 84.9 km3 vs table 84.19 — flagged in QA.",
+   "rows": 18,
+   "sha256": "2cfe5d3aab7b6981961afd98392ddd9bdb1e8a92f8ec80607836df16e8490ae1"
+  },
+  {
+   "file": "table08_reservoir_inflow_sources_forecast.csv",
+   "atlas_table": "Table 8",
+   "pdf_page": 55,
+   "printed_page": 51,
+   "title_ru": "Источники стока в главные водохранилища Центральной Азии и прогноз его снижения в связи с изменением климата",
+   "geography": "Named reservoir (Nurek, Toktogul, Andijan, Charvak)",
+   "units": "% of inflow by source; mean flow m3/s; forecast max change %",
+   "period": "Forecast 2021-30 and 2041-50 (baseline/scenario not stated in table)",
+   "notes": "Modelled context only. Source cited in atlas text: Immerzeel et al. 2012 (ADB).",
+   "rows": 4,
+   "sha256": "84d86119e3b84eb8f2691de24ac9d5c4d26b9df019c9e0e95b0e5a54956cef0a"
+  },
+  {
+   "file": "table09_soil_salinity_irrigated_land_by_region.csv",
+   "atlas_table": "Table 9 (bonus)",
+   "pdf_page": 108,
+   "printed_page": 104,
+   "title_ru": "Состояние почв в ирригационных районах республики Узбекистан",
+   "geography": "13 regions + Uzbekistan (Tashkent = region, no city row)",
+   "units": "% ",
+   "period": "Reference year not stated in table",
+   "notes": "Salinity classes are % of irrigated land; first column is irrigated share of agricultural land.",
+   "rows": 14,
+   "sha256": "99c966199ec8e703cfbd06c3fe44a9aa161f4b9b72f74af23ed05a5e122bf91d"
+  },
+  {
+   "file": "table10_evi_trend_landcover_by_region_2000_2014.csv",
+   "atlas_table": "Table 10 (bonus)",
+   "pdf_page": 109,
+   "printed_page": 105,
+   "title_ru": "Тренд вегетационного индекса EVI классов земельного покрова в 2000–2014 годы",
+   "geography": "13 regions + Uzbekistan x 8 land-cover classes (long format)",
+   "units": "EVI/year (inferred, not printed)",
+   "period": "2000-2014",
+   "notes": "Zeros preserved as printed (absent class vs zero trend not distinguished).",
+   "rows": 112,
+   "sha256": "652ce8a3529e74eb435f5a8d107f2fd09fe4aac894af35da2bbb5a21330e2b73"
+  },
+  {
+   "file": "table11_12_cropland_primary_production_degradation_by_region.csv",
+   "atlas_table": "Tables 11 (ha) + 12 (%)",
+   "pdf_page": 110,
+   "printed_page": 106,
+   "title_ru": "Оценка трендов в динамике первичной продукции на посевных землях областей Узбекистана за период 2001–2020 годы",
+   "geography": "13 regions + Uzbekistan",
+   "units": "ha and % of cropland",
+   "period": "2001-2020",
+   "notes": "Weak/medium/strong negative primary-production trend classes. Atlas text attributes to World Bank Agostini et al. 2024 (MODIS + ESA WorldCover 2021).",
+   "rows": 14,
+   "sha256": "f8b56e5ccae1da3e14dfdf199b3dcc0dac260f7d29922910b557c06337056efa"
+  },
+  {
+   "file": "table13_14_pasture_primary_production_degradation_by_region.csv",
+   "atlas_table": "Tables 13 (ha) + 14 (%)",
+   "pdf_page": 111,
+   "printed_page": 107,
+   "title_ru": "Оценка трендов в динамике первичной продукции на пастбищных землях областей Узбекистана за период 2001–2020 гг.",
+   "geography": "13 regions + Uzbekistan",
+   "units": "pasture area thousand ha as printed (+derived ha); degradation ha and %",
+   "period": "2001-2020",
+   "notes": "Classes sum to 101-102% in Karakalpakstan/Navoi/Jizzakh/Tashkent/Uzbekistan and 97.1% in Syrdarya — source denominator inconsistency, flagged per row.",
+   "rows": 14,
+   "sha256": "f12f47f3d66824a26c2a3f39fd341b0ab3d4a9a01a342b63910e20902352b1fb"
+  },
+  {
+   "file": "table15_pasture_degradation_field_assessment_by_region.csv",
+   "atlas_table": "Table 15 (title printed without the word 'Таблица')",
+   "pdf_page": 112,
+   "printed_page": 108,
+   "title_ru": "Площадь и продуктивность деградированных пастбищ в регионах Узбекистана",
+   "geography": "7 regions + total of listed regions only",
+   "units": "thousand ha; %",
+   "period": "Reference year not stated (field/geobotanical surveys)",
+   "notes": "Kashkadarya share, degraded total and productivity total inconsistent as printed — flagged. NOT comparable head-to-head with RS Tables 13-14 without method note (atlas itself discusses divergence, e.g. Samarkand 14.7% field vs 43.7% strong RS trend).",
+   "rows": 8,
+   "sha256": "9573b75d948d5cbf5034c5b8bca3170335d9550f0e4cf593353b578de874a2f4"
+  },
+  {
+   "file": "table16_pasture_vegetation_type_evi_trend.csv",
+   "atlas_table": "Table 16 (bonus)",
+   "pdf_page": 113,
+   "printed_page": 109,
+   "title_ru": "Тренды вегетационного индекса EVI разных типов растительности пастбищ",
+   "geography": "National, by pasture vegetation type (27 types)",
+   "units": "EVI/year",
+   "period": "Not stated in table",
+   "notes": "Russian type names preserved; English translation not attempted (specialist geobotanical terms).",
+   "rows": 27,
+   "sha256": "e9f0e9490f2c260a783addb7adc8bbc286e16203130b37edc9c16dbf06543040"
+  },
+  {
+   "file": "table17_closed_forest_area_by_region_2000_2010.csv",
+   "atlas_table": "Table 17",
+   "pdf_page": 145,
+   "printed_page": 141,
+   "title_ru": "Площадь сомкнутых (>10%) лесов в регионах Узбекистана в 2000 и 2010 гг.",
+   "geography": "13 regions + Uzbekistan (no Tashkent city row; printed national area = sum of 13 regions exactly)",
+   "units": "ha; % of region area",
+   "period": "2000 and 2010",
+   "notes": "Global Forest Change (atlas fn84). Samarkand 2000 value is a suspected source duplication of Kashkadarya — flagged, preserved. Derived change columns added.",
+   "rows": 14,
+   "sha256": "df59d1a4b8c66d0f517b86355894c69c39b94eff4f3e6cf33d9f68c611feeaa2"
+  },
+  {
+   "file": "table18_forest_shrub_primary_production_degradation_by_region.csv",
+   "atlas_table": "Table 18 (bonus)",
+   "pdf_page": 146,
+   "printed_page": 142,
+   "title_ru": "Оценка трендов в динамике первичной продукции на лесных землях областей Узбекистана за период 2001–2020 годы, %",
+   "geography": "13 regions + Uzbekistan",
+   "units": "forest+shrub area ha; degradation %",
+   "period": "2001-2020",
+   "notes": "Includes saxaul/shrubland — area ~3.43M ha, not comparable with Table 17 closed forest.",
+   "rows": 14,
+   "sha256": "b5adbad53ef6e77fc878bb51a27dab213e2bf6c908c89059d605c53f0d5a3e38"
+  },
+  {
+   "file": "table19_forest_type_evi_trend_2000_2024.csv",
+   "atlas_table": "Table 19 (bonus)",
+   "pdf_page": 146,
+   "printed_page": 142,
+   "title_ru": "Тренды вегетационного индекса EVI типов лесов в Узбекистане в период 2000–2024 годы",
+   "geography": "National, by forest type (9 types)",
+   "units": "EVI/year assumed (unit not printed)",
+   "period": "2000-2024",
+   "notes": "",
+   "rows": 9,
+   "sha256": "a4b6d59f11c9b6196206fad3bfeacfdbe6a7f3a3ecfb32e13a8ae88c2d698df5"
+  },
+  {
+   "file": "table20_protected_area_evi_trend_2000_2024.csv",
+   "atlas_table": "Table 20",
+   "pdf_page": 182,
+   "printed_page": 178,
+   "title_ru": "Тренды вегетационного индекса EVI на территориях ОПТ за период 2000–2024 годы",
+   "geography": "58 named protected areas / zones, grouped by region as printed",
+   "units": "Mean EVI growth per 10 years",
+   "period": "2000-2024",
+   "notes": "Region grouping in source is faulty for the 'Джизакска' block (Kitab, Pap, Ugam-Chatkal, Chust, Amankutan, Babatag, Yukori Tupolang, Gissar/Surkhan buffers etc. printed under Jizzakh) and Chatkal printed under Namangan — preserved with per-row flags; reassign from WDPA/national list before any regional aggregation. Names in Russian as printed.",
+   "rows": 58,
+   "sha256": "37baaaa6a9352b676c3000032a2d4b4c1ba10a63605f6d889c887f22d4ba225c"
+  },
+  {
+   "file": "table21_seismic_intensity_recurrence_by_city.csv",
+   "atlas_table": "Table 21 (bonus)",
+   "pdf_page": 199,
+   "printed_page": 195,
+   "title_ru": "Интенсивность (по шкале MSK-64) и период повторяемости землетрясений для крупных городов Узбекистана",
+   "geography": "10 cities x MSK-64 intensity 7-10 (long format)",
+   "units": "recurrence period, years",
+   "period": "Not stated",
+   "notes": "Dash preserved as blank/dash_in_source.",
+   "rows": 40,
+   "sha256": "9465f3980039bd3cb22eb1ee313e705a0664178211d3f24b30d2a5e3f23619a0"
+  }
+ ],
+ "qa_summary": {
+  "checks_total": 247,
+  "pass": 221,
+  "flag": 26,
+  "detail_file": "qa_checks.json",
+  "headline_flags": [
+   "Climate Table 2: snow-cover 1990-2024 max/min columns algebraically reversed as printed.",
+   "Table 7 total 84.19 km3 vs prose 84.9 km3.",
+   "Tables 13-14 pasture RS classes sum to 97.1-101.8% depending on region (denominator mixing).",
+   "Table 15: Kashkadarya degraded share 23.1% (recomputed 13.2%, duplicates Jizzakh); degraded total exceeds sum of regions by exactly 100.0 thousand ha; productivity decline 23.5% vs prose 25.6%.",
+   "Table 17: Samarkand closed forest 2000 = 25,815 ha duplicates Kashkadarya and contradicts its own printed 0.67% share; national total includes the suspect value (sums match).",
+   "Table 20: region grouping faulty for ~11 protected areas (printed under Jizzakh / Namangan).",
+   "Built-up Table 5 (existing file): growth % inconsistent for 4 regions."
+  ]
+ },
+ "not_digitised": [
+  "Tables 1 (data-quality tiers), 2-population/3/4 (demography — Ochiq Tuman scope), 5 built-up (already done, verified above).",
+  "All map plates (digitise-from-product strategy per docs/ECOATLAS_SOURCE.md); no photographs reproduced."
+ ]
+}

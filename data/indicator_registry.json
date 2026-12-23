@@ -8,7 +8,7 @@
   "ru": "Окружающая среда и климат районов и регионов Узбекистана",
   "en": "Environment and climate of Uzbekistan's districts and regions"
  },
- "version": "0.2.0",
+ "version": "0.3.0",
  "generated": "2026-12-23",
  "status": "pre-release registry: 16 carry-over + 8 Phase 1 water series published on Ochiq EcoAtlas (local, not announced); later candidates and gaps registered with status",
  "languages": [
@@ -46,41 +46,33 @@
   "gap"
  ],
  "scope_decisions": {
-  "decided": "2026-12-23",
-  "name": "Ochiq EcoAtlas",
-  "included": [
-   "summer_lst_population_weighted — land-surface temperature is in scope, always labelled 'surface temperature — not air temperature'; heat-exposure derivatives may follow in Phase 4"
-  ],
-  "excluded": [
-   {
-    "indicator_id": "temperature_current",
-    "reason": "air temperature excluded by decision; stays on Ochiq Tuman as a headline, linked never duplicated"
-   },
-   {
-    "indicator_id": "pm25_current",
-    "reason": "PM2.5 excluded by decision; stays on Ochiq Tuman, linked never duplicated"
-   },
-   {
-    "indicator_id": "pm25_exposure_population_weighted",
-    "reason": "PM2.5 exposure excluded by decision; stays on Ochiq Tuman, linked never duplicated"
-   }
-  ],
-  "note": "Other air pollutants (PM10, NO2, SO2, O3, CO, dust, aerosol optical depth) remain candidates for Phase 3. Air-temperature series (normals, anomalies, degree-days, heatwave days) are excluded even where gridded sources would make them easy."
+  "decided": "2026-12-24",
+  "rule": "solely ecological indicators; allowed context only temperature, population, territory area",
+  "pm25": "included as ecological",
+  "temperature": "allowed context/headline (live Open-Meteo + LST)",
+  "removed_socioeconomic": [
+   "drinking_water_provision_share",
+   "gas_share",
+   "heating_share",
+   "hot_water_share",
+   "sewage_share"
+  ]
  },
  "counts": {
-  "carry_over": 16,
-  "published": 8,
+  "carry_over": 12,
+  "published": 18,
   "candidate_phase_1": 0,
   "candidate_later": 3,
   "gap": 2,
-  "total_registered": 29
+  "removed_scope": 5,
+  "total_registered": 40
  },
  "notes": "Missing values stay missing, never zero. Regional/national values are never substituted for district values or used to rank districts. Modelled values are labelled modelled wherever the number travels. One shared pipeline writes Ochiq Tuman and Ochiq EcoAtlas environmental JSON; no figure is computed twice. See docs/METHODS.md, docs/GAPS.md, docs/ROADMAP.md, LICENSE-DATA.md.",
  "indicators": [
   {
    "indicator_id": "sewage_share",
    "subtheme": "living_conditions",
-   "status": "carry_over",
+   "status": "removed_scope",
    "phase": 0,
    "tier": "extended",
    "spatial_support": "district_measured",
@@ -125,7 +117,7 @@
   {
    "indicator_id": "gas_share",
    "subtheme": "living_conditions",
-   "status": "carry_over",
+   "status": "removed_scope",
    "phase": 0,
    "tier": "extended",
    "spatial_support": "district_measured",
@@ -170,7 +162,7 @@
   {
    "indicator_id": "hot_water_share",
    "subtheme": "living_conditions",
-   "status": "carry_over",
+   "status": "removed_scope",
    "phase": 0,
    "tier": "extended",
    "spatial_support": "district_measured",
@@ -215,7 +207,7 @@
   {
    "indicator_id": "heating_share",
    "subtheme": "living_conditions",
-   "status": "carry_over",
+   "status": "removed_scope",
    "phase": 0,
    "tier": "extended",
    "spatial_support": "district_measured",
@@ -808,7 +800,7 @@
   {
    "indicator_id": "drinking_water_provision_share",
    "subtheme": "water",
-   "status": "published",
+   "status": "removed_scope",
    "phase": 1,
    "tier": "extended",
    "spatial_support": "district_measured",
@@ -1407,6 +1399,369 @@
    "theme": "environment",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "flood_risk_score",
+   "subtheme": "hazards",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_modelled_basin",
+   "unit": "score 0-5",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Suv toshqini xavfi (ball)",
+    "uz-Cyrl": "Сув тошқини хавфи (балл)",
+    "kaa": "Suw tasqını qáwpi (ball)",
+    "ru": "Риск речных наводнений (балл)",
+    "en": "Riverine flood risk (score)"
+   },
+   "definition": {
+    "uz-Latn": "Suv toshqini xavfi (ball)",
+    "uz-Cyrl": "Сув тошқини хавфи (балл)",
+    "kaa": "Suw tasqını qáwpi (ball)",
+    "ru": "Риск речных наводнений (балл)",
+    "en": "Riverine flood risk (score)"
+   },
+   "series_file": "data/series/flood_risk_score.json"
+  },
+  {
+   "indicator_id": "tree_cover_ge30_share_2000",
+   "subtheme": "land",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "% of district",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Daraxt qoplami ≥30% ulushi, 2000",
+    "uz-Cyrl": "Дарахт қоплами ≥30% улуши, 2000",
+    "kaa": "Terek qaplamı ≥30% úlesi, 2000",
+    "ru": "Доля древесного покрова ≥30%, 2000",
+    "en": "Tree cover ≥30% share, 2000"
+   },
+   "definition": {
+    "uz-Latn": "Daraxt qoplami ≥30% ulushi, 2000",
+    "uz-Cyrl": "Дарахт қоплами ≥30% улуши, 2000",
+    "kaa": "Terek qaplamı ≥30% úlesi, 2000",
+    "ru": "Доля древесного покрова ≥30%, 2000",
+    "en": "Tree cover ≥30% share, 2000"
+   },
+   "series_file": "data/series/tree_cover_ge30_share_2000.json"
+  },
+  {
+   "indicator_id": "tree_cover_loss_share_2001_2025",
+   "subtheme": "land",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "% of district",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Daraxt qoplami yo‘qotilishi 2001–2025",
+    "uz-Cyrl": "Дарахт қоплами йўқотилиши 2001–2025",
+    "kaa": "Terek qaplamı joǵaltıwı 2001–2025",
+    "ru": "Потеря древесного покрова 2001–2025",
+    "en": "Tree-cover gross loss 2001–2025"
+   },
+   "definition": {
+    "uz-Latn": "Daraxt qoplami yo‘qotilishi 2001–2025",
+    "uz-Cyrl": "Дарахт қоплами йўқотилиши 2001–2025",
+    "kaa": "Terek qaplamı joǵaltıwı 2001–2025",
+    "ru": "Потеря древесного покрова 2001–2025",
+    "en": "Tree-cover gross loss 2001–2025"
+   },
+   "series_file": "data/series/tree_cover_loss_share_2001_2025.json"
+  },
+  {
+   "indicator_id": "land_degradation_share_sdg1531",
+   "subtheme": "land",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "% land degraded",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "SDG 15.3.1 land degradation, 2008-2023 window, modelled",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Yer degradatsiyasi ulushi (SDG 15.3.1)",
+    "uz-Cyrl": "Ер деградацияси улуши (SDG 15.3.1)",
+    "kaa": "Jer degradaciyası úlesi (SDG 15.3.1)",
+    "ru": "Доля деградации земель (ЦУР 15.3.1)",
+    "en": "Land degradation share (SDG 15.3.1)"
+   },
+   "definition": {
+    "uz-Latn": "Yer degradatsiyasi ulushi (SDG 15.3.1)",
+    "uz-Cyrl": "Ер деградацияси улуши (SDG 15.3.1)",
+    "kaa": "Jer degradaciyası úlesi (SDG 15.3.1)",
+    "ru": "Доля деградации земель (ЦУР 15.3.1)",
+    "en": "Land degradation share (SDG 15.3.1)"
+   },
+   "series_file": "data/series/land_degradation_share_sdg1531.json"
+  },
+  {
+   "indicator_id": "soil_salinity_share_ece_gt4",
+   "subtheme": "land",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "% area ECe>4 dS/m",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Sho‘rlangan tuproq ulushi (ECe>4)",
+    "uz-Cyrl": "Шўрланган тупроқ улуши (ECe>4)",
+    "kaa": "Duzlanǵan topıraq úlesi (ECe>4)",
+    "ru": "Доля засоленных почв (ECe>4)",
+    "en": "Saline soil share (ECe>4)"
+   },
+   "definition": {
+    "uz-Latn": "Sho‘rlangan tuproq ulushi (ECe>4)",
+    "uz-Cyrl": "Шўрланган тупроқ улуши (ECe>4)",
+    "kaa": "Duzlanǵan topıraq úlesi (ECe>4)",
+    "ru": "Доля засоленных почв (ECe>4)",
+    "en": "Saline soil share (ECe>4)"
+   },
+   "series_file": "data/series/soil_salinity_share_ece_gt4.json"
+  },
+  {
+   "indicator_id": "soc_stock_0_30cm",
+   "subtheme": "land",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "t/ha",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Tuproq organik uglerodi zaxirasi 0–30 sm",
+    "uz-Cyrl": "Тупроқ органик углероди захираси 0–30 см",
+    "kaa": "Topıraq organikalıq uglerodı qоры 0–30 sm",
+    "ru": "Запас органического углерода почвы 0–30 см",
+    "en": "Soil organic carbon stock 0–30 cm"
+   },
+   "definition": {
+    "uz-Latn": "Tuproq organik uglerodi zaxirasi 0–30 sm",
+    "uz-Cyrl": "Тупроқ органик углероди захираси 0–30 см",
+    "kaa": "Topıraq organikalıq uglerodı qоры 0–30 sm",
+    "ru": "Запас органического углерода почвы 0–30 см",
+    "en": "Soil organic carbon stock 0–30 cm"
+   },
+   "series_file": "data/series/soc_stock_0_30cm.json"
+  },
+  {
+   "indicator_id": "biodiversity_intactness_msa",
+   "subtheme": "biodiversity",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "MSA 0-1",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "GLOBIO mean species abundance 2015 modelled, not observed richness",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Bioxilma-xillik butunligi (MSA)",
+    "uz-Cyrl": "Биохилма-хиллик бутунлиги (MSA)",
+    "kaa": "Biohár túrlilik pútinligi (MSA)",
+    "ru": "Целостность биоразнообразия (MSA)",
+    "en": "Biodiversity intactness (MSA)"
+   },
+   "definition": {
+    "uz-Latn": "Bioxilma-xillik butunligi (MSA)",
+    "uz-Cyrl": "Биохилма-хиллик бутунлиги (MSA)",
+    "kaa": "Biohár túrlilik pútinligi (MSA)",
+    "ru": "Целостность биоразнообразия (MSA)",
+    "en": "Biodiversity intactness (MSA)"
+   },
+   "series_file": "data/series/biodiversity_intactness_msa.json"
+  },
+  {
+   "indicator_id": "landslide_susceptibility_high_share",
+   "subtheme": "hazards",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "% area high/very high",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Landslide susceptibility modelled, high/very-high share",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Ko‘chki xavfi yuqori hudud ulushi",
+    "uz-Cyrl": "Кўчки хавфи юқори ҳудуд улуши",
+    "kaa": "Kóshki qáwpi joqarı aymaq úlesi",
+    "ru": "Доля территории с высокой оползневой опасностью",
+    "en": "High landslide susceptibility share"
+   },
+   "definition": {
+    "uz-Latn": "Ko‘chki xavfi yuqori hudud ulushi",
+    "uz-Cyrl": "Кўчки хавфи юқори ҳудуд улуши",
+    "kaa": "Kóshki qáwpi joqarı aymaq úlesi",
+    "ru": "Доля территории с высокой оползневой опасностью",
+    "en": "High landslide susceptibility share"
+   },
+   "series_file": "data/series/landslide_susceptibility_high_share.json"
+  },
+  {
+   "indicator_id": "pm25_exposure_population_weighted",
+   "subtheme": "air",
+   "status": "published",
+   "phase": 2,
+   "tier": "extended",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "µg/m³",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "PM2.5 ta’siri (aholi bilan tortilgan)",
+    "uz-Cyrl": "PM2.5 таъсири (аҳоли билан тортилган)",
+    "kaa": "PM2.5 tásiri (xalıq penen ólshemli)",
+    "ru": "Воздействие PM2.5 (взвешено по населению)",
+    "en": "PM2.5 exposure (population-weighted)"
+   },
+   "definition": {
+    "uz-Latn": "PM2.5 ta’siri (aholi bilan tortilgan)",
+    "uz-Cyrl": "PM2.5 таъсири (аҳоли билан тортилган)",
+    "kaa": "PM2.5 tásiri (xalıq penen ólshemli)",
+    "ru": "Воздействие PM2.5 (взвешено по населению)",
+    "en": "PM2.5 exposure (population-weighted)"
+   },
+   "series_file": "data/series/pm25_exposure_population_weighted.json"
+  },
+  {
+   "indicator_id": "population_context",
+   "subtheme": "context",
+   "status": "published",
+   "phase": 2,
+   "tier": "context",
+   "spatial_support": "district_measured",
+   "unit": "people",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "SIAT population, context only — allowed non-ecological context",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Aholi (kontekst)",
+    "uz-Cyrl": "Аҳоли (контекст)",
+    "kaa": "Xalıq (kontekst)",
+    "ru": "Население (контекст)",
+    "en": "Population (context)"
+   },
+   "definition": {
+    "uz-Latn": "Aholi (kontekst)",
+    "uz-Cyrl": "Аҳоли (контекст)",
+    "kaa": "Xalıq (kontekst)",
+    "ru": "Население (контекст)",
+    "en": "Population (context)"
+   },
+   "series_file": "data/series/population_context.json"
+  },
+  {
+   "indicator_id": "district_area_context",
+   "subtheme": "context",
+   "status": "published",
+   "phase": 2,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "km²",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Candidate boundary geometry area, context only",
+   "source_urls": [],
+   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "licence": "see source",
+   "coverage": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_overnight.py",
+   "labels": {
+    "uz-Latn": "Hudud maydoni (kontekst)",
+    "uz-Cyrl": "Ҳудуд майдони (контекст)",
+    "kaa": "Aymaq maydanı (kontekst)",
+    "ru": "Площадь территории (контекст)",
+    "en": "Territory area (context)"
+   },
+   "definition": {
+    "uz-Latn": "Hudud maydoni (kontekst)",
+    "uz-Cyrl": "Ҳудуд майдони (контекст)",
+    "kaa": "Aymaq maydanı (kontekst)",
+    "ru": "Площадь территории (контекст)",
+    "en": "Territory area (context)"
+   },
+   "series_file": "data/series/district_area_context.json"
   }
  ],
  "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is only an integration-status manifest and carries no values. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win."

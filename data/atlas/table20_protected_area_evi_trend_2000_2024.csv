@@ -1,0 +1,59 @@
+region_en_as_printed,region_ru_as_printed,protected_area_name_ru_as_printed,mean_evi_growth_per_10_years_2000_2024,unit,qa_flag
+Karakalpakstan,Республика Каракалпакстан,Национальный природный парк «Приаралье»,0.01705,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Нижне-Амударьинский государственный биосферный резерват охранная зона (ранее Заповедник Бадай-Тугай),0.00782,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Stray '[' after Бадай-Тугай in source omitted.
+Karakalpakstan,Республика Каракалпакстан,Национальный природный парк «Аралкум»,0.00733,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Нижне-Амударьинский государственный биосферный резерват переходная зона,0.00638,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Охранная зона государственного заказника «Акпетки»,0.00475,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Государственный заказник «Барсакельмес»,0.0016,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Национальный природный парк «Южный Устюрт» хозяйственная зона,-0.00068,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Национальный природный парк «Южный Устюрт» рекреационная зона,-0.00087,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Государственный заказник «Акпетки»,-0.00151,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Нижне-Амударьинский государственный биосферный резерват,-0.00174,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Охранная зона заказника «Сайгачий»,-0.00212,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Комплексный ландшафтный заказник «Сайгачий»,-0.00248,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Национальный природный парк «Южный Устюрт»,-0.00373,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Государственный заказник «Судочье»,-0.00523,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Karakalpakstan,Республика Каракалпакстан,Охранная зона государственного заказника «Судочье»,-0.00776,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Khorezm,Хорезмская область,Национальный природный парк «Хорезм» рекреационная зона,0.00236,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Khorezm,Хорезмская область,Национальный природный парк «Хорезм» хозяйственная зона,0.00029,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Khorezm,Хорезмская область,Национальный природный парк «Хорезм» заповедная зона,-0.00077,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Navoi,Навоийская область,Государственный заповедник «Октог-Томди»,0.00168,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Navoi,Навоийская область,Национальный природный парк «Центральный Кызылкум» хозяйственная зона,0.00064,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Navoi,Навоийская область,Государственный заказник «Актау»,0.0005,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Navoi,Навоийская область,Национальный природный парк «Центральный Кызылкум»,-5e-05,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Navoi,Навоийская область,Национальный природный парк «Центральный Кызылкум» рекреационная зона,-0.00086,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Navoi,Навоийская область,Государственный заказник «Нурабад»,-0.00762,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Navoi,Навоийская область,Государственный заказник «Карнабчул»,-0.00974,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Исторический памятник «Вардонзе»,0.01833,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Государственный заказник «Хадича»,0.01321,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Кызылкумский государственный заповедник,0.00725,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Исторический памятник «Варахша»,0.00475,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Орнитологический заказник «Денгизкуль»,0.00387,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Охранная зона государственного заповедника «Кызылкум»,0.00386,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Бухарский специализированный питомник «Джейран»,0.00182,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Государственный заказник «Кумсултан»,-0.00153,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Государственный заказник «Мубарек»,-0.00676,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Bukhara,Бухарская область,Государственный заказник «Кара-Кир»,-0.01676,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Samarkand,Самаркандская область,Зарафшанский национальный природный парк,0.01129,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Kashkadarya,Кашкадарьинская область,Гиссарский государственный заповедник,0.00224,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Surkhandarya,Сурхандарьинская область,Сурханский государственный заповедник,0.00484,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Jizzakh (as printed),Джизакска [sic],Государственный орнитологический заказник «Арнасай»,0.0063,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region label truncated in source ('Джизакска').
+Jizzakh (as printed),Джизакска [sic],Зааминский государственный заповедник,0.00464,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Jizzakh (as printed),Джизакска [sic],Нуратинский государственный заповедник,0.00377,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Nurata reserve straddles Navoi/Jizzakh; grouping as printed.
+Jizzakh (as printed),Джизакска [sic],Национальный природный парк «Заамин»,0.00305,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Jizzakh (as printed),Джизакска [sic],Государственный заказник «Кушработ»,0.00225,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Kushrabat is in Samarkand region — grouping suspect.
+Jizzakh (as printed),Джизакска [sic],Охранная зона Нуратинского государственного заповедника,0.00122,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Jizzakh (as printed),Джизакска [sic],Охранная зона Зааминского государственного заповедника,0.00061,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Jizzakh (as printed),Джизакска [sic],Охранная зона Гиссарского государственного заповедника,0.00185,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Китабский геологический национальный природный парк,0.00038,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Охранная зона Сурханского государственного заповедника,0.0,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Национальный природный парк «Пап»,0.00284,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Угам-Чаткальский национальный природный парк,0.00053,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Памятник природы «Мингбулакский»,-0.00547,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Памятник природы «Чустский»,-0.01664,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Национальный природный парк «Аманкутан»,0.00207,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Национальный природный парк «Бабатаг»,0.00267,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Jizzakh (as printed),Джизакска [sic],Национальный природный парк «Юкори Тупаланг»,-2e-05,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Region grouping as printed is geographically suspect (merged-cell spillover in source: this row sits under the 'Джизакска' [sic] block but the protected area is not in Jizzakh region). Preserved as printed; verify region from WDPA/national list before use.
+Tashkent region,Ташкентская область,Государственный биосферный резерват «Угам-Чаткал»,0.00071,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),
+Namangan (as printed),Наманганская область,Государственный биосферный заповедник «Чаткал»,0.00495,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),Chatkal biosphere reserve is in Tashkent region — grouping as printed is suspect.
+Fergana,Ферганская область,Памятник природы «Пустыня Ёзёван»,0.00373,EVI units per 10 years (printed 'Средний рост EVI за 10 лет'),

@@ -1,207 +1,22 @@
 {
- "generated_from": "16 carry-over series from Ochiq Tuman data/environment_dashboard.json via scripts/build_data.py + 8 Phase 1 water series (docs/WATER.md)",
- "excluded_by_decision": [
-  "pm25_current",
-  "pm25_exposure_population_weighted",
-  "temperature_current"
- ],
- "excluded_note": "Air temperature and PM2.5 stay on Ochiq Tuman; this site links to them, never duplicates them. LST is included.",
+ "generated_from": "Ecology-only registry: carry-over ecological + Phase 1 water + overnight atlas/replicated district series; context population/area/temperature only",
+ "excluded_by_decision": [],
+ "excluded_note": "Scope 2026-12-24: solely ecological indicators. Allowed context only: temperature, population, territory area. PM2.5 included as ecological. Socio-economic/housing-amenity series removed to Ochiq Tuman.",
  "themes": [
   "water",
   "land",
   "air",
-  "drought_waste",
-  "living"
+  "hazards",
+  "biodiversity"
  ],
  "map_indicator": {
-  "water": "drinking_water_provision_share",
-  "land": "vegetation_fraction_sentinel",
-  "air": "air_pollutant_emissions",
-  "drought_waste": "summer_lst_population_weighted",
-  "living": "sewage_share"
+  "water": "surface_water_permanent_share",
+  "land": "land_degradation_share_sdg1531",
+  "air": "pm25_exposure_population_weighted",
+  "hazards": "flood_risk_score",
+  "biodiversity": "biodiversity_intactness_msa"
  },
  "indicators": [
-  {
-   "id": "sewage_share",
-   "theme": "living",
-   "also_in": [
-    "water"
-   ],
-   "labels": {
-    "uz-Latn": "Kanalizatsiya ta’minoti (%)",
-    "uz-Cyrl": "Канализация таъминоти (%)",
-    "kaa": "Kanalizaciya menen támiyinlew (%)",
-    "ru": "Жильё с канализацией (%)",
-    "en": "Dwellings with sewage"
-   },
-   "unit": "%",
-   "spatial_support": "district_measured",
-   "quality_flag": "official",
-   "polarity": "higher_better",
-   "source": "SIAT — National Statistics Agency of Uzbekistan",
-   "source_urls": [
-    "https://siat.stat.uz/data/1242/"
-   ],
-   "years": [
-    2016,
-    2017,
-    2018,
-    2019,
-    2020,
-    2021,
-    2022,
-    2023,
-    2024,
-    2025
-   ],
-   "period": "2016–2025",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 2060,
-    "years": [
-     2016,
-     2025
-    ]
-   },
-   "series_file": "data/series/sewage_share.json",
-   "map_eligible": true
-  },
-  {
-   "id": "gas_share",
-   "theme": "living",
-   "also_in": [],
-   "labels": {
-    "uz-Latn": "Tabiiy gaz ta’minoti (%)",
-    "uz-Cyrl": "Табиий газ таъминоти (%)",
-    "kaa": "Tábiyiy gaz benen támiyinlew (%)",
-    "ru": "Жильё с природным газом (%)",
-    "en": "Dwellings with natural gas"
-   },
-   "unit": "%",
-   "spatial_support": "district_measured",
-   "quality_flag": "official",
-   "polarity": "higher_better",
-   "source": "SIAT — National Statistics Agency of Uzbekistan",
-   "source_urls": [
-    "https://siat.stat.uz/data/1243/"
-   ],
-   "years": [
-    2010,
-    2011,
-    2012,
-    2013,
-    2014,
-    2015,
-    2016,
-    2017,
-    2018,
-    2019,
-    2020,
-    2021,
-    2022,
-    2023,
-    2024,
-    2025
-   ],
-   "period": "2010–2025",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 3296,
-    "years": [
-     2010,
-     2025
-    ]
-   },
-   "series_file": "data/series/gas_share.json"
-  },
-  {
-   "id": "hot_water_share",
-   "theme": "living",
-   "also_in": [],
-   "labels": {
-    "uz-Latn": "Issiq suv ta’minoti (%)",
-    "uz-Cyrl": "Иссиқ сув таъминоти (%)",
-    "kaa": "Íssı suw menen támiyinlew (%)",
-    "ru": "Жильё с горячим водоснабжением (%)",
-    "en": "Dwellings with hot water"
-   },
-   "unit": "%",
-   "spatial_support": "district_measured",
-   "quality_flag": "official",
-   "polarity": "higher_better",
-   "source": "SIAT — National Statistics Agency of Uzbekistan",
-   "source_urls": [
-    "https://siat.stat.uz/data/3196/"
-   ],
-   "years": [
-    2016,
-    2017,
-    2018,
-    2019,
-    2020,
-    2021,
-    2022,
-    2023,
-    2024,
-    2025
-   ],
-   "period": "2016–2025",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 2060,
-    "years": [
-     2016,
-     2025
-    ]
-   },
-   "series_file": "data/series/hot_water_share.json"
-  },
-  {
-   "id": "heating_share",
-   "theme": "living",
-   "also_in": [],
-   "labels": {
-    "uz-Latn": "Isitish ta’minoti (%)",
-    "uz-Cyrl": "Иситиш таъминоти (%)",
-    "kaa": "Jılıtıw menen támiyinlew (%)",
-    "ru": "Жильё с отоплением (%)",
-    "en": "Dwellings with heating"
-   },
-   "unit": "%",
-   "spatial_support": "district_measured",
-   "quality_flag": "official",
-   "polarity": "higher_better",
-   "source": "SIAT — National Statistics Agency of Uzbekistan",
-   "source_urls": [
-    "https://siat.stat.uz/data/3197/"
-   ],
-   "years": [
-    2016,
-    2017,
-    2018,
-    2019,
-    2020,
-    2021,
-    2022,
-    2023,
-    2024,
-    2025
-   ],
-   "period": "2016–2025",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 2060,
-    "years": [
-     2016,
-     2025
-    ]
-   },
-   "series_file": "data/series/heating_share.json"
-  },
   {
    "id": "air_pollutant_emissions",
    "theme": "air",
@@ -346,7 +161,7 @@
   },
   {
    "id": "solid_waste_removed",
-   "theme": "drought_waste",
+   "theme": "land",
    "also_in": [],
    "labels": {
     "uz-Latn": "Olib chiqilgan qattiq maishiy chiqindilar",
@@ -395,7 +210,7 @@
   },
   {
    "id": "waste_to_recycling",
-   "theme": "drought_waste",
+   "theme": "land",
    "also_in": [],
    "labels": {
     "uz-Latn": "Qayta ishlash zavodlariga olib borilgan chiqindilar",
@@ -444,7 +259,7 @@
   },
   {
    "id": "waste_collection_points",
-   "theme": "drought_waste",
+   "theme": "land",
    "also_in": [],
    "labels": {
     "uz-Latn": "Chiqindi to‘plash shoxobchalari soni",
@@ -600,7 +415,7 @@
   },
   {
    "id": "summer_lst_population_weighted",
-   "theme": "drought_waste",
+   "theme": "air",
    "also_in": [
     "land"
    ],
@@ -701,58 +516,6 @@
    },
    "series_file": "data/series/climatic_water_deficit.json",
    "note_key": "note_climatic_deficit",
-   "map_eligible": true
-  },
-  {
-   "id": "drinking_water_provision_share",
-   "theme": "water",
-   "also_in": [],
-   "labels": {
-    "uz-Latn": "Ichimlik suvi bilan ta’minlangan kvartiralar (uylar) ulushi",
-    "uz-Cyrl": "Ичимлик суви билан таъминланган квартиралар (уйлар) улуши",
-    "kaa": "Ishimlik suwı menen támiyinlengen kvartiralar (úyler) úlesi",
-    "ru": "Доля квартир (домов), обеспеченных питьевой водой",
-    "en": "Apartments (houses) provided with drinking water"
-   },
-   "unit": "%",
-   "spatial_support": "district_measured",
-   "quality_flag": "official",
-   "polarity": "higher_better",
-   "source": "SIAT 2631 — National Statistics Committee of Uzbekistan (primary source: O‘zsuvta’minot)",
-   "source_urls": [
-    "https://siat.stat.uz/data/2631/"
-   ],
-   "years": [
-    2010,
-    2011,
-    2012,
-    2013,
-    2014,
-    2015,
-    2016,
-    2017,
-    2018,
-    2019,
-    2020,
-    2021,
-    2022,
-    2023,
-    2024,
-    2025
-   ],
-   "period": "2010–2025",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 3180,
-    "years": [
-     2010,
-     2025
-    ]
-   },
-   "series_file": "data/water_drinking_water_provision_share.json",
-   "note_key": "note_drinking",
-   "status": "published",
    "map_eligible": true
   },
   {
@@ -1055,16 +818,224 @@
    "status": "published",
    "map_eligible": false,
    "show_in_profile": false
+  },
+  {
+   "id": "flood_risk_score",
+   "theme": "hazards",
+   "unit": "score 0-5",
+   "spatial_support": "district_aggregated_modelled_basin",
+   "source": "WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded",
+   "labels": {
+    "uz-Latn": "Suv toshqini xavfi (ball)",
+    "uz-Cyrl": "Сув тошқини хавфи (балл)",
+    "kaa": "Suw tasqını qáwpi (ball)",
+    "ru": "Риск речных наводнений (балл)",
+    "en": "Riverine flood risk (score)"
+   },
+   "series_file": "data/series/flood_risk_score.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "tree_cover_ge30_share_2000",
+   "theme": "land",
+   "unit": "% of district",
+   "spatial_support": "district_aggregated_grid",
+   "source": "Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0",
+   "labels": {
+    "uz-Latn": "Daraxt qoplami ≥30% ulushi, 2000",
+    "uz-Cyrl": "Дарахт қоплами ≥30% улуши, 2000",
+    "kaa": "Terek qaplamı ≥30% úlesi, 2000",
+    "ru": "Доля древесного покрова ≥30%, 2000",
+    "en": "Tree cover ≥30% share, 2000"
+   },
+   "series_file": "data/series/tree_cover_ge30_share_2000.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "tree_cover_loss_share_2001_2025",
+   "theme": "land",
+   "unit": "% of district",
+   "spatial_support": "district_aggregated_grid",
+   "source": "Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly",
+   "labels": {
+    "uz-Latn": "Daraxt qoplami yo‘qotilishi 2001–2025",
+    "uz-Cyrl": "Дарахт қоплами йўқотилиши 2001–2025",
+    "kaa": "Terek qaplamı joǵaltıwı 2001–2025",
+    "ru": "Потеря древесного покрова 2001–2025",
+    "en": "Tree-cover gross loss 2001–2025"
+   },
+   "series_file": "data/series/tree_cover_loss_share_2001_2025.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "land_degradation_share_sdg1531",
+   "theme": "land",
+   "unit": "% land degraded",
+   "spatial_support": "district_aggregated_grid",
+   "source": "SDG 15.3.1 land degradation, 2008-2023 window, modelled",
+   "labels": {
+    "uz-Latn": "Yer degradatsiyasi ulushi (SDG 15.3.1)",
+    "uz-Cyrl": "Ер деградацияси улуши (SDG 15.3.1)",
+    "kaa": "Jer degradaciyası úlesi (SDG 15.3.1)",
+    "ru": "Доля деградации земель (ЦУР 15.3.1)",
+    "en": "Land degradation share (SDG 15.3.1)"
+   },
+   "series_file": "data/series/land_degradation_share_sdg1531.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "soil_salinity_share_ece_gt4",
+   "theme": "land",
+   "unit": "% area ECe>4 dS/m",
+   "spatial_support": "district_aggregated_grid",
+   "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
+   "labels": {
+    "uz-Latn": "Sho‘rlangan tuproq ulushi (ECe>4)",
+    "uz-Cyrl": "Шўрланган тупроқ улуши (ECe>4)",
+    "kaa": "Duzlanǵan topıraq úlesi (ECe>4)",
+    "ru": "Доля засоленных почв (ECe>4)",
+    "en": "Saline soil share (ECe>4)"
+   },
+   "series_file": "data/series/soil_salinity_share_ece_gt4.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "soc_stock_0_30cm",
+   "theme": "land",
+   "unit": "t/ha",
+   "spatial_support": "district_aggregated_grid",
+   "source": "ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%",
+   "labels": {
+    "uz-Latn": "Tuproq organik uglerodi zaxirasi 0–30 sm",
+    "uz-Cyrl": "Тупроқ органик углероди захираси 0–30 см",
+    "kaa": "Topıraq organikalıq uglerodı qоры 0–30 sm",
+    "ru": "Запас органического углерода почвы 0–30 см",
+    "en": "Soil organic carbon stock 0–30 cm"
+   },
+   "series_file": "data/series/soc_stock_0_30cm.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "biodiversity_intactness_msa",
+   "theme": "biodiversity",
+   "unit": "MSA 0-1",
+   "spatial_support": "district_aggregated_grid",
+   "source": "GLOBIO mean species abundance 2015 modelled, not observed richness",
+   "labels": {
+    "uz-Latn": "Bioxilma-xillik butunligi (MSA)",
+    "uz-Cyrl": "Биохилма-хиллик бутунлиги (MSA)",
+    "kaa": "Biohár túrlilik pútinligi (MSA)",
+    "ru": "Целостность биоразнообразия (MSA)",
+    "en": "Biodiversity intactness (MSA)"
+   },
+   "series_file": "data/series/biodiversity_intactness_msa.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "landslide_susceptibility_high_share",
+   "theme": "hazards",
+   "unit": "% area high/very high",
+   "spatial_support": "district_aggregated_grid",
+   "source": "Landslide susceptibility modelled, high/very-high share",
+   "labels": {
+    "uz-Latn": "Ko‘chki xavfi yuqori hudud ulushi",
+    "uz-Cyrl": "Кўчки хавфи юқори ҳудуд улуши",
+    "kaa": "Kóshki qáwpi joqarı aymaq úlesi",
+    "ru": "Доля территории с высокой оползневой опасностью",
+    "en": "High landslide susceptibility share"
+   },
+   "series_file": "data/series/landslide_susceptibility_high_share.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "pm25_exposure_population_weighted",
+   "theme": "air",
+   "unit": "µg/m³",
+   "spatial_support": "district_aggregated_grid",
+   "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
+   "labels": {
+    "uz-Latn": "PM2.5 ta’siri (aholi bilan tortilgan)",
+    "uz-Cyrl": "PM2.5 таъсири (аҳоли билан тортилган)",
+    "kaa": "PM2.5 tásiri (xalıq penen ólshemli)",
+    "ru": "Воздействие PM2.5 (взвешено по населению)",
+    "en": "PM2.5 exposure (population-weighted)"
+   },
+   "series_file": "data/series/pm25_exposure_population_weighted.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "population_context",
+   "theme": "context",
+   "unit": "people",
+   "spatial_support": "district_measured",
+   "source": "SIAT population, context only — allowed non-ecological context",
+   "labels": {
+    "uz-Latn": "Aholi (kontekst)",
+    "uz-Cyrl": "Аҳоли (контекст)",
+    "kaa": "Xalıq (kontekst)",
+    "ru": "Население (контекст)",
+    "en": "Population (context)"
+   },
+   "series_file": "data/series/population_context.json",
+   "period": "see series",
+   "polarity": "context"
+  },
+  {
+   "id": "district_area_context",
+   "theme": "context",
+   "unit": "km²",
+   "spatial_support": "district_aggregated_grid",
+   "source": "Candidate boundary geometry area, context only",
+   "labels": {
+    "uz-Latn": "Hudud maydoni (kontekst)",
+    "uz-Cyrl": "Ҳудуд майдони (контекст)",
+    "kaa": "Aymaq maydanı (kontekst)",
+    "ru": "Площадь территории (контекст)",
+    "en": "Territory area (context)"
+   },
+   "series_file": "data/series/district_area_context.json",
+   "period": "see series",
+   "polarity": "context"
   }
  ],
  "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is only an integration-status manifest and carries no values. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win.",
  "map_options": {
   "water": [
-   "drinking_water_provision_share",
-   "surface_water_extent_share",
    "surface_water_permanent_share",
+   "surface_water_extent_share",
    "baseline_water_stress",
    "climatic_water_deficit"
+  ],
+  "land": [
+   "land_degradation_share_sdg1531",
+   "soil_salinity_share_ece_gt4",
+   "soc_stock_0_30cm",
+   "tree_cover_ge30_share_2000",
+   "vegetation_fraction_sentinel",
+   "built_up_share_ghsl"
+  ],
+  "air": [
+   "pm25_exposure_population_weighted",
+   "summer_lst_population_weighted",
+   "air_pollutant_emissions"
+  ],
+  "hazards": [
+   "flood_risk_score",
+   "landslide_susceptibility_high_share"
+  ],
+  "biodiversity": [
+   "biodiversity_intactness_msa",
+   "protected_areas",
+   "forest_area"
   ]
  }
 }

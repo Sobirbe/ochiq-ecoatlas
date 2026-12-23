@@ -1,0 +1,22 @@
+indicator,indicator_ru_as_printed,period,statistic,geography_en,value,unit,qa_flag
+precipitation_trend,Тренд осадков,1960-2023,national_mean,Uzbekistan,0.163,mm/year,
+precipitation_trend,Тренд осадков,1960-2023,regional_maximum_as_printed,Kashkadarya,0.81,mm/year,
+precipitation_trend,Тренд осадков,1960-2023,regional_minimum_as_printed,Navoi,-0.135,mm/year,
+precipitation_trend,Тренд осадков,1990-2023,national_mean,Uzbekistan,-0.971,mm/year,
+precipitation_trend,Тренд осадков,1990-2023,regional_maximum_as_printed,Khorezm,-0.489,mm/year,
+precipitation_trend,Тренд осадков,1990-2023,regional_minimum_as_printed,Tashkent region,-2.241,mm/year,
+climatic_water_deficit_trend,Тренд климатического водного дефицита,1960-2023,national_mean,Uzbekistan,1.161,mm/year,
+climatic_water_deficit_trend,Тренд климатического водного дефицита,1960-2023,regional_maximum_as_printed,Karakalpakstan,2.425,mm/year,
+climatic_water_deficit_trend,Тренд климатического водного дефицита,1960-2023,regional_minimum_as_printed,Namangan,0.124,mm/year,
+climatic_water_deficit_trend,Тренд климатического водного дефицита,1990-2023,national_mean,Uzbekistan,4.448,mm/year,
+climatic_water_deficit_trend,Тренд климатического водного дефицита,1990-2023,regional_maximum_as_printed,Karakalpakstan,5.42,mm/year,
+climatic_water_deficit_trend,Тренд климатического водного дефицита,1990-2023,regional_minimum_as_printed,Fergana,3.182,mm/year,
+snow_cover_depth_trend,Тренд мощности снежного покрова,1960-2024,national_mean,Uzbekistan,-0.065,mm/year,
+snow_cover_depth_trend,Тренд мощности снежного покрова,1960-2024,regional_maximum_as_printed,Fergana,0.007,mm/year,
+snow_cover_depth_trend,Тренд мощности снежного покрова,1960-2024,regional_minimum_as_printed,Tashkent region,-0.256,mm/year,
+snow_cover_depth_trend,Тренд мощности снежного покрова,1990-2024,national_mean,Uzbekistan,-0.199,mm/year,"SOURCE ERROR SUSPECTED: as printed, 'maximum' (-1.263, Tashkent region) < 'minimum' (-0.030, Khorezm) algebraically; columns appear swapped for this row. Preserved as printed."
+snow_cover_depth_trend,Тренд мощности снежного покрова,1990-2024,regional_maximum_as_printed,Tashkent region,-1.263,mm/year,"SOURCE ERROR SUSPECTED: as printed, 'maximum' (-1.263, Tashkent region) < 'minimum' (-0.030, Khorezm) algebraically; columns appear swapped for this row. Preserved as printed."
+snow_cover_depth_trend,Тренд мощности снежного покрова,1990-2024,regional_minimum_as_printed,Khorezm,-0.03,mm/year,"SOURCE ERROR SUSPECTED: as printed, 'maximum' (-1.263, Tashkent region) < 'minimum' (-0.030, Khorezm) algebraically; columns appear swapped for this row. Preserved as printed."
+expected_precipitation_change_2040,Ожидаемое изменение осадков к 2040 в % от базового периода (1970-2000),2040 vs 1970-2000,national_mean,Uzbekistan,7.138,percent of baseline,"Modelled (HadGEM3-GC31-LL SSP1-2.6 per atlas plate text, ~100 km); regional context only, do not district-rank."
+expected_precipitation_change_2040,Ожидаемое изменение осадков к 2040 в % от базового периода (1970-2000),2040 vs 1970-2000,regional_maximum_as_printed,Tashkent city,15.191,percent of baseline,"Modelled (HadGEM3-GC31-LL SSP1-2.6 per atlas plate text, ~100 km); regional context only, do not district-rank."
+expected_precipitation_change_2040,Ожидаемое изменение осадков к 2040 в % от базового периода (1970-2000),2040 vs 1970-2000,regional_minimum_as_printed,Khorezm,3.704,percent of baseline,"Modelled (HadGEM3-GC31-LL SSP1-2.6 per atlas plate text, ~100 km); regional context only, do not district-rank."
