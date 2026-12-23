@@ -36,11 +36,11 @@
  "repository": "https://github.com/Sobirbe/ochiq-ecoatlas",
  "roadmap": "docs/ROADMAP.md",
  "scope": {
-  "rule": "solely ecological; context only temperature/population/area",
   "pm25": "included ecological",
+  "rule": "solely ecological; context only temperature/population/area",
   "temperature": "allowed context"
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
- "status": "pre-release: ecology-only scope; atlas plates + district flood/land/biodiversity/hazard series; nothing announced",
- "version": "0.3.0"
+ "status": "pre-release: atlas-cover redesign (approved wireframe); ecology-only scope; nothing announced",
+ "version": "0.4.0"
 }

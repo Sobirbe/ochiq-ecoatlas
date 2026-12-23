@@ -102,7 +102,7 @@ const periodOf = m => {
   const words = {summer: ["yoz", "ёз", "jaz", "лето", "summer"],
                  baseline: ["bazaviy", "базавий", "bazalıq", "базовый", "baseline"]};
   const i = {uz: 0, "uz-Cyrl": 1, kaa: 2, ru: 3, en: 4}[LANG];
-  return p.replace(/summer|baseline/g, w => words[w][i]);
+  return /see series/i.test(p) ? "" : p.replace(/summer|baseline/g, w => words[w][i]);
 };
 
 /* ---------- series values ---------- */
@@ -263,8 +263,7 @@ function drawChoropleth(svg, m, s, w = 860, h = 500) {
 
 /* ---------- chrome ---------- */
 function renderChrome(active) {
-  const nav = [["index.html", "home"], ["aral.html", "atlas"], ["plates.html", "plates"],
-               ["data.html", "data_centre"]]
+  const nav = [["plates.html", "plates"], ["data.html", "data_short"]]
     .map(([href, k]) =>
       `<a href="${href}?lang=${LANG}"${active === href ? ' aria-current="page"' : ""}>${esc(T(k))}</a>`)
     .join("");
@@ -276,7 +275,7 @@ function renderChrome(active) {
   $("chrome").querySelectorAll("[data-lang]").forEach(b =>
     b.addEventListener("click", () => window.OI.setLang(b.dataset.lang)));
   $("foot").innerHTML = `<footer><p>${esc(T("footer_note"))}</p></footer>`;
-  document.title = T("site_name");
+  /* page functions set document.title */
 }
 
 /* ---------- multi-script search ---------- */
@@ -305,7 +304,7 @@ function wireSearch(input, box) {
     if (q.length < 2) { box.innerHTML = ""; return; }
     const hits = entries.filter(e => e.hay.includes(q)).slice(0, 8);
     box.innerHTML = hits.length ? `<div class="searchresults">` + hits.map(e =>
-      `<button type="button" data-code="${e.code}">${esc(e.name)} <span class="sub">${esc(e.sub)} · ${e.code}</span></button>`).join("") + `</div>` : "";
+      `<button type="button" data-code="${e.code}">${esc(e.name)} <span class="sub">${esc(e.sub)}</span></button>`).join("") + `</div>` : "";
     box.querySelectorAll("button").forEach(b =>
       b.addEventListener("click", () => location.href = profileUrl(b.dataset.code)));
   });
@@ -369,18 +368,18 @@ async function cardHtml(m, code, regionCode) {
   if (m.id === "water_withdrawal_by_sector" && s.sectors) extra = sectorTable(s);
   if (m.id === "baseline_water_stress") extra = await aqueductExtra(resolveKey(s, geoCode));
   const combined = resolveKey(s, geoCode).includes("+");
-  return `<article class="card"><h3>${esc(indLabel(m))}</h3>` +
-    (l ? `<div class="big">${fmtInd(m, l.value)} <small>${esc(unitLabel(m))}</small></div>
-          <div class="meta">${esc(whenLabel(m, l))}${bench ? " · " + esc(bench) : ""}${regionMedianNote ? " · " + esc(regionMedianNote) : ""}</div>`
-       : `<div class="big">—</div><div class="meta">${esc(T("no_data"))}</div>`) +
-    trendSvg(points(s, geoCode), m.unit,
+  const detail = trendSvg(points(s, geoCode), m.unit,
              m.id === "drinking_water_provision_share" ? 2020 : null) +
     extra +
-    `<div>${geoBadge(m)}${combined ? ` <span class="badge">${esc(T("combined_namangan"))}</span>` : ""}</div>` +
     (m.note_key ? `<div class="meta">${esc(T(m.note_key))}</div>` : "") +
     (m.id === "summer_lst_population_weighted"
-      ? `<div class="meta">${esc(T("lst_note"))}</div>` : "") +
-    `<div class="meta">${esc(T("source"))}: ${esc(m.source)}</div></article>`;
+      ? `<div class="meta">${esc(T("lst_note"))}</div>` : "");
+  return `<article class="row"><div class="rhead">` +
+    `<div class="rname">${esc(indLabel(m))}<small>${geoBadge(m)}${combined ? " · " + esc(T("combined_namangan")) : ""} · ${esc(T("source"))}: ${esc(m.source)}</small></div>` +
+    `<div class="rval">${l ? fmtInd(m, l.value) + " <small>" + esc(unitLabel(m)) + "</small>" : "—"}</div></div>` +
+    `<div class="rmeta">${l ? esc(whenLabel(m, l)) : esc(T("no_data"))}${bench ? " · " + esc(bench) : ""}${regionMedianNote ? " · " + esc(regionMedianNote) : ""}</div>` +
+    (detail ? `<details><summary>${esc(T("details"))}</summary>${detail}</details>` : "") +
+    `</article>`;
 }
 /* Withdrawal hierarchy as published: irrigation + industrial/communal/
    technical + unlisted residual = total; energy total is a memo item. */
@@ -435,30 +434,29 @@ const themeIndicators = theme =>
       ? WATER_ORDER.indexOf(a.id) - WATER_ORDER.indexOf(b.id)
       : (b.theme === theme) - (a.theme === theme));
 
-/* Phase 1 water live note (hooks manifest: data/water_phase1_hooks.json,
-   all statuses live). Cards below carry badge/year/source per series. */
-const waterHookBox = async () =>
-  `<div class="hookbox" data-phase1-water-live>${esc(T("phase1_water"))}</div>`;
 
 /* ---------- landing ---------- */
 async function landing() {
   renderChrome("index.html");
+  document.title = T("site_name");
   $("app").innerHTML =
-    `<h1>${esc(T("site_name"))}</h1><p class="tagline">${esc(T("tagline"))}</p>` +
+    `<h1>${esc(T("site_name"))}</h1><div class="rule"></div>` +
+    `<p class="tagline">${esc(T("tagline"))}</p>` +
     searchHtml() +
     `<div class="themes" role="group">` + THEMES.map(th =>
       `<button type="button" data-theme="${th}" aria-pressed="${th === "water"}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
-    `<div class="themes mapinds" id="mapinds" role="group" aria-label="${esc(T("map_indicator_label"))}"></div>` +
     `<div class="mapframe"><svg id="natmap" role="img"></svg></div>` +
-    `<div class="legend" id="legend"></div><p class="mapcaption" id="mapcap"></p>` +
+    `<div class="timeline" aria-hidden="true">` +
+      [1980, 2020, 2050].map((y, i) =>
+        `<i style="left:${[4, 50, 96][i]}%"></i><b style="left:${[4, 50, 96][i]}%">${y}</b>`).join("") +
+    `</div>` +
+    `<p class="mapcaption" id="mapcap"></p>` +
+    `<div class="mapinds" id="mapinds" role="group" aria-label="${esc(T("map_indicator_label"))}"></div>` +
     `<div class="tasks">
-       <a class="task" href="#q" id="task-profile"><b>${esc(T("task_profile"))}</b>${esc(T("task_profile_d"))}</a>
-       <a class="task" href="aral.html?lang=${LANG}"><b>${esc(T("task_atlas"))}</b>${esc(T("task_atlas_d"))}</a>
-       <a class="task" href="data.html?lang=${LANG}"><b>${esc(T("task_data"))}</b>${esc(T("task_data_d"))}</a>
-     </div>
-     <p class="note">${esc(T("excluded_note"))}
-       <a href="${TUMAN}?lang=${LANG}">${esc(T("see_tuman"))}</a></p>
-     <p class="note">${esc(T("map_click_hint"))}</p>`;
+       <a href="#q" id="task-profile"><b>${esc(T("task_profile"))}</b>${esc(T("task_profile_d"))}</a>
+       <a href="plates.html?lang=${LANG}"><b>${esc(T("plates"))}</b>${esc(T("task_atlas_d"))}</a>
+       <a href="data.html?lang=${LANG}"><b>${esc(T("task_data"))}</b>${esc(T("task_data_d"))}</a>
+     </div>`;
   wireSearch($("q"), $("qbox"));
   $("task-profile").addEventListener("click", e => {
     e.preventDefault(); $("q").focus(); window.scrollTo({top: 0, behavior: "smooth"});
@@ -474,19 +472,15 @@ async function landing() {
     $("mapinds").querySelectorAll("[data-mapind]").forEach(b =>
       b.addEventListener("click", () => showTheme(theme, b.dataset.mapind)));
     const s = await series(m.id);           /* lazy per-theme series */
-    const scale = drawChoropleth($("natmap"), m, s);
+    const scale = drawChoropleth($("natmap"), m, s, 980, 560);
     const pal = IND_PALETTES[m.id] || PALETTES[theme];
-    $("legend").innerHTML =
-      `<span>${fmtVal(scale.lo)}</span>` +
-      pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
-      `<span>${fmtVal(scale.hi)} ${esc(unitLabel(m))}</span>` +
-      `<span class="sw" style="background:#d9d9d9"></span><span>${esc(T("no_data"))}</span>`;
     $("mapcap").innerHTML =
-      `<b>${esc(indLabel(m))}</b> · ${esc(periodOf(m))}${s.years && s.years.length > 1 ? " · " + esc(T("latest")) + " " + s.years[s.years.length - 1] : ""} ${geoBadge(m)}<br>` +
-      (m.note_key ? `<small>${esc(T(m.note_key))}</small><br>` : "") +
-      `<small>${esc(T("source"))}: ${esc(m.source)}</small>` +
-      (m.id === "summer_lst_population_weighted"
-        ? `<br><small>${esc(T("lst_note"))}</small>` : "");
+      `<b>${esc(indLabel(m))}</b>${periodOf(m) ? " · " + esc(periodOf(m)) : ""} · ` +
+      `<span class="legend">${fmtVal(scale.lo)} ` +
+      pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
+      ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
+      `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span><br>` +
+      `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
   }
   document.querySelectorAll("[data-theme]").forEach(b =>
     b.addEventListener("click", () => showTheme(b.dataset.theme)));
@@ -497,12 +491,9 @@ async function landing() {
 /* ---------- locator (nation / region / district enlarged) ---------- */
 function locatorHtml() {
   return `<div class="locator">
-    <figure><svg id="loc-nation" viewBox="0 0 300 200"></svg>
-      <figcaption>${esc(T("nation"))}</figcaption></figure>
-    <figure><svg id="loc-region" viewBox="0 0 340 240"></svg>
-      <figcaption id="loc-region-cap"></figcaption></figure>
-    <figure class="loc-district"><svg id="loc-district" viewBox="0 0 460 340"></svg>
-      <figcaption id="loc-district-cap"></figcaption></figure></div>`;
+    <figure><svg id="loc-nation" viewBox="0 0 340 220"></svg></figure>
+    <figure><svg id="loc-region" viewBox="0 0 340 220"></svg></figure>
+    <figure class="loc-district"><svg id="loc-district" viewBox="0 0 760 420"></svg></figure></div>`;
 }
 function drawLocator(code, regionCode) {
   const isDistrict = code.length === 7;
@@ -513,7 +504,7 @@ function drawLocator(code, regionCode) {
     : null;
   /* nation: region highlighted, district dot */
   {
-    const svg = $("loc-nation"), proj = projector(GEO.features, 300, 200, {includeAral: true});
+    const svg = $("loc-nation"), proj = projector(GEO.features, 340, 220, {includeAral: true});
     const paths = [];
     let html = "";
     for (const f of GEO.features) {
@@ -523,7 +514,7 @@ function drawLocator(code, regionCode) {
       html += `<path d="${d}" style="fill:${inReg ? "#f3c98b" : "#aecadd"}"/>`;
     }
     svg.innerHTML = html + aralSvg(proj, false) +
-      regionBorderOverlay(paths, 300, 200, "locnat", 1.1);
+      regionBorderOverlay(paths, 340, 220, "locnat", 1.1);
     if (selFeat) {
       const ring = rings(selFeat.geometry)[0];
       const cx = ring.reduce((a, p) => a + p[0], 0) / ring.length;
@@ -535,7 +526,7 @@ function drawLocator(code, regionCode) {
   }
   /* region: siblings clickable, selected highlighted */
   {
-    const svg = $("loc-region"), proj = projector(regionFeats, 340, 240);
+    const svg = $("loc-region"), proj = projector(regionFeats, 340, 220);
     const paths = [];
     let html = "";
     for (const f of regionFeats) {
@@ -546,10 +537,9 @@ function drawLocator(code, regionCode) {
       html += `<path class="clickable" data-code="${codes[0]}" d="${d}" style="fill:${sel ? "#d97706" : "#aecadd"}"><title>${esc(codes.map(districtName).join(" + "))}</title></path>`;
     }
     svg.innerHTML = html + aralSvg(proj, false) +
-      regionBorderOverlay(paths, 340, 240, "locreg", 1.4);
+      regionBorderOverlay(paths, 340, 220, "locreg", 1.4);
     svg.querySelectorAll("path.clickable").forEach(p =>
       p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
-    $("loc-region-cap").textContent = regionName(regionCode);
   }
   /* district enlarged (or region enlarged for a region profile) */
   {
@@ -562,27 +552,26 @@ function drawLocator(code, regionCode) {
         a = Math.min(a, x); c = Math.max(c, x);
         b = Math.min(b, y); d = Math.max(d, y);
       }
-      const px = Math.max(.25, (c - a) * .9), py = Math.max(.2, (d - b) * .9);
+      const px = Math.max(.18, (c - a) * .55), py = Math.max(.14, (d - b) * .55);
       bbox = [a - px, b - py, c + px, d + py];
     }
-    const proj = projector(focus, 460, 340, bbox ? {bbox} : {});
+    const proj = projector(focus, 760, 420, bbox ? {bbox} : {});
     let html = "";
     for (const f of GEO.features) {           /* neighbours, muted context */
       const codes = f.properties.map_group.split("+");
       const sel = selFeat && codes.includes(code);
       const inReg = f.properties.map_group.slice(0, 4) === regionCode;
-      html += `<path d="${pathFor(f.geometry, proj)}" style="fill:${sel ? "#f3c98b" : inReg ? "#cfe0ec" : "#e6e2d6"};stroke:${sel ? "#92400e" : "#93a9ba"};stroke-width:${sel ? 1.6 : .5}"/>`;
+      html += `<path d="${pathFor(f.geometry, proj)}" style="fill:${sel ? "#f0a04b" : inReg ? "#e8eff4" : "#f4f1e8"};stroke:${sel ? "#92400e" : "#b9c9d6"};stroke-width:${sel ? 1.8 : .5}"/>`;
     }
     svg.innerHTML = html + aralSvg(proj, false);
-    $("loc-district-cap").textContent =
-      isDistrict ? districtName(code) : regionName(regionCode);
   }
 }
 
 /* ---------- district / region profile ---------- */
+/* Context strip only (scope rule): population, area, PM2.5 + live
+   temperature. Everything else lives in the theme rows below. */
 const HEADLINE = ["population_context", "district_area_context",
-                  "pm25_exposure_population_weighted", "baseline_water_stress",
-                  "land_degradation_share_sdg1531", "flood_risk_score"];
+                  "pm25_exposure_population_weighted"];
 async function profile(code) {
   renderChrome("index.html");
   const isDistrict = code.length === 7;
@@ -590,18 +579,16 @@ async function profile(code) {
   const title = isDistrict ? districtName(code) : regionName(code);
   document.title = `${title} — ${T("site_name")}`;
   $("app").innerHTML =
-    `<p class="note"><a href="index.html?lang=${LANG}">${esc(T("back"))}</a></p>` +
+    `<p class="backline"><a href="index.html?lang=${LANG}">${esc(T("back"))}</a></p>` +
     `<h1>${esc(title)}</h1>` +
     (isDistrict ? `<p class="tagline"><a href="${profileUrl(regionCode)}">${esc(regionName(regionCode))}</a></p>` : "") +
-    searchHtml() + locatorHtml() +
-    `<h2>${esc(T("headline"))}</h2><div class="tiles" id="tiles"></div>` +
+    locatorHtml() +
+    `<div class="context" id="tiles"></div>` +
     `<div class="themes" role="tablist">` + THEMES.map(th =>
       `<button type="button" role="tab" data-tab="${th}" aria-pressed="${th === "water"}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
     `<div id="tabbody"></div>` +
     (isDistrict ? "" : `<h2>${esc(T("districts_in_region"))}</h2><div class="tablewrap" id="regtable"></div>`) +
-    `<p class="note">${esc(T("excluded_note"))}
-       <a href="${TUMAN}?soato=${code}&lang=${LANG}">${esc(T("see_tuman"))}</a></p>`;
-  wireSearch($("q"), $("qbox"));
+    `<p class="note"><a href="${TUMAN}?soato=${code}&lang=${LANG}">${esc(T("see_tuman"))}</a></p>`;
   drawLocator(code, regionCode);
 
   /* headline tiles from carry-over data */
@@ -613,14 +600,11 @@ async function profile(code) {
     const geoCode = m.spatial_support === "regional_context" ? regionCode
                   : m.spatial_support === "national_context" ? "1700" : code;
     const l = latest(s, geoCode);
-    return `<div class="tile"><div class="lab">${esc(indLabel(m))}</div>` +
+    return `<div class="ctx"><div class="lab">${esc(indLabel(m))}</div>` +
       `<strong>${l ? fmtInd(m, l.value) + " <small>" + esc(unitLabel(m)) + "</small>" : "—"}</strong>` +
-      `<div class="meta">${l ? esc(whenLabel(m, l)) : esc(T("no_data"))}</div>` +
-      geoBadge(m) +
+      `<div class="meta">${l && !/see series/i.test(whenLabel(m, l)) ? esc(whenLabel(m, l)) : l ? "" : esc(T("no_data"))}` +
       (resolveKey(s, geoCode).includes("+")
-        ? ` <span class="badge">${esc(T("combined_namangan"))}</span>` : "") +
-      (id === "summer_lst_population_weighted"
-        ? `<div class="meta">${esc(T("lst_note"))}</div>` : "") + `</div>`;
+        ? " · " + esc(T("combined_namangan")) : "") + `</div></div>`;
   }))).join("");
 
   /* temperature context tile (allowed context, live Open-Meteo point) */
@@ -630,8 +614,8 @@ async function profile(code) {
       const ring = rings(feat.geometry)[0];
       const lat = ring.reduce((a,p)=>a+p[1],0)/ring.length;
       const lon = ring.reduce((a,p)=>a+p[0],0)/ring.length;
-      $("tiles").insertAdjacentHTML("beforeend",
-        `<div class="tile"><div class="lab">${esc(T("context_temp"))}</div><strong id="ctemp">—</strong><div class="meta">Open-Meteo</div></div>`);
+      $("tiles").insertAdjacentHTML("afterbegin",
+        `<div class="ctx"><div class="lab">${esc(T("context_temp"))}</div><strong id="ctemp">—</strong><div class="meta">Open-Meteo</div></div>`);
       fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=Asia%2FTashkent`)
         .then(r=>r.json()).then(d=>{ const el=$("ctemp");
           if (el && Number.isFinite(d.current?.temperature_2m))
@@ -644,11 +628,7 @@ async function profile(code) {
       b.setAttribute("aria-pressed", String(b.dataset.tab === theme)));
     const inds = themeIndicators(theme);
     const cards = await Promise.all(inds.map(m => cardHtml(m, code, regionCode)));
-    let extra = "";
-    if (theme === "water") extra = await waterHookBox();   /* Phase 1 live note */
-    if (theme === "air")
-      extra = `<div class="hookbox">${esc(T("air_future"))}</div>`;
-    $("tabbody").innerHTML = extra + `<div class="cards">${cards.join("")}</div>`;
+    $("tabbody").innerHTML = `<div class="rows">${cards.join("")}</div>`;
   }
   document.querySelectorAll("[data-tab]").forEach(b =>
     b.addEventListener("click", () => showTab(b.dataset.tab)));
@@ -675,15 +655,13 @@ async function aral() {
   $("app").innerHTML =
     `<h1>${esc(T("aral_title"))}</h1><p class="tagline">${esc(T("aral_intro"))}</p>` +
     `<div class="mapframe"><svg id="aralmap" role="img"></svg></div>` +
-    `<div class="legend"><span class="sw" style="background:#5b9bd5"></span><span>${esc(T("aral_water"))}</span>` +
-    `<span class="sw" style="background:#e3c98f"></span><span>${esc(T("aral_dry"))}</span></div>` +
+    `<p class="mapcaption"><span class="legend"><span class="sw" style="background:#5b9bd5"></span> ${esc(T("aral_water"))} · ` +
+    `<span class="sw" style="background:#e3c98f"></span> ${esc(T("aral_dry"))}</span></p>` +
     `<h2>${esc(T("aral_chart_title"))}</h2><div class="mapframe" id="aralchart"></div>` +
     `<p class="mapcaption" id="aralchartcap"></p>` +
     `<h2>${esc(T("aral_window_title"))}</h2><div id="aralwindow"></div>` +
-    `<h2>${esc(T("findings"))}</h2><div class="cards" id="aral-cards"></div>` +
-    `<h2>${esc(T("methods"))}</h2><p class="note">${esc(T("aral_methods"))}</p>` +
-    `<p class="note"><a href="data.html?lang=${LANG}">${esc(T("task_data"))}</a></p>` +
-    `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${LANG}">${esc(T("see_tuman"))}</a></p>`;
+    `<h2>${esc(T("findings"))}</h2><div class="rows" id="aral-cards"></div>` +
+    `<h2>${esc(T("methods"))}</h2><p class="note">${esc(T("aral_methods"))}</p>`;
   const svg = $("aralmap"), w = 860, h = 560;
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   /* atlas plate crop: Aral basin + Karakalpakstan/Khorezm context */
@@ -763,34 +741,54 @@ function aralChartSvg(krav, chang) {
 async function plates() {
   renderChrome("plates.html");
   document.title = `${T("plates")} — ${T("site_name")}`;
+  /* Printed-atlas contents: numbered plates, one map + one source line
+     each. Chapter order mirrors UNEP / IMRS-HSE; no internal table
+     numbers or filenames on the page. */
   const chapters = [
-    ["plate_water", "surface_water_permanent_share", "Aral, runoff formation, withdrawal limits, reservoir forecasts (UNEP Tables 6-8 digitised)."],
-    ["plate_land", "land_degradation_share_sdg1531", "Cropland/pasture degradation, salinity, SOC (UNEP Tables 9-16; SDG 15.3.1 district)."],
-    ["plate_forest", "tree_cover_ge30_share_2000", "Closed forest 2000/2010, forest degradation (UNEP Tables 17-19; Hansen district)."],
-    ["plate_biodiversity", "biodiversity_intactness_msa", "Protected-area EVI trends (UNEP Table 20); GLOBIO MSA modelled district."],
-    ["plate_hazards", "flood_risk_score", "Seismic recurrence by city (UNEP Table 21); Aqueduct flood + landslide district."],
-    ["plate_air", "pm25_exposure_population_weighted", "PM2.5 ecological exposure 2015-2024; dust-storm frequency queued (IMRS/HSE source 5)."],
+    ["plate_water", "surface_water_permanent_share", "aral.html"],
+    ["plate_land", "land_degradation_share_sdg1531", null],
+    ["plate_forest", "tree_cover_ge30_share_2000", null],
+    ["plate_biodiversity", "biodiversity_intactness_msa", null],
+    ["plate_hazards", "flood_risk_score", null],
+    ["plate_air", "pm25_exposure_population_weighted", null],
   ];
-  let html = `<h1>${esc(T("plates"))}</h1><p class="tagline">${esc(T("plates_intro"))}</p>`;
-  for (const [key, id, note] of chapters) {
+  const numerals = ["I", "II", "III", "IV", "V", "VI"];
+  let html = `<h1>${esc(T("plates"))}</h1><div class="rule"></div>` +
+    `<p class="tagline">${esc(T("plates_intro"))}</p><nav class="contents">` +
+    chapters.map(([key], i) =>
+      `<a href="#plate-${i + 1}">${esc(T(key))}<span>${numerals[i]}</span></a>`).join("") +
+    `</nav>`;
+  chapters.forEach(([key, id, link], i) => {
     const m = meta(id);
-    html += `<section class="plate"><h2>${esc(T(key))}</h2><p>${esc(note)}</p>` +
-      `<p><a href="index.html?theme=${m.theme}&lang=${LANG}">${esc(indLabel(m))}</a> · ${esc(m.source)}</p></section>`;
-  }
-  html += `<h2>${esc(T("downloads"))}</h2><p class="note">` +
-    ["provenance.json","qa_checks.json"].map(f=>`<a href="data/atlas/${f}" download>${f}</a>`).join(" · ") +
-    ` · <a href="docs/ECOATLAS_SOURCE.md">ECOATLAS_SOURCE.md</a> · <a href="docs/IMRS_HSE_ATLAS_SOURCES.md">IMRS_HSE_ATLAS_SOURCES.md</a></p>` +
-    `<p class="note">${esc(T("unep_attribution"))}</p>`;
+    html += `<section class="plate" id="plate-${i + 1}"><h2>${numerals[i]}. ${esc(T(key))}</h2>` +
+      `<div class="mapframe"><svg id="plate-map-${i}" role="img"></svg></div>` +
+      `<p class="mapcaption" id="plate-cap-${i}"></p>` +
+      (link ? `<p><a href="${link}?lang=${LANG}">${esc(T("task_atlas"))}</a></p>` : "") +
+      `</section>`;
+  });
+  html += `<p class="note">${esc(T("unep_attribution"))}</p>`;
   $("app").innerHTML = html;
+  for (let i = 0; i < chapters.length; i++) {
+    const m = meta(chapters[i][1]);
+    const ser = await series(m.id);
+    const scale = drawChoropleth($("plate-map-" + i), m, ser, 980, 560);
+    const pal = IND_PALETTES[m.id] || PALETTES[m.theme];
+    $("plate-cap-" + i).innerHTML =
+      `<b>${esc(indLabel(m))}</b>${periodOf(m) ? " · " + esc(periodOf(m)) : ""} · ` +
+      `<span class="legend">${fmtVal(scale.lo)} ` +
+      pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
+      ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))}</span><br>` +
+      `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
+  }
 }
 
 /* ---------- data centre ---------- */
 async function dataCentre() {
   renderChrome("data.html");
   document.title = `${T("data_centre")} — ${T("site_name")}`;
-  const hooks = await loadJSON("data/water_phase1_hooks.json").catch(() => null);
   $("app").innerHTML =
-    `<h1>${esc(T("data_centre"))}</h1><p class="tagline">${esc(T("data_intro"))}</p>` +
+    `<h1>${esc(T("data_centre"))}</h1><div class="rule"></div>` +
+    `<p class="tagline">${esc(T("data_intro"))}</p>` +
     `<p class="note"><label>${esc(T("col_theme"))} <select id="themefilter">` +
     `<option value="">${esc(T("all_themes"))}</option>` +
     THEMES.map(th => `<option value="${th}">${esc(T("theme_" + th))}</option>`).join("") +
@@ -799,51 +797,31 @@ async function dataCentre() {
     `<th>${esc(T("col_theme"))}</th><th>${esc(T("col_geo"))}</th><th>${esc(T("col_period"))}</th>` +
     `<th>${esc(T("col_unit"))}</th><th>${esc(T("source"))}</th><th>${esc(T("col_download"))}</th></tr></thead>` +
     `<tbody id="catalogue"></tbody></table></div>` +
-    `<h2>${esc(T("downloads"))}</h2><p class="note">` +
-    [["data/environment.csv", "environment.csv (16 carry-over series, long format)"],
-     ["data/registry.json", `registry.json (${REGISTRY.indicators.length} published series)`],
-     ["data/indicator_registry.json", "indicator_registry.json (canonical catalogue: carry-over + published + candidates/gaps)"],
-     ["data/water_phase1_hooks.json", "water_phase1_hooks.json (Phase 1 integration status, all live)"],
-     ["data/siat_drinking_water.csv", "siat_drinking_water.csv"],
-     ["data/siat_drinking_water.json", "siat_drinking_water.json"],
-     ["data/siat_water_withdrawal_national.csv", "siat_water_withdrawal_national.csv"],
-     ["data/siat_water_withdrawal_national.json", "siat_water_withdrawal_national.json"],
-     ["data/gsw_district_surface_water.csv", "gsw_district_surface_water.csv"],
-     ["data/gsw_district_surface_water.json", "gsw_district_surface_water.json"],
-     ["data/aqueduct_district_water_stress.csv", "aqueduct_district_water_stress.csv"],
-     ["data/aqueduct_district_water_stress.json", "aqueduct_district_water_stress.json"],
-     ["data/aral_area_published.csv", "aral_area_published.csv"],
-     ["data/aral_area_published.json", "aral_area_published.json"],
-     ["data/aral_gsw_window.csv", "aral_gsw_window.csv"],
-     ["data/aral_gsw_window.json", "aral_gsw_window.json"],
-     ["data/district_names.json", "district_names.json"],
-     ["data/boundaries.geojson", "boundaries.geojson"],
-     ["data/aral_rivers.json", "aral_rivers.json"]]
-      .map(([href, lab]) => `<a href="${href}" download>${esc(lab)}</a>`).join(" · ") +
-    `</p><div id="datahook"></div>` +
-    (hooks ? `<div class="tablewrap"><table><thead><tr><th>Phase 1 water (live)</th>` +
-      `<th>${esc(T("col_geo"))}</th><th>${esc(T("source"))}</th><th>status</th></tr></thead><tbody>` +
-      hooks.planned_series.map(h =>
-        `<tr><td><code>${esc(h.file)}</code></td><td>${esc(T("geo_" + h.spatial_support))}</td>` +
-        `<td>${esc(h.source)}</td><td>${esc(h.status)}</td></tr>`).join("") +
-      `</tbody></table></div>` : "") +
+    `<h2>${esc(T("downloads"))}</h2><p class="downloads">` +
+    ["data/environment.csv", "data/registry.json", "data/indicator_registry.json",
+     "data/district_names.json", "data/boundaries.geojson", "data/aral_rivers.json",
+     "data/gsw_district_surface_water.csv", "data/aqueduct_district_water_stress.csv",
+     "data/aral_area_published.csv", "data/aral_gsw_window.csv",
+     "data/atlas/provenance.json", "data/atlas/qa_checks.json"]
+      .map(href => `<a href="${href}" download>${esc(href.split("/").pop())}</a>`).join(" · ") +
+    `</p>` +
     `<h2>${esc(T("licences"))}</h2><p class="note">${esc(T("footer_note"))}</p>` +
     `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${LANG}">${esc(T("see_tuman"))}</a></p>`;
   function render(filter) {
     $("catalogue").innerHTML = REGISTRY.indicators
-      .filter(m => !filter || m.theme === filter || (m.also_in||[]).includes(filter))
+      .filter(m => !filter || m.theme === filter || (m.also_in || []).includes(filter))
       .map(m => `<tr><td>${esc(indLabel(m))}` +
         (m.note_key ? `<div class="meta">${esc(T(m.note_key))}</div>` : "") +
         (m.id === "summer_lst_population_weighted"
           ? `<div class="meta">${esc(T("lst_note"))}</div>` : "") + `</td>` +
-        `<td>${esc(T("theme_" + m.theme))}</td><td>${geoBadge(m)}</td>` +
+        `<td>${esc(T("theme_" + m.theme))}</td>` +
+        `<td>${esc(T("geo_" + m.spatial_support))}</td>` +
         `<td>${esc(periodOf(m))}</td><td>${esc(unitLabel(m))}</td>` +
         `<td>${esc(m.source)}</td>` +
         `<td><a href="${esc(m.series_file)}" download>JSON</a></td></tr>`).join("");
   }
   $("themefilter").addEventListener("change", e => render(e.target.value));
   render("");
-  $("datahook").innerHTML = await waterHookBox();          /* Phase 1 live note */
 }
 
 /* ---------- boot ---------- */
