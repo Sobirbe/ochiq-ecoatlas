@@ -1,4 +1,4 @@
-name: Deploy Ochiq Iqlim
+name: Deploy Ochiq EcoAtlas
 on:
   push:
     branches: [main]
