@@ -749,10 +749,12 @@ async function plates() {
     ["plate_land", "land_degradation_share_sdg1531", null],
     ["plate_forest", "tree_cover_ge30_share_2000", null],
     ["plate_biodiversity", "biodiversity_intactness_msa", null],
-    ["plate_hazards", "flood_risk_score", null],
+    ["plate_hazards", "flood_hazard_undefended_100y_area_share", null],
     ["plate_air", "pm25_exposure_population_weighted", null],
+    ["plate_climate", "era5_precipitation_normal_1991_2020_point", null],
+    ["plate_dust", "cams_dust_concentration_mean_annual_point", null],
   ];
-  const numerals = ["I", "II", "III", "IV", "V", "VI"];
+  const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
   let html = `<h1>${esc(T("plates"))}</h1><div class="rule"></div>` +
     `<p class="tagline">${esc(T("plates_intro"))}</p><nav class="contents">` +
     chapters.map(([key], i) =>

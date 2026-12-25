@@ -69,7 +69,7 @@ ids = [i["id"] for i in inds]
 by_id = {i["id"]: i for i in inds}
 EXCLUDED = {"temperature_current", "pm25_current",
             "pm25_exposure_population_weighted"}
-check(len(inds) == 30, f"30 ecology+context indicators on site (got {len(inds)})")
+check(len(inds) == 95, f"95 ecology+context indicators on site (got {len(inds)})")
 check(len(ids) == len(set(ids)), "registry ids unique")
 check("pm25_exposure_population_weighted" in ids, "PM2.5 included as ecological (2026-12-24)")
 check(not (set(ids) & {"sewage_share","gas_share","hot_water_share","heating_share","drinking_water_provision_share"}), "socio-economic/housing amenities removed (ecology-only scope)")
@@ -80,7 +80,9 @@ check(all(w in by_id and by_id[w]["theme"] == "water" for w in WATER_IDS if w!="
 check(registry["themes"] == ["water", "land", "air", "hazards", "biodiversity"],
       "five themes in switcher order")
 check(registry["map_indicator"]["water"] == "surface_water_permanent_share", "landing water map defaults to permanent surface water")
-check("flood_risk_score" in registry.get("map_options",{}).get("hazards",[]), "hazards map options")
+check("flood_hazard_undefended_100y_area_share" in registry.get("map_options",{}).get("hazards",[]), "hazards map options IMRS flood")
+check(not ({"irrigated_area_share_meier","river_network_density_grit","aral_west_east_water_area_cawater_september","solar_pv_potential"} & set(ids)), "NC/no-licence/blocked IMRS series held off site")
+check({"cams_dust_concentration_mean_annual_point","era5_precipitation_normal_1991_2020_point","wind_speed_100m_mean","crop_cotton_harvested_area_share_cropgrids","landcover_crops_share_esri"} <= set(ids), "IMRS P1 series on site")
 for theme, mid in registry["map_indicator"].items():
     check(mid in ids, f"map indicator for {theme}: {mid}")
 check("canonical" in registry.get("canonical_note", "")
@@ -104,13 +106,13 @@ carry = [i["indicator_id"] for i in full["indicators"]
 published = [i["indicator_id"] for i in full["indicators"]
              if i["status"] == "published"]
 check(len(carry) == 12 and set(carry) <= set(ids), "canonical ecological carry_over 12 on site")
-check(len(published) == 18, "canonical published 18")
+check(len(published) == 83, "canonical published 83")
 check(sorted(carry + published) == sorted(ids),
       "site registry == canonical carry_over + published")
 check(not [i for i in full["indicators"]
            if i["status"] == "candidate_phase_1"],
       "no candidate_phase_1 left (all landed)")
-check(full["counts"]["total_registered"] == 40 and full["counts"]["removed_scope"] == 5, f"canonical counts {full['counts']}")
+check(full["counts"]["total_registered"] == 118 and full["counts"]["removed_scope"] == 5, f"canonical counts {full['counts']}")
 check("canonical" in full.get("canonical_note", ""),
       "indicator_registry.json declares itself canonical")
 check(any(i["indicator_id"]=="pm25_exposure_population_weighted" and i["status"]=="published" for i in full["indicators"]), "catalogue PM2.5 published ecological")
@@ -302,7 +304,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
       and "border-bottom-color:#5b9bd5" in css, "no dark header/pills; plain theme row")
 check(".mapframe{max-width:980px" in css and "border:1px solid #8aa0b2;border-radius:6px;background:#ede9df" not in css,
       "map large, no beige box")
-check(ver["version"] == "0.4.0", "version 0.4.0 atlas-cover redesign")
+check(ver["version"] == "0.5.0", "version 0.5.0 IMRS download")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)
