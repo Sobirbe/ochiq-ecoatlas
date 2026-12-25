@@ -302,9 +302,36 @@ for needle, msg in [
 check("🇺🇿" not in lang_js and '"QAA"' in lang_js, "language row plain codes, no flags")
 check("background:#15344e" not in css and ".themes button[aria-pressed" in css
       and "border-bottom-color:#5b9bd5" in css, "no dark header/pills; plain theme row")
-check(".mapframe{max-width:980px" in css and "border:1px solid #8aa0b2;border-radius:6px;background:#ede9df" not in css,
-      "map large, no beige box")
-check(ver["version"] == "0.5.0", "version 0.5.0 IMRS download")
+check(".mapframe{max-width:980px" in css
+      and ".mapframe svg{border" not in css,
+      "landing map large, no beige box (locator boxes framed)")
+check(ver["version"] == "0.5.1", "version 0.5.1 locator v5")
+
+# Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
+# nation box top-left, region box top-right, names centred between,
+# enlarged district below, muted labelled neighbours, no caption
+# under the district panel.
+for needle, msg in [
+        ('class="locator-v5"', "locator v5 grid"),
+        ('class="loc-nation"', "nation box top-left"),
+        ('class="loc-names"', "names centred between boxes"),
+        ('class="loc-region"', "region box top-right"),
+        ('class="loc-district"', "district enlarged below"),
+        ('T("nation")', "nation caption five languages"),
+        ("loc-district-dot", "district orange dot on nation box"),
+        ("locator-context-label", "enclave context labelled"),
+        ("neighbour-label", "neighbour district labels"),
+        ("neighbour-region-label", "neighbour region labels"),
+        ("placed.length >= 12", "neighbour label collision dropping")]:
+    check(needle in app, f"locator v5: {msg}")
+order = [app.index(x) for x in ['class="loc-nation"', 'class="loc-names"',
+                                 'class="loc-region"', 'class="loc-district"']]
+check(order == sorted(order), "locator v5 order nation/names/region/district")
+check('id="loc-district" viewBox="0 0 1000 580" role="img" aria-label="${esc(title)}"></svg></figure>'
+      in app, "no caption under district panel")
+check(".locator-v5{display:grid;grid-template-columns:minmax(0,22%)" in css
+      and ".neighbour-label{" in css,
+      "locator v5 CSS grid + neighbour labels")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)
