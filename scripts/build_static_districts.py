@@ -46,6 +46,10 @@ T = {
           "У каждой цифры указаны период и источник. Границы — исследовательская геометрия, не официальная. Отсутствующие данные не заменяются нулями.",
           "Every figure shows its period and source. Boundaries are candidate research geometry, not official. Missing data is never filled with zero."],
  "nation": ["Özbekiston", "Ўзбекистон", "Ózbekstan", "Узбекистан", "Uzbekistan"],
+ "loc_july": ["Iyul örtaça harorati (1981–2010)", "Июл ўртача ҳарорати (1981–2010)", "Iyul ortasha temperaturası (1981–2010)", "Средняя температура июля (1981–2010)", "Mean July temperature (1981–2010)"],
+ "loc_open": ["Oçiş →", "Очиш →", "Ashıw →", "Открыть →", "Open →"],
+ "loc_tap": ["Oçiş uçun yana bosing", "Очиш учун яна босинг", "Ashıw ushın qayta basıń", "Нажмите ещё раз, чтобы открыть", "Tap again to open"],
+ "people": ["kişi", "киши", "adam", "человек", "people"],
 }
 
 def slugify(s):
@@ -101,7 +105,8 @@ def _centroid(feat):
             ba = abs(a); best = (cx / (3 * a), cy / (3 * a)) if a else r[0]
     return best
 
-def locator(geo, code, region_code, li, name, rname, dlabels, rlabels):
+def locator(geo, code, region_code, li, name, rname, dlabels, rlabels,
+            slugs=None, suffix="", tips=None):
     """Locator v5, same contract as the profile/report (assets/app.js):
     small nation map top-left, small region map top-right, district +
     region names centred between them (above the district map),
@@ -117,6 +122,23 @@ def locator(geo, code, region_code, li, name, rname, dlabels, rlabels):
                  lambda m: html.escape(dlabels.get(m.group(1), "")), out)
     out = re.sub(r"\{R:(\d+)\}",
                  lambda m: html.escape(rlabels.get(m.group(1), "")), out)
+    # Neighbour interactivity (v0.8.3): static -> static, same
+    # language. Href slug + language suffix; tooltip headline lines
+    # (PM2.5 / July temperature / population) joined by | for
+    # assets/locator.js and by "; " in title/aria-label.
+    slugs, tips = slugs or {}, tips or {}
+    out = out.replace("{SUF}", suffix)
+    out = out.replace("{OPEN}", html.escape(T["loc_open"][li], quote=True))
+    out = out.replace("{TAP}", html.escape(T["loc_tap"][li], quote=True))
+    out = re.sub(r"\{SLUG:(\d+)\}",
+                 lambda m: slugs.get(m.group(1), ""), out)
+    out = re.sub(r"\{TIPPLAIN:(\d+)\}",
+                 lambda m: html.escape(
+                     tips.get(m.group(1), "").replace("|", "; "),
+                     quote=True), out)
+    out = re.sub(r"\{TIP:(\d+)\}",
+                 lambda m: html.escape(tips.get(m.group(1), ""),
+                                       quote=True), out)
     return out
 
 def _locator(geo, code, region_code):
@@ -156,6 +178,7 @@ def _locator(geo, code, region_code):
     ox, oy = (W - (fx1 - fx0) * sc) / 2, (H - (fy1 - fy0) * sc) / 2
     proj = lambda p: (ox + (p[0] - fx0) * sc, H - (oy + (p[1] - fy0) * sc))
     big = paths(near, frame, W, H, 110)
+    feats_by_group = {f["properties"]["map_group"]: f for f in feats}
     def svg(w, h, pd, cls, label, extra=""):
         parts = []
         for g, d in pd.items():
@@ -172,8 +195,30 @@ def _locator(geo, code, region_code):
                 fill, stroke, sw = "#d7e2ea", "#9fb0bd", "0.8"
             else:
                 fill, stroke, sw = "#cfd6dc", "#9fb0bd", "0.8"
-            parts.append(f'<path d="{d}" style="fill:{fill};stroke:{stroke};stroke-width:{sw}"/>')
-        return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{label}">'
+            # Neighbour link: enlarged panel + region inset carry the
+            # full headline tooltip; the small nation inset is
+            # name-only (picking map, keeps page weight down).
+            c0 = codes[0]
+            if cls == "nat":
+                title = f"{{D:{c0}}}"
+                aria = f"{{D:{c0}}}. {{OPEN}}"
+                data = ""
+            else:
+                title = f"{{D:{c0}}} — {{TIPPLAIN:{c0}}}"
+                aria = f"{{D:{c0}}} — {{TIPPLAIN:{c0}}}. {{OPEN}}"
+                data = (f' data-tip="{{TIP:{c0}}}" data-open="{{OPEN}}"'
+                        f' data-tap="{{TAP}}"')
+                if cls == "big":
+                    px, py = proj(_centroid(feats_by_group[g]))
+                    data += (f' data-cx="{px / w * 100:.1f}"'
+                             f' data-cy="{py / h * 100:.1f}"')
+            parts.append(
+                f'<a class="loc-neighbour" href="{{SLUG:{c0}}}{{SUF}}.html"'
+                f' data-code="{c0}" data-label="{{D:{c0}}}"{data}'
+                f' aria-label="{aria}">'
+                f'<path d="{d}" style="fill:{fill};stroke:{stroke};'
+                f'stroke-width:{sw}"><title>{title}</title></path></a>')
+        return (f'<svg viewBox="0 0 {w} {h}" role="group" aria-label="{label}">'
                 + "".join(parts) + extra + "</svg>")
     # Orange district dot on the nation inset.
     dot = ""
@@ -208,10 +253,11 @@ def _locator(geo, code, region_code):
         anchors = [proj(_centroid(f)),
                    proj(((max(b[0], fx0) + min(b[1], fx1)) / 2,
                          (max(b[2], fy0) + min(b[3], fy1)) / 2))]
-        cands.append((vis, token, cls, anchors, r))
+        cands.append((vis, token, cls, anchors, r,
+                      f["properties"]["map_group"].split("+")[0]))
     cands.sort(key=lambda c: -c[0])
     placed, used, labels = [], set(), []
-    for vis, token, cls, anchors, r in cands:
+    for vis, token, cls, anchors, r, c0 in cands:
         if len(placed) >= 12:
             break
         if cls == "neighbour-region-label" and r in used:
@@ -227,7 +273,8 @@ def _locator(geo, code, region_code):
             if sel_rect[0]+8 < x < sel_rect[2]-8 and sel_rect[1]+8 < y < sel_rect[3]-8:
                 continue
             placed.append(rect); used.add(r)
-            labels.append(f'<text class="{cls}" x="{x:.1f}" y="{y:.1f}" '
+            labels.append(f'<text class="{cls}" data-code="{c0}" '
+                          f'x="{x:.1f}" y="{y:.1f}" '
                           f'style="font-size:14px" text-anchor="middle" '
                           f'dominant-baseline="middle">{token}</text>')
             break
@@ -281,6 +328,28 @@ def generate(out_root):
         seen[s] = d["soato_code"]; slugs[d["soato_code"]] = s
     dlabels = [{d["soato_code"]: (d[f] or d["name_uz_lat"]) for d in districts}
                for _, _, _, _, f, _ in LANGS]
+    # Neighbour tooltip headlines (v0.8.3): latest annual PM2.5,
+    # July temperature normal 1981-2010, population — dated, never
+    # zero-filled. Same trio as profile/report (assets/app.js).
+    tip_series = {hid: load(registry[hid]["series_file"]) for hid in
+                  ("pm25_exposure_population_weighted",
+                   "chelsa_temperature_july_1981_2010",
+                   "population_context")}
+    def tip_lines(code, li):
+        pm, _ = value(tip_series["pm25_exposure_population_weighted"], code)
+        tp, _ = value(tip_series["chelsa_temperature_july_1981_2010"], code)
+        pp, _ = value(tip_series["population_context"], code)
+        pop_lab = registry["population_context"]["labels"][
+            LANGS[li][5]]
+        return "|".join([
+            f"PM2.5 ({pm[1]}): {fmt(pm[0], 1, li)} µg/m³" if pm
+            else f"PM2.5: {T['nodata'][li]}",
+            f"{T['loc_july'][li]}: {fmt(tp[0], 1, li)} °C" if tp
+            else f"{T['loc_july'][li]}: {T['nodata'][li]}",
+            f"{pop_lab} ({pp[1]}): {fmt(pp[0], 0, li)} {T['people'][li]}"
+            if pp else f"{pop_lab}: {T['nodata'][li]}"])
+    tips = [{d["soato_code"]: tip_lines(d["soato_code"], li)
+             for d in districts} for li in range(len(LANGS))]
     rlabels = [{r["code"]: (r[f] or r["name_uz_lat"]) for r in names["regions"]}
                for _, _, _, _, f, _ in LANGS]
     out = os.path.join(out_root, "district")
@@ -331,10 +400,10 @@ def generate(out_root):
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=0.8.2">
+<link rel="stylesheet" href="../assets/style.css?v=0.8.3">
 </head><body><main style="max-width:940px;margin:0 auto;padding:16px">
 <p style="text-align:center"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
-{locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li])}
+{locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li], slugs, suffix, tips[li])}
 <h2 style="text-align:center">{html.escape(T['headline'][li])}</h2>
 <table style="width:100%;max-width:760px;margin:0 auto;border-collapse:collapse">{''.join(rows)}</table>
 {('<p>' + html.escape(T['combined'][li]) + '</p>') if combined_any else ''}
@@ -343,7 +412,7 @@ def generate(out_root):
 <a href="../index.html?soato={code}&amp;report=analytical&amp;lang={lang_q}">{html.escape(T['report'][li])}</a></p>
 <p style="font-size:.9em">{html.escape(T['note'][li])}</p>
 <p style="font-size:.9em">{html.escape(T['cite'][li])}: {html.escape(T['site'][li])}, {html.escape(name)} ({code}), {self_url} (2026-12-25).</p>
-</main></body></html>
+</main><script src="../assets/locator.js?v=0.8.3" defer></script></body></html>
 """
             with open(os.path.join(out, f"{slug}{suffix}.html"), "w", encoding="utf-8") as fh:
                 fh.write(page)

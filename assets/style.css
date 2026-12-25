@@ -76,6 +76,27 @@ h3{font-size:20px;margin:26px 0 6px}
 .locator-v5 path.loc-hovered{fill:#f59e0b!important;stroke:#92400e!important;stroke-width:2.8!important;filter:drop-shadow(0 3px 5px rgba(21,52,78,.45))}
 .loc-hover-label{font:800 20px sans-serif;fill:#15344e;stroke:#fff;stroke-width:5;paint-order:stroke;pointer-events:none}
 .loc-label-hidden{display:none}
+/* Neighbour tooltip (v0.8.3): name + PM2.5 / July temperature /
+   population headlines + visible Open link; first tap on touch
+   shows it, second tap (or the link) navigates. Static pages use
+   the same classes via assets/locator.js. */
+.locator-v5 .loc-district{position:relative}
+.loc-tooltip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 14px));background:#fff;border:1px solid #8aa0b2;border-radius:8px;box-shadow:0 6px 18px rgba(21,52,78,.28);padding:10px 12px;min-width:190px;max-width:min(280px,86%);font-size:13px;line-height:1.45;color:#43525e;text-align:left}
+.loc-tooltip.loc-tip-below{transform:translate(-50%,14px)}
+.loc-tooltip b{display:block;font-size:15px;color:#15344e;margin-bottom:2px}
+.loc-tooltip span{display:block;overflow-wrap:anywhere}
+.loc-tooltip small{display:block;color:#5a7186;margin-top:2px}
+.loc-tooltip .loc-tip-open{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:2px 14px;border:1px solid #1d5f8a;border-radius:18px;color:#15344e;font-weight:600;text-decoration:none}
+.loc-tooltip .loc-tip-open:hover{text-decoration:underline;text-underline-offset:3px}
+.locator-v5 a.loc-neighbour{cursor:pointer}
+.locator-v5 a.loc-neighbour path{transition:transform .18s ease,opacity .18s ease;transform-box:fill-box;transform-origin:center}
+.locator-v5 svg.has-hover a.loc-neighbour:not(.loc-active) path{opacity:.5}
+.locator-v5 a.loc-neighbour:hover path,.locator-v5 a.loc-neighbour:focus path,.locator-v5 a.loc-neighbour.loc-active path{fill:#f59e0b!important;stroke:#92400e!important;stroke-width:2.8!important;filter:drop-shadow(0 3px 5px rgba(21,52,78,.45))}
+.locator-v5 .loc-district a.loc-neighbour:hover path,.locator-v5 .loc-district a.loc-neighbour:focus path,.locator-v5 .loc-district a.loc-neighbour.loc-active path{transform:scale(1.07)}
+.locator-v5 a.loc-neighbour:focus{outline:none}
+.locator-v5 a.loc-neighbour:focus-visible path{stroke:#15344e!important;stroke-width:2.2!important}
+@media(max-width:700px){.loc-tooltip{font-size:12px;min-width:168px}.loc-tooltip b{font-size:14px}}
+@media print{.loc-tooltip{display:none!important}}
 .context{display:flex;justify-content:center;gap:18px 48px;flex-wrap:wrap;max-width:900px;margin:28px auto 6px;text-align:center}
 .context .ctx{min-width:120px}
 .context .lab{font-size:12px;color:#536779}

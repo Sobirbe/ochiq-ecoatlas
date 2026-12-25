@@ -855,7 +855,7 @@ async function render(code) {
     `<td>CAMS / Open-Meteo</td></tr>` +
     `</tbody></table></div></section>`;
   document.getElementById("app").innerHTML = html;
-  OE.drawLocator(code, REGION);
+  OE.drawLocator(code, REGION, "report");  /* neighbours -> report */
   for (const id of ["baseline_water_stress", "land_degradation_share_sdg1531",
                     "pm25_exposure_population_weighted",
                     "biodiversity_intactness_msa",
