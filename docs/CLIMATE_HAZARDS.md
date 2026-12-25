@@ -6,7 +6,8 @@ published **hazard-only** on EcoAtlas under its ecological-only scope
 (temperature/population/area context only). The book's full
 hazard × exposure × vulnerability adaptation rating is socio-economic
 and lives on Ochiq Tuman; every hazard on plate IX links to it
-(`https://sobirbe.github.io/ochiq-tuman/?sector=environment`).
+(`https://sobirbe.github.io/ochiq-tuman/?sector=environment&lang=<lang>#imrs-rating`,
+with the reader's EcoAtlas language carried over).
 
 ## Index method
 
@@ -94,4 +95,5 @@ scenario switch offers exactly baseline/SSP2-4.5/SSP5-8.5 (no
 SSP1-2.6 view), hazard JSON has five hazards × 205 groups with
 values in 0–100, SSP views only for precipitation/heat, gap notes
 present for glacier/dust/flood, adaptation link on every hazard,
-five-language keys for all plate IX strings, version 0.6.0.
+five-language keys for all plate IX strings, the adaptation
+deep link (`#imrs-rating`, language preserved), version 0.6.1.

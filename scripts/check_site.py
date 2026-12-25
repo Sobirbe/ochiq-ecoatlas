@@ -305,7 +305,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.6.0", "version 0.6.0 plate IX hazards")
+check(ver["version"] == "0.6.1", "version 0.6.1 adaptation rating deep link")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -400,14 +400,16 @@ for needle, msg in [
         ("hazard_current_only", "baseline-only hazards labelled in SSP views"),
         ("hazard_ssp126_gap", "SSP1-2.6 gap note rendered"),
         ("hazard_top", "top districts per hazard"),
-        ("?sector=environment", "adaptation rating link to Ochiq Tuman"),
+        ("?sector=environment&amp;lang=${LANG}#imrs-rating",
+         "adaptation rating deep link to Ochiq Tuman #imrs-rating"),
         ("hazard_adaptation", "adaptation link label five languages")]:
     check(needle in app, f"plate IX: {msg}")
 check('"ssp126"' not in app and '["ssp126"' not in app,
       "no SSP1-2.6 view/button in front end (gap text only)")
 check(app.count("hazard_adaptation") >= 1
-      and "?sector=environment&amp;lang=" in app,
-      "adaptation link carries sector + language")
+      and "?sector=environment&amp;lang=${LANG}#imrs-rating" in app
+      and "?sector=environment&amp;lang=${LANG}\">" not in app,
+      "adaptation link carries sector + language + #imrs-rating anchor")
 for key in ["plate_climate_risk", "hazard_intro", "hazard_baseline",
             "hazard_top", "hazard_current_only", "hazard_ssp126_gap",
             "hazard_adaptation", "hz_precip", "hz_precip_src",
