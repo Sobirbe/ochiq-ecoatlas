@@ -1,5 +1,8 @@
 # Overnight atlas mirroring — 2026-12-24
 
+> **Internal research notes — not deployed, not licensed for reuse.** Kept in the repository for reproducibility; excluded from the website by the deploy allowlist (`scripts/stage_site.py`). Transcription with attribution is not a licence (see LICENSE-DATA.md carve-outs).
+
+
 Scope (owner, 2026-12-24): **solely ecological indicators**. Allowed
 context only: temperature, population living in the district,
 territory/area. PM2.5 included as ecological. Housing amenities

@@ -38,7 +38,7 @@ def text(rel):
         return fh.read()
 
 
-WATER_IDS = ["drinking_water_provision_share", "surface_water_extent_share",
+WATER_IDS = ["surface_water_extent_share",
              "surface_water_permanent_share", "baseline_water_stress",
              "water_withdrawal_by_sector",
              "aral_sea_remaining_water_area_kravtsova_2005",
@@ -50,7 +50,10 @@ REQUIRED = ["index.html", "aral.html", "data.html", "profile.html",
             "data/aral_rivers.json", "data/registry.json",
             "data/indicator_registry.json", "data/environment.csv",
             "data/water_phase1_hooks.json", "scripts/build_data.py",
-            "data/siat_drinking_water.csv", "data/siat_drinking_water.json",
+            "scripts/stage_site.py", "scripts/build_manifest.py",
+            "requirements.txt", "robots.txt", "sitemap.xml", "og.png",
+            "docs/REPRODUCIBILITY.md", "docs/DEPLOY_ALLOWLIST.md",
+            "data/manifest.json",
             "data/siat_water_withdrawal_national.csv",
             "data/siat_water_withdrawal_national.json",
             "data/gsw_district_surface_water.csv",
@@ -75,8 +78,8 @@ check("pm25_exposure_population_weighted" in ids, "PM2.5 included as ecological 
 check(not (set(ids) & {"sewage_share","gas_share","hot_water_share","heating_share","drinking_water_provision_share"}), "socio-economic/housing amenities removed (ecology-only scope)")
 check({"population_context","district_area_context"} <= set(ids), "population+area context present")
 check("summer_lst_population_weighted" in ids, "LST included")
-check(all(w in by_id and by_id[w]["theme"] == "water" for w in WATER_IDS if w!="drinking_water_provision_share"),
-      "8 Phase 1 water series registered under theme water")
+check(all(w in by_id and by_id[w]["theme"] == "water" for w in WATER_IDS),
+      "7 Phase 1 water series registered under theme water (drinking removed by scope)")
 check(registry["themes"] == ["water", "land", "air", "hazards", "biodiversity"],
       "five themes in switcher order")
 check(registry["map_indicator"]["water"] == "surface_water_permanent_share", "landing water map defaults to permanent surface water")
@@ -116,6 +119,14 @@ check(full["counts"]["total_registered"] == 131 and full["counts"]["removed_scop
 check("canonical" in full.get("canonical_note", ""),
       "indicator_registry.json declares itself canonical")
 check(any(i["indicator_id"]=="pm25_exposure_population_weighted" and i["status"]=="published" for i in full["indicators"]), "catalogue PM2.5 published ecological")
+_canon = {i["indicator_id"]: i for i in full["indicators"]}
+for _id, _m in by_id.items():
+    _c = _canon[_id]
+    check(_c.get("theme") == _m.get("theme")
+          and _c.get("coverage") == _m.get("coverage")
+          and _c.get("period") == _m.get("period")
+          and _c.get("series_file") == _m.get("series_file"),
+          f"{_id} canonical/site theme+coverage+period+series_file agree")
 for i in full["indicators"]:
     if i["status"] == "published":
         check(set(i["definition"]) >= {"uz-Latn", "uz-Cyrl", "kaa", "ru", "en"}
@@ -134,17 +145,19 @@ for h in hooks["planned_series"]:
     check("values" not in h, f"hook {h['id']} carries no values (status only)")
 
 # --- Phase 1 warnings must travel with the numbers ---
-drink = load("data/water_drinking_water_provision_share.json")
-check("drinking_water_provision_share" not in by_id, "drinking-water provision removed from ecology-only site (data file retained for Ochiq Tuman)")
-vals = [v for row in drink["values"].values() for v in row]
-check(0 not in [v for v in vals if v is not None]
-      and sum(v is None for v in vals) == 116,
-      "drinking placeholder zeros are null (116 cells, no 0% shown)")
-check(drink["values"]["1735401"][-1] == 97.6, "Nukus drinking 2025 = 97.6%")
-qam = drink["values"]["1710220"]
-check(qam[drink["years"].index(2019)] == 95.6
-      and qam[drink["years"].index(2020)] == 10.8,
-      "Qamashi 2019->2020 break present in data (95.6 -> 10.8)")
+check("drinking_water_provision_share" not in by_id,
+      "drinking-water provision removed by scope (lives on Ochiq Tuman)")
+for _gone in ["data/water_drinking_water_provision_share.json",
+              "data/siat_drinking_water.csv", "data/siat_drinking_water.json",
+              "data/series/sewage_share.json", "data/series/gas_share.json",
+              "data/series/hot_water_share.json",
+              "data/series/heating_share.json"]:
+    check(not os.path.isfile(os.path.join(ROOT, _gone)),
+          f"removed-scope file deleted from repo: {_gone}")
+_env = text("data/environment.csv")
+check(all(x not in _env for x in
+          ["sewage_share", "gas_share", "hot_water_share", "heating_share"]),
+      "environment.csv carries no removed-scope rows")
 
 wd = load("data/water_water_withdrawal_by_sector.json")
 check(by_id["water_withdrawal_by_sector"]["spatial_support"]
@@ -211,8 +224,28 @@ for needle, msg in [
         ("combined_namangan", "combined Namangan badge"),
         ("note_key", "per-indicator warning notes rendered")]:
     check(needle in app, f"front end: {msg}")
-check("baseline_water_stress\" ? null : rankOf" in app,
-      "Aqueduct districts are not ranked")
+check("m.rankable === false ? null : rankOf" in app,
+      "rankable:false series are not ranked (modelled basin/NEX/point)")
+_nr = {i["id"] for i in inds if i.get("rankable") is False}
+check({"baseline_water_stress", "flood_risk_score"} <= _nr
+      and all(i in _nr for i in ids if i.endswith("_nex"))
+      and all(i["id"] in _nr for i in inds
+              if i["spatial_support"] == "point_station"),
+      f"flood-risk + coarse NEX + point series not ranked ({len(_nr)})")
+check("point_map_note" in app and '["point_map_note",' in text("assets/language.js")
+      and '["note_esri_residual",' in text("assets/language.js"),
+      "point-choropleth + Esri residual notes in five languages")
+check(all(by_id[i].get("note_key") == "note_esri_residual"
+          for i in ids if i.endswith("_esri")),
+      "all 8 Esri series carry the residual note (8 of 9 classes)")
+_th = {"water", "land", "air", "hazards", "biodiversity"}
+_prof = {i["id"] for i in inds
+         if (i["theme"] in _th or set(i.get("also_in") or []) & _th)
+         and i.get("show_in_profile") != False} | {
+         "population_context", "district_area_context"}
+check(len(_prof) == 63 and registry["counts"]["in_district_profile"] == 63
+      and registry["counts"]["not_in_district_profile"] == 48,
+      "honest counts: 111 on site, 63 in district profile, 48 elsewhere")
 
 names = load("data/district_names.json")
 check(len(names["districts"]) == 206 and len(names["regions"]) == 14,
@@ -305,7 +338,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.7.0", "version 0.7.0 IMRS plates X-XIII")
+check(ver["version"] == "0.7.4", "version 0.7.4 critical-review fixes")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -341,7 +374,7 @@ check(".locator-v5 path.loc-hovered{" in css
       and ".loc-hover-label{" in css
       and "opacity:.5" in css,
       "locator hover CSS lift + larger label + muted rest")
-check('id="loc-district" viewBox="0 0 1000 580" role="img" aria-label="${esc(title)}"></svg></figure>'
+check('id="loc-district" viewBox="0 0 1000 580" role="group" aria-label="${esc(title)}"></svg></figure>'
       in app, "no caption under district panel")
 check(".locator-v5{display:grid;grid-template-columns:minmax(0,22%)" in css
       and ".neighbour-label{" in css,
@@ -400,14 +433,14 @@ for needle, msg in [
         ("hazard_current_only", "baseline-only hazards labelled in SSP views"),
         ("hazard_ssp126_gap", "SSP1-2.6 gap note rendered"),
         ("hazard_top", "top districts per hazard"),
-        ("?sector=environment&amp;lang=${LANG}#imrs-rating",
+        ("?sector=environment&amp;lang=${TUMAN_LANG}#imrs-rating",
          "adaptation rating deep link to Ochiq Tuman #imrs-rating"),
         ("hazard_adaptation", "adaptation link label five languages")]:
     check(needle in app, f"plate IX: {msg}")
 check('"ssp126"' not in app and '["ssp126"' not in app,
       "no SSP1-2.6 view/button in front end (gap text only)")
 check(app.count("hazard_adaptation") >= 1
-      and "?sector=environment&amp;lang=${LANG}#imrs-rating" in app
+      and "?sector=environment&amp;lang=${TUMAN_LANG}#imrs-rating" in app
       and "?sector=environment&amp;lang=${LANG}\">" not in app,
       "adaptation link carries sector + language + #imrs-rating anchor")
 for key in ["plate_climate_risk", "hazard_intro", "hazard_baseline",
@@ -475,10 +508,45 @@ gw = load("data/groundwater_g3p.json")
 check(gw["months"][0] == "2002-04" and gw["months"][-1] == "2023-09"
       and len(gw["monthly_anomaly_mm"]) == len(gw["months"]),
       "G3P monthly anomaly 2002-04..2023-09")
-check(gw["trend_2003_2022_mm_per_year"] < 0
+check(abs(gw["trend_2003_2022_mm_per_year"] - (-3.02)) < 0.005
+      and abs(gw["trend_se_mm_per_year"] - 0.26) < 0.005
       and "5.2" in gw["book_comparison"]
-      and "250 km" in gw["method"],
-      f"G3P territory trend negative ({gw['trend_2003_2022_mm_per_year']} mm/yr), book basin rate + resolution stated")
+      and "250 km" in gw["method"] and "209 of 240" in gw["method"],
+      f"G3P calendar trend -3.02+-0.26 ({gw['trend_2003_2022_mm_per_year']} mm/yr), book basin rate + resolution stated")
+# Recompute calendar-time OLS from shipped months (index time was the
+# v0.7.0 bug: it compressed 31 missing GRACE months -> -3.58).
+_sel = [(lab, v) for lab, v in zip(gw["months"], gw["monthly_anomaly_mm"])
+        if 2003 <= int(lab[:4]) <= 2022]
+check(len(_sel) == 209, "G3P 209 of 240 months present 2003-2022")
+_X = [[1.0, ((int(l[:4]) - 2003) * 12 + int(l[5:7]) - 1) / 12.0]
+      + [1.0 if int(l[5:7]) == m else 0.0 for m in range(2, 13)]
+      for l, _ in _sel]
+_y = [v for _, v in _sel]
+_n = len(_X[0])
+_A = [[sum(_X[k][i] * _X[k][j] for k in range(len(_X))) for j in range(_n)]
+      for i in range(_n)]
+_b = [sum(_X[k][i] * _y[k] for k in range(len(_X))) for i in range(_n)]
+_M = [row[:] + [1.0 if i == j else 0.0 for j in range(_n)] + [_b[i]]
+      for i, row in enumerate(_A)]
+for _col in range(_n):
+    _piv = max(range(_col, _n), key=lambda r: abs(_M[r][_col]))
+    _M[_col], _M[_piv] = _M[_piv], _M[_col]
+    _d = _M[_col][_col]; _M[_col] = [x / _d for x in _M[_col]]
+    for _r in range(_n):
+        if _r != _col and _M[_r][_col]:
+            _f = _M[_r][_col]
+            _M[_r] = [x - _f * z for x, z in zip(_M[_r], _M[_col])]
+_beta = [_M[i][-1] for i in range(_n)]
+_res = [_y[k] - sum(_X[k][j] * _beta[j] for j in range(_n))
+        for k in range(len(_y))]
+_s2 = sum(r * r for r in _res) / (len(_y) - _n)
+_se = (_s2 * _M[1][_n + 1]) ** 0.5
+check(abs(_beta[1] - gw["trend_2003_2022_mm_per_year"]) < 0.01
+      and abs(_se - gw["trend_se_mm_per_year"]) < 0.01,
+      f"G3P trend recomputes calendar OLS ({_beta[1]:.2f}+-{_se:.2f})")
+check("Calendar time, NOT observation index" in
+      text("scripts/build_imrs_plates_v07.py"),
+      "G3P build script uses calendar time")
 kop = load(by_id["koppen_geiger_dominant_class_1991_2020"]["series_file"])["values"]
 check(set(kop.values()) <= {"BWh", "BWk", "BSh", "BSk", "Csa", "Dsa", "Dsb", "Dsc", "ET"},
       f"Koeppen dominant classes within book legend 9 ({sorted(set(kop.values()))})")
@@ -508,6 +576,147 @@ check(os.path.isfile(os.path.join(ROOT, "docs/IMRS_PLATES_V07.md"))
           ROOT, "scripts/build_imrs_plates_v07.py")),
       "v0.7.0 docs + build script shipped")
 
+
+
+# --- Critical-review fixes 2026-12-25 (batches 2-4) ---
+check(not [i for i in full["indicators"] if i.get("licence") == "see source"],
+      "no 'see source' licences left (11 resolved)")
+_lic = text("LICENSE-DATA.md")
+for _needle in ["Carve-outs", "non-commercial educational",
+                "not licensed for reuse", "WIPO Mediation",
+                "open-meteo.com", "Global Solar Atlas"]:
+    check(_needle in _lic, f"LICENSE-DATA carve-out: {_needle}")
+check("open-meteo.com" in app and "globalsolaratlas.info" in app
+      and "unep_attribution" in app,
+      "attribution on site: Open-Meteo + GSA + UNEP")
+from collections import Counter as _Counter
+_sc = _Counter(i.get("scope_class") for i in inds)
+check(_sc == {"ecological": 75, "pressure_or_resource_context": 31,
+              "allowed_context": 5},
+      f"scope_class counts {dict(_sc)}")
+for _doc in ["README.md", "docs/METHODS.md", "docs/GAPS.md", "CITATION.cff"]:
+    _t = text(_doc)
+    check("PM2.5 is excluded" not in _t and "excluded by design" not in _t
+          and "air temperature and PM2.5 excluded" not in _t,
+          f"{_doc} scope restated (temp context, PM2.5 ecological)")
+check("cropland share" in text("docs/CLIMATE_HAZARDS.md")
+      and "exposure component" in text("assets/language.js"),
+      "Plate IX cropland exposure component labelled")
+check("50.1%" in text("docs/IMRS_ATLAS_PAGES.md")
+      and "Internal research notes" in text("docs/IMRS_ATLAS_PAGES.md"),
+      "IMRS notes internal flag + urban-share 50.1% correction")
+for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
+    _h = text(_page)
+    check("og:image" in _h and "twitter:card" in _h
+          and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
+          and "?v=0.7.4" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+check("Atlas plates" in text("plates.html")
+      and "Aral Sea atlas plate" not in text("plates.html"),
+      "plates.html title fixed (not Aral copy-paste)")
+check("Sitemap:" in text("robots.txt")
+      and text("sitemap.xml").count("<url>") == 4,
+      "robots.txt + sitemap.xml (4 pages, hreflang alternates)")
+check(":focus-visible" in css and "#8899aa" not in css
+      and "min-height:32px" not in css and "min-height:36px" not in css,
+      "focus outline visible, AA greys, 44px targets")
+check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
+      and 'role="group"' in app,
+      "map district picking keyboard-operable")
+check('const BUILD = "0.7.4"' in app and '"v=" + BUILD' in app,
+      "data cache-busting BUILD version")
+check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
+      "number locales per language (not ru-RU for all)")
+check("TUMAN_LANG" in app and 'LANG === "uz-Cyrl" ? "cy"' in app,
+      "Tuman links use lang=cy alias")
+check('l === "uz-Latn"' in lang_js, "lang=uz-Latn alias accepted")
+import subprocess as _sp, tempfile as _tf, hashlib as _hl
+with _tf.TemporaryDirectory() as _td:
+    _out = os.path.join(_td, "_site")
+    _r = _sp.run([sys.executable, os.path.join(ROOT, "scripts/stage_site.py"),
+                  _out], capture_output=True, text=True)
+    check(_r.returncode == 0, "stage_site.py allowlist staging succeeds")
+    for _gone in ["docs/IMRS_ATLAS_PAGES.md", "docs/ECOATLAS_SOURCE.md",
+                  "data/series/sewage_share.json",
+                  "data/siat_drinking_water.json"]:
+        check(not os.path.isfile(os.path.join(_out, _gone)),
+              f"not deployed: {_gone}")
+    for _kept in ["index.html", "robots.txt", "sitemap.xml", "og.png",
+                  "docs/METHODS.md", "docs/REPRODUCIBILITY.md",
+                  "data/registry.json", "data/manifest.json",
+                  "data/atlas/provenance.json"]:
+        check(os.path.isfile(os.path.join(_out, _kept)),
+              f"deployed: {_kept}")
+_man = load("data/manifest.json")
+_bad = []
+for _e in _man["files"]:
+    _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
+    if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
+        _bad.append(_e["path"])
+check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
+      + (f" bad={_bad[:3]}" if _bad else ""))
+check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
+      and "numpy==" in text("requirements.txt"),
+      "reproducibility limits stated + pinned requirements")
+
+
+# --- Mobile + legend localisation fixes 2026-12-25 ---
+# Sobir's Uzbek mobile screenshot showed the land legend in English
+# ("99,1 % land degraded"), the search placeholder clipped and the
+# title crowded/clipped. Every registry unit must have a five-language
+# UNITS label (legend/card/tooltip/data centre never fall back to the
+# English registry string), period words in captions are localised,
+# and the mobile CSS keeps title + placeholder fully visible.
+_units_block = app[app.index("const UNITS = {"):app.index("const unitLabel")]
+_units = {}
+for _k, _v in re.findall(r'^\s*"([^"]+)": \[([^\]]*)\],?$', _units_block, re.M):
+    _units[_k] = re.findall(r'"([^"]*)"', _v)
+check(len(_units) >= 40, f"UNITS table parsed ({len(_units)} units)")
+for _u in sorted({i["unit"] for i in inds}):
+    check(_u in _units and len(_units[_u]) == 5 and all(_units[_u]),
+          f"unit localised in five languages: {_u!r}")
+check(_units.get("% land degraded", [""])[0] == "% (degradatsiyalangan yer)",
+      "land-degradation legend unit Uzbek, not English")
+check(_units.get("people", [""])[0] == "kishi"
+      and _units.get("people", ["", "", "", ""])[3] == "человек",
+      "population unit localised (was 'people' on Uzbek profile)")
+for _needle, _msg in [
+        ('placeholder="${esc(T("search_ph_short"))}"',
+         "short search placeholder (full text as aria-label)"),
+        ('aria-label="${esc(T("search_ph"))}"',
+         "full search instruction kept for assistive tech"),
+        ('trendSvg(points(s, geoCode), unitLabel(m),',
+         "trend chart unit localised, not raw registry unit"),
+        ('T("hazard_index")', "hazard legend index label localised"),
+        ('T("aral_chang_legend")', "Aral chart legend 'et al.' localised"),
+        ('unitLabel({unit: "million cubic meters"})',
+         "sector table unit localised"),
+        ('unitLabel({unit: "mm"})', "groundwater chart mm localised"),
+        ('degradatsiyalangan yer', "Uzbek degraded-land unit present")]:
+    check(_needle in app, f"legend i18n: {_msg}")
+check(app.count('T("no_data")') >= 5,
+      "no-data legend swatch on landing, plates and extra plates")
+for _key in ["search_ph_short", "hazard_index", "aral_kravtsova_legend",
+             "aral_chang_legend"]:
+    check(f'["{_key}",' in lang_js, f"mobile/legend language key {_key}")
+_short = re.search(r'\["search_ph_short",([^\]]*)\]', lang_js, re.S)
+_short_vals = re.findall(r'"([^"]*)"', _short.group(1)) if _short else []
+check(len(_short_vals) == 5 and all(0 < len(v) <= 24 for v in _short_vals),
+      f"short placeholders fit mobile in five languages {_short_vals}")
+for _word in ["taxminan", "oyna", "modellashtirilgan"]:
+    check(_word in app, f"period word localised in captions: {_word}")
+check("p.length > 48" in app,
+      "long English method periods shortened to year span in captions")
+for _needle, _msg in [
+        ("text-overflow:ellipsis", "search placeholder ellipsis guard"),
+        ("input::placeholder", "search placeholder styled"),
+        ("h1{font-size:clamp(30px,9.5vw,38px)",
+         "mobile title sized to fit, not clipped"),
+        ("@media(max-width:380px)", "small-phone title/chrome guard"),
+        ("overflow-wrap:break-word;line-height:1.15",
+         "titles wrap between words with visible line box"),
+        (".legend{display:inline-block;max-width:100%",
+         "legend wraps inside viewport")]:
+    check(_needle in css, f"mobile CSS: {_msg}")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

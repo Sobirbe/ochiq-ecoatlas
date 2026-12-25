@@ -2,9 +2,12 @@
 
 Five hazards from the IMRS/HSE Atlas *Impact of changing water-climate
 conditions on the economic development of Uzbekistan* (2026),
-published **hazard-only** on EcoAtlas under its ecological-only scope
-(temperature/population/area context only). The book's full
-hazard × exposure × vulnerability adaptation rating is socio-economic
+published on EcoAtlas as hazard indices with **one labelled exposure
+component** (Esri cropland share in the precipitation-regime hazard:
+what the hazard falls on, not the hazard itself), under the
+ecological + pressure/resource + temperature/population/area scope.
+The book's full hazard × exposure × vulnerability adaptation rating
+is socio-economic
 and lives on Ochiq Tuman; every hazard on plate IX links to it
 (`https://sobirbe.github.io/ochiq-tuman/?sector=environment&lang=<lang>#imrs-rating`,
 with the reader's EcoAtlas language carried over).
@@ -17,7 +20,7 @@ with the reader's EcoAtlas language carried over).
 0–100: the equal-weight mean of its components' percentile ranks
 across the 205 district groups (ties averaged; a missing component
 renormalises weights, never zero-fills). Higher = stronger
-hazard/context. Coarse modelled grids (0.25° NEX, ~45 km CAMS) are
+hazard (plus the cropland exposure component above). Coarse modelled grids (0.25° NEX, ~45 km CAMS) are
 shared by neighbouring districts, so the order is indicative, not a
 measured ranking. Raw component values ship inside the JSON.
 

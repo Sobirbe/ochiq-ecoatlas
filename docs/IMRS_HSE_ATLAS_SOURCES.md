@@ -1,5 +1,8 @@
 # IMRS/HSE Atlas — spatial-data sources inventory
 
+> **Internal research notes — not deployed, not licensed for reuse.** Kept in the repository for reproducibility; excluded from the website by the deploy allowlist (`scripts/stage_site.py`). Transcription with attribution is not a licence (see LICENSE-DATA.md carve-outs).
+
+
 Source book photographed by the project owner 2026-12-24: *Атлас.
 Влияние изменений водно-климатических условий на развитие экономики
 Узбекистана* (Atlas: Impact of changing water-climate conditions on

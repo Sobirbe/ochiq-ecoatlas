@@ -3,13 +3,6 @@
  "note": "Phase 1 water integration manifest: all series landed and registered (theme 'water') in data/registry.json and as status 'published' in the canonical data/indicator_registry.json. This file carries status only, no values. Aral remaining-water is two published method series, never spliced; exposed bed is the GSW Aral+delta window proxy.",
  "planned_series": [
   {
-   "id": "drinking_water_provision_share",
-   "file": "data/water_drinking_water_provision_share.json",
-   "source": "SIAT 2631 — National Statistics Committee of Uzbekistan (primary source: O‘zsuvta’minot)",
-   "spatial_support": "district_measured",
-   "status": "live"
-  },
-  {
    "id": "surface_water_extent_share",
    "file": "data/water_surface_water_extent_share.json",
    "source": "EC JRC / Google Global Surface Water v1.5 (1984–2024, ~30 m); Source: EC JRC/Google",

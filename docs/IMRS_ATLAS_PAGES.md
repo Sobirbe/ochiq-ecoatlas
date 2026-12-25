@@ -1,5 +1,8 @@
 # IMRS/HSE Atlas — photographed pages, structured notes
 
+> **Internal research notes — not deployed, not licensed for reuse.** Kept in the repository for reproducibility; excluded from the website by the deploy allowlist (`scripts/stage_site.py`). Transcription with attribution is not a licence (see LICENSE-DATA.md carve-outs).
+
+
 Transcribed 2026-12-25 from photographs by Sobir of the printed atlas
 *Атлас. Влияние изменений водно-климатических условий на развитие
 экономики Узбекистана* (Atlas: Impact of changing water-climate
@@ -1799,9 +1802,12 @@ urban/rural share by region, % labelled (urban share as printed):
 | Navoi | 49.3 | Surkhandarya | 36.1 |
 | Karakalpakstan | 48.8 | Khorezm | 33.0 |
 
-Flag: population-weighted mean of these ≈ 45%, vs text p. 53
-urbanisation **54.5%** — internal inconsistency in book (or
-different year/definition); verify against SIAT before citing.
+Flag (corrected 2026-12-25): population-weighted mean of these is
+≈ **50.1%** (45.6% excluding Tashkent city), vs text p. 53
+urbanisation **54.5%** — still inconsistent with the book text (or
+different year/definition); verify against SIAT before citing. An
+earlier note here said ≈45%, which was the ex-Tashkent figure
+mislabelled as the weighted mean.
 
 ### p. 53 — text: Population distribution
 

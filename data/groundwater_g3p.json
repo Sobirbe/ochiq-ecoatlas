@@ -1,8 +1,8 @@
 {
  "id": "groundwater_storage_anomaly_g3p",
- "version": "0.7.0",
+ "version": "0.7.1",
  "source": "Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001 (CC BY 4.0)",
- "method": "Monthly groundwater storage anomaly (mm equivalent water height), 0.5° grid, 250 km Gaussian filter; cosine-latitude-weighted mean of grid cells whose centres fall inside the 205 district groups (Uzbekistan territory). Basin/national context only — the effective resolution is ~250 km, so no district values are published. Trend: OLS on monthly anomalies 2003–2022 with calendar-month effects; standard error does not account for autocorrelation, so treat ± as a lower bound.",
+ "method": "Monthly groundwater storage anomaly (mm equivalent water height), 0.5° grid, 250 km Gaussian filter; cosine-latitude-weighted mean of grid cells whose centres fall inside the 205 district groups (Uzbekistan territory). Basin/national context only — the effective resolution is ~250 km, so no district values are published. Trend: OLS on monthly anomalies 2003–2022 with calendar-month effects and calendar time (209 of 240 months present; 31 GRACE/GRACE-FO gap months are missing, not compressed — corrected 2026-12-25 from the earlier index-time fit); standard error does not account for autocorrelation, so treat ± as a lower bound.",
  "book_comparison": "IMRS/HSE Atlas 2026 (pp. 36–37) reports −5.2±1.3 mm/yr for the Amu Darya and Syr Darya basins 2002–2023 from the same G3P product; the territory mean here is a different footprint, so the two rates need not match.",
  "months": [
   "2002-04",
@@ -471,7 +471,7 @@
   "2021": -32.4,
   "2022": -67.4
  },
- "trend_2003_2022_mm_per_year": -3.58,
- "trend_se_mm_per_year": 0.31,
+ "trend_2003_2022_mm_per_year": -3.02,
+ "trend_se_mm_per_year": 0.26,
  "territory_grid_cells": 193
 }

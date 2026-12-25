@@ -6,18 +6,19 @@ UI these show as "not published", never zero. Registry entries with
 `status: "gap"` are the machine-readable part of this register; the rest is
 recorded here until a candidate is concrete enough to register.
 
-## Excluded by decision (not gaps)
+## Scope (restated 2026-12-25) and excluded by decision
 
-These exist and are published — on Ochiq Tuman, by decision of
-23 December 2026. Ochiq EcoAtlas links to them and never duplicates them, so
-the two sites cannot drift apart on the same figure.
+Ecological indicators, plus labelled pressure/resource context, plus
+allowed context only (temperature, population, territory area).
+Temperature and PM2.5 are **included** (temperature as context, PM2.5
+as ecological). Excluded socio-economic series live on Ochiq Tuman;
+their EcoAtlas data files were deleted 2026-12-25.
 
 | Indicator | Where it lives | Note |
 |---|---|---|
-| Current air temperature (`temperature_current`) | Ochiq Tuman headline | Air temperature is out of scope here. Land-surface temperature is in scope and always labelled "surface temperature — not air temperature". |
-| Current PM2.5 (`pm25_current`) | Ochiq Tuman headline | PM2.5 is out of scope here; other pollutants (PM10, NO₂, SO₂, O₃, CO, dust, AOD) are Phase 3 candidates. |
-| PM2.5 exposure, population-weighted 2015–2024 (`pm25_exposure_population_weighted`) | Ochiq Tuman environment | Not comparable with current modelled PM2.5; the two series must not be spliced anywhere. |
-| Air-temperature series (normals, anomalies, degree-days, heatwave days) | Not built | ERA5/TerraClimate would make these easy; they are excluded by the same decision. If the decision is ever reversed they slot into Phase 4 at priority 1. |
+| Housing amenities: sewage/gas/hot water/heating (`sewage_share` etc.) | Ochiq Tuman environment | `removed_scope` in the registry; not deployed from EcoAtlas. |
+| Drinking-water provision % of apartments | Ochiq Tuman environment | `removed_scope`; 2020 break and placeholder-zero handling documented there. |
+| Current-weather headline tiles | Ochiq Tuman headline | EcoAtlas shows a credited live temperature context tile only. |
 
 ## Documented gaps
 
@@ -32,7 +33,7 @@ the two sites cannot drift apart on the same figure.
 | Station climate normals | Climate | Uzhydromet (~120 stations) | Archives not openly structured | Negotiate; gridded normals (Phase 4) are the interim, labelled modelled |
 | District waste-collection coverage | Waste | — | No district series in SIAT section 3; waste series are regional context only | If SIAT publishes a district series |
 | District air/water quality measurements | Air / water | — | Does not exist openly at district level | If an official district series appears |
-| Soil salinity | Land | Published salinity maps | Licence unverified | Verify licence, then Phase 2+ candidate |
+| Soil salinity (district level/salinity monitoring) | Land/Water | National monitoring | Modelled ECe share published (Wang et al., CC BY); measured district salinity still no open source | Revisit if monitoring data opens |
 | Protected-area share of district | Land | WDPA polygons ∩ districts | WDPA redistribution terms unverified; regional SIAT protected areas are published as context meanwhile | Verify terms before building |
 | SO₂ / CO columns (Sentinel-5P) | Air | TROPOMI monthly, ~7 km | Signal weak outside point sources; watch-list, not a launch indicator | Phase 3 watch |
 | Runoff (modelled), wind, solar radiation | Climate | TerraClimate / ERA5 | Watch-list: build only if a plate or profile needs them | Phase 4 watch |
@@ -40,12 +41,11 @@ the two sites cannot drift apart on the same figure.
 
 ## Known limitations of what is published
 
-- **Only five published series are district-measured** (sewage, natural
-  gas, hot water, heating, and drinking-water provision as % of
-  apartments/houses). Everything else is aggregated grid, modelled basin,
-  regional, national or Aral-window context. The site deepens those layers
-  honestly; it does not pretend district measurement exists where it does
-  not.
+- **District-measured official series live mainly on Ochiq Tuman.**
+  EcoAtlas series are aggregated grid, modelled basin,
+  representative-point, regional, national or Aral-window context
+  (111 published; 63 in a district profile, 48 data-centre/plates/
+  Aral/region only), labelled as such.
 - **Phase 1 water warnings** (`docs/WATER.md`): drinking-water % is
   apartments, not population or safety, with a 2020 break and placeholder
   zeros shown as missing; withdrawal by sector is national only with an
@@ -81,5 +81,5 @@ the two sites cannot drift apart on the same figure.
 Admission test for closing a gap: district granularity or an honest
 spatial-support class, identifiable source and licence, definition and
 unit, stated coverage, an update path, five-language labels or a marked
-translation gap — and no scope conflict with the air-temperature / PM2.5
-exclusion. See `docs/METHODS.md`.
+translation gap — and no scope conflict with the ecological + pressure/resource +
+temperature/population/area rule. See `docs/METHODS.md`.

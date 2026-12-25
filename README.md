@@ -10,20 +10,32 @@ Renamed from **Ochiq Iqlim** on 23 December 2026; repository and site moved to `
 
 A dedicated environmental and climate observatory for the districts and
 regions of Uzbekistan: water and the Aral Sea, land and vegetation, air
-(other than PM2.5), drought and dust, waste and emissions, and living
-conditions — at district and region level, in five languages, with every
-figure carrying its source, year and honest geography.
+(including PM2.5 as an ecological indicator), drought and dust, waste
+and emissions — at district and region level, in five languages, with
+every figure carrying its source, year and honest geography.
 
 Sister site to [Ochiq Tuman](https://sobirbe.github.io/ochiq-tuman/)
-(district data observatory) and Ochiq Mahalla. Ochiq Tuman keeps the
-summary — including current air temperature and PM2.5, which are
-**excluded from Ochiq EcoAtlas by design** and linked, never duplicated.
-Land-surface temperature is included here and always labelled
-"surface temperature — not air temperature".
+(district data observatory) and Ochiq Mahalla. Scope (restated
+2026-12-25): **ecological indicators, plus labelled environmental
+pressure/resource context** (cropland shares, hydropower, built
+share/volume, waste, pollutant emissions, solar/wind potential — see
+`scope_class` in the registry: 75 ecological, 31 pressure/resource
+context, 5 allowed context) **and allowed context only: temperature,
+population, territory area**. Temperature is allowed context (live
+Open-Meteo tile, land-surface temperature always labelled "surface
+temperature — not air temperature", CHELSA/ERA5 normals); PM2.5 is
+included as ecological. Housing amenities (sewage/gas/hot
+water/heating) and drinking-water provision are socio-economic and
+live on Ochiq Tuman; their data files were deleted from this
+repository on 2026-12-25.
 
-Status: **pre-release, version 0.7.0**, live at
-https://sobirbe.github.io/ochiq-ecoatlas/ — 111 series, atlas plates I–XIII.
-Plate IX (v0.6.0) publishes the five IMRS/HSE climate hazards hazard-only
+Status: **pre-release, version 0.7.2**, live at
+https://sobirbe.github.io/ochiq-ecoatlas/ — 111 series (63 shown in a
+district profile; 48 in the data centre / plates / Aral / region context
+only), atlas plates I–XIII.
+Plate IX (v0.6.0) publishes the five IMRS/HSE climate hazards as
+hazard indices with one labelled exposure component (cropland share
+in the precipitation-regime hazard); the full exposure/vulnerability
 (baseline + SSP2-4.5/SSP5-8.5 where open data exists; SSP1-2.6 gap stated);
 the full adaptation rating lives on Ochiq Tuman. Plates X–XIII (v0.7.0)
 add CHELSA January/July climate normals 1981–2010, G3P groundwater
@@ -41,16 +53,16 @@ Every indicator carries its source, unit, spatial-support class, coverage,
 licence, update path, status, and five-language labels and definitions
 (O‘zbekcha Latin, Ўзбекча Cyrillic, Qaraqalpaqsha, Русский, English).
 
-- **16 carry-over series** from Ochiq Tuman's environment theme, minus air
-  temperature and PM2.5: dwellings with sewage / natural gas / hot water /
-  heating (district-measured, SIAT); vegetation cover and change, summer
-  land-surface temperature (population-weighted), built-up share and
-  climatic water deficit (district-aggregated grid); pollutants released,
-  protected areas, forest area and three waste series (regional context);
-  total water withdrawal (national context).
-- **8 Phase 1 water series, published** (`docs/WATER.md`): drinking-water
-  provision as % of apartments (houses) by district (SIAT 2631, 2010–2025,
-  2020 break flagged, placeholder zeros null); ever-water share 1984–2024
+- **12 ecological carry-over series** from Ochiq Tuman's environment
+  theme (housing amenities and drinking-water provision removed by the
+  scope rule): vegetation cover and change, summer land-surface
+  temperature (population-weighted), built-up share and climatic water
+  deficit (district-aggregated grid); pollutants released, protected
+  areas, forest area and three waste series (regional context); total
+  water withdrawal (national context).
+- **7 Phase 1 water series, published** (`docs/WATER.md`; drinking-water
+  provision was removed by the scope rule and lives on Ochiq Tuman):
+  ever-water share 1984–2024
   and permanent-water share 2022–2024 by district group (JRC Global Surface
   Water v1.5); baseline water stress score (WRI Aqueduct 4.0, modelled
   basin, allocated by area); water withdrawal by sector (national only,
@@ -61,10 +73,11 @@ licence, update path, status, and five-language labels and definitions
   change, water depletion/variability, irrigated area; groundwater and
   river flow are gaps.
 
-Five of the 24 published series are district-measured (four housing
-amenities plus drinking-water provision); the rest are aggregated grid,
-modelled basin, regional, national or Aral-window context, labelled as
-such wherever they appear. Missing values stay missing, never zero; regional
+Of the 111 published series, 63 appear in a district profile and 48 in
+the data centre / plates / Aral / region context only. Almost all are
+aggregated grid, modelled basin, representative-point, regional,
+national or Aral-window context, labelled as such wherever they
+appear; district-measured official series live mainly on Ochiq Tuman. Missing values stay missing, never zero; regional
 and national values are never presented as district values.
 
 ## Documentation
@@ -92,9 +105,12 @@ district groups with Namangan city + district combined.
 
 ## Licence
 
-Code: MIT ([`LICENSE`](LICENSE)). Data compilation: CC BY 4.0, with
-boundary geometry under ODbL and underlying sources under their own terms
-— see [`LICENSE-DATA.md`](LICENSE-DATA.md) and the per-indicator `licence`
+Code: MIT ([`LICENSE`](LICENSE)). Data compilation: CC BY 4.0 **with
+carve-outs** — UNEP digitised tables are non-commercial educational
+only, IMRS/CAREC transcribed notes are not licensed for reuse (and are
+not deployed), Global Solar Atlas data carries its mandatory
+dispute-resolution clause, boundary geometry is ODbL, and underlying
+sources keep their own terms — see [`LICENSE-DATA.md`](LICENSE-DATA.md) and the per-indicator `licence`
 field in the registry. Cite the project as in `CITATION.cff`, and cite the
 underlying source of each figure with its year, unit and spatial-support
 class.
