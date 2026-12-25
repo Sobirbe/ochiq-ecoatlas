@@ -42,6 +42,6 @@
   "temperature": "allowed context"
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
- "status": "pre-release: IMRS/HSE sources downloaded, 95 series; atlas-cover design; Ochiq Tuman locator v5 profile; nothing announced",
- "version": "0.5.1"
+ "status": "pre-release: IMRS/HSE sources downloaded, 95 series; atlas-cover design; Ochiq Tuman locator v5 profile with district hover lift; nothing announced",
+ "version": "0.5.2"
 }

@@ -665,7 +665,9 @@ function drawLocator(code, regionCode) {
       paths.push({group: f.properties.map_group, d});
       const isSel = f === selFeat;
       const sameReg = f.properties.map_group.slice(0, 4) === regionCode;
-      const el = `<path class="clickable" data-code="${codes[0]}" d="${d}" style="fill:${isSel ? "#d97706" : sameReg ? "#d7e2ea" : "#cfd6dc"};stroke:${isSel ? "#92400e" : "#9fb0bd"};stroke-width:${isSel ? 2 : .8}"><title>${esc(codes.map(districtName).join(" + "))}</title></path>`;
+      const cen = featCentroid(f), [ccx, ccy] = cen ? proj(cen) : [W / 2, H / 2];
+      const dName = codes.map(districtName).join(" + ");
+      const el = `<path class="clickable loc-hoverable${isSel ? " loc-selected" : ""}" data-code="${codes[0]}" data-cx="${ccx.toFixed(1)}" data-cy="${ccy.toFixed(1)}" data-label="${esc(dName)}" tabindex="0" role="link" aria-label="${esc(dName)}" d="${d}" style="fill:${isSel ? "#d97706" : sameReg ? "#d7e2ea" : "#cfd6dc"};stroke:${isSel ? "#92400e" : "#9fb0bd"};stroke-width:${isSel ? 2 : .8}"><title>${esc(dName)}</title></path>`;
       if (isSel) selHtml = el; else html += el;
     }
     /* neighbour labels with collision dropping */
@@ -689,7 +691,7 @@ function drawLocator(code, regionCode) {
         anchors.push([Math.min(Math.max(x, 60), W - 60),
                       Math.min(Math.max(y, 24), H - 24)]);
       }
-      candidates.push({label, cls, anchors, vis});
+      candidates.push({label, cls, anchors, vis, code: codes[0]});
     }
     candidates.sort((a, b) => b.vis - a.vis);
     let labOut = "";
@@ -708,14 +710,56 @@ function drawLocator(code, regionCode) {
                       y > selRect[1] + 8 && y < selRect[3] - 8;
         if (hit || onSel) continue;
         placed.push(rect); usedLabels.add(c.label);
-        labOut += `<text class="${c.cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${fontPx}px" text-anchor="middle" dominant-baseline="middle">${esc(c.label)}</text>`;
+        labOut += `<text class="${c.cls}" data-code="${c.code}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${fontPx}px" text-anchor="middle" dominant-baseline="middle">${esc(c.label)}</text>`;
         break;
       }
     }
     svg.innerHTML = html + aralSvg(proj, false) +
       paths.map(p => `<path d="${p.d}" style="fill:none;stroke:#93a9ba;stroke-width:.7;pointer-events:none"/>`).join("") +
-      regionBorderOverlay(paths, W, H, "locdist", 1.8) + selHtml + labOut;
+      regionBorderOverlay(paths, W, H, "locdist", 1.8) + selHtml +
+      `<g class="loc-labels">${labOut}</g>`;
     clickable(svg);
+    /* Hover/focus (2026-12-25): the district under the pointer
+       is chosen separately — lifts a little enlarged around its
+       centroid, stronger fill/outline, label in larger bold type,
+       the rest muted. Click/tap still selects; Enter/Space too. */
+    const labelsG = svg.querySelector(".loc-labels");
+    const hoverFont = mobile ? 21 : 20;
+    const deactivate = () => {
+      svg.classList.remove("has-hover");
+      svg.querySelectorAll("path.loc-hovered").forEach(p => {
+        p.classList.remove("loc-hovered"); p.style.transform = "";
+      });
+      svg.querySelectorAll(".loc-hover-label,.loc-label-hidden")
+        .forEach(t => t.classList.contains("loc-hover-label")
+          ? t.remove() : t.classList.remove("loc-label-hidden"));
+    };
+    const activate = p => {
+      deactivate();
+      const cx = +p.dataset.cx, cy = +p.dataset.cy;
+      svg.classList.add("has-hover");
+      p.classList.add("loc-hovered");
+      p.style.transform =
+        `translate(${cx}px,${cy}px) scale(1.07) translate(${-cx}px,${-cy}px)`;
+      svg.appendChild(p); svg.appendChild(labelsG);
+      labelsG.querySelectorAll(`text[data-code="${p.dataset.code}"]`)
+        .forEach(t => t.classList.add("loc-label-hidden"));
+      const lx = Math.min(Math.max(cx, 90), W - 90);
+      const ly = Math.min(Math.max(cy, 26), H - 26);
+      labelsG.insertAdjacentHTML("beforeend",
+        `<text class="loc-hover-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" style="font-size:${hoverFont}px" text-anchor="middle" dominant-baseline="middle">${esc(p.dataset.label)}</text>`);
+    };
+    svg.querySelectorAll("path.loc-hoverable").forEach(p => {
+      p.addEventListener("mouseenter", () => activate(p));
+      p.addEventListener("mouseleave", deactivate);
+      p.addEventListener("focus", () => activate(p));
+      p.addEventListener("blur", deactivate);
+      p.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault(); location.href = profileUrl(p.dataset.code);
+        }
+      });
+    });
   }
 }
 

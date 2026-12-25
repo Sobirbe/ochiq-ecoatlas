@@ -305,7 +305,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.5.1", "version 0.5.1 locator v5")
+check(ver["version"] == "0.5.2", "version 0.5.2 locator hover")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -327,6 +327,20 @@ for needle, msg in [
 order = [app.index(x) for x in ['class="loc-nation"', 'class="loc-names"',
                                  'class="loc-region"', 'class="loc-district"']]
 check(order == sorted(order), "locator v5 order nation/names/region/district")
+# District hover/focus in enlarged panel (2026-12-25): enlarged
+# around centroid, larger label, others muted, keyboard selectable.
+for needle, msg in [
+        ("loc-hoverable", "hoverable district polygons"),
+        ("scale(1.07)", "hover enlarges a little around centroid"),
+        ("loc-hover-label", "larger hover label"),
+        ("has-hover", "others muted on hover"),
+        ('addEventListener("focus"', "focus activates hover state"),
+        ('e.key === "Enter"', "keyboard selects district")]:
+    check(needle in app, f"locator hover: {msg}")
+check(".locator-v5 path.loc-hovered{" in css
+      and ".loc-hover-label{" in css
+      and "opacity:.5" in css,
+      "locator hover CSS lift + larger label + muted rest")
 check('id="loc-district" viewBox="0 0 1000 580" role="img" aria-label="${esc(title)}"></svg></figure>'
       in app, "no caption under district panel")
 check(".locator-v5{display:grid;grid-template-columns:minmax(0,22%)" in css

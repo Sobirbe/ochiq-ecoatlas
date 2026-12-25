@@ -66,6 +66,13 @@ h3{font-size:20px;margin:26px 0 6px}
 .locator-v5 path.clickable{cursor:pointer}
 .neighbour-label{font:600 13px sans-serif;fill:#43525e;stroke:#f2f4f6;stroke-width:3.5;paint-order:stroke;pointer-events:none}
 .neighbour-region-label{font:italic 600 13px sans-serif;fill:#43525e;stroke:#f2f4f6;stroke-width:3.5;paint-order:stroke;pointer-events:none}
+/* District hover/focus in the enlarged locator panel: chosen
+   separately, a little enlarged, larger label, rest muted. */
+.locator-v5 path.loc-hoverable{transition:transform .18s ease,opacity .18s ease;outline:none}
+.locator-v5 svg.has-hover path.loc-hoverable:not(.loc-hovered){opacity:.5}
+.locator-v5 path.loc-hovered{fill:#f59e0b!important;stroke:#92400e!important;stroke-width:2.8!important;filter:drop-shadow(0 3px 5px rgba(21,52,78,.45))}
+.loc-hover-label{font:800 20px sans-serif;fill:#15344e;stroke:#fff;stroke-width:5;paint-order:stroke;pointer-events:none}
+.loc-label-hidden{display:none}
 .context{display:flex;justify-content:center;gap:18px 48px;flex-wrap:wrap;max-width:900px;margin:28px auto 6px;text-align:center}
 .context .ctx{min-width:120px}
 .context .lab{font-size:12px;color:#789}
