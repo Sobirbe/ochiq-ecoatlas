@@ -21,7 +21,7 @@ summary — including current air temperature and PM2.5, which are
 Land-surface temperature is included here and always labelled
 "surface temperature — not air temperature".
 
-Status: **pre-release, version 0.6.0**, live at
+Status: **pre-release, version 0.6.1**, live at
 https://sobirbe.github.io/ochiq-ecoatlas/ — 95 series, atlas plates I–IX.
 Plate IX (v0.6.0) publishes the five IMRS/HSE climate hazards hazard-only
 (baseline + SSP2-4.5/SSP5-8.5 where open data exists; SSP1-2.6 gap stated);

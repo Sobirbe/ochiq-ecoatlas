@@ -1011,7 +1011,7 @@ async function plates() {
       `<p class="mapcaption" id="hz-cap-${i}"></p>` +
       `<p id="hz-top-${i}"></p>` +
       `<p><small>${esc(T(srcKey))}</small></p>` +
-      `<p><a href="${TUMAN}?sector=environment&amp;lang=${LANG}">${esc(T("hazard_adaptation"))}</a></p></article>`).join("") +
+      `<p><a href="${TUMAN}?sector=environment&amp;lang=${LANG}#imrs-rating">${esc(T("hazard_adaptation"))}</a></p></article>`).join("") +
     `</section>`;
   html += `<p class="note">${esc(T("unep_attribution"))}</p>`;
   $("app").innerHTML = html;

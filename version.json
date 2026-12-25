@@ -56,5 +56,5 @@
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
  "status": "pre-release: 95 series; atlas-cover design; plate IX climate-risk hazards (five IMRS/HSE hazards, hazard-only indices, baseline + SSP2-4.5/SSP5-8.5 where open data exists, SSP1-2.6 gap stated); nothing announced",
- "version": "0.6.0"
+ "version": "0.6.1"
 }
