@@ -488,82 +488,234 @@ async function landing() {
     ? qs.get("theme") : "water");
 }
 
-/* ---------- locator (nation / region / district enlarged) ---------- */
-function locatorHtml() {
-  return `<div class="locator">
-    <figure><svg id="loc-nation" viewBox="0 0 340 220"></svg></figure>
-    <figure><svg id="loc-region" viewBox="0 0 340 220"></svg></figure>
-    <figure class="loc-district"><svg id="loc-district" viewBox="0 0 760 420"></svg></figure></div>`;
+/* ---------- locator v5 (Ochiq Tuman contract, 2026-12-25) ----------
+   Small national map top-left (region highlighted, district orange
+   dot), small region map top-right (district highlighted, enclave
+   context labelled), district + region names centred between them,
+   enlarged district dominant below with muted labelled neighbours;
+   no caption under the district panel. */
+function locatorHtml(title, regionCode, isDistrict) {
+  return `<div class="locator-v5">
+    <figure class="loc-nation"><svg id="loc-nation" viewBox="0 0 300 190" role="img" aria-label="${esc(T("nation"))}"></svg><figcaption>${esc(T("nation"))}</figcaption></figure>
+    <div class="loc-names"><h1>${esc(title)}</h1>` +
+    (isDistrict
+      ? `<p class="loc-region-name"><a href="${profileUrl(regionCode)}">${esc(regionName(regionCode))}</a></p>`
+      : "") +
+    `</div>
+    <figure class="loc-region"><svg id="loc-region" viewBox="0 0 300 190" role="img" aria-label="${esc(regionName(regionCode))}"></svg><figcaption>${esc(isDistrict ? regionName(regionCode) : T("districts_in_region"))}</figcaption></figure>
+    <figure class="loc-district"><svg id="loc-district" viewBox="0 0 1000 580" role="img" aria-label="${esc(title)}"></svg></figure></div>`;
 }
+const featBb = f => {
+  let a = [180, 90, -180, -90];
+  for (const r of rings(f.geometry)) for (const [x, y] of r) {
+    a[0] = Math.min(a[0], x); a[1] = Math.min(a[1], y);
+    a[2] = Math.max(a[2], x); a[3] = Math.max(a[3], y);
+  }
+  return a;
+};
+function featCentroid(f) {  /* area centroid of the largest polygon */
+  const polys = f.geometry.type === "Polygon"
+    ? [f.geometry.coordinates] : f.geometry.coordinates;
+  let best = null, ba = -1;
+  for (const poly of polys) {
+    const ring = poly[0];
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0; i < ring.length - 1; i++) {
+      const [x1, y1] = ring[i], [x2, y2] = ring[i + 1], cr = x1 * y2 - x2 * y1;
+      a += cr; cx += (x1 + x2) * cr; cy += (y1 + y2) * cr;
+    }
+    if (Math.abs(a) > ba) { ba = Math.abs(a); best = a ? [cx / (3 * a), cy / (3 * a)] : ring[0]; }
+  }
+  return best;
+}
+let locatorCode = null, locatorResize = null;
+window.addEventListener("resize", () => {
+  if (!locatorCode || !$("loc-district")) return;
+  clearTimeout(locatorResize);
+  locatorResize = setTimeout(() => drawLocator(locatorCode,
+    locatorCode.length === 7 ? locatorCode.slice(0, 4) : locatorCode), 180);
+});
 function drawLocator(code, regionCode) {
+  locatorCode = code;
   const isDistrict = code.length === 7;
   const regionFeats = GEO.features.filter(f =>
     f.properties.map_group.slice(0, 4) === regionCode);
   const selFeat = isDistrict
     ? GEO.features.find(f => f.properties.map_group.split("+").includes(code))
     : null;
-  /* nation: region highlighted, district dot */
+  const clickable = svg => svg.querySelectorAll("path.clickable").forEach(p =>
+    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+  /* nation box (top-left): region highlighted darker, thin outline,
+     selected district orange dot; districts clickable */
   {
-    const svg = $("loc-nation"), proj = projector(GEO.features, 340, 220, {includeAral: true});
+    const svg = $("loc-nation"), proj = projector(GEO.features, 300, 190, {includeAral: true});
     const paths = [];
     let html = "";
     for (const f of GEO.features) {
+      const codes = f.properties.map_group.split("+");
       const d = pathFor(f.geometry, proj);
       paths.push({group: f.properties.map_group, d});
       const inReg = f.properties.map_group.slice(0, 4) === regionCode;
-      html += `<path d="${d}" style="fill:${inReg ? "#f3c98b" : "#aecadd"}"/>`;
+      html += `<path class="clickable" data-code="${codes[0]}" d="${d}" style="fill:${inReg ? "#287a86" : "#b9c9d6"};stroke:${inReg ? "#15344e" : "#b6c4d0"};stroke-width:${inReg ? .8 : .4}"><title>${esc(codes.map(districtName).join(" + "))}</title></path>`;
     }
     svg.innerHTML = html + aralSvg(proj, false) +
-      regionBorderOverlay(paths, 340, 220, "locnat", 1.1);
+      paths.map(p => `<path d="${p.d}" style="fill:none;stroke:#b6c4d0;stroke-width:.4;pointer-events:none"/>`).join("") +
+      regionBorderOverlay(paths, 300, 190, "locnat", 1.1);
     if (selFeat) {
-      const ring = rings(selFeat.geometry)[0];
-      const cx = ring.reduce((a, p) => a + p[0], 0) / ring.length;
-      const cy = ring.reduce((a, p) => a + p[1], 0) / ring.length;
-      const [x, y] = proj([cx, cy]);
+      const [x, y] = proj(featCentroid(selFeat));
       svg.insertAdjacentHTML("beforeend",
-        `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" style="fill:#d97706;stroke:#92400e;stroke-width:1"/>`);
+        `<circle class="loc-district-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" style="fill:#d97706;stroke:#92400e;stroke-width:1;pointer-events:none"/>`);
     }
+    clickable(svg);
   }
-  /* region: siblings clickable, selected highlighted */
+  /* region box (top-right): siblings clickable, district highlighted,
+     enclave other-region territory muted grey + labelled */
   {
-    const svg = $("loc-region"), proj = projector(regionFeats, 340, 220);
+    const svg = $("loc-region");
+    const proj = projector(regionFeats, 300, 190,
+      regionCode === "1735" ? {includeAral: true} : {});
+    const sb = regionFeats.map(featBb).reduce((a, b) =>
+      [Math.min(a[0], b[0]), Math.min(a[1], b[1]),
+       Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+    let ctxHtml = "", labHtml = "";
+    const byReg = {};
+    for (const f of GEO.features) {
+      if (f.properties.map_group.slice(0, 4) === regionCode) continue;
+      const b = featBb(f);
+      if (b[2] < sb[0] || b[0] > sb[2] || b[3] < sb[1] || b[1] > sb[3]) continue;
+      ctxHtml += `<path class="locator-context" d="${pathFor(f.geometry, proj)}" style="fill:#cfd6dc;stroke:#9fb0bd;stroke-width:.5;pointer-events:none"/>`;
+      const r = f.properties.map_group.slice(0, 4);
+      (byReg[r] = byReg[r] || []).push(f);
+    }
+    for (const [r, fs] of Object.entries(byReg)) {
+      const b = fs.map(featBb).reduce((a, c) =>
+        [Math.min(a[0], c[0]), Math.min(a[1], c[1]),
+         Math.max(a[2], c[2]), Math.max(a[3], c[3])]);
+      if (b[0] > sb[0] && b[2] < sb[2] && b[1] > sb[1] && b[3] < sb[3]) {
+        const [x, y] = proj([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
+        labHtml += `<text class="locator-context-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font:italic 10px sans-serif;fill:#43525e;stroke:#f2f4f6;stroke-width:3;paint-order:stroke" text-anchor="middle" pointer-events="none">${esc(regionName(r))}</text>`;
+      }
+    }
     const paths = [];
-    let html = "";
+    let html = ctxHtml, selHtml = "";
     for (const f of regionFeats) {
       const codes = f.properties.map_group.split("+");
       const d = pathFor(f.geometry, proj);
       paths.push({group: f.properties.map_group, d});
       const sel = isDistrict && codes.includes(code);
-      html += `<path class="clickable" data-code="${codes[0]}" d="${d}" style="fill:${sel ? "#d97706" : "#aecadd"}"><title>${esc(codes.map(districtName).join(" + "))}</title></path>`;
+      const el = `<path class="clickable" data-code="${codes[0]}" d="${d}" style="fill:${sel ? "#d97706" : "#aecadd"};stroke:${sel ? "#92400e" : "#7d97ab"};stroke-width:${sel ? 1.2 : .6}"><title>${esc(codes.map(districtName).join(" + "))}</title></path>`;
+      if (sel) selHtml = el; else html += el;
     }
     svg.innerHTML = html + aralSvg(proj, false) +
-      regionBorderOverlay(paths, 340, 220, "locreg", 1.4);
-    svg.querySelectorAll("path.clickable").forEach(p =>
-      p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+      paths.map(p => `<path d="${p.d}" style="fill:none;stroke:#7d97ab;stroke-width:.6;pointer-events:none"/>`).join("") +
+      regionBorderOverlay(paths, 300, 190, "locreg", 1.4) + labHtml + selHtml;
+    clickable(svg);
   }
-  /* district enlarged (or region enlarged for a region profile) */
+  /* district enlarged (below, dominant, tight crop): neighbours muted
+     edge context with names — same-region neighbour districts labelled,
+     other regions labelled once by region name; colliding labels
+     dropped. Region profile: region enlarged, districts labelled. */
   {
     const svg = $("loc-district");
-    const focus = selFeat ? [selFeat] : regionFeats;
-    let bbox = null;
-    if (selFeat) {  /* tight crop on the district, neighbours as context */
-      let [a, b, c, d] = [180, 90, -180, -90];
-      for (const r of rings(selFeat.geometry)) for (const [x, y] of r) {
-        a = Math.min(a, x); c = Math.max(c, x);
-        b = Math.min(b, y); d = Math.max(d, y);
-      }
-      const px = Math.max(.18, (c - a) * .55), py = Math.max(.14, (d - b) * .55);
-      bbox = [a - px, b - py, c + px, d + py];
+    const mobile = window.innerWidth <= 640, W = mobile ? 560 : 1000, H = mobile ? 620 : 580;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    let frame, selBb = null;
+    if (selFeat) {
+      const polys = selFeat.geometry.type === "Polygon"
+        ? [selFeat.geometry.coordinates] : selFeat.geometry.coordinates;
+      const areas = polys.map(poly => {
+        let a = 0; const ring = poly[0];
+        for (let i = 0; i < ring.length - 1; i++)
+          a += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+        return Math.abs(a / 2);
+      });
+      const tot = areas.reduce((a, b) => a + b, 0);
+      const keep = polys.filter((_, i) => areas[i] >= tot * 0.03);
+      selBb = [180, 90, -180, -90];
+      for (const poly of (keep.length ? keep : polys))
+        for (const ring of poly) for (const [x, y] of ring) {
+          selBb[0] = Math.min(selBb[0], x); selBb[1] = Math.min(selBb[1], y);
+          selBb[2] = Math.max(selBb[2], x); selBb[3] = Math.max(selBb[3], y);
+        }
+      const kx = Math.cos((selBb[1] + selBb[3]) / 2 * Math.PI / 180);
+      let fw = (selBb[2] - selBb[0]) * kx * 1.16, fh = (selBb[3] - selBb[1]) * 1.16;
+      if (fw / fh < W / H) fw = fh * W / H; else fh = fw * H / W;
+      const cx = (selBb[0] + selBb[2]) / 2, cy = (selBb[1] + selBb[3]) / 2;
+      frame = [cx - fw / (2 * kx), cy - fh / 2, cx + fw / (2 * kx), cy + fh / 2];
+    } else {
+      const b = regionFeats.map(featBb).reduce((a, c) =>
+        [Math.min(a[0], c[0]), Math.min(a[1], c[1]),
+         Math.max(a[2], c[2]), Math.max(a[3], c[3])]);
+      const px = (b[2] - b[0]) * .04, py = (b[3] - b[1]) * .04;
+      frame = [b[0] - px, b[1] - py, b[2] + px, b[3] + py];
     }
-    const proj = projector(focus, 760, 420, bbox ? {bbox} : {});
-    let html = "";
-    for (const f of GEO.features) {           /* neighbours, muted context */
+    const kx = Math.cos((frame[1] + frame[3]) / 2 * Math.PI / 180);
+    const proj = ([x, y]) => [(x - frame[0]) / (frame[2] - frame[0]) * W,
+                              (frame[3] - y) / (frame[3] - frame[1]) * H];
+    void kx;
+    const ctx = GEO.features.filter(f => f !== selFeat && (() => {
+      const b = featBb(f);
+      return b[2] >= frame[0] && b[0] <= frame[2] && b[3] >= frame[1] && b[1] <= frame[3];
+    })());
+    const paths = [];
+    let html = "", selHtml = "";
+    for (const f of [...ctx, ...(selFeat ? [selFeat] : [])]) {
       const codes = f.properties.map_group.split("+");
-      const sel = selFeat && codes.includes(code);
-      const inReg = f.properties.map_group.slice(0, 4) === regionCode;
-      html += `<path d="${pathFor(f.geometry, proj)}" style="fill:${sel ? "#f0a04b" : inReg ? "#e8eff4" : "#f4f1e8"};stroke:${sel ? "#92400e" : "#b9c9d6"};stroke-width:${sel ? 1.8 : .5}"/>`;
+      const d = pathFor(f.geometry, proj);
+      paths.push({group: f.properties.map_group, d});
+      const isSel = f === selFeat;
+      const sameReg = f.properties.map_group.slice(0, 4) === regionCode;
+      const el = `<path class="clickable" data-code="${codes[0]}" d="${d}" style="fill:${isSel ? "#d97706" : sameReg ? "#d7e2ea" : "#cfd6dc"};stroke:${isSel ? "#92400e" : "#9fb0bd"};stroke-width:${isSel ? 2 : .8}"><title>${esc(codes.map(districtName).join(" + "))}</title></path>`;
+      if (isSel) selHtml = el; else html += el;
     }
-    svg.innerHTML = html + aralSvg(proj, false);
+    /* neighbour labels with collision dropping */
+    const fontPx = mobile ? 15 : 14, placed = [], candidates = [];
+    const selRect = selBb ? [...proj([selBb[0], selBb[3]]), ...proj([selBb[2], selBb[1]])] : null;
+    for (const f of ctx) {
+      const r = f.properties.map_group.slice(0, 4);
+      const codes = f.properties.map_group.split("+");
+      const label = r === regionCode ? codes.map(districtName).join(" + ") : regionName(r);
+      const cls = r === regionCode ? "neighbour-label" : "neighbour-region-label";
+      const b = featBb(f);
+      const vis = Math.max(0, Math.min(b[2], frame[2]) - Math.max(b[0], frame[0])) *
+                  Math.max(0, Math.min(b[3], frame[3]) - Math.max(b[1], frame[1]));
+      if (!vis) continue;
+      const anchors = [], c = featCentroid(f);
+      if (c) anchors.push(proj(c));
+      anchors.push(proj([(Math.max(b[0], frame[0]) + Math.min(b[2], frame[2])) / 2,
+                         (Math.max(b[1], frame[1]) + Math.min(b[3], frame[3])) / 2]));
+      if (c) {
+        const [x, y] = proj(c);
+        anchors.push([Math.min(Math.max(x, 60), W - 60),
+                      Math.min(Math.max(y, 24), H - 24)]);
+      }
+      candidates.push({label, cls, anchors, vis});
+    }
+    candidates.sort((a, b) => b.vis - a.vis);
+    let labOut = "";
+    const usedLabels = new Set();
+    for (const c of candidates) {
+      if (placed.length >= 12) break;
+      if (c.cls === "neighbour-region-label" && usedLabels.has(c.label)) continue;
+      const wEst = c.label.length * fontPx * .56, hEst = fontPx * 1.25;
+      for (const [x, y] of c.anchors) {
+        if (x - wEst / 2 < 4 || x + wEst / 2 > W - 4 ||
+            y - hEst / 2 < 4 || y + hEst / 2 > H - 4) continue;
+        const rect = [x - wEst / 2, y - hEst / 2, x + wEst / 2, y + hEst / 2];
+        const hit = placed.some(p => rect[0] < p[2] + 4 && rect[2] > p[0] - 4 &&
+                                     rect[1] < p[3] + 3 && rect[3] > p[1] - 3);
+        const onSel = selRect && x > selRect[0] + 8 && x < selRect[2] - 8 &&
+                      y > selRect[1] + 8 && y < selRect[3] - 8;
+        if (hit || onSel) continue;
+        placed.push(rect); usedLabels.add(c.label);
+        labOut += `<text class="${c.cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${fontPx}px" text-anchor="middle" dominant-baseline="middle">${esc(c.label)}</text>`;
+        break;
+      }
+    }
+    svg.innerHTML = html + aralSvg(proj, false) +
+      paths.map(p => `<path d="${p.d}" style="fill:none;stroke:#93a9ba;stroke-width:.7;pointer-events:none"/>`).join("") +
+      regionBorderOverlay(paths, W, H, "locdist", 1.8) + selHtml + labOut;
+    clickable(svg);
   }
 }
 
@@ -580,9 +732,7 @@ async function profile(code) {
   document.title = `${title} — ${T("site_name")}`;
   $("app").innerHTML =
     `<p class="backline"><a href="index.html?lang=${LANG}">${esc(T("back"))}</a></p>` +
-    `<h1>${esc(title)}</h1>` +
-    (isDistrict ? `<p class="tagline"><a href="${profileUrl(regionCode)}">${esc(regionName(regionCode))}</a></p>` : "") +
-    locatorHtml() +
+    locatorHtml(title, regionCode, isDistrict) +
     `<div class="context" id="tiles"></div>` +
     `<div class="themes" role="tablist">` + THEMES.map(th =>
       `<button type="button" role="tab" data-tab="${th}" aria-pressed="${th === "water"}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
