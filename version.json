@@ -1,4 +1,11 @@
 {
+ "analytical_report": {
+  "deep_link": "index.html?soato=<code>&report=analytical",
+  "docs": "docs/REPORT.md",
+  "pm25": "latest annual ACAG exposure and current CAMS/Open-Meteo snapshot shown separately, dated, never spliced",
+  "region": "district indicators as median of the region's districts, labelled with n and range",
+  "scope": "ecological only; context population/area/temperature only; no socio-economic indicators (Ochiq Tuman crosslink only)"
+ },
  "date": "2026-12-25",
  "district_groups_grid_aggregated": 205,
  "districts": 206,
@@ -20,6 +27,8 @@
  "indicators_candidate_phase_1": 0,
  "indicators_carry_over": 12,
  "indicators_gap": 2,
+ "indicators_in_district_profile": 63,
+ "indicators_not_in_district_profile": 48,
  "indicators_on_site": 111,
  "indicators_published": 99,
  "indicators_registered": 131,
@@ -48,36 +57,39 @@
  ],
  "methods": "docs/METHODS.md",
  "name": "Ochiq EcoAtlas — Environment and climate of Uzbekistan's districts and regions",
+ "neighbour_interactivity": {
+  "keyboard": "focusable neighbours, Enter/Space opens (static pages: Tab + Enter on link)",
+  "navigation": "same language and context: static->static, profile->profile, analytical report->analytical report",
+  "static_script": "assets/locator.js (progressive enhancement; links + native title work without JS)",
+  "tooltip": [
+   "latest annual PM2.5 (dated)",
+   "mean July temperature 1981-2010 CHELSA (allowed temperature context)",
+   "population (allowed context, dated)"
+  ],
+  "touch": "first tap shows tooltip with visible Open link; second tap on same district navigates",
+  "version": "0.8.3"
+ },
  "regions": 14,
  "registry": "data/indicator_registry.json",
  "repository": "https://github.com/Sobirbe/ochiq-ecoatlas",
  "roadmap": "docs/ROADMAP.md",
  "scope": {
-  "rule": "ecological + labelled pressure/resource context; context only temperature/population/area",
-  "pm25": "included ecological",
-  "temperature": "allowed context",
-  "pressure_or_resource_context": 31,
+  "allowed_context": 5,
   "ecological": 75,
-  "allowed_context": 5
+  "pm25": "included ecological",
+  "pressure_or_resource_context": 31,
+  "rule": "ecological + labelled pressure/resource context; context only temperature/population/area",
+  "temperature": "allowed context"
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
- "status": "pre-release: 111 series (63 in district profile, 48 elsewhere); plates I-XIII; v0.8.1 analytical ecological report builder for every district and region in five languages (core argument first; water/land/air/hazards/biodiversity/climate-groundwater/solar-wind potential labelled; ecological only, context population/area/temperature only, no socio-economic indicators; latest annual ACAG PM2.5 and current CAMS/Open-Meteo snapshot separate and dated, never spliced; client-side print/PDF and evidence CSV; deep link ?soato=&report=analytical); Uzbek Latin orthography (Law ZRU-1184: Ö/Ğ/Ş/Ç, tutuq ʼ); nothing announced; v0.8.2 static district pages 206x5=1030 generated in CI with sitemap (ecological headlines, locator v5 as profile/report: small nation+region insets, names centred above dominant district map with labelled neighbours, citation, profile+analytical report links, hreflang/canonical/OG)",
- "version": "0.8.2",
- "indicators_in_district_profile": 63,
- "indicators_not_in_district_profile": 48,
- "analytical_report": {
-  "deep_link": "index.html?soato=<code>&report=analytical",
-  "scope": "ecological only; context population/area/temperature only; no socio-economic indicators (Ochiq Tuman crosslink only)",
-  "pm25": "latest annual ACAG exposure and current CAMS/Open-Meteo snapshot shown separately, dated, never spliced",
-  "region": "district indicators as median of the region's districts, labelled with n and range",
-  "docs": "docs/REPORT.md"
- },
  "static_district_pages": {
-  "pages": 1030,
-  "districts": 206,
-  "languages": 5,
-  "generated_in_ci": "scripts/build_static_districts.py via stage_site.py",
   "canonical": "district/<slug>.html (Uzbek Latin)",
+  "districts": 206,
+  "generated_in_ci": "scripts/build_static_districts.py via stage_site.py",
+  "languages": 5,
+  "pages": 1030,
   "sitemap_urls": 1034
- }
+ },
+ "status": "pre-release: 111 series (63 in district profile, 48 elsewhere); plates I-XIII; v0.8.1 analytical ecological report builder for every district and region in five languages (core argument first; water/land/air/hazards/biodiversity/climate-groundwater/solar-wind potential labelled; ecological only, context population/area/temperature only, no socio-economic indicators; latest annual ACAG PM2.5 and current CAMS/Open-Meteo snapshot separate and dated, never spliced; client-side print/PDF and evidence CSV; deep link ?soato=&report=analytical); Uzbek Latin orthography (Law ZRU-1184: Ö/Ğ/Ş/Ç, tutuq ʼ); nothing announced; v0.8.2 static district pages 206x5=1030 generated in CI with sitemap (ecological headlines, locator v5 as profile/report: small nation+region insets, names centred above dominant district map with labelled neighbours, citation, profile+analytical report links, hreflang/canonical/OG); v0.8.3 neighbour interactivity (hover/focus/first-tap tooltip with dated PM2.5 + July temperature 1981-2010 + population headlines, lift/enlarge + larger label, click/Enter/second-tap opens that district in same language and context: static->static, profile->profile, analytical report->analytical report; visible Open link in tooltip; keyboard focusable, aria-labels; locator v5 layout preserved)",
+ "version": "0.8.3"
 }

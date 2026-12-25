@@ -339,7 +339,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.8.2", "version 0.8.2 analytical ecological report")
+check(ver["version"] == "0.8.3", "version 0.8.3 neighbour interactivity")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -375,11 +375,55 @@ check(".locator-v5 path.loc-hovered{" in css
       and ".loc-hover-label{" in css
       and "opacity:.5" in css,
       "locator hover CSS lift + larger label + muted rest")
-check('id="loc-district" viewBox="0 0 1000 580" role="group" aria-label="${esc(title)}"></svg></figure>'
-      in app, "no caption under district panel")
+check('id="loc-district" viewBox="0 0 1000 580" role="group" aria-label="${esc(title)}"></svg><div class="loc-tooltip" id="loc-tooltip" hidden></div></figure>'
+      in app, "no caption under district panel, tooltip overlay only")
 check(".locator-v5{display:grid;grid-template-columns:minmax(0,20%)" in css
       and ".neighbour-label{" in css,
       "locator v5 CSS grid + neighbour labels")
+
+# Neighbour interactivity guard (v0.8.3): hover/focus/first-tap
+# tooltip with dated PM2.5 + July temperature + population, visible
+# Open link, same-language same-context navigation (profile ->
+# profile, report -> report, static -> static), keyboard + aria.
+for needle, msg in [
+        ("LOC_TIP_IDS", "neighbour headline ids"),
+        ('"pm25_exposure_population_weighted"', "tooltip PM2.5"),
+        ('"chelsa_temperature_july_1981_2010"', "tooltip July temperature"),
+        ('"population_context"', "tooltip population context"),
+        ("neighbourTip", "neighbour tooltip builder"),
+        ("loadNeighbourTips", "neighbour headlines lazy-loaded"),
+        ("locatorUrl", "context-aware locator navigation"),
+        ("report=analytical&lang=${LANG}", "report neighbours stay in report"),
+        ('locatorContext === "report"', "report context tracked"),
+        ("loc-tip-open", "visible Open link in tooltip"),
+        ('matchMedia("(hover: none)")', "touch first-tap detection"),
+        ("first tap shows the tooltip", "touch first tap documented"),
+        ('setAttribute("aria-label", full)', "aria-label carries headlines")]:
+    check(needle in app, f"neighbour: {msg}")
+check('drawLocator(code, REGION, "report")' in text("assets/report.js"),
+      "neighbour: report locator in report context")
+for needle, msg in [
+        (".loc-tooltip{", "tooltip CSS"),
+        (".loc-tooltip .loc-tip-open{", "tooltip Open link CSS"),
+        ("a.loc-neighbour{cursor:pointer}", "neighbour cursor pointer"),
+        ("transform:scale(1.07)", "static neighbour hover enlarge"),
+        ("@media print{.loc-tooltip{display:none!important}}",
+         "tooltip hidden in print")]:
+    check(needle in css, f"neighbour CSS: {msg}")
+_loc_js = text("assets/locator.js")
+for needle, msg in [
+        ("a.loc-neighbour", "static neighbour links wired"),
+        ("dataset.tip", "static tooltip headlines read"),
+        ("first tap shows info, second tap navigates",
+         "static touch first-tap documented"),
+        ("loc-hover-label", "static larger hover label"),
+        ("has-hover", "static rest muted on hover")]:
+    check(needle in _loc_js, f"neighbour static JS: {msg}")
+for key in ["loc_july_temp", "loc_open", "loc_tap_again"]:
+    check(f'"{key}"' in lang_js, f"neighbour language key {key}")
+check("neighbour_interactivity" in ver
+      and "0.8.3" in ver["status"],
+      "version.json neighbour interactivity status")
 
 # Plate IX climate-risk hazards guard (v0.6.0): five IMRS/HSE hazards,
 # hazard-only; scenario switch only where open data exists (baseline,
@@ -610,7 +654,7 @@ for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.8.2" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.8.3" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -623,7 +667,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.8.2"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.8.3"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -903,6 +947,34 @@ with _tf.TemporaryDirectory() as _td:
           "static locator v5: small insets, name centred above district")
     check(not any(x in _uz for x in ["Oʻzbek", "Toshkent", "Chilonzor"]),
           "static uz page no old Uzbek Latin")
+    # Neighbour interactivity on static pages (v0.8.3): neighbours
+    # are same-language static links with headline tooltip data,
+    # aria-labels and the progressive-enhancement script.
+    check('class="loc-neighbour" href="baysun-district.html"' in _uz
+          and 'data-label="Boysun tumani"' in _uz
+          and 'data-tip="PM2.5 (2024):' in _uz
+          and "Iyul örtaça harorati (1981–2010):" in _uz
+          and "Aholi (kontekst) (2026):" in _uz
+          and 'aria-label="Boysun tumani — PM2.5' in _uz
+          and "<title>Boysun tumani — PM2.5" in _uz
+          and 'assets/locator.js?v=0.8.3' in _uz
+          and 'assets/style.css?v=0.8.3' in _uz,
+          "static neighbour link + headline tooltip + aria + script")
+    _ru = open(os.path.join(_td, "district", "kumkurgan-district.ru.html"),
+               encoding="utf-8").read()
+    check('href="baysun-district.ru.html"' in _ru
+          and "Средняя температура июля" in _ru,
+          "static neighbour stays in same language (ru)")
+    _all = set(_pages)
+    _bad = []
+    for _f in _pages:
+        _h = open(os.path.join(_td, "district", _f),
+                  encoding="utf-8").read()
+        for _href in __import__("re").findall(
+                r'class="loc-neighbour" href="([^"]+)"', _h):
+            if _href not in _all:
+                _bad.append((_f, _href))
+    check(not _bad, f"static neighbour hrefs all resolve ({len(_bad)} bad)")
 
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")

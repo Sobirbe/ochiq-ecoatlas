@@ -13,7 +13,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "0.8.2";  /* cache-busting, matches version.json */
+const BUILD = "0.8.3";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -649,7 +649,7 @@ function locatorHtml(title, regionCode, isDistrict) {
       : "") +
     `</div>
     <figure class="loc-region"><svg id="loc-region" viewBox="0 0 300 190" role="group" aria-label="${esc(regionName(regionCode))}"></svg><figcaption>${esc(isDistrict ? regionName(regionCode) : T("districts_in_region"))}</figcaption></figure>
-    <figure class="loc-district"><svg id="loc-district" viewBox="0 0 1000 580" role="group" aria-label="${esc(title)}"></svg></figure></div>`;
+    <figure class="loc-district"><svg id="loc-district" viewBox="0 0 1000 580" role="group" aria-label="${esc(title)}"></svg><div class="loc-tooltip" id="loc-tooltip" hidden></div></figure></div>`;
 }
 const featBb = f => {
   let a = [180, 90, -180, -90];
@@ -674,22 +674,80 @@ function featCentroid(f) {  /* area centroid of the largest polygon */
   }
   return best;
 }
+/* Neighbour interactivity (v0.8.3): hovering / focusing / first
+   touch-tapping a neighbouring district in the enlarged locator
+   panel lifts it (existing hover), enlarges its label and shows a
+   tooltip with the ecological headlines — latest annual PM2.5,
+   July temperature normal 1981-2010 (allowed temperature context)
+   and population (allowed context), each dated. Click / Enter /
+   second tap opens that district in the same context and language:
+   profile -> profile, analytical report -> analytical report.
+   The tooltip itself carries a visible Open link for touch users. */
+const LOC_TIP_IDS = ["pm25_exposure_population_weighted",
+                     "chelsa_temperature_july_1981_2010",
+                     "population_context"];
+let locTipData = null, locTipPromise = null, locatorContext = "profile";
+const locatorUrl = code => locatorContext === "report"
+  ? `index.html?soato=${code}&report=analytical&lang=${LANG}`
+  : profileUrl(code);
+function neighbourTip(code) {
+  const d = locTipData && locTipData[code];
+  if (!d) return null;
+  const line = (label, item, unit) => item
+    ? `${label}${/^\d{4}$/.test(String(item.when)) ? ` (${item.when})` : ""}: ` +
+      `${fmtVal(item.value)} ${unit}`
+    : `${label}: ${T("no_data")}`;
+  const lines = [
+    line("PM2.5", d.pm, unitLabel(meta(LOC_TIP_IDS[0]))),
+    line(T("loc_july_temp"), d.temp, "°C"),
+    line(indLabel(meta(LOC_TIP_IDS[2])), d.pop,
+         unitLabel(meta(LOC_TIP_IDS[2]))),
+  ];
+  return {lines, text: lines.join("; ")};
+}
+function loadNeighbourTips() {
+  if (!locTipPromise) locTipPromise = (async () => {
+    const [pm, temp, pop] = await Promise.all(LOC_TIP_IDS.map(series));
+    locTipData = {};
+    for (const d of NAMES.districts)
+      locTipData[d.soato_code] = {pm: latest(pm, d.soato_code),
+        temp: latest(temp, d.soato_code), pop: latest(pop, d.soato_code)};
+    return locTipData;
+  })().catch(() => null);   /* tooltip degrades to name only */
+  return locTipPromise;
+}
 let locatorCode = null, locatorResize = null;
 window.addEventListener("resize", () => {
   if (!locatorCode || !$("loc-district")) return;
   clearTimeout(locatorResize);
   locatorResize = setTimeout(() => drawLocator(locatorCode,
-    locatorCode.length === 7 ? locatorCode.slice(0, 4) : locatorCode), 180);
+    locatorCode.length === 7 ? locatorCode.slice(0, 4) : locatorCode,
+    locatorContext), 180);
 });
-function drawLocator(code, regionCode) {
+function drawLocator(code, regionCode, context = "profile") {
   locatorCode = code;
+  locatorContext = context === "report" ? "report" : "profile";
   const isDistrict = code.length === 7;
   const regionFeats = GEO.features.filter(f =>
     f.properties.map_group.slice(0, 4) === regionCode);
   const selFeat = isDistrict
     ? GEO.features.find(f => f.properties.map_group.split("+").includes(code))
     : null;
-  const clickable = svg => wireMapPaths(svg, "path.clickable");
+  const clickable = svg => svg.querySelectorAll("path.clickable")
+    .forEach(p => {
+      p.setAttribute("tabindex", "0");
+      p.setAttribute("role", "link");
+      const t = p.querySelector("title");
+      if (t) p.setAttribute("aria-label", t.textContent);
+      p.addEventListener("click", () =>
+        location.href = locatorUrl(p.dataset.code));
+      p.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          location.href = locatorUrl(p.dataset.code);
+        }
+      });
+    });
   /* nation box (top-left): region highlighted darker, thin outline,
      selected district orange dot; districts clickable */
   {
@@ -863,14 +921,40 @@ function drawLocator(code, regionCode) {
       paths.map(p => `<path d="${p.d}" style="fill:none;stroke:#93a9ba;stroke-width:.7;pointer-events:none"/>`).join("") +
       regionBorderOverlay(paths, W, H, "locdist", 1.8) + selHtml +
       `<g class="loc-labels">${labOut}</g>`;
-    clickable(svg);
     /* Hover/focus (2026-12-25): the district under the pointer
        is chosen separately — lifts a little enlarged around its
        centroid, stronger fill/outline, label in larger bold type,
        the rest muted. Click/tap still selects; Enter/Space too. */
     const labelsG = svg.querySelector(".loc-labels");
+    const tooltip = $("loc-tooltip");
     const hoverFont = mobile ? 21 : 20;
+    const touchLike = () =>
+      window.matchMedia("(hover: none)").matches;
+    let activePath = null, armedPath = null, armedAt = 0;
+    const showTip = p => {
+      if (!tooltip) return;
+      const tip = neighbourTip(p.dataset.code);
+      const cx = +p.dataset.cx, cy = +p.dataset.cy;
+      tooltip.innerHTML = `<b>${esc(p.dataset.label)}</b>` +
+        (tip ? tip.lines.map(l => `<span>${esc(l)}</span>`).join("")
+             : "") +
+        `<a class="loc-tip-open" href="${locatorUrl(p.dataset.code)}">` +
+        `${esc(T("loc_open"))}</a>` +
+        (touchLike()
+          ? `<small>${esc(T("loc_tap_again"))}</small>` : "");
+      tooltip.hidden = false;
+      /* Anchor near the district centroid, clamped inside panel
+         by the tooltip's own width so it never clips on mobile. */
+      const figW = tooltip.parentElement.clientWidth || 1;
+      const half = tooltip.offsetWidth / 2;
+      const leftPx = Math.min(Math.max(cx / W * figW, half + 4),
+                              Math.max(half + 4, figW - half - 4));
+      tooltip.style.left = leftPx + "px";
+      tooltip.style.top = (cy / H * 100) + "%";
+      tooltip.classList.toggle("loc-tip-below", cy < H * .45);
+    };
     const deactivate = () => {
+      activePath = null; armedPath = null;
       svg.classList.remove("has-hover");
       svg.querySelectorAll("path.loc-hovered").forEach(p => {
         p.classList.remove("loc-hovered"); p.style.transform = "";
@@ -878,32 +962,73 @@ function drawLocator(code, regionCode) {
       svg.querySelectorAll(".loc-hover-label,.loc-label-hidden")
         .forEach(t => t.classList.contains("loc-hover-label")
           ? t.remove() : t.classList.remove("loc-label-hidden"));
+      if (tooltip) tooltip.hidden = true;
     };
-    const activate = p => {
+    const activate = (p, fromFocus = false) => {
+      if (activePath === p) { showTip(p); return; }
       deactivate();
+      activePath = p;
       const cx = +p.dataset.cx, cy = +p.dataset.cy;
       svg.classList.add("has-hover");
       p.classList.add("loc-hovered");
       p.style.transform =
         `translate(${cx}px,${cy}px) scale(1.07) translate(${-cx}px,${-cy}px)`;
-      svg.appendChild(p); svg.appendChild(labelsG);
+      /* Raise above neighbours — but never move a focused node:
+         appendChild drops keyboard focus to <body> and Enter
+         would go nowhere. Focus activation keeps DOM order. */
+      if (!fromFocus) { svg.appendChild(p); svg.appendChild(labelsG); }
       labelsG.querySelectorAll(`text[data-code="${p.dataset.code}"]`)
         .forEach(t => t.classList.add("loc-label-hidden"));
       const lx = Math.min(Math.max(cx, 90), W - 90);
       const ly = Math.min(Math.max(cy, 26), H - 26);
       labelsG.insertAdjacentHTML("beforeend",
         `<text class="loc-hover-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" style="font-size:${hoverFont}px" text-anchor="middle" dominant-baseline="middle">${esc(p.dataset.label)}</text>`);
+      showTip(p);
     };
+    /* Enrich native title + aria-label once headline data arrives. */
+    const enrich = () => svg.querySelectorAll("path.loc-hoverable")
+      .forEach(p => {
+        const tip = neighbourTip(p.dataset.code);
+        if (!tip) return;
+        const full = `${p.dataset.label} — ${tip.text}. ${T("loc_open")}`;
+        p.setAttribute("aria-label", full);
+        const t = p.querySelector("title");
+        if (t) t.textContent = full;
+        if (activePath === p) showTip(p);
+      });
+    loadNeighbourTips().then(enrich);
     svg.querySelectorAll("path.loc-hoverable").forEach(p => {
       p.addEventListener("mouseenter", () => activate(p));
-      p.addEventListener("mouseleave", deactivate);
-      p.addEventListener("focus", () => activate(p));
+      p.addEventListener("mouseleave", e => {
+        if (!tooltip || !tooltip.contains(e.relatedTarget))
+          deactivate();
+      });
+      p.addEventListener("focus", () => activate(p, true));
       p.addEventListener("blur", deactivate);
+      p.addEventListener("click", e => {
+        /* Touch: first tap shows the tooltip (with a visible Open
+           link); a second tap on the same district navigates. A tap
+           synthesises mouseenter first, so arming is tracked
+           separately from the hover activation. Mouse click
+           navigates directly — hover already showed it. */
+        if (touchLike() &&
+            !(armedPath === p && Date.now() - armedAt < 15000)) {
+          e.preventDefault(); activate(p);
+          armedPath = p; armedAt = Date.now(); return;
+        }
+        location.href = locatorUrl(p.dataset.code);
+      });
       p.addEventListener("keydown", e => {
         if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault(); location.href = profileUrl(p.dataset.code);
+          e.preventDefault();
+          location.href = locatorUrl(p.dataset.code);
         }
       });
+    });
+    if (tooltip) tooltip.addEventListener("mouseleave", deactivate);
+    document.addEventListener("pointerdown", e => {
+      const loc = svg.closest(".locator-v5");
+      if (loc && !loc.contains(e.target)) deactivate();
     });
   }
 }
@@ -1399,7 +1524,8 @@ window.OE = {
   meta, series, loadJSON, indLabel, unitLabel, periodOf, whenLabel,
   latest, latestAll, points, resolveKey, mapValue, median,
   isCategorical, catLabel, geoBadge, districtName, regionName,
-  profileUrl, renderChrome, locatorHtml, drawLocator, drawChoropleth,
+  profileUrl, locatorUrl, renderChrome, locatorHtml, drawLocator,
+  drawChoropleth,
   featCentroid, gwChartSvg,
   palette: theme => PALETTES[theme] || PALETTES.land,
   indPalette: id => IND_PALETTES[id],
