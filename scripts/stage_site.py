@@ -32,7 +32,7 @@ ROOT_FILES = ["index.html", "aral.html", "data.html", "plates.html",
 DOC_FILES = ["docs/METHODS.md", "docs/GAPS.md", "docs/ROADMAP.md",
              "docs/WATER.md", "docs/CLIMATE_HAZARDS.md",
              "docs/IMRS_PLATES_V07.md", "docs/REPRODUCIBILITY.md",
-             "docs/ORTHOGRAPHY.md"]
+             "docs/ORTHOGRAPHY.md", "docs/REPORT.md"]
 # Data downloads / core files (series files come from the registry).
 DATA_FILES = ["data/registry.json", "data/indicator_registry.json",
               "data/district_names.json", "data/boundaries.geojson",
