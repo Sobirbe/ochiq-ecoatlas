@@ -61,8 +61,8 @@
   "allowed_context": 5
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
- "status": "pre-release: 111 series (63 in district profile, 48 elsewhere); plates I-XIII; v0.8.1 analytical ecological report builder for every district and region in five languages (core argument first; water/land/air/hazards/biodiversity/climate-groundwater/solar-wind potential labelled; ecological only, context population/area/temperature only, no socio-economic indicators; latest annual ACAG PM2.5 and current CAMS/Open-Meteo snapshot separate and dated, never spliced; client-side print/PDF and evidence CSV; deep link ?soato=&report=analytical); Uzbek Latin orthography (Law ZRU-1184: Ö/Ğ/Ş/Ç, tutuq ʼ); nothing announced; v0.8.1 static district pages 206x5=1030 generated in CI with sitemap (ecological headlines, real locator, citation, profile+analytical report links, hreflang/canonical/OG)",
- "version": "0.8.1",
+ "status": "pre-release: 111 series (63 in district profile, 48 elsewhere); plates I-XIII; v0.8.1 analytical ecological report builder for every district and region in five languages (core argument first; water/land/air/hazards/biodiversity/climate-groundwater/solar-wind potential labelled; ecological only, context population/area/temperature only, no socio-economic indicators; latest annual ACAG PM2.5 and current CAMS/Open-Meteo snapshot separate and dated, never spliced; client-side print/PDF and evidence CSV; deep link ?soato=&report=analytical); Uzbek Latin orthography (Law ZRU-1184: Ö/Ğ/Ş/Ç, tutuq ʼ); nothing announced; v0.8.2 static district pages 206x5=1030 generated in CI with sitemap (ecological headlines, locator v5 as profile/report: small nation+region insets, names centred above dominant district map with labelled neighbours, citation, profile+analytical report links, hreflang/canonical/OG)",
+ "version": "0.8.2",
  "indicators_in_district_profile": 63,
  "indicators_not_in_district_profile": 48,
  "analytical_report": {

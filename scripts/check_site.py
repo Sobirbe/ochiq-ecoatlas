@@ -339,7 +339,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.8.1", "version 0.8.1 analytical ecological report")
+check(ver["version"] == "0.8.2", "version 0.8.2 analytical ecological report")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -377,7 +377,7 @@ check(".locator-v5 path.loc-hovered{" in css
       "locator hover CSS lift + larger label + muted rest")
 check('id="loc-district" viewBox="0 0 1000 580" role="group" aria-label="${esc(title)}"></svg></figure>'
       in app, "no caption under district panel")
-check(".locator-v5{display:grid;grid-template-columns:minmax(0,22%)" in css
+check(".locator-v5{display:grid;grid-template-columns:minmax(0,20%)" in css
       and ".neighbour-label{" in css,
       "locator v5 CSS grid + neighbour labels")
 
@@ -610,7 +610,7 @@ for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.8.1" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.8.2" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -623,7 +623,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.8.1"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.8.2"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -870,7 +870,7 @@ check("analytical_report" in ver and "report=analytical" in ver["status"],
       "version.json analytical report status")
 
 
-# --- Static district pages guard (v0.8.1) ---
+# --- Static district pages guard (v0.8.2) ---
 check("build_static_districts" in text("scripts/stage_site.py"),
       "static pages generated in CI staging allowlist")
 check(ver.get("static_district_pages", {}).get("pages") == 1030,
@@ -893,6 +893,14 @@ with _tf.TemporaryDirectory() as _td:
     _kaa = open(os.path.join(_td, "district", "kumkurgan-district.kaa.html"),
                 encoding="utf-8").read()
     check("0/206" in _kaa, "static kaa page names fallback note")
+    check('class="locator-v5"' in _uz and 'class="loc-nation"' in _uz
+          and 'class="loc-names"><h1>Qumqörğon' in _uz
+          and 'class="loc-region"' in _uz and 'class="loc-district"' in _uz
+          and "neighbour-label" in _uz
+          and "grid-template-columns:1fr 1fr" not in _uz
+          and _uz.index('loc-nation') < _uz.index('loc-names')
+          < _uz.index('loc-region') < _uz.index('loc-district'),
+          "static locator v5: small insets, name centred above district")
     check(not any(x in _uz for x in ["Oʻzbek", "Toshkent", "Chilonzor"]),
           "static uz page no old Uzbek Latin")
 
