@@ -95,6 +95,12 @@ def main():
     for ind in registry["indicators"]:
         if ind["series_file"] not in staged:
             ok = stage(ind["series_file"], staged) and ok
+    # Static district pages (206 x 5) + full sitemap, generated in CI.
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import build_static_districts
+    n_static = build_static_districts.generate(OUT)
+    staged.append(f"district/*.html ({n_static} generated)")
+    staged.append("sitemap.xml (generated, 1034 urls)")
     with open(os.path.join(OUT, ".nojekyll"), "w") as fh:
         fh.write("")
     # Leak guard: nothing excluded may exist under the output.

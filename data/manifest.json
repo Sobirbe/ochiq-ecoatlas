@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-25",
- "version": "0.8.0",
+ "version": "0.8.1",
  "note": "sha256 of staged data files; regenerate with scripts/build_manifest.py after data changes",
  "files": [
   {

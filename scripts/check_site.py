@@ -339,7 +339,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.8.0", "version 0.8.0 analytical ecological report")
+check(ver["version"] == "0.8.1", "version 0.8.1 analytical ecological report")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -610,7 +610,7 @@ for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.8.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.8.1" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -623,7 +623,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.8.0"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.8.1"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -809,7 +809,7 @@ for _fold in ['.replace(/ö/g, "o\'")', '.replace(/ğ/g, "g\'")',
 check(app.index('.replace(/ş/g, "sh")') < app.index('.normalize("NFD")'),
       "search fold runs before NFD diacritic stripping")
 
-# --- Analytical ecological report guard (v0.8.0) ---
+# --- Analytical ecological report guard (v0.8.1) ---
 # Ecological only: context population/area/temperature only, no
 # socio-economic indicators/sections (Ochiq Tuman crosslink only);
 # core argument first; PM2.5 annual ACAG vs current CAMS snapshot
@@ -868,6 +868,33 @@ check(".report-selected{" in css and "@media print" in css
       and ".reportbtn{" in css, "report CSS outline + print + button")
 check("analytical_report" in ver and "report=analytical" in ver["status"],
       "version.json analytical report status")
+
+
+# --- Static district pages guard (v0.8.1) ---
+check("build_static_districts" in text("scripts/stage_site.py"),
+      "static pages generated in CI staging allowlist")
+check(ver.get("static_district_pages", {}).get("pages") == 1030,
+      "version.json static pages 1030")
+with _tf.TemporaryDirectory() as _td:
+    import build_static_districts as _bsd
+    _n = _bsd.generate(_td)
+    _pages = os.listdir(os.path.join(_td, "district"))
+    check(_n == 1030 and len(_pages) == 1030,
+          f"static district pages 206x5=1030 ({len(_pages)})")
+    _sm = open(os.path.join(_td, "sitemap.xml"), encoding="utf-8").read()
+    check(_sm.count("<url>") == 1034 and "district/nukus-city.html" in _sm
+          and 'hreflang="kaa"' in _sm, "sitemap 1034 urls with hreflang")
+    _uz = open(os.path.join(_td, "district", "kumkurgan-district.html"),
+               encoding="utf-8").read()
+    check("Qumqörğon" in _uz and "report=analytical" in _uz
+          and 'hreflang="uz-Cyrl"' in _uz and "og:image" in _uz
+          and "<svg" in _uz and "29,98" in _uz or "30,0" in _uz,
+          "static uz page latest Latin, locator, report link, PM2.5")
+    _kaa = open(os.path.join(_td, "district", "kumkurgan-district.kaa.html"),
+                encoding="utf-8").read()
+    check("0/206" in _kaa, "static kaa page names fallback note")
+    check(not any(x in _uz for x in ["Oʻzbek", "Toshkent", "Chilonzor"]),
+          "static uz page no old Uzbek Latin")
 
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
