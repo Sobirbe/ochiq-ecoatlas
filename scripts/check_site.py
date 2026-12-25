@@ -305,7 +305,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.5.2", "version 0.5.2 locator hover")
+check(ver["version"] == "0.6.0", "version 0.6.0 plate IX hazards")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -346,6 +346,79 @@ check('id="loc-district" viewBox="0 0 1000 580" role="img" aria-label="${esc(tit
 check(".locator-v5{display:grid;grid-template-columns:minmax(0,22%)" in css
       and ".neighbour-label{" in css,
       "locator v5 CSS grid + neighbour labels")
+
+# Plate IX climate-risk hazards guard (v0.6.0): five IMRS/HSE hazards,
+# hazard-only; scenario switch only where open data exists (baseline,
+# SSP2-4.5, SSP5-8.5; SSP1-2.6 a stated gap, never a view);
+# glacier/dust/flood baseline-only with gap notes; adaptation rating
+# linked to Ochiq Tuman on every hazard; five languages.
+hz = load("data/climate_hazards.json")
+check(hz["version"] == "0.6.0" and hz["district_groups"] == 205,
+      "hazard plate version/groups")
+check(hz["scenarios_published"] == ["baseline", "ssp245", "ssp585"]
+      and "not published" in hz["ssp126"],
+      "hazard scenarios baseline/SSP2-4.5/SSP5-8.5, SSP1-2.6 gap")
+check("1981-2010" in hz["book_difference"]
+      and "1995-2014" in hz["book_difference"],
+      "hazard ensemble/baseline difference vs book stated")
+HAZARDS = ["precip_agriculture", "glacier_runoff", "dust_storms",
+           "flood_extreme_precip", "heat_waves"]
+check(sorted(hz["hazards"]) == sorted(HAZARDS), "five hazards present")
+geo_groups = {f["properties"]["map_group"] for f in geo["features"]}
+for hid in HAZARDS:
+    h = hz["hazards"][hid]
+    for view, data in h["views"].items():
+        vals = data["values"]
+        check(set(vals) == geo_groups,
+              f"{hid}/{view}: values for all 205 groups")
+        check(all(v is None or 0 <= v <= 100 for v in vals.values())
+              and sum(v is not None for v in vals.values()) == 205,
+              f"{hid}/{view}: index 0-100, complete")
+        check(bool(data["components"]),
+              f"{hid}/{view}: raw components shipped")
+    check("ssp126" not in h["views"], f"{hid}: no SSP1-2.6 view")
+for hid in ["precip_agriculture", "heat_waves"]:
+    check(sorted(hz["hazards"][hid]["views"])
+          == ["baseline", "ssp245", "ssp585"],
+          f"{hid}: SSP2-4.5/SSP5-8.5 views from open data")
+for hid in ["glacier_runoff", "dust_storms", "flood_extreme_precip"]:
+    h = hz["hazards"][hid]
+    check(sorted(h["views"]) == ["baseline"] and h["scenario_data"] == []
+          and len(h.get("gap", "")) > 40,
+          f"{hid}: baseline only, gap stated, no fake scenario")
+check(hz["hazards"]["heat_waves"]["views"]["ssp585"]
+      ["summer_tasmax_change_c"]["1735401"] is not None,
+      "heat SSP5-8.5 tasmax change present (Nukus)")
+for needle, msg in [
+        ('id="plate-9"', "plate IX section"),
+        ('href="#plate-9"', "plate IX in contents"),
+        ("data/climate_hazards.json", "hazard data loaded"),
+        ("drawHazardMap", "hazard choropleth"),
+        ('data-hzview="${view}"', "scenario switch buttons"),
+        ('["ssp245", "SSP2-4.5"]', "SSP2-4.5 view offered"),
+        ('["ssp585", "SSP5-8.5"]', "SSP5-8.5 view offered"),
+        ("hazard_current_only", "baseline-only hazards labelled in SSP views"),
+        ("hazard_ssp126_gap", "SSP1-2.6 gap note rendered"),
+        ("hazard_top", "top districts per hazard"),
+        ("?sector=environment", "adaptation rating link to Ochiq Tuman"),
+        ("hazard_adaptation", "adaptation link label five languages")]:
+    check(needle in app, f"plate IX: {msg}")
+check('"ssp126"' not in app and '["ssp126"' not in app,
+      "no SSP1-2.6 view/button in front end (gap text only)")
+check(app.count("hazard_adaptation") >= 1
+      and "?sector=environment&amp;lang=" in app,
+      "adaptation link carries sector + language")
+for key in ["plate_climate_risk", "hazard_intro", "hazard_baseline",
+            "hazard_top", "hazard_current_only", "hazard_ssp126_gap",
+            "hazard_adaptation", "hz_precip", "hz_precip_src",
+            "hz_glacier", "hz_glacier_src", "hz_dust", "hz_dust_src",
+            "hz_flood", "hz_flood_src", "hz_heat", "hz_heat_src"]:
+    check(f'["{key}",' in lang_js, f"plate IX language key {key}")
+check(os.path.isfile(os.path.join(ROOT, "docs/CLIMATE_HAZARDS.md"))
+      and os.path.isfile(os.path.join(
+          ROOT, "scripts/build_climate_hazards.py")),
+      "hazard docs + build script shipped")
+check(".hazard{" in css, "hazard article CSS (mobile inherits plate)")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

@@ -932,6 +932,30 @@ function aralChartSvg(krav, chang) {
 
 
 /* ---------- atlas plates (mirror UNEP/IMRS chapters) ---------- */
+/* Plate IX hazard choropleth: fixed 0-100 index scale, same district
+   groups and Aral/river overlay as every other plate map. */
+function drawHazardMap(svg, values, palette) {
+  const w = 980, h = 560;
+  const proj = projector(GEO.features, w, h, {includeAral: true});
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const paths = [];
+  let html = "";
+  for (const f of GEO.features) {
+    const codes = f.properties.map_group.split("+");
+    const v = values[f.properties.map_group];
+    const d = pathFor(f.geometry, proj);
+    paths.push({group: f.properties.map_group, d});
+    const fill = v == null ? "#d9d9d9"
+      : palette[Math.min(palette.length - 1,
+                         Math.floor(v / 100 * palette.length))];
+    html += `<path class="district" data-code="${codes[0]}" d="${d}" style="fill:${fill}"><title>${esc(codes.map(districtName).join(" + "))}: ${fmtVal(v)}</title></path>`;
+  }
+  svg.innerHTML = html + aralSvg(proj) +
+    regionBorderOverlay(paths, w, h,
+      "hz" + Math.random().toString(36).slice(2, 7), 1.7);
+  svg.querySelectorAll("path.district").forEach(p =>
+    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+}
 async function plates() {
   renderChrome("plates.html");
   document.title = `${T("plates")} — ${T("site_name")}`;
@@ -948,11 +972,12 @@ async function plates() {
     ["plate_climate", "era5_precipitation_normal_1991_2020_point", null],
     ["plate_dust", "cams_dust_concentration_mean_annual_point", null],
   ];
-  const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+  const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
   let html = `<h1>${esc(T("plates"))}</h1><div class="rule"></div>` +
     `<p class="tagline">${esc(T("plates_intro"))}</p><nav class="contents">` +
     chapters.map(([key], i) =>
       `<a href="#plate-${i + 1}">${esc(T(key))}<span>${numerals[i]}</span></a>`).join("") +
+    `<a href="#plate-9">${esc(T("plate_climate_risk"))}<span>IX</span></a>` +
     `</nav>`;
   chapters.forEach(([key, id, link], i) => {
     const m = meta(id);
@@ -962,6 +987,32 @@ async function plates() {
       (link ? `<p><a href="${link}?lang=${LANG}">${esc(T("task_atlas"))}</a></p>` : "") +
       `</section>`;
   });
+  /* Plate IX: five IMRS/HSE climate hazards, hazard only. Scenario
+     switch offers only views with held open data (baseline, SSP2-4.5,
+     SSP5-8.5); SSP1-2.6 is a stated gap, never interpolated. Glacier,
+     dust and flood stay on their baseline/current map in every view. */
+  const hazards = [
+    ["precip_agriculture", "hz_precip", "hz_precip_src", PALETTES.hazards],
+    ["glacier_runoff", "hz_glacier", "hz_glacier_src", PALETTES.water],
+    ["dust_storms", "hz_dust", "hz_dust_src", PALETTES.hazards],
+    ["flood_extreme_precip", "hz_flood", "hz_flood_src", PALETTES.water],
+    ["heat_waves", "hz_heat", "hz_heat_src", PALETTES.hazards],
+  ];
+  html += `<section class="plate" id="plate-9"><h2>IX. ${esc(T("plate_climate_risk"))}</h2>` +
+    `<p>${esc(T("hazard_intro"))}</p>` +
+    `<div class="themes" role="group" aria-label="SSP">` +
+    [["baseline", T("hazard_baseline")], ["ssp245", "SSP2-4.5"],
+     ["ssp585", "SSP5-8.5"]].map(([view, label]) =>
+      `<button type="button" data-hzview="${view}" aria-pressed="${view === "baseline"}">${esc(label)}</button>`).join("") +
+    `</div><p class="note">${esc(T("hazard_ssp126_gap"))}</p>` +
+    hazards.map(([id, key, srcKey], i) =>
+      `<article class="hazard" id="hazard-${id}"><h3>${esc(T(key))}</h3>` +
+      `<div class="mapframe"><svg id="hz-map-${i}" role="img" aria-label="${esc(T(key))}"></svg></div>` +
+      `<p class="mapcaption" id="hz-cap-${i}"></p>` +
+      `<p id="hz-top-${i}"></p>` +
+      `<p><small>${esc(T(srcKey))}</small></p>` +
+      `<p><a href="${TUMAN}?sector=environment&amp;lang=${LANG}">${esc(T("hazard_adaptation"))}</a></p></article>`).join("") +
+    `</section>`;
   html += `<p class="note">${esc(T("unep_attribution"))}</p>`;
   $("app").innerHTML = html;
   for (let i = 0; i < chapters.length; i++) {
@@ -976,6 +1027,36 @@ async function plates() {
       ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))}</span><br>` +
       `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
   }
+  const hzData = await loadJSON("data/climate_hazards.json");
+  const viewLabel = {baseline: T("hazard_baseline"),
+                     ssp245: "SSP2-4.5 · 2041–2060",
+                     ssp585: "SSP5-8.5 · 2041–2060"};
+  function showHazards(view) {
+    document.querySelectorAll("[data-hzview]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.hzview === view)));
+    hazards.forEach(([id, key, , palette], i) => {
+      const hz = hzData.hazards[id];
+      const hasView = Boolean(hz.views[view]);
+      const values = (hz.views[view] || hz.views.baseline).values;
+      drawHazardMap($("hz-map-" + i), values, palette);
+      $("hz-cap-" + i).innerHTML =
+        `${esc(hasView ? viewLabel[view]
+                       : T("hazard_current_only"))} · ` +
+        `<span class="legend">0 ` +
+        palette.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
+        ` 100</span>`;
+      const top = Object.entries(values)
+        .filter(([, v]) => v != null)
+        .sort((a, b) => b[1] - a[1]).slice(0, 5);
+      $("hz-top-" + i).innerHTML = `<b>${esc(T("hazard_top"))}:</b> ` +
+        top.map(([code, v]) =>
+          `<a href="${profileUrl(code.split("+")[0])}">${esc(code.split("+").map(districtName).join(" + "))}</a> (${fmtVal(v)})`).join(" · ");
+    });
+  }
+  document.querySelectorAll("[data-hzview]").forEach(b =>
+    b.addEventListener("click", () => showHazards(b.dataset.hzview)));
+  showHazards(qs.get("hzview") === "ssp245" || qs.get("hzview") === "ssp585"
+    ? qs.get("hzview") : "baseline");
 }
 
 /* ---------- data centre ---------- */
@@ -998,6 +1079,7 @@ async function dataCentre() {
      "data/district_names.json", "data/boundaries.geojson", "data/aral_rivers.json",
      "data/gsw_district_surface_water.csv", "data/aqueduct_district_water_stress.csv",
      "data/aral_area_published.csv", "data/aral_gsw_window.csv",
+     "data/climate_hazards.json",
      "data/atlas/provenance.json", "data/atlas/qa_checks.json"]
       .map(href => `<a href="${href}" download>${esc(href.split("/").pop())}</a>`).join(" · ") +
     `</p>` +

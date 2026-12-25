@@ -134,3 +134,18 @@ review pending, Karakalpak first. Uncertain terms are flagged in
 Corrections via GitHub issues on the project repository. A correction that
 changes a published value is a data change: it is documented in the
 registry (calculation/coverage notes) and never merged without approval.
+
+
+## Plate IX hazard indices (v0.6.0)
+
+Hazard-only percentile-rank composites (0-100) for the five IMRS/HSE
+Atlas climate risks; exposure/vulnerability and the adaptation
+rating stay on Ochiq Tuman. Scenario views only where open data
+exists (SSP2-4.5/SSP5-8.5 for precipitation regime and heat;
+SSP1-2.6 not published, never interpolated; glacier/dust/flood
+baseline-current only). Temperature enters as hazard/context under
+the ecological-only scope rule. Full method, per-hazard
+computed/cited/gap account and ensemble/baseline differences vs the
+book: `docs/CLIMATE_HAZARDS.md`. The canonical registry remains
+`data/indicator_registry.json`; hazard indices are a derived plate
+dataset (`data/climate_hazards.json`), not registered series.
