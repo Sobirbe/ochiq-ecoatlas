@@ -4,6 +4,18 @@
  "districts": 206,
  "former_name": "Ochiq Iqlim (until 2026-12-23)",
  "gaps": "docs/GAPS.md",
+ "hazard_plate": {
+  "adaptation_rating": "Ochiq Tuman",
+  "file": "data/climate_hazards.json",
+  "hazards": 5,
+  "plate": "IX Climate risk hazards",
+  "ssp126": "not published, no open ensemble held",
+  "views": [
+   "baseline",
+   "ssp245",
+   "ssp585"
+  ]
+ },
  "indicators_candidate_later": 16,
  "indicators_candidate_phase_1": 0,
  "indicators_carry_over": 12,
@@ -28,7 +40,8 @@
   "Aqueduct water stress is modelled basin context allocated by area, not district measurement",
   "Summer land-surface temperature covers 177 of 205 district groups; forest area is regional, 13 regions, to 2023",
   "Groundwater and river-flow series are documented gaps",
-  "IMRS held: irrigated/GRIT CC BY-NC, CAWater no licence, land-productivity window unverified, solar/glacier/dust-auth blockers — docs/IMRS_DOWNLOAD_2026-12-24.md"
+  "IMRS held: irrigated/GRIT CC BY-NC, CAWater no licence, land-productivity window unverified, solar/glacier/dust-auth blockers — docs/IMRS_DOWNLOAD_2026-12-24.md",
+  "Plate IX hazard indices are percentile-rank composites of modelled/coarse inputs (order indicative); SSP1-2.6 not published (no open ensemble held); glacier/dust/flood baseline-current only, no scenario layer; IMRS/HSE book ensemble/baseline differ (5-model CMIP6 2040-2059 vs 1981-2010)"
  ],
  "methods": "docs/METHODS.md",
  "name": "Ochiq EcoAtlas — Environment and climate of Uzbekistan's districts and regions",
@@ -42,6 +55,6 @@
   "temperature": "allowed context"
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
- "status": "pre-release: IMRS/HSE sources downloaded, 95 series; atlas-cover design; Ochiq Tuman locator v5 profile with district hover lift; nothing announced",
- "version": "0.5.2"
+ "status": "pre-release: 95 series; atlas-cover design; plate IX climate-risk hazards (five IMRS/HSE hazards, hazard-only indices, baseline + SSP2-4.5/SSP5-8.5 where open data exists, SSP1-2.6 gap stated); nothing announced",
+ "version": "0.6.0"
 }

@@ -98,6 +98,9 @@ h3{font-size:20px;margin:26px 0 6px}
 .contents span{font-family:system-ui,sans-serif;font-size:13px;color:#8899aa;white-space:nowrap}
 .plate{max-width:980px;margin:0 auto}
 .plate p{max-width:760px;margin:8px auto;text-align:center;color:#456}
+.hazard{margin:34px auto 0}
+.hazard h3{margin:0 0 4px}
+.hazard p small{color:#567;line-height:1.5}
 .tablewrap{overflow-x:auto;max-width:900px;margin:12px auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid #e6ecef;padding:9px 10px;text-align:left;vertical-align:top}
