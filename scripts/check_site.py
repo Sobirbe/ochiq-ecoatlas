@@ -293,7 +293,8 @@ check("sobirbe.github.io/ochiq-tuman" in app,
       "temperature/PM2.5 link out to Ochiq Tuman")
 site_text = "".join(text(p) for p in
                     ["index.html", "aral.html", "data.html",
-                     "assets/app.js", "assets/language.js"])
+                     "assets/app.js", "assets/language.js",
+                     "assets/report.js"])
 check("Sobir" not in site_text, "no author credit on the site")
 for stale in ["lands in Phase 1", "pending_phase1", "No numbers here yet",
               "16 published series", "Catalogue of 16"]:
@@ -338,7 +339,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.7.5", "version 0.7.5 Uzbek Latin orthography (ZRU-1184)")
+check(ver["version"] == "0.8.0", "version 0.8.0 analytical ecological report")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -609,7 +610,7 @@ for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.7.5" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.8.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -622,7 +623,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.7.5"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.8.0"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -641,6 +642,7 @@ with _tf.TemporaryDirectory() as _td:
         check(not os.path.isfile(os.path.join(_out, _gone)),
               f"not deployed: {_gone}")
     for _kept in ["index.html", "robots.txt", "sitemap.xml", "og.png",
+                  "assets/report.js", "docs/REPORT.md",
                   "docs/METHODS.md", "docs/REPRODUCIBILITY.md",
                   "data/registry.json", "data/manifest.json",
                   "data/atlas/provenance.json"]:
@@ -781,6 +783,15 @@ for _rel in ["data/aqueduct_district_water_stress.csv",
         _uz_scan(_rel + " name_uz_lat", _row.get("name_uz_lat"))
 for _m in re.finditer(r'\["([^"\\]*)", "[^"\\]*[Ѐ-ӿ]', app):
     _uz_scan("app.js uz array", _m.group(1))
+_report_src = text("assets/report.js")
+_s_block = _report_src[_report_src.index("const S = {"):]
+_s_block = _s_block[:_s_block.index("};\nconst R")]
+_s_lits = re.findall(r'"([^"\\]*)"', _s_block)
+check(len(_s_lits) % 5 == 0 and len(_s_lits) >= 300,
+      f"report strings five-language rows ({len(_s_lits)} strings)")
+for _i in range(0, len(_s_lits), 5):
+    _uz_scan("report.js uz", _s_lits[_i])
+    check(all(_s_lits[_i:_i + 5]), "report string row complete in five languages")
 check(not _uz_bad,
       "no old Uzbek Latin (Oʻ/Gʻ/Sh/Ch) outside documented exceptions"
       + (f" bad={_uz_bad[:5]}" if _uz_bad else ""))
@@ -797,6 +808,67 @@ for _fold in ['.replace(/ö/g, "o\'")', '.replace(/ğ/g, "g\'")',
     check(_fold in app, f"search folds new letter: {_fold}")
 check(app.index('.replace(/ş/g, "sh")') < app.index('.normalize("NFD")'),
       "search fold runs before NFD diacritic stripping")
+
+# --- Analytical ecological report guard (v0.8.0) ---
+# Ecological only: context population/area/temperature only, no
+# socio-economic indicators/sections (Ochiq Tuman crosslink only);
+# core argument first; PM2.5 annual ACAG vs current CAMS snapshot
+# separate and dated, never spliced; five languages; print/PDF.
+_report = text("assets/report.js")
+check(os.path.isfile(os.path.join(ROOT, "docs/REPORT.md")),
+      "docs/REPORT.md report documentation")
+for _needle, _msg in [
+        ('qs.get("report") === "analytical"', "deep link ?soato=&report=analytical"),
+        ('assets/report.js?v=" + BUILD', "report module lazy-loaded cache-busted"),
+        ('report=analytical&lang=${LANG}', "Report button on profile"),
+        ('T("report_btn")', "Report button label five languages"),
+        ('data-group="${f.properties.map_group}"', "choropleth exposes map group for outline")]:
+    check(_needle in app, f"report: {_msg}")
+check('["report_btn",' in lang_js, "report_btn language row")
+_sec_block = _report[_report.index("const SECTIONS = ["):]
+_sec_block = _sec_block[:_sec_block.index("];\nconst PRESSURE")]
+_sec_ids = [x for x in re.findall(r'"([a-z0-9_]+)"', _sec_block)
+            if x in by_id]
+check(len(_sec_ids) >= 40, f"report curated indicators ({len(_sec_ids)})")
+check(all(by_id[x].get("scope_class") in
+          ("ecological", "pressure_or_resource_context", "allowed_context")
+          for x in _sec_ids), "report indicators ecological/pressure/context only")
+_ctx_ids = {i["id"] for i in inds if i.get("theme") == "context"}
+_used_ctx = {x for x in re.findall(r'"([a-z0-9_]+)"', _report) if x in _ctx_ids}
+check(_used_ctx <= {"population_context", "district_area_context",
+                    "chelsa_temperature_january_1981_2010",
+                    "chelsa_temperature_july_1981_2010"},
+      f"report context only population/area/temperature ({sorted(_used_ctx)})")
+for _banned in ["sewage", "drinking_water", "gas_share", "heating_share",
+                "hot_water", "wage", "salary", "enterprise", "budget",
+                "employment", "income_per", "grp_per", "composite_score"]:
+    check(_banned not in _report, f"report scope: no socio-economic {_banned}")
+_order = [_sec_block.index(f'"{x}"') for x in
+          ["water", "land", "air", "hazards", "biodiversity", "climate", "potential"]]
+check(_order == sorted(_order), "report section order water..potential")
+check(_report.index('id="report-core"') < _report.index("for (const [id] of SECTIONS)"),
+      "core argument bullets before detailed sections")
+for _needle, _msg in [
+        ("air-quality-api.open-meteo.com", "current CAMS snapshot fetched client-side"),
+        ('id="pm-snapshot"', "snapshot in its own dated box"),
+        ("never spliced", "PM2.5 separation stated"),
+        ("birlaştirilmaydi", "PM2.5 separation stated in Uzbek Latin"),
+        ("lineChart(pts, medPts", "annual chart carries annual series only"),
+        ("window.print()", "client-side print/PDF"),
+        ("text/csv", "evidence CSV download"),
+        ("locatorHtml", "real locator in report"),
+        ("drawReportMap", "real choropleths in report"),
+        ("exposure_label", "solar/wind labelled exposure/potential"),
+        ("pressure_label", "crops/built/emissions labelled pressure"),
+        ("region_median_note", "region report median labelled with n"),
+        ("kaa_names_note", "Karakalpak names fallback note in report"),
+        ("tumanUrl", "Ochiq Tuman crosslink only")]:
+    check(_needle in _report, f"report: {_msg}")
+check(".report-selected{" in css and "@media print" in css
+      and ".reportbtn{" in css, "report CSS outline + print + button")
+check("analytical_report" in ver and "report=analytical" in ver["status"],
+      "version.json analytical report status")
+
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

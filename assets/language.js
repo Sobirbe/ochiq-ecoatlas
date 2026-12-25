@@ -407,6 +407,9 @@ const ROWS = [
  "Qaraqalpaqsha tuman atları hali jıynalmaǵan (0/206) — ózbek latın atları kórsetiledi, oylap tabılmaydı.",
  "Karakalpak district names are not yet sourced (0/206) — Uzbek Latin names are shown, never invented."],
 
+["report_btn", "Ekologik tahliliy hisobot", "Экологик таҳлилий ҳисобот",
+ "Ekologiyalıq analitikalıq esabat", "Аналитический экологический отчёт",
+ "Analytical ecological report"],
 ];
 const IDX = {uz: 1, "uz-Cyrl": 2, kaa: 3, ru: 4, en: 5};
 const DICT = Object.fromEntries(ROWS.map(r => [r[0], r]));

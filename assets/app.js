@@ -13,7 +13,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "0.7.5";  /* cache-busting, matches version.json */
+const BUILD = "0.8.0";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -372,7 +372,7 @@ function drawChoropleth(svg, m, s, w = 860, h = 500) {
     const d = pathFor(f.geometry, proj);
     paths.push({group: f.properties.map_group, d});
     const name = regional ? regionName(key) : codes.map(districtName).join(" + ");
-    html += `<path class="district" data-code="${codes[0]}" d="${d}" style="fill:${scale.of(v)}"><title>${esc(name)}: ${fmtVal(v)} ${esc(unitLabel(m))}</title></path>`;
+    html += `<path class="district" data-code="${codes[0]}" data-group="${f.properties.map_group}" d="${d}" style="fill:${scale.of(v)}"><title>${esc(name)}: ${fmtVal(v)} ${esc(unitLabel(m))}</title></path>`;
   }
   svg.innerHTML = html + aralSvg(proj) +
     regionBorderOverlay(paths, w, h, "choro" + Math.random().toString(36).slice(2, 7), 1.7);
@@ -923,6 +923,7 @@ async function profile(code) {
     `<p class="backline"><a href="index.html?lang=${LANG}">${esc(T("back"))}</a></p>` +
     locatorHtml(title, regionCode, isDistrict) +
     (LANG === "kaa" ? `<p class="note">${esc(T("kaa_names_note"))}</p>` : "") +
+    `<p class="reportline"><a class="reportbtn" href="index.html?soato=${code}&report=analytical&lang=${LANG}">${esc(T("report_btn"))}</a></p>` +
     `<div class="context" id="tiles"></div>` +
     `<div class="themes" role="tablist">` + THEMES.map(th =>
       `<button type="button" role="tab" data-tab="${th}" aria-pressed="${th === "water"}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
@@ -1388,6 +1389,34 @@ async function dataCentre() {
   render("");
 }
 
+/* ---------- analytical report module (assets/report.js) ---------- */
+/* Ecological-only report builder, lazy-loaded on
+   ?soato=<code>&report=analytical so profiles stay light. */
+window.OE = {
+  T, LANG, esc, fmt, fmtVal, fmtInd,
+  locale: () => LOCALES[LANG] || "en-GB",
+  names: () => NAMES, geo: () => GEO,
+  meta, series, loadJSON, indLabel, unitLabel, periodOf, whenLabel,
+  latest, latestAll, points, resolveKey, mapValue, median,
+  isCategorical, catLabel, geoBadge, districtName, regionName,
+  profileUrl, renderChrome, locatorHtml, drawLocator, drawChoropleth,
+  featCentroid, gwChartSvg,
+  palette: theme => PALETTES[theme] || PALETTES.land,
+  indPalette: id => IND_PALETTES[id],
+  tumanUrl: code => `${TUMAN}?soato=${code}&lang=${TUMAN_LANG}`,
+};
+async function analyticalReport(code) {
+  if (!window.OEReport) {
+    await new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = "assets/report.js?v=" + BUILD;
+      el.onload = resolve; el.onerror = reject;
+      document.head.appendChild(el);
+    });
+  }
+  return window.OEReport.render(code);
+}
+
 /* ---------- boot ---------- */
 window.OIApp = {
   norm,  /* exposed for search-normalisation QA */
@@ -1398,8 +1427,11 @@ window.OIApp = {
       if (kind === "data") return dataCentre();
       if (kind === "plates") return plates();
       const soato = qs.get("soato") || qs.get("region") || "";
-      if (/^\d{7}$/.test(soato) && districtObj(soato)) return profile(soato);
-      if (/^\d{4}$/.test(soato) && regionObj(soato)) return profile(soato);
+      const report = qs.get("report") === "analytical";
+      if (/^\d{7}$/.test(soato) && districtObj(soato))
+        return report ? await analyticalReport(soato) : await profile(soato);
+      if (/^\d{4}$/.test(soato) && regionObj(soato))
+        return report ? await analyticalReport(soato) : await profile(soato);
       return landing();
     } catch (e) {
       $("app").innerHTML = `<p class="note">${esc(T("no_data"))}: ${esc(e.message)}</p>`;
