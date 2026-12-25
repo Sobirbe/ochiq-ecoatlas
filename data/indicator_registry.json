@@ -8,7 +8,7 @@
   "ru": "Окружающая среда и климат районов и регионов Узбекистана",
   "en": "Environment and climate of Uzbekistan's districts and regions"
  },
- "version": "0.7.0",
+ "version": "0.7.2",
  "generated": "2026-12-24 IMRS/HSE source download integration",
  "status": "pre-release registry: 16 carry-over + 8 Phase 1 water series published on Ochiq EcoAtlas (local, not announced); later candidates and gaps registered with status",
  "languages": [
@@ -46,17 +46,19 @@
   "gap"
  ],
  "scope_decisions": {
-  "decided": "2026-12-24",
-  "rule": "solely ecological indicators; allowed context only temperature, population, territory area",
+  "decided": "2026-12-24, restated 2026-12-25",
+  "rule": "ecological indicators + labelled environmental pressure/resource context; allowed context only temperature, population, territory area",
   "pm25": "included as ecological",
-  "temperature": "allowed context/headline (live Open-Meteo + LST)",
+  "temperature": "allowed context/headline (live Open-Meteo + LST + CHELSA/ERA5 normals)",
+  "pressure_or_resource_context": "cropland shares, hydropower, built share/volume, waste, pollutant emissions, solar/wind potential — labelled pressure/resource context in scope_class, never presented as ecological state",
   "removed_socioeconomic": [
    "drinking_water_provision_share",
    "gas_share",
    "heating_share",
    "hot_water_share",
    "sewage_share"
-  ]
+  ],
+  "removed_note": "removed series deleted from this repository 2026-12-25 (duplicates of Ochiq Tuman environment panel); registry entries kept as gap/scope record"
  },
  "counts": {
   "carry_over": 12,
@@ -112,7 +114,9 @@
    },
    "theme": "environment",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "series_file": null,
+   "scope_note": "Removed by scope decision; data file deleted from EcoAtlas repo 2026-12-25, published on Ochiq Tuman"
   },
   {
    "indicator_id": "gas_share",
@@ -157,7 +161,9 @@
    },
    "theme": "environment",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "series_file": null,
+   "scope_note": "Removed by scope decision; data file deleted from EcoAtlas repo 2026-12-25, published on Ochiq Tuman"
   },
   {
    "indicator_id": "hot_water_share",
@@ -202,7 +208,9 @@
    },
    "theme": "environment",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "series_file": null,
+   "scope_note": "Removed by scope decision; data file deleted from EcoAtlas repo 2026-12-25, published on Ochiq Tuman"
   },
   {
    "indicator_id": "heating_share",
@@ -247,7 +255,9 @@
    },
    "theme": "environment",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "series_file": null,
+   "scope_note": "Removed by scope decision; data file deleted from EcoAtlas repo 2026-12-25, published on Ochiq Tuman"
   },
   {
    "indicator_id": "vegetation_fraction_sentinel",
@@ -291,9 +301,13 @@
     "ru": "«Доля растительного покрова (Sentinel-2, лето)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — %.",
     "en": "“Vegetation cover share (Sentinel-2, summer)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: %. Includes cropland; it is not a forest or greening-only measure."
    },
-   "theme": "environment",
+   "theme": "land",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/vegetation_fraction_sentinel.json",
+   "period": "summer 2025",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "vegetation_change",
@@ -337,9 +351,13 @@
     "ru": "«Изменение растительного покрова» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — percentage points.",
     "en": "“Vegetation cover change” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: percentage points. Change over the stated period, in percentage points; includes cropland."
    },
-   "theme": "environment",
+   "theme": "land",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/vegetation_change.json",
+   "period": "2019–20 vs 2024–26",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "summer_lst_population_weighted",
@@ -385,9 +403,13 @@
     "ru": "«Летняя температура поверхности (взвеш. по населению)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — °C.",
     "en": "“Summer land-surface temperature (population-weighted)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: °C. Surface temperature — not air temperature. Air temperature is excluded from Ochiq EcoAtlas by decision and remains on Ochiq Tuman."
    },
-   "theme": "environment",
+   "theme": "air",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/summer_lst_population_weighted.json",
+   "period": "summer 2025",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "built_up_share_ghsl",
@@ -431,9 +453,13 @@
     "ru": "«Доля застроенной территории (GHSL)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — %.",
     "en": "“Built-up area share (GHSL)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: %."
    },
-   "theme": "environment",
+   "theme": "land",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/built_up_share_ghsl.json",
+   "period": "2025",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "climatic_water_deficit",
@@ -477,9 +503,13 @@
     "ru": "«Климатический дефицит воды (1991–2020)» агрегируется из сеточных или модельных данных по границам районов (205 групп; город Наманган и Наманганский район объединены). Это не прямое измерение. Единица измерения — mm/year.",
     "en": "“Climatic water deficit (1991–2020)” is aggregated from gridded or modelled data over district boundaries (205 groups; Namangan city and district combined, never split). It is not a direct measurement. Unit: mm/year. A modelled climatic water-balance normal; it does not measure irrigation or drinking-water availability."
    },
-   "theme": "environment",
+   "theme": "water",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/climatic_water_deficit.json",
+   "period": "1991–2020 baseline",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "air_pollutant_emissions",
@@ -522,9 +552,31 @@
     "ru": "«Выбросы загрязняющих веществ в атмосферу» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — thousand tons.",
     "en": "“Pollutants released into the atmosphere” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: thousand tons."
    },
-   "theme": "environment",
+   "theme": "air",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/air_pollutant_emissions.json",
+   "period": "2010–2025",
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "protected_areas",
@@ -567,9 +619,31 @@
     "ru": "«Охраняемые природные территории» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — thousand hectares.",
     "en": "“Protected natural areas” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: thousand hectares."
    },
-   "theme": "environment",
+   "theme": "land",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/protected_areas.json",
+   "period": "2010–2025",
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "forest_area",
@@ -613,9 +687,26 @@
     "ru": "«Площадь лесов» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — thousand hectares.",
     "en": "“Forest area” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: thousand hectares."
    },
-   "theme": "environment",
+   "theme": "land",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/forest_area.json",
+   "period": "2013–2023",
+   "years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "solid_waste_removed",
@@ -658,9 +749,31 @@
     "ru": "«Вывезено твёрдых бытовых отходов» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — thousand cubic meters.",
     "en": "“Solid household waste removed” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: thousand cubic meters."
    },
-   "theme": "environment",
+   "theme": "land",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/solid_waste_removed.json",
+   "period": "2010–2025",
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "waste_to_recycling",
@@ -703,9 +816,31 @@
     "ru": "«Отходы, вывезенные на перерабатывающие заводы» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — tonne.",
     "en": "“Waste taken to recycling plants” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: tonne."
    },
-   "theme": "environment",
+   "theme": "land",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/waste_to_recycling.json",
+   "period": "2010–2025",
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "waste_collection_points",
@@ -748,9 +883,26 @@
     "ru": "«Число пунктов сбора отходов» публикуется только на уровне региона; это региональный контекст, а не районное значение, и не используется для ранжирования районов. Единица измерения — units.",
     "en": "“Number of waste collection points” is published only at region level; it is regional context, not a district value, and must not be used to rank districts. Unit: units."
    },
-   "theme": "environment",
+   "theme": "land",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/waste_collection_points.json",
+   "period": "2015–2025",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "water_withdrawal_total",
@@ -794,8 +946,27 @@
     "ru": "«Общий водозабор» приводится только на национальном уровне; это национальный контекст, а не районное или региональное значение. Единица измерения — million cubic meters.",
     "en": "“Total water withdrawal” is given only at national level; it is national context, not a district or regional value. Unit: million cubic meters."
    },
-   "theme": "environment",
-   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+   "theme": "water",
+   "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
+   "ranking": "ranked_with_label",
+   "series_file": "data/series/water_withdrawal_total.json",
+   "period": "2013–2025",
+   "years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "drinking_water_provision_share",
@@ -841,8 +1012,9 @@
    "theme": "water",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
-   "series_file": "data/water_drinking_water_provision_share.json",
-   "note_key": "note_drinking"
+   "series_file": null,
+   "note_key": "note_drinking",
+   "scope_note": "Removed by scope decision; data file deleted from EcoAtlas repo 2026-12-25, published on Ochiq Tuman"
   },
   {
    "indicator_id": "surface_water_extent_share",
@@ -889,7 +1061,13 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
    "series_file": "data/water_surface_water_extent_share.json",
-   "note_key": "note_surface_extent"
+   "note_key": "note_surface_extent",
+   "ranking": "ranked_with_label",
+   "period": "1984–2024",
+   "years": [
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "surface_water_permanent_share",
@@ -936,7 +1114,13 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
    "series_file": "data/water_surface_water_permanent_share.json",
-   "note_key": "note_surface_permanent"
+   "note_key": "note_surface_permanent",
+   "ranking": "ranked_with_label",
+   "period": "2022–2024",
+   "years": [
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "baseline_water_stress",
@@ -983,7 +1167,13 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
    "series_file": "data/water_baseline_water_stress.json",
-   "note_key": "note_baseline_stress"
+   "note_key": "note_baseline_stress",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "1979–2019 baseline",
+   "years": [
+    2019
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "water_withdrawal_by_sector",
@@ -1038,7 +1228,25 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
    "series_file": "data/water_water_withdrawal_by_sector.json",
-   "note_key": "note_withdrawal_sector"
+   "note_key": "note_withdrawal_sector",
+   "ranking": "ranked_with_label",
+   "period": "2013–2025",
+   "years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "aral_sea_remaining_water_area_kravtsova_2005",
@@ -1085,7 +1293,27 @@
    "series_file": "data/water_aral_sea_remaining_water_area_kravtsova_2005.json",
    "note_key": "note_aral_published",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending"
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
+   "ranking": "ranked_with_label",
+   "period": "1957–2003",
+   "years": [
+    1957,
+    1961,
+    1977,
+    1984,
+    1989,
+    1991,
+    1993,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "aral_sea_remaining_water_area_chang_2025",
@@ -1132,7 +1360,18 @@
    "series_file": "data/water_aral_sea_remaining_water_area_chang_2025.json",
    "note_key": "note_aral_published",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending"
+   "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
+   "ranking": "ranked_with_label",
+   "period": "2000–2019",
+   "years": [
+    2000,
+    2003,
+    2005,
+    2010,
+    2015,
+    2019
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "aral_exposed_bed_area",
@@ -1179,7 +1418,13 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
    "series_file": "data/aral_gsw_window.json",
-   "note_key": "note_aral_window"
+   "note_key": "note_aral_window",
+   "ranking": "ranked_with_label",
+   "period": "1984–2024 vs 2022–2024",
+   "years": [
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "reservoir_lake_area_change",
@@ -1413,8 +1658,17 @@
    "source": "WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "CC BY 4.0 (WRI Aqueduct 4.0; attribution: Source: WRI Aqueduct)",
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2019,
+     2019
+    ],
+    "period": "baseline 1979-2019 modelled"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1431,7 +1685,14 @@
     "ru": "Риск речных наводнений (балл)",
     "en": "Riverine flood risk (score)"
    },
-   "series_file": "data/series/flood_risk_score.json"
+   "series_file": "data/series/flood_risk_score.json",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "theme": "hazards",
+   "period": "baseline 1979-2019 modelled",
+   "years": [
+    2019
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "tree_cover_ge30_share_2000",
@@ -1446,8 +1707,17 @@
    "source": "Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2000,
+     2000
+    ],
+    "period": "2000"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1464,7 +1734,14 @@
     "ru": "Доля древесного покрова ≥30%, 2000",
     "en": "Tree cover ≥30% share, 2000"
    },
-   "series_file": "data/series/tree_cover_ge30_share_2000.json"
+   "series_file": "data/series/tree_cover_ge30_share_2000.json",
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "2000",
+   "years": [
+    2000
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "tree_cover_loss_share_2001_2025",
@@ -1479,8 +1756,17 @@
    "source": "Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2025,
+     2025
+    ],
+    "period": "2001-2025 gross loss"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1497,7 +1783,14 @@
     "ru": "Потеря древесного покрова 2001–2025",
     "en": "Tree-cover gross loss 2001–2025"
    },
-   "series_file": "data/series/tree_cover_loss_share_2001_2025.json"
+   "series_file": "data/series/tree_cover_loss_share_2001_2025.json",
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "2001-2025 gross loss",
+   "years": [
+    2025
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "land_degradation_share_sdg1531",
@@ -1512,8 +1805,17 @@
    "source": "SDG 15.3.1 land degradation, 2008-2023 window, modelled",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "CC BY 4.0 (Trends.Earth SDG 15.3.1 datasets v1.2, Zenodo 10.5281/zenodo.17514520; modelled default data, not official UNCCD reporting)",
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2023,
+     2023
+    ],
+    "period": "2008-2023 window"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1530,7 +1832,14 @@
     "ru": "Доля деградации земель (ЦУР 15.3.1)",
     "en": "Land degradation share (SDG 15.3.1)"
    },
-   "series_file": "data/series/land_degradation_share_sdg1531.json"
+   "series_file": "data/series/land_degradation_share_sdg1531.json",
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "2008-2023 window",
+   "years": [
+    2023
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "soil_salinity_share_ece_gt4",
@@ -1545,8 +1854,17 @@
    "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
+   "coverage": {
+    "units_with_data": 203,
+    "units_total": 205,
+    "observations": 203,
+    "years": [
+     2024,
+     2024
+    ],
+    "period": "2024 modelled"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1563,7 +1881,14 @@
     "ru": "Доля засоленных почв (ECe>4)",
     "en": "Saline soil share (ECe>4)"
    },
-   "series_file": "data/series/soil_salinity_share_ece_gt4.json"
+   "series_file": "data/series/soil_salinity_share_ece_gt4.json",
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "2024 modelled",
+   "years": [
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "soc_stock_0_30cm",
@@ -1578,8 +1903,13 @@
    "source": "ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0)",
+   "coverage": {
+    "units_with_data": 191,
+    "units_total": 205,
+    "observations": 191,
+    "period": "SoilGrids 2.0 baseline"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1596,7 +1926,11 @@
     "ru": "Запас органического углерода почвы 0–30 см",
     "en": "Soil organic carbon stock 0–30 cm"
    },
-   "series_file": "data/series/soc_stock_0_30cm.json"
+   "series_file": "data/series/soc_stock_0_30cm.json",
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "SoilGrids 2.0 baseline",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "biodiversity_intactness_msa",
@@ -1611,8 +1945,17 @@
    "source": "GLOBIO mean species abundance 2015 modelled, not observed richness",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "CC BY 4.0 (GLOBIO4 mean species abundance 2015, Schipper et al. 2020)",
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2015,
+     2015
+    ],
+    "period": "2015 modelled"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1629,7 +1972,14 @@
     "ru": "Целостность биоразнообразия (MSA)",
     "en": "Biodiversity intactness (MSA)"
    },
-   "series_file": "data/series/biodiversity_intactness_msa.json"
+   "series_file": "data/series/biodiversity_intactness_msa.json",
+   "ranking": "ranked_with_label",
+   "theme": "biodiversity",
+   "period": "2015 modelled",
+   "years": [
+    2015
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "landslide_susceptibility_high_share",
@@ -1644,8 +1994,13 @@
    "source": "Landslide susceptibility modelled, high/very-high share",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "period": "modelled susceptibility"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1662,7 +2017,11 @@
     "ru": "Доля территории с высокой оползневой опасностью",
     "en": "High landslide susceptibility share"
    },
-   "series_file": "data/series/landslide_susceptibility_high_share.json"
+   "series_file": "data/series/landslide_susceptibility_high_share.json",
+   "ranking": "ranked_with_label",
+   "theme": "hazards",
+   "period": "modelled susceptibility",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "pm25_exposure_population_weighted",
@@ -1677,8 +2036,17 @@
    "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "CC BY 4.0 (ACAG satellite PM2.5, Washington University in St. Louis, via Ochiq Mahalla; exact citation/DOI unverified)",
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 2050,
+    "years": [
+     2015,
+     2024
+    ],
+    "period": "2015-2024 modelled"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1695,7 +2063,23 @@
     "ru": "Воздействие PM2.5 (взвешено по населению)",
     "en": "PM2.5 exposure (population-weighted)"
    },
-   "series_file": "data/series/pm25_exposure_population_weighted.json"
+   "series_file": "data/series/pm25_exposure_population_weighted.json",
+   "ranking": "ranked_with_label",
+   "theme": "air",
+   "period": "2015-2024 modelled",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "population_context",
@@ -1710,8 +2094,17 @@
    "source": "SIAT population, context only — allowed non-ecological context",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)",
+   "coverage": {
+    "units_with_data": 206,
+    "units_total": 206,
+    "observations": 3381,
+    "years": [
+     2010,
+     2026
+    ],
+    "period": "2010-2026"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1728,7 +2121,30 @@
     "ru": "Население (контекст)",
     "en": "Population (context)"
    },
-   "series_file": "data/series/population_context.json"
+   "series_file": "data/series/population_context.json",
+   "ranking": "ranked_with_label",
+   "theme": "context",
+   "period": "2010-2026",
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "scope_class": "allowed_context"
   },
   {
    "indicator_id": "district_area_context",
@@ -1743,8 +2159,13 @@
    "source": "Candidate boundary geometry area, context only",
    "source_urls": [],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
-   "licence": "see source",
-   "coverage": {},
+   "licence": "ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "period": "candidate geometry"
+   },
    "update_frequency": "on source release",
    "update_path": "scripts/build_overnight.py",
    "labels": {
@@ -1761,7 +2182,11 @@
     "ru": "Площадь территории (контекст)",
     "en": "Territory area (context)"
    },
-   "series_file": "data/series/district_area_context.json"
+   "series_file": "data/series/district_area_context.json",
+   "ranking": "ranked_with_label",
+   "theme": "context",
+   "period": "candidate geometry",
+   "scope_class": "allowed_context"
   },
   {
    "indicator_id": "built_volume_density_ghsl",
@@ -1867,7 +2292,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "built_volume_total_ghsl",
@@ -1973,7 +2400,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_alfalfa_harvested_area_share_cropgrids",
@@ -2055,7 +2484,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_all173_harvested_area_share_cropgrids",
@@ -2137,7 +2568,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_all173_physical_area_share_cropgrids",
@@ -2219,7 +2652,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_barley_harvested_area_share_cropgrids",
@@ -2301,7 +2736,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_cotton_harvested_area_share_cropgrids",
@@ -2383,7 +2820,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_grape_harvested_area_share_cropgrids",
@@ -2465,7 +2904,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_maize_harvested_area_share_cropgrids",
@@ -2547,7 +2988,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_major10_harvested_area_share_cropgrids",
@@ -2629,7 +3072,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_potato_harvested_area_share_cropgrids",
@@ -2711,7 +3156,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_rice_harvested_area_share_cropgrids",
@@ -2793,7 +3240,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_sunflower_harvested_area_share_cropgrids",
@@ -2875,7 +3324,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_tomato_harvested_area_share_cropgrids",
@@ -2957,7 +3408,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "crop_wheat_harvested_area_share_cropgrids",
@@ -3039,7 +3492,9 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "irrigated_area_share_meier",
@@ -3613,7 +4068,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "note_key": "note_esri_residual",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "landcover_built_share_esri",
@@ -3707,7 +4165,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "note_key": "note_esri_residual",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "landcover_crops_share_esri",
@@ -3801,7 +4262,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "note_key": "note_esri_residual",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "landcover_flooded_vegetation_share_esri",
@@ -3895,7 +4359,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "note_key": "note_esri_residual",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "landcover_rangeland_share_esri",
@@ -3989,7 +4456,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "note_key": "note_esri_residual",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "landcover_snow_ice_share_esri",
@@ -4083,7 +4553,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "note_key": "note_esri_residual",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "landcover_trees_share_esri",
@@ -4177,7 +4650,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "note_key": "note_esri_residual",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "landcover_water_share_esri",
@@ -4271,7 +4747,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "update_frequency": "on source release",
-   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review"
+   "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
+   "ranking": "ranked_with_label",
+   "note_key": "note_esri_residual",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "flood_hazard_undefended_10y_area_share",
@@ -4344,7 +4823,9 @@
    "quality_flag": "modelled",
    "polarity": "higher_worse",
    "theme": "hazards",
-   "status": "published"
+   "status": "published",
+   "ranking": "ranked_with_label",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "flood_hazard_undefended_100y_area_share",
@@ -4417,7 +4898,9 @@
    "quality_flag": "modelled",
    "polarity": "higher_worse",
    "theme": "hazards",
-   "status": "published"
+   "status": "published",
+   "ranking": "ranked_with_label",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "flood_hazard_undefended_500y_area_share",
@@ -4490,7 +4973,9 @@
    "quality_flag": "modelled",
    "polarity": "higher_worse",
    "theme": "hazards",
-   "status": "published"
+   "status": "published",
+   "ranking": "ranked_with_label",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "flood_hazard_undefended_100y_depth_ge1m_area_share",
@@ -4563,7 +5048,9 @@
    "quality_flag": "modelled",
    "polarity": "higher_worse",
    "theme": "hazards",
-   "status": "published"
+   "status": "published",
+   "ranking": "ranked_with_label",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "river_network_density_grit",
@@ -4781,7 +5268,9 @@
    "quality_flag": "inventory",
    "polarity": "context",
    "theme": "water",
-   "status": "published"
+   "status": "published",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "hydropower_operating_plant_count",
@@ -4853,7 +5342,9 @@
    "quality_flag": "inventory",
    "polarity": "context",
    "theme": "water",
-   "status": "published"
+   "status": "published",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "hydropower_planned_capacity_mw",
@@ -4925,7 +5416,9 @@
    "quality_flag": "inventory",
    "polarity": "context",
    "theme": "water",
-   "status": "published"
+   "status": "published",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "lake_reservoir_area_share_hydrolakes",
@@ -4998,7 +5491,9 @@
    "quality_flag": "modelled",
    "polarity": "context",
    "theme": "water",
-   "status": "published"
+   "status": "published",
+   "ranking": "ranked_with_label",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "lake_reservoir_count_hydrolakes",
@@ -5071,7 +5566,9 @@
    "quality_flag": "modelled",
    "polarity": "context",
    "theme": "water",
-   "status": "published"
+   "status": "published",
+   "ranking": "ranked_with_label",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "aral_west_east_water_area_cawater_september",
@@ -5266,7 +5763,15 @@
    },
    "theme": "air",
    "series_file": "data/series/cams_aerosol_optical_depth_mean_annual_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cams_dust_concentration_mean_annual_point",
@@ -5313,7 +5818,15 @@
    },
    "theme": "air",
    "series_file": "data/series/cams_dust_concentration_mean_annual_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cams_dust_days_daily_mean_gt100ug_annual_point",
@@ -5360,7 +5873,15 @@
    },
    "theme": "air",
    "series_file": "data/series/cams_dust_days_daily_mean_gt100ug_annual_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cams_dust_days_daily_mean_gt50ug_annual_point",
@@ -5407,7 +5928,15 @@
    },
    "theme": "air",
    "series_file": "data/series/cams_dust_days_daily_mean_gt50ug_annual_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point",
@@ -5450,7 +5979,10 @@
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point",
@@ -5493,7 +6025,10 @@
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point",
@@ -5536,7 +6071,10 @@
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point",
@@ -5579,7 +6117,10 @@
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point",
@@ -5622,7 +6163,10 @@
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point",
@@ -5665,7 +6209,10 @@
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_precipitation_annual_2041_2060_ssp245_nex",
@@ -5709,7 +6256,10 @@
    },
    "theme": "water",
    "series_file": "data/series/cmip6_precipitation_annual_2041_2060_ssp245_nex.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp245",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_precipitation_annual_2041_2060_ssp585_nex",
@@ -5753,7 +6303,10 @@
    },
    "theme": "water",
    "series_file": "data/series/cmip6_precipitation_annual_2041_2060_ssp585_nex.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_precipitation_annual_historical_1995_2014_nex",
@@ -5797,7 +6350,10 @@
    },
    "theme": "water",
    "series_file": "data/series/cmip6_precipitation_annual_historical_1995_2014_nex.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 1995–2014 mean",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex",
@@ -5841,7 +6397,10 @@
    },
    "theme": "water",
    "series_file": "data/series/cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp245 minus 1995–2014",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex",
@@ -5885,7 +6444,10 @@
    },
    "theme": "water",
    "series_file": "data/series/cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp585 minus 1995–2014",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex",
@@ -5929,7 +6491,10 @@
    },
    "theme": "water",
    "series_file": "data/series/cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp245 vs 1995–2014",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex",
@@ -5973,7 +6538,10 @@
    },
    "theme": "water",
    "series_file": "data/series/cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp585 vs 1995–2014",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "elevation_max_copernicus_dem_glo90",
@@ -6016,7 +6584,10 @@
    },
    "theme": "land",
    "series_file": "data/series/elevation_max_copernicus_dem_glo90.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "ranked_with_label",
+   "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; maximum of 250 m cells, not summit elevation",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "elevation_mean_copernicus_dem_glo90",
@@ -6059,7 +6630,10 @@
    },
    "theme": "land",
    "series_file": "data/series/elevation_mean_copernicus_dem_glo90.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "ranked_with_label",
+   "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "elevation_min_copernicus_dem_glo90",
@@ -6102,7 +6676,10 @@
    },
    "theme": "land",
    "series_file": "data/series/elevation_min_copernicus_dem_glo90.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "ranked_with_label",
+   "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "era5_air_temperature_mean_annual_point_context",
@@ -6181,7 +6758,46 @@
    },
    "theme": "context",
    "series_file": "data/series/era5_air_temperature_mean_annual_point_context.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)",
+   "years": [
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "scope_class": "allowed_context"
   },
   {
    "indicator_id": "era5_precipitation_annual_point",
@@ -6260,7 +6876,46 @@
    },
    "theme": "water",
    "series_file": "data/series/era5_precipitation_annual_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)",
+   "years": [
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "era5_precipitation_normal_1991_2020_point",
@@ -6304,7 +6959,10 @@
    },
    "theme": "water",
    "series_file": "data/series/era5_precipitation_normal_1991_2020_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "1991–2020 mean of annual totals, ERA5 point (modelled)",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "era5_reference_evapotranspiration_et0_annual_point",
@@ -6383,7 +7041,46 @@
    },
    "theme": "water",
    "series_file": "data/series/era5_reference_evapotranspiration_et0_annual_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)",
+   "years": [
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "era5_reference_evapotranspiration_et0_normal_1991_2020_point",
@@ -6427,7 +7124,10 @@
    },
    "theme": "water",
    "series_file": "data/series/era5_reference_evapotranspiration_et0_normal_1991_2020_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "1991–2020 mean of annual totals, ERA5 point (modelled)",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "era5_soil_moisture_0_7cm_annual_point",
@@ -6482,7 +7182,22 @@
    },
    "theme": "water",
    "series_file": "data/series/era5_soil_moisture_0_7cm_annual_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "era5_soil_moisture_7_28cm_annual_point",
@@ -6537,7 +7252,22 @@
    },
    "theme": "water",
    "series_file": "data/series/era5_soil_moisture_7_28cm_annual_point.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "koppen_geiger_dominant_class_share_1991_2020",
@@ -6581,7 +7311,10 @@
    },
    "theme": "land",
    "series_file": "data/series/koppen_geiger_dominant_class_share_1991_2020.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "ranked_with_label",
+   "period": "1991–2020 share of dominant class",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "koppen_geiger_dominant_class_share_2041_2070_ssp245",
@@ -6625,7 +7358,10 @@
    },
    "theme": "land",
    "series_file": "data/series/koppen_geiger_dominant_class_share_2041_2070_ssp245.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "ranked_with_label",
+   "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) share of dominant class",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "slope_mean_250m_copernicus_dem_glo90",
@@ -6668,7 +7404,10 @@
    },
    "theme": "land",
    "series_file": "data/series/slope_mean_250m_copernicus_dem_glo90.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "ranked_with_label",
+   "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; slope computed on 250 m grid",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "slope_share_ge15deg_250m_copernicus_dem_glo90",
@@ -6711,7 +7450,10 @@
    },
    "theme": "land",
    "series_file": "data/series/slope_share_ge15deg_250m_copernicus_dem_glo90.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
+   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
+   "ranking": "ranked_with_label",
+   "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; share of 250 m cells with slope >=15 degrees",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "wind_speed_100m_mean",
@@ -6765,7 +7507,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "drafted 2026-12-24 for batch D fragment; native review pending",
-   "theme": "land"
+   "theme": "land",
+   "ranking": "ranked_with_label",
+   "period": "long-term mean climatology (static, no year)",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "ecoregion_dominant_share",
@@ -6824,7 +7569,10 @@
    },
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "drafted 2026-12-24 for batch D fragment; native review pending",
-   "theme": "biodiversity"
+   "theme": "biodiversity",
+   "ranking": "ranked_with_label",
+   "period": "2017 static ecoregion map",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "chelsa_temperature_january_1981_2010",
@@ -6862,7 +7610,11 @@
     "kaa": "Yanvar ortasha temperaturası 1981–2010 (CHELSA). Birlik: °C. Derek hám usıl: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
     "ru": "Средняя температура января 1981–2010 (CHELSA). Единица: °C. Источник и метод: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
     "en": "District-area mean January air temperature, CHELSA V2.1 1981–2010 climatology (context)."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "context",
+   "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+   "scope_class": "allowed_context"
   },
   {
    "indicator_id": "chelsa_temperature_july_1981_2010",
@@ -6900,7 +7652,11 @@
     "kaa": "Iyul ortasha temperaturası 1981–2010 (CHELSA). Birlik: °C. Derek hám usıl: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
     "ru": "Средняя температура июля 1981–2010 (CHELSA). Единица: °C. Источник и метод: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
     "en": "District-area mean July air temperature, CHELSA V2.1 1981–2010 climatology (context)."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "context",
+   "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+   "scope_class": "allowed_context"
   },
   {
    "indicator_id": "chelsa_precipitation_january_1981_2010",
@@ -6938,7 +7694,11 @@
     "kaa": "Yanvar jawını 1981–2010 (CHELSA). Birlik: mm/month. Derek hám usıl: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
     "ru": "Осадки января 1981–2010 (CHELSA). Единица: mm/month. Источник и метод: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
     "en": "District-area mean January precipitation total, CHELSA V2.1 1981–2010 climatology."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "water",
+   "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "chelsa_precipitation_july_1981_2010",
@@ -6976,7 +7736,11 @@
     "kaa": "Iyul jawını 1981–2010 (CHELSA). Birlik: mm/month. Derek hám usıl: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
     "ru": "Осадки июля 1981–2010 (CHELSA). Единица: mm/month. Источник и метод: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
     "en": "District-area mean July precipitation total, CHELSA V2.1 1981–2010 climatology."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "water",
+   "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "solar_pv_potential",
@@ -6991,7 +7755,7 @@
    "source": "Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
    "source_urls": [],
    "calculation": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
-   "licence": "CC BY 4.0 (Global Solar Atlas data products; World Bank dataset 0040270). Attribution: World Bank Group / ESMAP / Solargis.",
+   "licence": "CC BY 4.0 with the Global Solar Atlas mandatory addition: disputes submitted to mediation under the WIPO Mediation Rules, then final binding arbitration under UNCITRAL rules at the licensor seat (https://globalsolaratlas.info/support/terms-of-use). Citation: data obtained from the Global Solar Atlas, developed and operated by Solargis s.r.o. on behalf of the World Bank Group, utilizing Solargis data, funded by ESMAP; no endorsement implied.",
    "coverage": {
     "district_groups_with_data": 205,
     "district_groups_total": 205,
@@ -7014,7 +7778,11 @@
     "kaa": "Fotoelektr potencialı (PVOUT, noqat). Birlik: kWh/kWp/year. Derek hám usıl: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
     "ru": "Фотоэлектрический потенциал (PVOUT, точка). Единица: kWh/kWp/year. Источник и метод: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
     "en": "Long-term average PV yield per kWp at the district representative point (Global Solar Atlas PVOUT_csi). Resource context, not a site assessment; no exclusion zones applied, unlike the IMRS/HSE atlas map."
-   }
+   },
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "theme": "land",
+   "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "solar_ghi_point",
@@ -7029,7 +7797,7 @@
    "source": "Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
    "source_urls": [],
    "calculation": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
-   "licence": "CC BY 4.0 (Global Solar Atlas data products). Attribution: World Bank Group / ESMAP / Solargis.",
+   "licence": "CC BY 4.0 with the Global Solar Atlas mandatory addition: disputes submitted to mediation under the WIPO Mediation Rules, then final binding arbitration under UNCITRAL rules at the licensor seat (https://globalsolaratlas.info/support/terms-of-use). Citation: data obtained from the Global Solar Atlas, developed and operated by Solargis s.r.o. on behalf of the World Bank Group, utilizing Solargis data, funded by ESMAP; no endorsement implied.",
    "coverage": {
     "district_groups_with_data": 205,
     "district_groups_total": 205,
@@ -7052,7 +7820,11 @@
     "kaa": "Global gorizontal nurlanıw (GHI, noqat). Birlik: kWh/m²/year. Derek hám usıl: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
     "ru": "Глобальная горизонтальная радиация (GHI, точка). Единица: kWh/m²/year. Источник и метод: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
     "en": "Long-term average global horizontal irradiation at the district representative point (Global Solar Atlas)."
-   }
+   },
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "theme": "land",
+   "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "wind_capacity_factor_iec3_100m",
@@ -7090,7 +7862,11 @@
     "kaa": "Samal quwat koefficienti IEC3, 100 m. Birlik: %. Derek hám usıl: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
     "ru": "Коэффициент использования мощности IEC3, 100 м. Единица: %. Источник и метод: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
     "en": "District-area mean gross capacity factor for an IEC class III reference turbine at 100 m (Global Wind Atlas 4.0). Screening climatology, not measured output."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "wind_power_density_100m",
@@ -7128,7 +7904,11 @@
     "kaa": "Samal quwat tıǵızlıǵı, 100 m. Birlik: W/m². Derek hám usıl: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
     "ru": "Плотность мощности ветра на 100 м. Единица: W/m². Источник и метод: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
     "en": "District-area mean wind power density at 100 m (Global Wind Atlas 4.0)."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "wind_yield_3mw_theoretical",
@@ -7166,7 +7946,11 @@
     "kaa": "3 MVt turbina teoriyalıq islep shıǵarıwı. Birlik: MWh/year. Derek hám usıl: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only. Yield derived here: district-mean IEC3 capacity factor × 3 MW × 8760 h.",
     "ru": "Теоретическая выработка турбины 3 МВт. Единица: MWh/year. Источник и метод: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only. Yield derived here: district-mean IEC3 capacity factor × 3 MW × 8760 h.",
     "en": "Derived theoretical annual yield of a 3 MW IEC3 turbine at the district-mean capacity factor. District means hide the best sites and include unsuitable land; screening only, never a project yield."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "derived: district-mean IEC3 capacity factor × 3 MW × 8760 h (Global Wind Atlas 4.0 climatology; theoretical screening value, not a site yield)",
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "indicator_id": "cmip6_summer_wind_speed_historical_1995_2014_nex",
@@ -7204,7 +7988,11 @@
     "kaa": "Jazǵı ortasha samal 1995–2014 (CMIP6). Birlik: m/s. Derek hám usıl: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
     "ru": "Средний летний ветер 1995–2014 (CMIP6). Единица: m/s. Источник и метод: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
     "en": "May–September mean near-surface wind speed, NEX-GDDP-CMIP6 ensemble median 1995–2014, coarse grid area-weighted to district."
-   }
+   },
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "theme": "hazards",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; 1995–2014",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
@@ -7242,7 +8030,11 @@
     "kaa": "Jazǵı samal ózgerisi 2041–2060, SSP2-4.5. Birlik: m/s. Derek hám usıl: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
     "ru": "Изменение летнего ветра 2041–2060, SSP2-4.5. Единица: m/s. Источник и метод: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
     "en": "Change in May–September mean wind speed, 2041–2060 SSP2-4.5 minus 1995–2014 (NEX-GDDP-CMIP6 ensemble median). Mean wind change, not the IMRS/HSE strong-wind day count."
-   }
+   },
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "theme": "hazards",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp245 minus 1995–2014",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex",
@@ -7280,7 +8072,11 @@
     "kaa": "Jazǵı samal ózgerisi 2041–2060, SSP5-8.5. Birlik: m/s. Derek hám usıl: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
     "ru": "Изменение летнего ветра 2041–2060, SSP5-8.5. Единица: m/s. Источник и метод: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
     "en": "Change in May–September mean wind speed, 2041–2060 SSP5-8.5 minus 1995–2014 (NEX-GDDP-CMIP6 ensemble median). Mean wind change, not the IMRS/HSE strong-wind day count."
-   }
+   },
+   "ranking": "not_ranked_coarse_modelled_or_point",
+   "theme": "hazards",
+   "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp585 minus 1995–2014",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "groundwater_storage_anomaly_g3p",
@@ -7318,7 +8114,24 @@
     "kaa": "Jer astı suwı qorı anomaliyası (G3P, mámleket). Birlik: mm. Derek hám usıl: Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
     "ru": "Аномалия запасов подземных вод (G3P, страна). Единица: mm. Источник и метод: Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
     "en": "Annual mean groundwater storage anomaly (mm equivalent water height), Uzbekistan-territory mean of the G3P GRACE-derived grid. Effective resolution ~250 km: national/basin context only, never a district value. District groundwater level and salinity remain a documented gap."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "water",
+   "period": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)",
+   "years": [
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "koppen_geiger_dominant_class_1991_2020",
@@ -7356,7 +8169,11 @@
     "kaa": "Köppen-Geiger klimat klassı 1991–2020 (ústem). Birlik: Köppen-Geiger class (categorical). Derek hám usıl: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
     "ru": "Класс климата Кёппена-Гейгера 1991–2020 (доминирующий). Единица: Köppen-Geiger class (categorical). Источник и метод: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
     "en": "Dominant (modal by area) Köppen-Geiger class 1991–2020. Class names in five languages on Plate XIII; Karakalpak class names are drafts pending native review."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "koppen_geiger_dominant_class_2041_2070_ssp245",
@@ -7394,7 +8211,11 @@
     "kaa": "Köppen-Geiger klassı 2041–2070 SSP2-4.5 (ústem, boljaw). Birlik: Köppen-Geiger class (categorical). Derek hám usıl: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
     "ru": "Класс Кёппена-Гейгера 2041–2070 SSP2-4.5 (доминирующий, проекция). Единица: Köppen-Geiger class (categorical). Источник и метод: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
     "en": "Projected dominant Köppen-Geiger class 2041–2070 under SSP2-4.5 (Beck et al. 2023). Projection, not observation."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "land",
+   "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
+   "scope_class": "ecological"
   },
   {
    "indicator_id": "ecoregion_dominant_name",
@@ -7432,7 +8253,11 @@
     "kaa": "Ústem ekoregion (atı). Birlik: ecoregion (categorical). Derek hám usıl: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
     "ru": "Доминирующий экорегион (название). Единица: ecoregion (categorical). Источник и метод: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
     "en": "Name of the dominant RESOLVE ecoregion by district area (2017 static map). Muynak district is only 48% covered by terrestrial ecoregions in the source (rest Aral water); read with the dominant-share series."
-   }
+   },
+   "ranking": "ranked_with_label",
+   "theme": "biodiversity",
+   "period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name",
+   "scope_class": "ecological"
   }
  ],
  "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is only an integration-status manifest and carries no values. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win."

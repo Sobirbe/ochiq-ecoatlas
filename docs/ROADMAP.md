@@ -5,11 +5,19 @@ honest-geography badges, QA in every language as it actually renders, and
 deploy verified live before the phase is reported done. Data changes never
 merge without explicit approval; approval cards are batched.
 
-Scope fixed on 23 December 2026: **name Ochiq EcoAtlas (renamed from Ochiq Iqlim on 23 December 2026); land-surface
-temperature in** (always labelled "surface temperature — not air
-temperature"); **air temperature and PM2.5 excluded** — they stay on
-Ochiq Tuman and are linked, never duplicated. Other pollutants remain
-candidates.
+Scope restated 25 December 2026 (supersedes the 23 December wording
+below in phase notes): **ecological indicators + labelled
+pressure/resource context + allowed context only (temperature,
+population, territory area); PM2.5 included as ecological;
+temperature allowed context**. Housing amenities/drinking-water
+removed to Ochiq Tuman. Name Ochiq EcoAtlas (renamed from Ochiq
+Iqlim on 23 December 2026); land-surface temperature always labelled
+"surface temperature — not air temperature".
+
+Current state (2026-12-25): v0.7.4, 111 series published (63 in a
+district profile, 48 data-centre/plates/Aral/region only), plates
+I–XIII. Phase notes below are historical; their counts (16 carry-over,
+24 series) describe the phase, not the current site.
 
 Catalogue arithmetic from the concept inventory: 16 carry-over series +
 50 assessed candidates (16 priority 1, 21 priority 2, 13 watch/gap) —

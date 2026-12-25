@@ -13,13 +13,16 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const fmt = new Intl.NumberFormat(LANG === "en" ? "en-GB" : "ru-RU",
+const BUILD = "0.7.4";  /* cache-busting, matches version.json */
+const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
+                 kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
+const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
   {maximumFractionDigits: 1});
 const fmtVal = v => v == null || Number.isNaN(v) ? "—" : fmt.format(v);
 const fmtInd = (m, v) => typeof v === "string" ? esc(catLabel(m, v))
   : v == null || Number.isNaN(v) ? "—"
   : (m.unit === "score 0-5" || m.unit === "% of district area")
-    ? new Intl.NumberFormat(LANG === "en" ? "en-GB" : "ru-RU",
+    ? new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
         {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v)
     : fmt.format(v);
 const whenLabel = (m, l) => /^\d{4}$/.test(String(l.when)) ? String(l.when) : periodOf(m);
@@ -73,12 +76,14 @@ function catLabel(m, v) {
   return String(v);
 }
 const TUMAN = "https://sobirbe.github.io/ochiq-tuman/";
+const TUMAN_LANG = LANG === "uz-Cyrl" ? "cy" : LANG;  /* Tuman alias */
 
 /* ---------- lazy data ---------- */
 const cache = new Map();
 function loadJSON(url) {
   if (!cache.has(url))
-    cache.set(url, fetch(url).then(r => {
+    cache.set(url, fetch(url + (url.includes("?") ? "&" : "?") + "v=" + BUILD)
+      .then(r => {
       if (!r.ok) throw new Error(url + " " + r.status);
       return r.json();
     }));
@@ -115,27 +120,57 @@ function indLabel(m) {
   return L[{"uz": "uz-Latn", "uz-Cyrl": "uz-Cyrl", "kaa": "kaa",
             "ru": "ru", "en": "en"}[LANG]] || L.en || m.id;
 }
+/* Every unit string in data/registry.json has a five-language label
+   here (checker-guarded): legend, card, tooltip and data-centre units
+   must never fall back to the English registry string. Order:
+   uz-Latn, uz-Cyrl, kaa, ru, en. */
 const UNITS = {
-  "%": ["%", "%", "%", "%", "%"], "°C": ["°C", "°C", "°C", "°C", "°C"],
-  "mm/year": ["mm/yil", "мм/йил", "mm/jıl", "мм/год", "mm/year"],
-  "mm/month": ["mm/oy", "мм/ой", "mm/ay", "мм/месяц", "mm/month"],
-  "kWh/kWp/year": ["kVt·soat/kVt-cho‘qqi/yil", "кВт·соат/кВт-чоққи/йил", "kVt·saat/kVt-shıń/jıl", "кВт·ч/кВт-пик/год", "kWh/kWp/year"],
-  "kWh/m²/year": ["kVt·soat/m²/yil", "кВт·соат/м²/йил", "kVt·saat/m²/jıl", "кВт·ч/м²/год", "kWh/m²/year"],
+  "%": ["%", "%", "%", "%", "%"],
+  "°C": ["°C", "°C", "°C", "°C", "°C"],
+  "% land degraded": ["% (degradatsiyalangan yer)", "% (деградацияланган ер)", "% (degradaciyalanǵan jer)", "% деградированных земель", "% land degraded"],
+  "% area ECe>4 dS/m": ["% (ECe>4 dS/m maydon)", "% (ECe>4 дС/м майдон)", "% (ECe>4 dS/m maydan)", "% площади (ECe>4 дСм/м)", "% area ECe>4 dS/m"],
+  "% area high/very high": ["% (yuqori/juda yuqori maydon)", "% (юқори/жуда юқори майдон)", "% (joqarı/óte joqarı maydan)", "% площади (высокая/очень высокая)", "% area high/very high"],
+  "% of district": ["% (tuman maydoni)", "% (туман майдони)", "% (rayon maydanı)", "% площади района", "% of district"],
+  "% of district area": ["% (tuman maydoni)", "% (туман майдони)", "% (rayon maydanı)", "% площади района", "% of district area"],
+  "% of district area (valid classified pixels)": ["% (tuman maydoni, tasniflangan piksellar)", "% (туман майдони, таснифланган пикселлар)", "% (rayon maydanı, klassifikaciyalanǵan pikseller)", "% площади района (классифицированные пиксели)", "% of district area (valid classified pixels)"],
+  "% of district area in dominant ecoregion": ["% (ustun ekohudud ulushi)", "% (устун экоҳудуд улуши)", "% (ústin ekoaymaq úlesi)", "% площади района (доминантный экорегион)", "% of district area in dominant ecoregion"],
+  "MSA 0-1": ["MSA (0–1)", "MSA (0–1)", "MSA (0–1)", "MSA (0–1)", "MSA (0–1)"],
+  "MW (design capacity, located plants)": ["MVt (loyihaviy quvvat, joylashgan stansiyalar)", "МВт (лойиҳавий қувват, жойлашган станциялар)", "MVt (joybar quwatı, jaylasqan stanciyalar)", "МВт (проектная мощность, расположенные станции)", "MW (design capacity, located plants)"],
+  "MW (design capacity, located planned plants)": ["MVt (loyihaviy quvvat, joylashgan rejalashtirilgan stansiyalar)", "МВт (лойиҳавий қувват, жойлашган режалаштирилган станциялар)", "MVt (joybar quwatı, jaylasqan jobarlanǵan stanciyalar)", "МВт (проектная мощность, расположенные планируемые станции)", "MW (design capacity, located planned plants)"],
   "MWh/year": ["MVt·soat/yil", "МВт·соат/йил", "MVt·saat/jıl", "МВт·ч/год", "MWh/year"],
   "W/m²": ["Vt/m²", "Вт/м²", "Vt/m²", "Вт/м²", "W/m²"],
+  "days": ["kun", "кун", "kún", "дней", "days"],
+  "days/year": ["kun/yil", "кун/йил", "kún/jıl", "дней/год", "days/year"],
+  "degrees": ["daraja (°)", "даража (°)", "dáreje (°)", "градусов (°)", "degrees (°)"],
+  "dimensionless": ["o‘lchovsiz", "ўлчовсиз", "ólshemsiz", "безразмерная", "dimensionless"],
+  "ecoregion (categorical)": ["ekohudud", "экоҳудуд", "ekoaymaq", "экорегион", "ecoregion"],
+  "Köppen-Geiger class (categorical)": ["Köppen-Geiger sinfi", "Köppen-Geiger синфи", "Köppen-Geiger klassı", "класс Кёппена-Гейгера", "Köppen-Geiger class"],
+  "kWh/kWp/year": ["kVt·soat/kVt-cho‘qqi/yil", "кВт·соат/кВт-чоққи/йил", "kVt·saat/kVt-shıń/jıl", "кВт·ч/кВт-пик/год", "kWh/kWp/year"],
+  "kWh/m²/year": ["kVt·soat/m²/yil", "кВт·соат/м²/йил", "kVt·saat/m²/jıl", "кВт·ч/м²/год", "kWh/m²/year"],
+  "km2": ["km²", "км²", "km²", "км²", "km²"],
+  "km²": ["km²", "км²", "km²", "км²", "km²"],
+  "lakes/reservoirs intersecting district": ["ko‘l/suv ombori (tuman bilan kesishgan)", "кўл/сув омбори (туман билан кесишган)", "kól/suw saqlaǵıshı (rayon menen kesilisken)", "озёр/водохранилищ (пересекают район)", "lakes/reservoirs intersecting district"],
+  "m above sea level (DSM)": ["m (dengiz sathidan, DSM)", "м (денгиз сатҳидан, DSM)", "m (teńiz qáddinen, DSM)", "м над уровнем моря (DSM)", "m above sea level (DSM)"],
   "m/s": ["m/s", "м/с", "m/s", "м/с", "m/s"],
-  "mm": ["mm", "мм", "mm", "мм", "mm"],
-  "%": ["%", "%", "%", "%", "%"],
-  "thousand tons": ["ming tonna", "минг тонна", "mıń tonna", "тыс. тонн", "thousand tons"],
-  "thousand hectares": ["ming gektar", "минг гектар", "mıń gektar", "тыс. га", "thousand hectares"],
-  "thousand cubic meters": ["ming m³", "минг м³", "mıń m³", "тыс. м³", "thousand m³"],
+  "m³/m³": ["m³/m³", "м³/м³", "m³/m³", "м³/м³", "m³/m³"],
   "million cubic meters": ["mln m³", "млн м³", "mln m³", "млн м³", "million m³"],
+  "million m³": ["mln m³", "млн м³", "mln m³", "млн м³", "million m³"],
+  "mm": ["mm", "мм", "mm", "мм", "mm"],
+  "mm/day": ["mm/kun", "мм/кун", "mm/kún", "мм/день", "mm/day"],
+  "mm/month": ["mm/oy", "мм/ой", "mm/ay", "мм/месяц", "mm/month"],
+  "mm/year": ["mm/yil", "мм/йил", "mm/jıl", "мм/год", "mm/year"],
+  "people": ["kishi", "киши", "adam", "человек", "people"],
+  "percentage points": ["foiz punkti", "фоиз пункти", "procent punkti", "проц. пунктов", "percentage points"],
+  "plants (located)": ["stansiya (joylashgan)", "станция (жойлашган)", "stanciya (jaylasqan)", "станций (расположенных)", "plants (located)"],
+  "score 0-5": ["ball (0–5)", "балл (0–5)", "ball (0–5)", "балл (0–5)", "score (0–5)"],
+  "t/ha": ["t/ga", "т/га", "t/ga", "т/га", "t/ha"],
+  "thousand cubic meters": ["ming m³", "минг м³", "mıń m³", "тыс. м³", "thousand m³"],
+  "thousand hectares": ["ming gektar", "минг гектар", "mıń gektar", "тыс. га", "thousand hectares"],
+  "thousand m³/km²": ["ming m³/km²", "минг м³/км²", "mıń m³/km²", "тыс. м³/км²", "thousand m³/km²"],
+  "thousand tons": ["ming tonna", "минг тонна", "mıń tonna", "тыс. тонн", "thousand tons"],
   "tonne": ["tonna", "тонна", "tonna", "тонн", "tonnes"],
   "units": ["dona", "дона", "dana", "единиц", "units"],
-  "percentage points": ["foiz punkti", "фоиз пункти", "procent punkti", "проц. пунктов", "percentage points"],
-  "km2": ["km²", "км²", "km²", "км²", "km²"],
-  "% of district area": ["% (tuman maydoni)", "% (туман майдони)", "% (rayon maydanı)", "% площади района", "% of district area"],
-  "score 0-5": ["ball (0–5)", "балл (0–5)", "ball (0–5)", "балл (0–5)", "score (0–5)"],
+  "µg/m³": ["µg/m³", "мкг/м³", "µg/m³", "мкг/м³", "µg/m³"],
 };
 const unitLabel = m => (UNITS[m.unit] || [])[
   {uz: 0, "uz-Cyrl": 1, kaa: 2, ru: 3, en: 4}[LANG]] || m.unit;
@@ -144,10 +179,32 @@ const geoBadge = m =>
 const periodOf = m => {
   const p = m.period ||
     (m.years && m.years.length ? `${m.years[0]}–${m.years[m.years.length - 1]}` : "");
-  const words = {summer: ["yoz", "ёз", "jaz", "лето", "summer"],
-                 baseline: ["bazaviy", "базавий", "bazalıq", "базовый", "baseline"]};
+  if (/see series/i.test(p)) return "";
   const i = {uz: 0, "uz-Cyrl": 1, kaa: 2, ru: 3, en: 4}[LANG];
-  return /see series/i.test(p) ? "" : p.replace(/summer|baseline/g, w => words[w][i]);
+  /* Long registry periods are English method notes; the caption/legend
+     shows the year span only (method stays in source/note), never a
+     raw English sentence. Short periods get their words localised. */
+  if (p.length > 48) {
+    const years = p.match(/\d{4}\s*[\u2013-]\s*\d{4}|\d{4}/g) || [];
+    const circa = /circa/i.test(p)
+      ? ["taxminan ", "тахминан ", "shama menen ", "около ", "circa "][i] : "";
+    return years.length ? circa + years[0].replace(/\s*-\s*/, "–") : "";
+  }
+  const words = [
+    [/share of dominant class/gi, ["ustun sinf ulushi", "устун синф улуши", "ústin klass úlesi", "доля доминирующего класса", "share of dominant class"]],
+    [/long-term mean climatology \(static, no year\)/gi, ["uzoq muddatli o‘rtacha (statik, yilsiz)", "узоқ муддатли ўртача (статик, йилсиз)", "uzaq múddetli ortasha (statik, jılsız)", "долгосрочное среднее (статика, без года)", "long-term mean climatology (static, no year)"]],
+    [/modelled susceptibility/gi, ["modellashtirilgan moyillik", "моделлаштирилган мойиллик", "modellestirilgen beyimlilik", "модельная подверженность", "modelled susceptibility"]],
+    [/candidate geometry/gi, ["nomzod geometriya", "номзод геометрия", "kandidat geometriya", "кандидатная геометрия", "candidate geometry"]],
+    [/gross loss/gi, ["yalpi yo‘qotish", "ялпи йўқотиш", "jalpı joǵaltıw", "валовая потеря", "gross loss"]],
+    [/\bcirca\b/gi, ["taxminan", "тахминан", "shama menen", "около", "circa"]],
+    [/\bwindow\b/gi, ["oyna", "ойна", "ayna", "окно", "window"]],
+    [/\bmodelled\b/gi, ["modellashtirilgan", "моделлаштирилган", "modellestirilgen", "модельный", "modelled"]],
+    [/\bbaseline\b/gi, ["bazaviy", "базавий", "bazalıq", "базовый", "baseline"]],
+    [/\bsummer\b/gi, ["yoz", "ёз", "jaz", "лето", "summer"]],
+  ];
+  let out = p.replace(/\s+vs\s+/g, " / ").replace(/(\d{4})-(\d{4})/g, "$1–$2");
+  for (const [re, w] of words) out = out.replace(re, w[i]);
+  return out;
 };
 
 /* ---------- series values ---------- */
@@ -277,7 +334,25 @@ function colourScale(values, palette) {
     return palette[Math.min(palette.length - 1, Math.floor(t * palette.length))];
   }};
 }
+/* Map district picking by keyboard as well as mouse/touch: every
+   clickable district path is a focusable link, Enter/Space selects. */
+function wireMapPaths(svg, selector = "path.district") {
+  svg.querySelectorAll(selector).forEach(p => {
+    p.setAttribute("tabindex", "0");
+    p.setAttribute("role", "link");
+    const t = p.querySelector("title");
+    if (t) p.setAttribute("aria-label", t.textContent);
+    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code));
+    p.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault(); location.href = profileUrl(p.dataset.code);
+      }
+    });
+  });
+}
 const profileUrl = code => `index.html?soato=${code}&lang=${LANG}`;
+const pointNote = m => m.spatial_support === "point_station"
+  ? `<br><small>${esc(T("point_map_note"))}</small>` : "";
 
 /* Choropleth into an <svg>; regional series fill whole regions. */
 function drawChoropleth(svg, m, s, w = 860, h = 500) {
@@ -301,8 +376,7 @@ function drawChoropleth(svg, m, s, w = 860, h = 500) {
   }
   svg.innerHTML = html + aralSvg(proj) +
     regionBorderOverlay(paths, w, h, "choro" + Math.random().toString(36).slice(2, 7), 1.7);
-  svg.querySelectorAll("path.district").forEach(p =>
-    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+  wireMapPaths(svg);
   return scale;
 }
 
@@ -319,7 +393,13 @@ function renderChrome(active) {
     `<nav>${nav}<span class="langbar">${langs}</span></nav></header>`;
   $("chrome").querySelectorAll("[data-lang]").forEach(b =>
     b.addEventListener("click", () => window.OI.setLang(b.dataset.lang)));
-  $("foot").innerHTML = `<footer><p>${esc(T("footer_note"))}</p></footer>`;
+  $("foot").innerHTML = `<footer><p>${esc(T("footer_note"))}</p>` +
+    `<p>${esc(T("unep_attribution"))}<br>` +
+    `Weather/climate data: <a href="https://open-meteo.com/">Open-Meteo</a> ` +
+    `(Copernicus/ECMWF, CC BY 4.0) · Solar: ` +
+    `<a href="https://globalsolaratlas.info">Global Solar Atlas</a> ` +
+    `(Solargis / World Bank ESMAP, CC BY 4.0 + mandatory clause, ` +
+    `see LICENSE-DATA.md)</p></footer>`;
   /* page functions set document.title */
 }
 
@@ -344,18 +424,24 @@ function wireSearch(input, box) {
       sub: T("region"),
       hay: norm([r.name_uz_lat, r.name_uz_cyrl, r.name_ru, r.name_en, r.code].join(" "))})),
   ];
+  input.addEventListener("keydown", e => {
+    if (e.key === "Escape") { box.innerHTML = "";
+      input.setAttribute("aria-expanded", "false"); }
+  });
   input.addEventListener("input", () => {
     const q = norm(input.value);
     if (q.length < 2) { box.innerHTML = ""; return; }
     const hits = entries.filter(e => e.hay.includes(q)).slice(0, 8);
-    box.innerHTML = hits.length ? `<div class="searchresults">` + hits.map(e =>
-      `<button type="button" data-code="${e.code}">${esc(e.name)} <span class="sub">${esc(e.sub)}</span></button>`).join("") + `</div>` : "";
+    input.setAttribute("aria-expanded", String(hits.length > 0));
+    box.innerHTML = hits.length ? `<div class="searchresults" role="listbox">` + hits.map(e =>
+      `<button type="button" role="option" data-code="${e.code}">${esc(e.name)} <span class="sub">${esc(e.sub)}</span></button>`).join("") + `</div>`
+      : `<div class="searchresults"><button type="button" disabled>${esc(T("no_results"))}</button></div>`;
     box.querySelectorAll("button").forEach(b =>
       b.addEventListener("click", () => location.href = profileUrl(b.dataset.code)));
   });
 }
 const searchHtml = () =>
-  `<div class="searchwrap"><input id="q" type="search" autocomplete="off" placeholder="${esc(T("search_ph"))}" aria-label="${esc(T("search_ph"))}"><div id="qbox"></div></div>`;
+  `<div class="searchwrap"><input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qbox" placeholder="${esc(T("search_ph_short"))}" aria-label="${esc(T("search_ph"))}"><div id="qbox"></div></div>`;
 
 /* ---------- indicator card ---------- */
 function trendSvg(pts, unit, breakYear) {
@@ -397,8 +483,10 @@ async function cardHtml(m, code, regionCode) {
   let bench = "";
   if (l && !regionMedianNote && !isCategorical(m)
       && m.spatial_support.startsWith("district")) {
-    /* Aqueduct is modelled basin context: median with label, never a rank */
-    const rk = m.id === "baseline_water_stress" ? null : rankOf(all, resolveKey(s, geoCode));
+    /* Modelled-basin (Aqueduct water stress + flood risk), coarse
+       NEX-GDDP and representative-point series are never ranked —
+       registry rankable:false, median with label only. */
+    const rk = m.rankable === false ? null : rankOf(all, resolveKey(s, geoCode));
     const regVals = [...all.entries()]
       .filter(([k]) => k.slice(0, 4) === regionCode).map(([, v]) => v);
     bench = [rk ? T("rank_of").replace("{r}", rk.rank).replace("{n}", rk.n) : "",
@@ -416,7 +504,7 @@ async function cardHtml(m, code, regionCode) {
   if (m.id === "baseline_water_stress") extra = await aqueductExtra(resolveKey(s, geoCode));
   const combined = resolveKey(s, geoCode).includes("+");
   const detail = (isCategorical(m) ? ""
-      : trendSvg(points(s, geoCode), m.unit,
+      : trendSvg(points(s, geoCode), unitLabel(m),
              m.id === "drinking_water_provision_share" ? 2020 : null)) +
     extra +
     (m.note_key ? `<div class="meta">${esc(T(m.note_key))}</div>` : "") +
@@ -441,7 +529,7 @@ function sectorTable(s) {
     `<tr class="${cls}"><td>${esc(lab)}</td><td class="num">${fmtVal(v)}</td>` +
     `<td class="num">${v == null ? "—" : fmtVal(Math.abs(v / total * 100) < 0.05 ? 0 : v / total * 100)}%</td></tr>`;
   return `<div class="tablewrap sectortable"><table><thead><tr><th>${year}</th>` +
-    `<th class="num">mln m³</th><th class="num">${esc(T("share_of_total"))}</th></tr></thead><tbody>` +
+    `<th class="num">${esc(unitLabel({unit: "million cubic meters"}))}</th><th class="num">${esc(T("share_of_total"))}</th></tr></thead><tbody>` +
     row(T("sector_total"), total, "sectortotal") +
     row(T("sector_irrigation"), get("water_withdrawal_irrigation")) +
     row(T("sector_ict"), get("water_withdrawal_industrial_communal_technical")) +
@@ -493,7 +581,7 @@ async function landing() {
     searchHtml() +
     `<div class="themes" role="group">` + THEMES.map(th =>
       `<button type="button" data-theme="${th}" aria-pressed="${th === "water"}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
-    `<div class="mapframe"><svg id="natmap" role="img"></svg></div>` +
+    `<div class="mapframe"><svg id="natmap" role="group" aria-label="map"></svg></div>` +
     `<div class="timeline" aria-hidden="true">` +
       [1980, 2020, 2050].map((y, i) =>
         `<i style="left:${[4, 50, 96][i]}%"></i><b style="left:${[4, 50, 96][i]}%">${y}</b>`).join("") +
@@ -527,8 +615,9 @@ async function landing() {
       `<span class="legend">${fmtVal(scale.lo)} ` +
       pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
       ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
-      `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span><br>` +
-      `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
+      `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
+      pointNote(m) +
+      `<br><small>${esc(T("source"))}: ${esc(m.source)}</small>`;
   }
   document.querySelectorAll("[data-theme]").forEach(b =>
     b.addEventListener("click", () => showTheme(b.dataset.theme)));
@@ -544,14 +633,14 @@ async function landing() {
    no caption under the district panel. */
 function locatorHtml(title, regionCode, isDistrict) {
   return `<div class="locator-v5">
-    <figure class="loc-nation"><svg id="loc-nation" viewBox="0 0 300 190" role="img" aria-label="${esc(T("nation"))}"></svg><figcaption>${esc(T("nation"))}</figcaption></figure>
+    <figure class="loc-nation"><svg id="loc-nation" viewBox="0 0 300 190" role="group" aria-label="${esc(T("nation"))}"></svg><figcaption>${esc(T("nation"))}</figcaption></figure>
     <div class="loc-names"><h1>${esc(title)}</h1>` +
     (isDistrict
       ? `<p class="loc-region-name"><a href="${profileUrl(regionCode)}">${esc(regionName(regionCode))}</a></p>`
       : "") +
     `</div>
-    <figure class="loc-region"><svg id="loc-region" viewBox="0 0 300 190" role="img" aria-label="${esc(regionName(regionCode))}"></svg><figcaption>${esc(isDistrict ? regionName(regionCode) : T("districts_in_region"))}</figcaption></figure>
-    <figure class="loc-district"><svg id="loc-district" viewBox="0 0 1000 580" role="img" aria-label="${esc(title)}"></svg></figure></div>`;
+    <figure class="loc-region"><svg id="loc-region" viewBox="0 0 300 190" role="group" aria-label="${esc(regionName(regionCode))}"></svg><figcaption>${esc(isDistrict ? regionName(regionCode) : T("districts_in_region"))}</figcaption></figure>
+    <figure class="loc-district"><svg id="loc-district" viewBox="0 0 1000 580" role="group" aria-label="${esc(title)}"></svg></figure></div>`;
 }
 const featBb = f => {
   let a = [180, 90, -180, -90];
@@ -591,8 +680,7 @@ function drawLocator(code, regionCode) {
   const selFeat = isDistrict
     ? GEO.features.find(f => f.properties.map_group.split("+").includes(code))
     : null;
-  const clickable = svg => svg.querySelectorAll("path.clickable").forEach(p =>
-    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+  const clickable = svg => wireMapPaths(svg, "path.clickable");
   /* nation box (top-left): region highlighted darker, thin outline,
      selected district orange dot; districts clickable */
   {
@@ -825,12 +913,13 @@ async function profile(code) {
   $("app").innerHTML =
     `<p class="backline"><a href="index.html?lang=${LANG}">${esc(T("back"))}</a></p>` +
     locatorHtml(title, regionCode, isDistrict) +
+    (LANG === "kaa" ? `<p class="note">${esc(T("kaa_names_note"))}</p>` : "") +
     `<div class="context" id="tiles"></div>` +
     `<div class="themes" role="tablist">` + THEMES.map(th =>
       `<button type="button" role="tab" data-tab="${th}" aria-pressed="${th === "water"}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
     `<div id="tabbody"></div>` +
     (isDistrict ? "" : `<h2>${esc(T("districts_in_region"))}</h2><div class="tablewrap" id="regtable"></div>`) +
-    `<p class="note"><a href="${TUMAN}?soato=${code}&lang=${LANG}">${esc(T("see_tuman"))}</a></p>`;
+    `<p class="note"><a href="${TUMAN}?soato=${code}&lang=${TUMAN_LANG}">${esc(T("see_tuman"))}</a></p>`;
   drawLocator(code, regionCode);
 
   /* headline tiles from carry-over data */
@@ -857,7 +946,7 @@ async function profile(code) {
       const lat = ring.reduce((a,p)=>a+p[1],0)/ring.length;
       const lon = ring.reduce((a,p)=>a+p[0],0)/ring.length;
       $("tiles").insertAdjacentHTML("afterbegin",
-        `<div class="ctx"><div class="lab">${esc(T("context_temp"))}</div><strong id="ctemp">—</strong><div class="meta">Open-Meteo</div></div>`);
+        `<div class="ctx"><div class="lab">${esc(T("context_temp"))}</div><strong id="ctemp">—</strong><div class="meta"><a href="https://open-meteo.com/">Open-Meteo</a></div></div>`);
       fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=Asia%2FTashkent`)
         .then(r=>r.json()).then(d=>{ const el=$("ctemp");
           if (el && Number.isFinite(d.current?.temperature_2m))
@@ -896,7 +985,7 @@ async function aral() {
   document.title = `${T("aral_title")} — ${T("site_name")}`;
   $("app").innerHTML =
     `<h1>${esc(T("aral_title"))}</h1><p class="tagline">${esc(T("aral_intro"))}</p>` +
-    `<div class="mapframe"><svg id="aralmap" role="img"></svg></div>` +
+    `<div class="mapframe"><svg id="aralmap" role="group" aria-label="map"></svg></div>` +
     `<p class="mapcaption"><span class="legend"><span class="sw" style="background:#5b9bd5"></span> ${esc(T("aral_water"))} · ` +
     `<span class="sw" style="background:#e3c98f"></span> ${esc(T("aral_dry"))}</span></p>` +
     `<h2>${esc(T("aral_chart_title"))}</h2><div class="mapframe" id="aralchart"></div>` +
@@ -917,8 +1006,7 @@ async function aral() {
     html += `<path class="district" data-code="${codes[0]}" d="${d}" style="fill:#dfe8dd"><title>${esc(codes.map(districtName).join(" + "))}</title></path>`;
   }
   svg.innerHTML = html + aralSvg(proj) + regionBorderOverlay(paths, w, h, "aralplate", 1.7);
-  svg.querySelectorAll("path.district").forEach(p =>
-    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+  wireMapPaths(svg);
   const [krav, chang, win] = await Promise.all([
     series("aral_sea_remaining_water_area_kravtsova_2005"),
     series("aral_sea_remaining_water_area_chang_2025"),
@@ -931,7 +1019,7 @@ async function aral() {
     `${esc(meta("aral_sea_remaining_water_area_chang_2025").source)}</small>`;
   const r = win.record;
   const metric = (k, v) =>
-    `<tr><td>${esc(T(k))}</td><td class="num">${fmtVal(v)} km²</td></tr>`;
+    `<tr><td>${esc(T(k))}</td><td class="num">${fmtVal(v)} ${esc(unitLabel({unit: "km2"}))}</td></tr>`;
   $("aralwindow").innerHTML =
     `<p class="note">${geoBadge(meta("aral_exposed_bed_area"))} ${esc(T("note_aral_window"))}</p>` +
     `<div class="tablewrap"><table><tbody>` +
@@ -960,7 +1048,7 @@ function aralChartSvg(krav, chang) {
     const pts = points(s, "aral");
     return `<path d="${pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("")}" ` +
       `style="fill:none;stroke:${colour};stroke-width:2.4${dash ? ";stroke-dasharray:7 4" : ""}"/>` +
-      pts.map(p => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.2" style="fill:${colour}"><title>${p[0]}: ${fmtVal(p[1])} km²</title></circle>`).join("");
+      pts.map(p => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.2" style="fill:${colour}"><title>${p[0]}: ${fmtVal(p[1])} ${esc(unitLabel({unit: "km2"}))}</title></circle>`).join("");
   };
   let grid = "";
   for (const gy of [0, 20000, 40000, 60000])
@@ -970,10 +1058,10 @@ function aralChartSvg(krav, chang) {
     grid += `<text x="${X(gx)}" y="${h - 12}" text-anchor="middle" style="font:12px sans-serif;fill:#5a7186">${gx}</text>`;
   const legend =
     `<line x1="${w - 330}" y1="${padT + 6}" x2="${w - 298}" y2="${padT + 6}" style="stroke:#1d5f8a;stroke-width:2.4"/>` +
-    `<text x="${w - 292}" y="${padT + 10}" style="font:13px sans-serif;fill:#15344e">Kravtsova 2005 (1957–2003)</text>` +
+    `<text x="${w - 292}" y="${padT + 10}" style="font:13px sans-serif;fill:#15344e">${esc(T("aral_kravtsova_legend"))}</text>` +
     `<line x1="${w - 330}" y1="${padT + 28}" x2="${w - 298}" y2="${padT + 28}" style="stroke:#c96a1e;stroke-width:2.4;stroke-dasharray:7 4"/>` +
-    `<text x="${w - 292}" y="${padT + 32}" style="font:13px sans-serif;fill:#15344e">Chang et al. 2025 (2000–2019)</text>` +
-    `<text x="${w - padR}" y="${padT + 10}" text-anchor="end" style="font:12px sans-serif;fill:#5a7186">km²</text>`;
+    `<text x="${w - 292}" y="${padT + 32}" style="font:13px sans-serif;fill:#15344e">${esc(T("aral_chang_legend"))}</text>` +
+    `<text x="${w - padR}" y="${padT + 10}" text-anchor="end" style="font:12px sans-serif;fill:#5a7186">${esc(unitLabel({unit: "km2"}))}</text>`;
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(T("aral_chart_title"))}" style="display:block;width:100%;height:auto;background:#fff">` +
     grid + line(krav, "#1d5f8a", false) + line(chang, "#c96a1e", true) + legend + `</svg>`;
 }
@@ -1001,8 +1089,7 @@ function drawHazardMap(svg, values, palette) {
   svg.innerHTML = html + aralSvg(proj) +
     regionBorderOverlay(paths, w, h,
       "hz" + Math.random().toString(36).slice(2, 7), 1.7);
-  svg.querySelectorAll("path.district").forEach(p =>
-    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+  wireMapPaths(svg);
 }
 async function plates() {
   renderChrome("plates.html");
@@ -1034,7 +1121,7 @@ async function plates() {
   chapters.forEach(([key, id, link], i) => {
     const m = meta(id);
     html += `<section class="plate" id="plate-${i + 1}"><h2>${numerals[i]}. ${esc(T(key))}</h2>` +
-      `<div class="mapframe"><svg id="plate-map-${i}" role="img"></svg></div>` +
+      `<div class="mapframe"><svg id="plate-map-${i}" role="group" aria-label="map"></svg></div>` +
       `<p class="mapcaption" id="plate-cap-${i}"></p>` +
       (link ? `<p><a href="${link}?lang=${LANG}">${esc(T("task_atlas"))}</a></p>` : "") +
       `</section>`;
@@ -1059,11 +1146,11 @@ async function plates() {
     `</div><p class="note">${esc(T("hazard_ssp126_gap"))}</p>` +
     hazards.map(([id, key, srcKey], i) =>
       `<article class="hazard" id="hazard-${id}"><h3>${esc(T(key))}</h3>` +
-      `<div class="mapframe"><svg id="hz-map-${i}" role="img" aria-label="${esc(T(key))}"></svg></div>` +
+      `<div class="mapframe"><svg id="hz-map-${i}" role="group" aria-label="${esc(T(key))}"></svg></div>` +
       `<p class="mapcaption" id="hz-cap-${i}"></p>` +
       `<p id="hz-top-${i}"></p>` +
       `<p><small>${esc(T(srcKey))}</small></p>` +
-      `<p><a href="${TUMAN}?sector=environment&amp;lang=${LANG}#imrs-rating">${esc(T("hazard_adaptation"))}</a></p></article>`).join("") +
+      `<p><a href="${TUMAN}?sector=environment&amp;lang=${TUMAN_LANG}#imrs-rating">${esc(T("hazard_adaptation"))}</a></p></article>`).join("") +
     `</section>`;
   /* Plates X-XIII (v0.7.0, IMRS/HSE atlas pp. 14-20, 36-37, 48-51):
      climate normals, groundwater context chart, solar/wind resource,
@@ -1091,7 +1178,7 @@ async function plates() {
       `<p>${esc(T(introKey))}</p>` +
       ids.map(id => `<article class="hazard" id="extra-${id}">` +
         `<h3>${esc(indLabel(meta(id)))}</h3>` +
-        `<div class="mapframe"><svg id="extra-map-${id}" role="img" aria-label="${esc(indLabel(meta(id)))}"></svg></div>` +
+        `<div class="mapframe"><svg id="extra-map-${id}" role="group" aria-label="${esc(indLabel(meta(id)))}"></svg></div>` +
         `<p class="mapcaption" id="extra-cap-${id}"></p></article>`).join("") +
       `</section>`;
     if (pid === "plate-10") {
@@ -1113,7 +1200,9 @@ async function plates() {
       `<b>${esc(indLabel(m))}</b>${periodOf(m) ? " · " + esc(periodOf(m)) : ""} · ` +
       `<span class="legend">${fmtVal(scale.lo)} ` +
       pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
-      ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))}</span><br>` +
+      ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
+      `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
+      pointNote(m) + `<br>` +
       `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
   }
   const hzData = await loadJSON("data/climate_hazards.json");
@@ -1131,7 +1220,7 @@ async function plates() {
       $("hz-cap-" + i).innerHTML =
         `${esc(hasView ? viewLabel[view]
                        : T("hazard_current_only"))} · ` +
-        `<span class="legend">0 ` +
+        `<span class="legend">${esc(T("hazard_index"))} 0 ` +
         palette.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
         ` 100</span>`;
       const top = Object.entries(values)
@@ -1154,6 +1243,8 @@ async function plates() {
         $("extra-cap-" + id).innerHTML =
           `<span class="legend">` + present.map(([v, colour]) =>
             `<span class="sw" style="background:${colour}"></span> ${esc(catLabel(m, v))}`).join(" · ") +
+          (Object.values(ser.values || {}).some(v => v == null)
+            ? ` · <span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}` : "") +
           `</span><br><small>${esc(T("source"))}: ${esc(m.source)}</small>`;
       } else {
         const scale = drawChoropleth($("extra-map-" + id), m, ser, 980, 560);
@@ -1161,7 +1252,9 @@ async function plates() {
         $("extra-cap-" + id).innerHTML =
           `<span class="legend">${fmtVal(scale.lo)} ` +
           pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
-          ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))}</span><br>` +
+          ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
+          `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
+          pointNote(m) + `<br>` +
           `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
       }
     }
@@ -1169,7 +1262,7 @@ async function plates() {
   $("gw-chart").innerHTML = gwChartSvg(gw);
   $("gw-cap").innerHTML =
     `<b>${esc(T("gw_trend"))}: ${fmtVal(gw.trend_2003_2022_mm_per_year)} ± ` +
-    `${fmtVal(gw.trend_se_mm_per_year)} mm</b><br>` +
+    `${fmtVal(gw.trend_se_mm_per_year)} ${esc(unitLabel({unit: "mm"}))}</b><br>` +
     `<small>${esc(T("source"))}: ${esc(gw.source)}</small>`;
 }
 
@@ -1196,8 +1289,7 @@ function drawCategorical(svg, m, s) {
   svg.innerHTML = html + aralSvg(proj) +
     regionBorderOverlay(paths, w, h,
       "cat" + Math.random().toString(36).slice(2, 7), 1.7);
-  svg.querySelectorAll("path.district").forEach(p =>
-    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+  wireMapPaths(svg);
   return [...new Set(vals.values())].sort().map(v => [v, colourOf(v)]);
 }
 
@@ -1206,19 +1298,21 @@ function drawCategorical(svg, m, s) {
    fit, shown in the data). National context, no district map. */
 function gwChartSvg(gw) {
   const w = 980, h = 380, pad = 46;
-  const xs = gw.months.map((_, i) => i), ys = gw.monthly_anomaly_mm;
+  /* calendar time: GRACE gap months stay gaps, never compressed */
+  const cal = lab => (+lab.slice(0, 4)) * 12 + (+lab.slice(5, 7)) - 1;
+  const xs = gw.months.map(cal), ys = gw.monthly_anomaly_mm;
   const y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const X = i => pad + (w - 2 * pad) * i / (xs.length - 1);
+  const X = i => pad + (w - 2 * pad) * (xs[i] - xs[0]) / (xs[xs.length - 1] - xs[0]);
   const Y = v => h - 30 - (h - 60) * (v - y0) / Math.max(1, y1 - y0);
   const line = ys.map((v, i) =>
     (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("");
   const i03 = gw.months.indexOf("2003-01"), i22 = gw.months.indexOf("2022-12");
-  const mid = (i03 + i22) / 2;
+  const mid = (xs[i03] + xs[i22]) / 2;
   const meanMid = ys.slice(i03, i22 + 1).reduce((a, b) => a + b, 0)
     / (i22 - i03 + 1);
   const slope = gw.trend_2003_2022_mm_per_year / 12;
-  const trend = `M${X(i03).toFixed(1)} ${Y(meanMid + slope * (i03 - mid)).toFixed(1)}` +
-    `L${X(i22).toFixed(1)} ${Y(meanMid + slope * (i22 - mid)).toFixed(1)}`;
+  const trend = `M${X(i03).toFixed(1)} ${Y(meanMid + slope * (xs[i03] - mid)).toFixed(1)}` +
+    `L${X(i22).toFixed(1)} ${Y(meanMid + slope * (xs[i22] - mid)).toFixed(1)}`;
   const zero = y0 < 0 && y1 > 0
     ? `<line x1="${pad}" y1="${Y(0).toFixed(1)}" x2="${w - pad}" y2="${Y(0).toFixed(1)}" style="stroke:#b6c4d0;stroke-width:1"/>` : "";
   const yearLab = y => {
@@ -1229,8 +1323,8 @@ function gwChartSvg(gw) {
     zero +
     `<path d="${line}" style="fill:none;stroke:#4a90c2;stroke-width:1.4"/>` +
     `<path d="${trend}" style="fill:none;stroke:#a8321e;stroke-width:2;stroke-dasharray:6 4"/>` +
-    `<text x="${pad}" y="18" style="font:12px sans-serif;fill:#5a7186">${fmtVal(y1)} mm</text>` +
-    `<text x="${pad}" y="${h - 34}" style="font:12px sans-serif;fill:#5a7186">${fmtVal(y0)} mm</text>` +
+    `<text x="${pad}" y="18" style="font:12px sans-serif;fill:#5a7186">${fmtVal(y1)} ${esc(unitLabel({unit: "mm"}))}</text>` +
+    `<text x="${pad}" y="${h - 34}" style="font:12px sans-serif;fill:#5a7186">${fmtVal(y0)} ${esc(unitLabel({unit: "mm"}))}</text>` +
     [2005, 2010, 2015, 2020].map(yearLab).join("") + `</svg>`;
 }
 
@@ -1254,12 +1348,20 @@ async function dataCentre() {
      "data/district_names.json", "data/boundaries.geojson", "data/aral_rivers.json",
      "data/gsw_district_surface_water.csv", "data/aqueduct_district_water_stress.csv",
      "data/aral_area_published.csv", "data/aral_gsw_window.csv",
-     "data/climate_hazards.json", "data/groundwater_g3p.json",
+     "data/climate_hazards.json", "data/groundwater_g3p.json", "data/manifest.json",
      "data/atlas/provenance.json", "data/atlas/qa_checks.json"]
       .map(href => `<a href="${href}" download>${esc(href.split("/").pop())}</a>`).join(" · ") +
     `</p>` +
     `<h2>${esc(T("licences"))}</h2><p class="note">${esc(T("footer_note"))}</p>` +
-    `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${LANG}">${esc(T("see_tuman"))}</a></p>`;
+    `<p class="note">${esc(T("unep_attribution"))}</p>` +
+    `<p class="note">Weather/climate data: <a href="https://open-meteo.com/">Open-Meteo</a> ` +
+    `(Copernicus/ECMWF, CC BY 4.0). Solar data obtained from the ` +
+    `<a href="https://globalsolaratlas.info">Global Solar Atlas</a>, ` +
+    `developed and operated by Solargis s.r.o. on behalf of the World ` +
+    `Bank Group, utilizing Solargis data, funded by ESMAP (CC BY 4.0 ` +
+    `with mandatory dispute-resolution clause; no endorsement implied). ` +
+    `Full carve-outs: <a href="LICENSE-DATA.md">LICENSE-DATA.md</a>.</p>` +
+    `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${TUMAN_LANG}">${esc(T("see_tuman"))}</a></p>`;
   function render(filter) {
     $("catalogue").innerHTML = REGISTRY.indicators
       .filter(m => !filter || m.theme === filter || (m.also_in || []).includes(filter))

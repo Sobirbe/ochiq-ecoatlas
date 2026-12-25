@@ -9,7 +9,21 @@ The canonical catalogue is the machine-readable version of this document:
 every indicator carries its source, unit, spatial-support class, coverage,
 licence and update path there first, before any page shows it.
 
-## Scope decisions (23 December 2026)
+## Scope decisions (23 December 2026, restated 25 December 2026)
+
+**Rule: ecological indicators, plus labelled environmental
+pressure/resource context, plus allowed context only (temperature,
+population, territory area).** Every published series carries a
+`scope_class` in both registries: `ecological` (75),
+`pressure_or_resource_context` (31 — cropland shares, hydropower
+capacity/counts, built share/volume, waste series, pollutant
+emissions, solar/wind potential: human pressure on, or resource
+potential of, the environment, never presented as ecological state),
+`allowed_context` (5 — population, area, temperature series).
+Housing amenities (sewage/gas/hot water/heating) and drinking-water
+provision are socio-economic, live on Ochiq Tuman, and their data
+files were deleted from this repository on 2026-12-25; the registry
+keeps them as `removed_scope` records.
 
 - **Name:** Ochiq EcoAtlas — environment and climate of Uzbekistan's districts
   and regions. Sister site to Ochiq Tuman and Ochiq Mahalla.
@@ -18,14 +32,15 @@ licence and update path there first, before any page shows it.
   "surface temperature — not air temperature" wherever it appears.
   Heat-exposure derivatives (population in high-LST areas, urban
   heat-island intensity) may follow in Phase 4.
-- **Air temperature is excluded.** Current temperature stays a headline on
-  Ochiq Tuman; Ochiq EcoAtlas links to it and never duplicates it.
-  Air-temperature series (normals, anomalies, degree-days, heatwave days)
-  are excluded even where gridded sources would make them easy to build.
-- **PM2.5 is excluded.** Current PM2.5 and the 2015–2024
-  population-weighted PM2.5 exposure series stay on Ochiq Tuman, linked,
-  never duplicated. Other air pollutants (PM10, NO₂, SO₂, O₃, CO, dust,
-  aerosol optical depth) remain candidates for Phase 3.
+- **Temperature is allowed context.** Live temperature (Open-Meteo
+  representative point, credited on the profile), land-surface
+  temperature, and CHELSA/ERA5 temperature normals are published as
+  context, labelled by kind (surface vs air, point vs district mean,
+  baseline years). Current-weather headline tiles stay on Ochiq Tuman.
+- **PM2.5 is included as ecological** (decision 2026-12-24):
+  population-weighted exposure 2015–2024 (ACAG via Ochiq Mahalla) is
+  published here and in the profile context strip; it is not
+  comparable with current modelled PM2.5 and the two are never spliced.
 
 ## Spatial support — honest geography
 
@@ -87,8 +102,9 @@ for the warnings that travel with each figure).
    Karakalpak strings are drafts pending native review; Karakalpak district
    names are unsourced (0/206), fall back to Uzbek Latin, and are never
    invented.
-7. No scope conflict: air temperature and PM2.5 are excluded by decision,
-   however easy a source makes them.
+7. No scope conflict: ecological, or labelled pressure/resource
+   context, or allowed context (temperature/population/area) only;
+   socio-economic series belong on Ochiq Tuman.
 
 Data changes never merge without explicit approval; each phase is
 registry-first, then data, then presentation, and is verified on the live
@@ -108,8 +124,11 @@ records the terms per indicator. Summary:
 | JRC Global Surface Water | Free, no restriction; cite EC JRC/Google | Phase 1 surface-water and Aral indicators. |
 | WRI Aqueduct 4.0 | CC BY 4.0 | Basin-level modelled water risk; attribution and modelled label required. |
 | ESA WorldCover | CC BY 4.0 | 2020/2021 only, discontinued; CLMS successor watch (Phase 2). |
-| CAMS via Open-Meteo | CAMS CC BY 4.0; Open-Meteo free tier non-commercial, attribution | Phase 3 live pollutants/dust. The site is non-commercial; revisit if that changes. |
-| ERA5 / ERA5-Land | CC BY 4.0 (since July 2025); CDS account required | Phase 4 candidates. Air-temperature fields remain excluded by scope decision. |
+| CAMS/ERA5 via Open-Meteo | CC BY 4.0 data licence; Copernicus/ECMWF attribution; free API non-commercial terms | Credit link to open-meteo.com on the site (footer + temperature tile). The site is non-commercial; revisit if that changes. |
+| ERA5 / ERA5-Land | CC BY 4.0 (since July 2025) | Temperature/precipitation/ET0/soil-moisture representative-point series published, labelled point values. |
+| UNEP Atlas of Environmental Change — Uzbekistan (2025), digitised tables in `data/atlas/` | Non-commercial educational reuse with acknowledgement; commercial use needs UNEP permission; stock photos excluded | **Carve-out from the CC BY compilation** (see LICENSE-DATA.md). Attribution on the plates page and data centre. |
+| IMRS/HSE Atlas (2026) and CAREC material | No reuse licence stated in the book; transcription with attribution is not a licence | Book structure/components cited; only licence-clear recomputed data published. Transcribed notes (`docs/IMRS_*.md`) are internal, not deployed, not licensed for reuse. |
+| Global Solar Atlas 2.2 (Solargis / World Bank ESMAP) | CC BY 4.0 **with mandatory addition** (WIPO mediation, then UNCITRAL arbitration at licensor seat) | Requested citation in LICENSE-DATA.md and registry; no endorsement implied. |
 | SPEIbase | ODbL (share-alike) | Phase 4 drought index: isolate this layer so share-alike does not contaminate the CC BY compilation; attribute and keep it separable in downloads. |
 | EDGAR (JRC) | EU reuse with attribution (verify current terms at build) | Phase 5; national totals downscaled by proxies — label hard. |
 | WDPA protected-area polygons | Terms to verify before any redistribution | Do not publish district shares until redistribution terms are confirmed. |
@@ -138,9 +157,11 @@ registry (calculation/coverage notes) and never merged without approval.
 
 ## Plate IX hazard indices (v0.6.0)
 
-Hazard-only percentile-rank composites (0-100) for the five IMRS/HSE
-Atlas climate risks; exposure/vulnerability and the adaptation
-rating stay on Ochiq Tuman. Scenario views only where open data
+Percentile-rank composites (0-100) for the five IMRS/HSE Atlas
+climate risks. Mostly hazard components, with one labelled exposure
+component: cropland share in the precipitation-regime hazard (what
+the hazard falls on, not the hazard itself). The full
+exposure/vulnerability adaptation rating stays on Ochiq Tuman. Scenario views only where open data
 exists (SSP2-4.5/SSP5-8.5 for precipitation regime and heat;
 SSP1-2.6 not published, never interpolated; glacier/dust/flood
 baseline-current only). Temperature enters as hazard/context under

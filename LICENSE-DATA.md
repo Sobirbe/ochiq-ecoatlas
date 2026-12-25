@@ -7,7 +7,7 @@ International (CC BY 4.0)** licence:
 https://creativecommons.org/licenses/by/4.0/
 
 Attribution: cite **"Ochiq EcoAtlas project (2026), Ochiq EcoAtlas — Environment
-and climate of Uzbekistan's districts and regions, version 0.1.0"** with
+and climate of Uzbekistan's districts and regions, version 0.7.2"** with
 the site/repository URL, and cite the underlying source of each figure
 (named in the registry) with its year, unit and spatial-support class.
 
@@ -33,6 +33,42 @@ between them matters:
   isolated and separable in downloads so its share-alike terms do not
   attach to the CC BY compilation around it.
 
+## Carve-outs — NOT covered by the CC BY compilation licence
+
+- **UNEP digitised tables** (`data/atlas/*.csv`, 15 tables from UNEP
+  *Atlas of Environmental Change — Republic of Uzbekistan*, 2025):
+  reproduced for **non-commercial educational purposes with
+  acknowledgement** under the UNEP licence terms. Commercial use
+  requires UNEP permission; stock photographs are excluded and none
+  are reproduced. These tables are **not** CC BY 4.0 and must not be
+  relicensed as such. Attribution: "Source: UNEP (2025) Atlas of
+  Environmental Change — Republic of Uzbekistan."
+- **IMRS/HSE Atlas (2026) and CAREC material**: the book states no
+  reuse licence, and transcription with attribution is not a licence.
+  EcoAtlas cites its structure and publishes only licence-clear
+  recomputed data. The transcribed working notes in this repository
+  (`docs/IMRS_ATLAS_PAGES.md`, `docs/IMRS_HSE_ATLAS_SOURCES.md`,
+  `docs/IMRS_DOWNLOAD_2026-12-24.md`, `docs/ECOATLAS_SOURCE.md`) are
+  **internal research notes: not deployed to the website (deploy
+  allowlist, `scripts/stage_site.py`), not licensed for reuse**, and
+  no rights are granted in the underlying book text/tables.
+- **Global Solar Atlas** (solar PVOUT/GHI point values): CC BY 4.0
+  **with the mandatory and binding addition** in the GSA terms of use
+  (https://globalsolaratlas.info/support/terms-of-use): disputes
+  under the licence that cannot be settled amicably are submitted to
+  mediation under the WIPO Mediation Rules, and if unresolved within
+  45 days to final binding arbitration under UNCITRAL rules at the
+  licensor's seat. Requested citation: "Data obtained from the Global
+  Solar Atlas, a free web-based application developed and operated by
+  Solargis s.r.o. on behalf of the World Bank Group, utilizing
+  Solargis data, with funding provided by ESMAP.
+  https://globalsolaratlas.info" No endorsement by Solargis, the
+  World Bank Group or ESMAP is implied.
+- **Open-Meteo** (live temperature tile; ERA5/CAMS/CMIP6 series via
+  its APIs): data CC BY 4.0 with Copernicus/ECMWF attribution; credit
+  link https://open-meteo.com/ is shown on the site. Free-API
+  non-commercial terms apply to the API service.
+
 ## Underlying-source terms
 
 No licence is claimed over third-party data beyond the compilation rights
@@ -50,11 +86,13 @@ wins over this summary):
 - **WRI Aqueduct 4.0**: CC BY 4.0, attribution required; basin-level
   modelled values must keep their modelled label.
 - **ESA WorldCover**: CC BY 4.0 (2020/2021 editions).
-- **CAMS via Open-Meteo** (Phase 3): CAMS CC BY 4.0; Open-Meteo free tier
-  is non-commercial with attribution — this site is non-commercial, and
-  the terms must be revisited if that ever changes.
-- **ERA5 / ERA5-Land** (Phase 4 candidates): CC BY 4.0 since July 2025;
-  CDS account required for retrieval.
+- **CAMS/ERA5/CMIP6 via Open-Meteo**: see carve-out above; CAMS and
+  ERA5 are Copernicus/ECMWF data under CC BY 4.0.
+- **Trends.Earth SDG 15.3.1, Wang et al. soil salinity, ISRIC
+  SoilGrids, GLOBIO4 MSA, Hansen Global Forest Change, ACAG PM2.5**:
+  CC BY 4.0 each, as recorded per indicator in the registry (ACAG
+  exact citation/DOI still unverified).
+- **NASA LHASA landslide susceptibility**: NASA open data, cite NASA.
 - **EDGAR** (Phase 5): EU reuse with attribution; current terms to be
   re-verified at build time before publication.
 - **NASA FIRMS / Black Marble / MODIS**: NASA open science; FIRMS API key

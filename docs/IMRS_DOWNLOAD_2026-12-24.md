@@ -1,5 +1,8 @@
 # IMRS/HSE sources — download integration 2026-12-24 (v0.5.0)
 
+> **Internal research notes — not deployed, not licensed for reuse.** Kept in the repository for reproducibility; excluded from the website by the deploy allowlist (`scripts/stage_site.py`). Transcription with attribution is not a licence (see LICENSE-DATA.md carve-outs).
+
+
 Owner instruction: "Download all." All 24 spatial sources in
 `IMRS_HSE_ATLAS_SOURCES.md` were attempted. **65 new series published**
 (site 30 → 95; canonical registry 40 → 118, published 83). Ecological

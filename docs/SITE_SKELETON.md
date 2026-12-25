@@ -1,9 +1,10 @@
 # Ochiq EcoAtlas — site skeleton (Phase 0 + Phase 1 water)
 
-Built locally 2026-12-23; Phase 1 water integrated the same day (v0.2.0). No GitHub writes, nothing announced/deployed. Scope per Sobir's decisions:
-air temperature and PM2.5 excluded (linked to Ochiq Tuman, never
-duplicated); land-surface temperature included, always labelled
-"surface temperature — not air temperature".
+Built locally 2026-12-23; Phase 1 water integrated the same day (v0.2.0).
+**Historical skeleton — scope superseded 2026-12-25**: ecological +
+labelled pressure/resource context + temperature/population/area
+context; PM2.5 included as ecological; temperature allowed context.
+This file is internal and not deployed (deploy allowlist).
 
 ## Pages
 

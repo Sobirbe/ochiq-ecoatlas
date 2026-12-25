@@ -343,7 +343,11 @@ full_years = {y: round(statistics.mean(v), 1)
 # OLS trend on monthly anomalies, full years 2003-2022, with annual cycle.
 sel = [(i, v) for i, (lab, v) in enumerate(zip(labels, monthly))
        if 2003 <= int(lab[:4]) <= 2022]
-t = np.array([i for i, _ in sel], dtype=float) / 12.0
+# Calendar time, NOT observation index: 31 GRACE/GRACE-FO gap months
+# in 2003-2022 are missing and must not be compressed (index time
+# overstated the trend as -3.58; calendar OLS is -3.02 +- 0.26).
+t = np.array([((int(labels[i][:4]) - 2003) * 12 + int(labels[i][5:7]) - 1)
+              for i, _ in sel], dtype=float) / 12.0
 v = np.array([v for _, v in sel])
 month_of = np.array([int(labels[i][5:7]) for i, _ in sel])
 X = [np.ones_like(t), t]
@@ -359,7 +363,7 @@ slope, slope_se = float(beta[1]), float(np.sqrt(cov[1, 1]))
 print(f"G3P territory trend 2003-2022: {slope:.2f} ± {slope_se:.2f} mm/yr")
 gw = {
     "id": "groundwater_storage_anomaly_g3p",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "source": ("Güntner et al. (2024) Global Gravity-based Groundwater "
                "Product (G3P) V.1.12, GFZ Data Services, "
                "doi:10.5880/G3P.2024.001 (CC BY 4.0)"),
@@ -370,7 +374,9 @@ gw = {
                "territory). Basin/national context only — the effective "
                "resolution is ~250 km, so no district values are "
                "published. Trend: OLS on monthly anomalies 2003–2022 "
-               "with calendar-month effects; standard error does not "
+               "with calendar-month effects and calendar time (209 of 240 "
+               "months present; gap months missing, not compressed); "
+               "standard error does not "
                "account for autocorrelation, so treat ± as a lower bound."),
     "book_comparison": ("IMRS/HSE Atlas 2026 (pp. 36–37) reports "
                         "−5.2±1.3 mm/yr for the Amu Darya and Syr Darya "

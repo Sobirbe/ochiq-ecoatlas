@@ -1,5 +1,8 @@
 # UNEP Atlas of Environmental Change — source inventory for Ochiq EcoAtlas
 
+> **Internal research notes — not deployed, not licensed for reuse.** Kept in the repository for reproducibility; excluded from the website by the deploy allowlist (`scripts/stage_site.py`). Transcription with attribution is not a licence (see LICENSE-DATA.md carve-outs).
+
+
 Inspected 2026-12-23 at the project owner's instruction ("use it as one of
 sources for our site"; "U can copy. It is open."). Facts and metadata only
 are recorded here; no atlas text or map artwork is reproduced in this

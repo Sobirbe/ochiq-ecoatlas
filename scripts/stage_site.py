@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Stage ONLY the public allowlist into _site (deploy leakage fix,
+2026-12-25). The old workflow copied all of data/ and docs/, which
+published removed-scope series and internal IMRS transcription notes
+by URL. This script is the single allowlist: the GitHub Pages
+workflow runs it instead of cp -r (see docs/DEPLOY_ALLOWLIST.md for
+the exact workflow lines; the Muse GitHub App cannot edit workflow
+files, so the owner applies that change).
+
+Usage: python3 scripts/stage_site.py [outdir]   (default _site)
+Exit 1 if a required file is missing or an excluded file would stage.
+"""
+import json
+import os
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site")
+if not os.path.isabs(OUT):
+    OUT = os.path.join(ROOT, OUT)
+
+# Root files that are public.
+ROOT_FILES = ["index.html", "aral.html", "data.html", "plates.html",
+              "profile.html", "robots.txt", "sitemap.xml", "og.png",
+              "version.json", "LICENSE", "LICENSE-DATA.md",
+              "CITATION.cff", "README.md"]
+# Public docs only. Internal notes stay in the repo, never deployed:
+# IMRS_ATLAS_PAGES.md, IMRS_DOWNLOAD_2026-12-24.md,
+# IMRS_HSE_ATLAS_SOURCES.md, ECOATLAS_SOURCE.md, OVERNIGHT_2026-12-24.md,
+# REPO_SETUP.md, SITE_SKELETON.md, DEPLOY_ALLOWLIST.md.
+DOC_FILES = ["docs/METHODS.md", "docs/GAPS.md", "docs/ROADMAP.md",
+             "docs/WATER.md", "docs/CLIMATE_HAZARDS.md",
+             "docs/IMRS_PLATES_V07.md", "docs/REPRODUCIBILITY.md"]
+# Data downloads / core files (series files come from the registry).
+DATA_FILES = ["data/registry.json", "data/indicator_registry.json",
+              "data/district_names.json", "data/boundaries.geojson",
+              "data/aral_rivers.json", "data/climate_hazards.json",
+              "data/groundwater_g3p.json", "data/environment.csv",
+              "data/water_phase1_hooks.json", "data/manifest.json",
+              "data/gsw_district_surface_water.csv",
+              "data/gsw_district_surface_water.json",
+              "data/aqueduct_district_water_stress.csv",
+              "data/aqueduct_district_water_stress.json",
+              "data/aral_area_published.csv",
+              "data/aral_area_published.json",
+              "data/aral_gsw_window.csv", "data/aral_gsw_window.json",
+              "data/unep_atlas2025_built_up_area_region.csv"]
+# UNEP digitised tables: kept public ONLY under the non-commercial
+# educational carve-out in LICENSE-DATA.md (not CC BY).
+ATLAS_DIR = "data/atlas"
+ASSET_DIR = "assets"
+
+# Never staged, even if an allowlist entry is edited carelessly.
+EXCLUDED_SUBSTRINGS = ["sewage_share", "gas_share", "hot_water_share",
+                       "heating_share", "drinking_water",
+                       "siat_drinking", "IMRS_ATLAS_PAGES",
+                       "IMRS_DOWNLOAD", "IMRS_HSE_ATLAS_SOURCES",
+                       "ECOATLAS_SOURCE", "OVERNIGHT", "REPO_SETUP",
+                       "SITE_SKELETON", "DEPLOY_ALLOWLIST"]
+
+
+def stage(rel, staged):
+    src = os.path.join(ROOT, rel)
+    if not os.path.isfile(src):
+        print(f"::error::allowlisted file missing: {rel}")
+        return False
+    if any(x in rel for x in EXCLUDED_SUBSTRINGS):
+        print(f"::error::excluded file in allowlist: {rel}")
+        return False
+    dst = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copyfile(src, dst)
+    staged.append(rel)
+    return True
+
+
+def main():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    staged, ok = [], True
+    for rel in ROOT_FILES + DOC_FILES + DATA_FILES:
+        ok = stage(rel, staged) and ok
+    for d in (ASSET_DIR, ATLAS_DIR):
+        for name in sorted(os.listdir(os.path.join(ROOT, d))):
+            if os.path.isfile(os.path.join(ROOT, d, name)):
+                ok = stage(f"{d}/{name}", staged) and ok
+    # Every published series file, from the site registry — and only
+    # those (removed-scope series files are not in the registry).
+    with open(os.path.join(ROOT, "data/registry.json"),
+              encoding="utf-8") as fh:
+        registry = json.load(fh)
+    for ind in registry["indicators"]:
+        if ind["series_file"] not in staged:
+            ok = stage(ind["series_file"], staged) and ok
+    with open(os.path.join(OUT, ".nojekyll"), "w") as fh:
+        fh.write("")
+    # Leak guard: nothing excluded may exist under the output.
+    for dirpath, _dirs, files in os.walk(OUT):
+        for name in files:
+            rel = os.path.relpath(os.path.join(dirpath, name), OUT)
+            if any(x in rel for x in EXCLUDED_SUBSTRINGS):
+                print(f"::error::excluded file staged: {rel}")
+                ok = False
+    print(f"Staged {len(staged)} files into {OUT}")
+    for rel in sorted(staged):
+        print(" ", rel)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -64,7 +64,9 @@
      2025
     ]
    },
-   "series_file": "data/series/air_pollutant_emissions.json"
+   "series_file": "data/series/air_pollutant_emissions.json",
+   "rankable": true,
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "protected_areas",
@@ -113,7 +115,9 @@
      2025
     ]
    },
-   "series_file": "data/series/protected_areas.json"
+   "series_file": "data/series/protected_areas.json",
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "forest_area",
@@ -155,9 +159,12 @@
     "years": [
      2013,
      2023
-    ]
+    ],
+    "note": "13 regions in the published series; ends 2023 — stale layer, badge the year"
    },
-   "series_file": "data/series/forest_area.json"
+   "series_file": "data/series/forest_area.json",
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "solid_waste_removed",
@@ -206,7 +213,9 @@
      2025
     ]
    },
-   "series_file": "data/series/solid_waste_removed.json"
+   "series_file": "data/series/solid_waste_removed.json",
+   "rankable": true,
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "waste_to_recycling",
@@ -255,7 +264,9 @@
      2025
     ]
    },
-   "series_file": "data/series/waste_to_recycling.json"
+   "series_file": "data/series/waste_to_recycling.json",
+   "rankable": true,
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "waste_collection_points",
@@ -299,7 +310,9 @@
      2025
     ]
    },
-   "series_file": "data/series/waste_collection_points.json"
+   "series_file": "data/series/waste_collection_points.json",
+   "rankable": true,
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "water_withdrawal_total",
@@ -308,7 +321,7 @@
    "labels": {
     "uz-Latn": "Jami suv olish",
     "uz-Cyrl": "Жами сув олиш",
-    "kaa": "Jalǵız suw alıw",
+    "kaa": "Ulıwma suw alıw",
     "ru": "Общий водозабор",
     "en": "Total water withdrawal"
    },
@@ -347,7 +360,9 @@
    },
    "series_file": "data/series/water_withdrawal_total.json",
    "show_in_profile": false,
-   "superseded_in_profile_by": "water_withdrawal_by_sector"
+   "superseded_in_profile_by": "water_withdrawal_by_sector",
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "vegetation_fraction_sentinel",
@@ -372,6 +387,7 @@
    "period": "summer 2025",
    "coverage": {
     "districts_with_data": 205,
+    "district_groups": 205,
     "districts_total": 206,
     "observations": 205,
     "years": [
@@ -379,7 +395,9 @@
      2025
     ]
    },
-   "series_file": "data/series/vegetation_fraction_sentinel.json"
+   "series_file": "data/series/vegetation_fraction_sentinel.json",
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "vegetation_change",
@@ -404,6 +422,7 @@
    "period": "2019–20 vs 2024–26",
    "coverage": {
     "districts_with_data": 205,
+    "district_groups": 205,
     "districts_total": 206,
     "observations": 205,
     "years": [
@@ -411,7 +430,9 @@
      2026
     ]
    },
-   "series_file": "data/series/vegetation_change.json"
+   "series_file": "data/series/vegetation_change.json",
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "summer_lst_population_weighted",
@@ -438,15 +459,19 @@
    "period": "summer 2025",
    "coverage": {
     "districts_with_data": 177,
+    "district_groups": 205,
     "districts_total": 206,
     "observations": 177,
     "years": [
      2025,
      2025
-    ]
+    ],
+    "note": "177 of 205 district groups pass the coverage gate; the rest stay missing, never zero"
    },
    "series_file": "data/series/summer_lst_population_weighted.json",
-   "note": "Land-surface temperature, not air temperature (Sobir's ruling: LST in, air temperature out)."
+   "note": "Land-surface temperature, not air temperature (Sobir's ruling: LST in, air temperature out).",
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "built_up_share_ghsl",
@@ -473,6 +498,7 @@
    "period": "2025",
    "coverage": {
     "districts_with_data": 205,
+    "district_groups": 205,
     "districts_total": 206,
     "observations": 205,
     "years": [
@@ -480,7 +506,9 @@
      2025
     ]
    },
-   "series_file": "data/series/built_up_share_ghsl.json"
+   "series_file": "data/series/built_up_share_ghsl.json",
+   "rankable": true,
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "climatic_water_deficit",
@@ -507,6 +535,7 @@
    "period": "1991–2020 baseline",
    "coverage": {
     "districts_with_data": 205,
+    "district_groups": 205,
     "districts_total": 206,
     "observations": 205,
     "years": [
@@ -516,7 +545,9 @@
    },
    "series_file": "data/series/climatic_water_deficit.json",
    "note_key": "note_climatic_deficit",
-   "map_eligible": true
+   "map_eligible": true,
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "surface_water_extent_share",
@@ -553,7 +584,9 @@
    "series_file": "data/water_surface_water_extent_share.json",
    "note_key": "note_surface_extent",
    "status": "published",
-   "map_eligible": true
+   "map_eligible": true,
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "surface_water_permanent_share",
@@ -590,7 +623,9 @@
    "series_file": "data/water_surface_water_permanent_share.json",
    "note_key": "note_surface_permanent",
    "status": "published",
-   "map_eligible": true
+   "map_eligible": true,
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "baseline_water_stress",
@@ -627,7 +662,9 @@
    "series_file": "data/water_baseline_water_stress.json",
    "note_key": "note_baseline_stress",
    "status": "published",
-   "map_eligible": true
+   "map_eligible": true,
+   "rankable": false,
+   "scope_class": "ecological"
   },
   {
    "id": "water_withdrawal_by_sector",
@@ -684,7 +721,9 @@
    "series_file": "data/water_water_withdrawal_by_sector.json",
    "note_key": "note_withdrawal_sector",
    "status": "published",
-   "map_eligible": false
+   "map_eligible": false,
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "aral_sea_remaining_water_area_kravtsova_2005",
@@ -736,7 +775,9 @@
    "note_key": "note_aral_published",
    "status": "published",
    "map_eligible": false,
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "aral_sea_remaining_water_area_chang_2025",
@@ -779,7 +820,9 @@
    "note_key": "note_aral_published",
    "status": "published",
    "map_eligible": false,
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "aral_exposed_bed_area",
@@ -817,7 +860,9 @@
    "note_key": "note_aral_window",
    "status": "published",
    "map_eligible": false,
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "scope_class": "ecological"
   },
   {
    "id": "flood_risk_score",
@@ -833,8 +878,20 @@
     "en": "Riverine flood risk (score)"
    },
    "series_file": "data/series/flood_risk_score.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "baseline 1979-2019 modelled",
+   "polarity": "context",
+   "rankable": false,
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2019,
+     2019
+    ],
+    "period": "baseline 1979-2019 modelled"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "tree_cover_ge30_share_2000",
@@ -850,8 +907,20 @@
     "en": "Tree cover ≥30% share, 2000"
    },
    "series_file": "data/series/tree_cover_ge30_share_2000.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "2000",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2000,
+     2000
+    ],
+    "period": "2000"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "tree_cover_loss_share_2001_2025",
@@ -867,8 +936,20 @@
     "en": "Tree-cover gross loss 2001–2025"
    },
    "series_file": "data/series/tree_cover_loss_share_2001_2025.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "2001-2025 gross loss",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2025,
+     2025
+    ],
+    "period": "2001-2025 gross loss"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "land_degradation_share_sdg1531",
@@ -884,8 +965,20 @@
     "en": "Land degradation share (SDG 15.3.1)"
    },
    "series_file": "data/series/land_degradation_share_sdg1531.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "2008-2023 window",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2023,
+     2023
+    ],
+    "period": "2008-2023 window"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "soil_salinity_share_ece_gt4",
@@ -901,8 +994,20 @@
     "en": "Saline soil share (ECe>4)"
    },
    "series_file": "data/series/soil_salinity_share_ece_gt4.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "2024 modelled",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 203,
+    "units_total": 205,
+    "observations": 203,
+    "years": [
+     2024,
+     2024
+    ],
+    "period": "2024 modelled"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "soc_stock_0_30cm",
@@ -918,8 +1023,16 @@
     "en": "Soil organic carbon stock 0–30 cm"
    },
    "series_file": "data/series/soc_stock_0_30cm.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "SoilGrids 2.0 baseline",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 191,
+    "units_total": 205,
+    "observations": 191,
+    "period": "SoilGrids 2.0 baseline"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "biodiversity_intactness_msa",
@@ -935,8 +1048,20 @@
     "en": "Biodiversity intactness (MSA)"
    },
    "series_file": "data/series/biodiversity_intactness_msa.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "2015 modelled",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "years": [
+     2015,
+     2015
+    ],
+    "period": "2015 modelled"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "landslide_susceptibility_high_share",
@@ -952,8 +1077,16 @@
     "en": "High landslide susceptibility share"
    },
    "series_file": "data/series/landslide_susceptibility_high_share.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "modelled susceptibility",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "period": "modelled susceptibility"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "pm25_exposure_population_weighted",
@@ -969,8 +1102,20 @@
     "en": "PM2.5 exposure (population-weighted)"
    },
    "series_file": "data/series/pm25_exposure_population_weighted.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "2015-2024 modelled",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 2050,
+    "years": [
+     2015,
+     2024
+    ],
+    "period": "2015-2024 modelled"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "population_context",
@@ -986,8 +1131,20 @@
     "en": "Population (context)"
    },
    "series_file": "data/series/population_context.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "2010-2026",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 206,
+    "units_total": 206,
+    "observations": 3381,
+    "years": [
+     2010,
+     2026
+    ],
+    "period": "2010-2026"
+   },
+   "scope_class": "allowed_context"
   },
   {
    "id": "district_area_context",
@@ -1003,8 +1160,16 @@
     "en": "Territory area (context)"
    },
    "series_file": "data/series/district_area_context.json",
-   "period": "see series",
-   "polarity": "context"
+   "period": "candidate geometry",
+   "polarity": "context",
+   "rankable": true,
+   "coverage": {
+    "units_with_data": 205,
+    "units_total": 205,
+    "observations": 205,
+    "period": "candidate geometry"
+   },
+   "scope_class": "allowed_context"
   },
   {
    "id": "built_volume_density_ghsl",
@@ -1022,7 +1187,17 @@
    "series_file": "data/series/built_volume_density_ghsl.json",
    "period": "1975, 1990, 2000, 2010, 2020 epochs (2025/2030 projections excluded)",
    "polarity": "neutral",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 1025,
+    "value_min": 0.041,
+    "value_max": 3782.806
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "built_volume_total_ghsl",
@@ -1040,7 +1215,17 @@
    "series_file": "data/series/built_volume_total_ghsl.json",
    "period": "1975, 1990, 2000, 2010, 2020 epochs (2025/2030 projections excluded)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 1025,
+    "value_min": 1.9712,
+    "value_max": 472.8952
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_alfalfa_harvested_area_share_cropgrids",
@@ -1058,7 +1243,17 @@
    "series_file": "data/series/crop_alfalfa_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 0.26
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_all173_harvested_area_share_cropgrids",
@@ -1076,7 +1271,17 @@
    "series_file": "data/series/crop_all173_harvested_area_share_cropgrids.json",
    "period": "circa 2020; sum of all 173 CROPGRIDS crops (harvested area)",
    "polarity": "neutral",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 56.016
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_all173_physical_area_share_cropgrids",
@@ -1094,7 +1299,17 @@
    "series_file": "data/series/crop_all173_physical_area_share_cropgrids.json",
    "period": "circa 2020; sum of all 173 CROPGRIDS crops (physical area)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 56.016
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_barley_harvested_area_share_cropgrids",
@@ -1112,7 +1327,17 @@
    "series_file": "data/series/crop_barley_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 4.564
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_cotton_harvested_area_share_cropgrids",
@@ -1130,7 +1355,17 @@
    "series_file": "data/series/crop_cotton_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 10.943
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_grape_harvested_area_share_cropgrids",
@@ -1148,7 +1383,17 @@
    "series_file": "data/series/crop_grape_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 6.827
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_maize_harvested_area_share_cropgrids",
@@ -1166,7 +1411,17 @@
    "series_file": "data/series/crop_maize_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 3.326
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_major10_harvested_area_share_cropgrids",
@@ -1184,7 +1439,17 @@
    "series_file": "data/series/crop_major10_harvested_area_share_cropgrids.json",
    "period": "circa 2020; sum of 10 major crops only, not all 173",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 45.355
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_potato_harvested_area_share_cropgrids",
@@ -1202,7 +1467,17 @@
    "series_file": "data/series/crop_potato_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 4.557
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_rice_harvested_area_share_cropgrids",
@@ -1220,7 +1495,17 @@
    "series_file": "data/series/crop_rice_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 1.104
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_sunflower_harvested_area_share_cropgrids",
@@ -1238,7 +1523,17 @@
    "series_file": "data/series/crop_sunflower_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 1.327
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_tomato_harvested_area_share_cropgrids",
@@ -1256,7 +1551,17 @@
    "series_file": "data/series/crop_tomato_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 1.096
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "crop_wheat_harvested_area_share_cropgrids",
@@ -1274,7 +1579,17 @@
    "series_file": "data/series/crop_wheat_harvested_area_share_cropgrids.json",
    "period": "circa 2020 (CROPGRIDS v1.08)",
    "polarity": "neutral",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "value_min": 0.0,
+    "value_max": 28.391
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "landcover_bare_share_esri",
@@ -1292,7 +1607,18 @@
    "series_file": "data/series/landcover_bare_share_esri.json",
    "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
    "polarity": "neutral",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "note_key": "note_esri_residual",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 615,
+    "value_min": 0.0,
+    "value_max": 66.628
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "landcover_built_share_esri",
@@ -1310,7 +1636,18 @@
    "series_file": "data/series/landcover_built_share_esri.json",
    "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "note_key": "note_esri_residual",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 615,
+    "value_min": 0.026,
+    "value_max": 100.0
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "landcover_crops_share_esri",
@@ -1328,7 +1665,18 @@
    "series_file": "data/series/landcover_crops_share_esri.json",
    "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
    "polarity": "neutral",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "note_key": "note_esri_residual",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 615,
+    "value_min": 0.0,
+    "value_max": 96.157
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "landcover_flooded_vegetation_share_esri",
@@ -1346,7 +1694,18 @@
    "series_file": "data/series/landcover_flooded_vegetation_share_esri.json",
    "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "note_key": "note_esri_residual",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 615,
+    "value_min": 0.0,
+    "value_max": 3.254
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "landcover_rangeland_share_esri",
@@ -1364,7 +1723,18 @@
    "series_file": "data/series/landcover_rangeland_share_esri.json",
    "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
    "polarity": "neutral",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "note_key": "note_esri_residual",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 615,
+    "value_min": 0.0,
+    "value_max": 95.719
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "landcover_snow_ice_share_esri",
@@ -1382,7 +1752,18 @@
    "series_file": "data/series/landcover_snow_ice_share_esri.json",
    "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "note_key": "note_esri_residual",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 615,
+    "value_min": 0.0,
+    "value_max": 3.693
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "landcover_trees_share_esri",
@@ -1400,7 +1781,18 @@
    "series_file": "data/series/landcover_trees_share_esri.json",
    "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
    "polarity": "higher_better",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "note_key": "note_esri_residual",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 615,
+    "value_min": 0.0,
+    "value_max": 2.995
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "landcover_water_share_esri",
@@ -1418,7 +1810,18 @@
    "series_file": "data/series/landcover_water_share_esri.json",
    "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
    "polarity": "neutral",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "note_key": "note_esri_residual",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "districts_total": 206,
+    "observations": 615,
+    "value_min": 0.0,
+    "value_max": 24.733
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "flood_hazard_undefended_10y_area_share",
@@ -1436,7 +1839,17 @@
    "series_file": "data/series/flood_hazard_undefended_10y_area_share.json",
    "period": "modelled undefended, 10-year return period, assessment 2022",
    "polarity": "higher_worse",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 27,
+    "min": 0.0,
+    "max": 30.5701,
+    "median": 1.7105
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "flood_hazard_undefended_100y_area_share",
@@ -1454,7 +1867,17 @@
    "series_file": "data/series/flood_hazard_undefended_100y_area_share.json",
    "period": "modelled undefended, 100-year return period, assessment 2022",
    "polarity": "higher_worse",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 21,
+    "min": 0.0,
+    "max": 52.9871,
+    "median": 3.5032
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "flood_hazard_undefended_500y_area_share",
@@ -1472,7 +1895,17 @@
    "series_file": "data/series/flood_hazard_undefended_500y_area_share.json",
    "period": "modelled undefended, 500-year return period, assessment 2022",
    "polarity": "higher_worse",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 19,
+    "min": 0.0,
+    "max": 65.4582,
+    "median": 4.4792
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "flood_hazard_undefended_100y_depth_ge1m_area_share",
@@ -1490,7 +1923,17 @@
    "series_file": "data/series/flood_hazard_undefended_100y_depth_ge1m_area_share.json",
    "period": "modelled undefended, 100-year return period, depth >=1 m, assessment 2022",
    "polarity": "higher_worse",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 23,
+    "min": 0.0,
+    "max": 19.0206,
+    "median": 0.6784
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "hydropower_operating_capacity_mw",
@@ -1508,7 +1951,17 @@
    "series_file": "data/series/hydropower_operating_capacity_mw.json",
    "period": "HP:CA v1 inventory (2025)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 179,
+    "min": 0.0,
+    "max": 1036.68,
+    "median": 0.0
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "hydropower_operating_plant_count",
@@ -1526,7 +1979,17 @@
    "series_file": "data/series/hydropower_operating_plant_count.json",
    "period": "HP:CA v1 inventory (2025)",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 179,
+    "min": 0.0,
+    "max": 6.0,
+    "median": 0.0
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "hydropower_planned_capacity_mw",
@@ -1544,7 +2007,17 @@
    "series_file": "data/series/hydropower_planned_capacity_mw.json",
    "period": "HP:CA v1 inventory (2025)",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 203,
+    "min": 0.0,
+    "max": 930.0,
+    "median": 0.0
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "lake_reservoir_area_share_hydrolakes",
@@ -1562,7 +2035,17 @@
    "series_file": "data/series/lake_reservoir_area_share_hydrolakes.json",
    "period": "HydroLAKES v1.0, >=10 ha, 2016-era shorelines",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 95,
+    "min": 0.0,
+    "max": 38.4897,
+    "median": 0.0157
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "lake_reservoir_count_hydrolakes",
@@ -1580,7 +2063,17 @@
    "series_file": "data/series/lake_reservoir_count_hydrolakes.json",
    "period": "HydroLAKES v1.0, >=10 ha",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "district_groups": 205,
+    "groups_with_value": 205,
+    "groups_zero": 94,
+    "min": 0.0,
+    "max": 118.0,
+    "median": 1.0
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cams_aerosol_optical_depth_mean_annual_point",
@@ -1598,7 +2091,20 @@
    "series_file": "data/series/cams_aerosol_optical_depth_mean_annual_point.json",
    "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     2023,
+     2024,
+     2025
+    ],
+    "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cams_dust_concentration_mean_annual_point",
@@ -1616,7 +2122,20 @@
    "series_file": "data/series/cams_dust_concentration_mean_annual_point.json",
    "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     2023,
+     2024,
+     2025
+    ],
+    "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cams_dust_days_daily_mean_gt100ug_annual_point",
@@ -1634,7 +2153,20 @@
    "series_file": "data/series/cams_dust_days_daily_mean_gt100ug_annual_point.json",
    "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     2023,
+     2024,
+     2025
+    ],
+    "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cams_dust_days_daily_mean_gt50ug_annual_point",
@@ -1652,7 +2184,20 @@
    "series_file": "data/series/cams_dust_days_daily_mean_gt50ug_annual_point.json",
    "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     2023,
+     2024,
+     2025
+    ],
+    "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point",
@@ -1670,7 +2215,16 @@
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point",
@@ -1688,7 +2242,16 @@
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point",
@@ -1706,7 +2269,16 @@
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point",
@@ -1724,7 +2296,16 @@
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point",
@@ -1742,7 +2323,16 @@
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point",
@@ -1760,7 +2350,16 @@
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_precipitation_annual_2041_2060_ssp245_nex",
@@ -1778,7 +2377,16 @@
    "series_file": "data/series/cmip6_precipitation_annual_2041_2060_ssp245_nex.json",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp245",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp245"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_precipitation_annual_2041_2060_ssp585_nex",
@@ -1796,7 +2404,16 @@
    "series_file": "data/series/cmip6_precipitation_annual_2041_2060_ssp585_nex.json",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_precipitation_annual_historical_1995_2014_nex",
@@ -1814,7 +2431,16 @@
    "series_file": "data/series/cmip6_precipitation_annual_historical_1995_2014_nex.json",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 1995–2014 mean",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 1995–2014 mean"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex",
@@ -1832,7 +2458,16 @@
    "series_file": "data/series/cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex.json",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp245 minus 1995–2014",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp245 minus 1995–2014"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex",
@@ -1850,7 +2485,16 @@
    "series_file": "data/series/cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex.json",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp585 minus 1995–2014",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp585 minus 1995–2014"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex",
@@ -1868,7 +2512,16 @@
    "series_file": "data/series/cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex.json",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp245 vs 1995–2014",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp245 vs 1995–2014"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex",
@@ -1886,7 +2539,16 @@
    "series_file": "data/series/cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex.json",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp585 vs 1995–2014",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp585 vs 1995–2014"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "elevation_max_copernicus_dem_glo90",
@@ -1904,7 +2566,16 @@
    "series_file": "data/series/elevation_max_copernicus_dem_glo90.json",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; maximum of 250 m cells, not summit elevation",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; maximum of 250 m cells, not summit elevation"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "elevation_mean_copernicus_dem_glo90",
@@ -1922,7 +2593,16 @@
    "series_file": "data/series/elevation_mean_copernicus_dem_glo90.json",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "elevation_min_copernicus_dem_glo90",
@@ -1940,7 +2620,16 @@
    "series_file": "data/series/elevation_min_copernicus_dem_glo90.json",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "era5_air_temperature_mean_annual_point_context",
@@ -1958,7 +2647,51 @@
    "series_file": "data/series/era5_air_temperature_mean_annual_point_context.json",
    "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
+   },
+   "scope_class": "allowed_context"
   },
   {
    "id": "era5_precipitation_annual_point",
@@ -1976,7 +2709,51 @@
    "series_file": "data/series/era5_precipitation_annual_point.json",
    "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "era5_precipitation_normal_1991_2020_point",
@@ -1994,7 +2771,16 @@
    "series_file": "data/series/era5_precipitation_normal_1991_2020_point.json",
    "period": "1991–2020 mean of annual totals, ERA5 point (modelled)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "1991–2020 mean of annual totals, ERA5 point (modelled)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "era5_reference_evapotranspiration_et0_annual_point",
@@ -2012,7 +2798,51 @@
    "series_file": "data/series/era5_reference_evapotranspiration_et0_annual_point.json",
    "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "era5_reference_evapotranspiration_et0_normal_1991_2020_point",
@@ -2030,7 +2860,16 @@
    "series_file": "data/series/era5_reference_evapotranspiration_et0_normal_1991_2020_point.json",
    "period": "1991–2020 mean of annual totals, ERA5 point (modelled)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "1991–2020 mean of annual totals, ERA5 point (modelled)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "era5_soil_moisture_0_7cm_annual_point",
@@ -2048,7 +2887,27 @@
    "series_file": "data/series/era5_soil_moisture_0_7cm_annual_point.json",
    "period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "era5_soil_moisture_7_28cm_annual_point",
@@ -2066,7 +2925,27 @@
    "series_file": "data/series/era5_soil_moisture_7_28cm_annual_point.json",
    "period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": false,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "koppen_geiger_dominant_class_share_1991_2020",
@@ -2084,7 +2963,16 @@
    "series_file": "data/series/koppen_geiger_dominant_class_share_1991_2020.json",
    "period": "1991–2020 share of dominant class",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "1991–2020 share of dominant class"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "koppen_geiger_dominant_class_share_2041_2070_ssp245",
@@ -2102,7 +2990,16 @@
    "series_file": "data/series/koppen_geiger_dominant_class_share_2041_2070_ssp245.json",
    "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) share of dominant class",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) share of dominant class"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "slope_mean_250m_copernicus_dem_glo90",
@@ -2120,7 +3017,16 @@
    "series_file": "data/series/slope_mean_250m_copernicus_dem_glo90.json",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; slope computed on 250 m grid",
    "polarity": "context",
-   "show_in_profile": false
+   "show_in_profile": false,
+   "rankable": true,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; slope computed on 250 m grid"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "slope_share_ge15deg_250m_copernicus_dem_glo90",
@@ -2138,7 +3044,16 @@
    "series_file": "data/series/slope_share_ge15deg_250m_copernicus_dem_glo90.json",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; share of 250 m cells with slope >=15 degrees",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "districts_with_data": 205,
+    "district_groups": 205,
+    "districts_total": 206,
+    "years": [],
+    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; share of 250 m cells with slope >=15 degrees"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "wind_speed_100m_mean",
@@ -2156,7 +3071,18 @@
    "series_file": "data/series/wind_speed_100m_mean.json",
    "period": "long-term mean climatology (static, no year)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "long-term mean climatology (static, no year)",
+    "district_mean_min_ms": 2.307,
+    "district_mean_median_ms": 4.514,
+    "district_mean_max_ms": 7.833
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "ecoregion_dominant_share",
@@ -2174,7 +3100,24 @@
    "series_file": "data/series/ecoregion_dominant_share.json",
    "period": "2017 static ecoregion map",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "2017 static ecoregion map",
+    "ecoregions_present_in_districts": 8,
+    "dominant_counts": {
+     "Alai-Western Tian Shan steppe": 101,
+     "Central Asian southern desert": 35,
+     "Gissaro-Alai open woodlands": 33,
+     "Central Asian riparian woodlands": 20,
+     "Badghyz and Karabil semi-desert": 12,
+     "Central Asian northern desert": 4
+    }
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "chelsa_temperature_january_1981_2010",
@@ -2196,7 +3139,15 @@
    "also_in": [
     "land",
     "hazards"
-   ]
+   ],
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
+   },
+   "scope_class": "allowed_context"
   },
   {
    "id": "chelsa_temperature_july_1981_2010",
@@ -2218,7 +3169,15 @@
    "also_in": [
     "land",
     "hazards"
-   ]
+   ],
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
+   },
+   "scope_class": "allowed_context"
   },
   {
    "id": "chelsa_precipitation_january_1981_2010",
@@ -2239,7 +3198,15 @@
    "show_in_profile": true,
    "also_in": [
     "land"
-   ]
+   ],
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "chelsa_precipitation_july_1981_2010",
@@ -2260,7 +3227,15 @@
    "show_in_profile": true,
    "also_in": [
     "land"
-   ]
+   ],
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "solar_pv_potential",
@@ -2278,7 +3253,15 @@
    "series_file": "data/series/solar_pv_potential.json",
    "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)"
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "solar_ghi_point",
@@ -2296,7 +3279,15 @@
    "series_file": "data/series/solar_ghi_point.json",
    "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": false,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)"
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "wind_capacity_factor_iec3_100m",
@@ -2314,7 +3305,15 @@
    "series_file": "data/series/wind_capacity_factor_iec3_100m.json",
    "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)"
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "wind_power_density_100m",
@@ -2332,7 +3331,15 @@
    "series_file": "data/series/wind_power_density_100m.json",
    "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)"
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "wind_yield_3mw_theoretical",
@@ -2350,7 +3357,15 @@
    "series_file": "data/series/wind_yield_3mw_theoretical.json",
    "period": "derived: district-mean IEC3 capacity factor × 3 MW × 8760 h (Global Wind Atlas 4.0 climatology; theoretical screening value, not a site yield)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "derived: district-mean IEC3 capacity factor × 3 MW × 8760 h (Global Wind Atlas 4.0 climatology; theoretical screening value, not a site yield)"
+   },
+   "scope_class": "pressure_or_resource_context"
   },
   {
    "id": "cmip6_summer_wind_speed_historical_1995_2014_nex",
@@ -2371,7 +3386,15 @@
    "show_in_profile": true,
    "also_in": [
     "land"
-   ]
+   ],
+   "rankable": false,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; 1995–2014"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
@@ -2392,7 +3415,15 @@
    "show_in_profile": true,
    "also_in": [
     "land"
-   ]
+   ],
+   "rankable": false,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp245 minus 1995–2014"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex",
@@ -2413,7 +3444,15 @@
    "show_in_profile": true,
    "also_in": [
     "land"
-   ]
+   ],
+   "rankable": false,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp585 minus 1995–2014"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "groundwater_storage_anomaly_g3p",
@@ -2431,7 +3470,15 @@
    "series_file": "data/series/groundwater_storage_anomaly_g3p.json",
    "period": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 1,
+    "district_groups_total": 1,
+    "observations": 1,
+    "period": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "koppen_geiger_dominant_class_1991_2020",
@@ -2449,7 +3496,15 @@
    "series_file": "data/series/koppen_geiger_dominant_class_1991_2020.json",
    "period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
    "polarity": "context",
-   "show_in_profile": true
+   "show_in_profile": true,
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "koppen_geiger_dominant_class_2041_2070_ssp245",
@@ -2470,7 +3525,15 @@
    "show_in_profile": true,
    "also_in": [
     "hazards"
-   ]
+   ],
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
+   },
+   "scope_class": "ecological"
   },
   {
    "id": "ecoregion_dominant_name",
@@ -2491,7 +3554,15 @@
    "show_in_profile": true,
    "also_in": [
     "land"
-   ]
+   ],
+   "rankable": true,
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name"
+   },
+   "scope_class": "ecological"
   }
  ],
  "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is only an integration-status manifest and carries no values. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win.",
@@ -2546,5 +3617,12 @@
    "forest_area",
    "ecoregion_dominant_share"
   ]
- }
+ },
+ "counts": {
+  "indicators_on_site": 111,
+  "in_district_profile": 63,
+  "not_in_district_profile": 48,
+  "profile_note": "63 = 61 theme-tab rows + population/area context headline; the other 48 are data-centre / plates / Aral / region-context only"
+ },
+ "scope_rule": "Ecological indicators, plus labelled environmental pressure/resource context (cropland, hydropower, built volume, waste, emissions, solar/wind potential) and allowed context only: temperature, population, territory area. PM2.5 included as ecological. Housing amenities and drinking-water provision removed to Ochiq Tuman."
 }

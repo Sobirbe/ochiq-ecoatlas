@@ -1,0 +1,9 @@
+# Build-script dependencies, pinned from the build venv (2026-12-25).
+# Checker/staging/manifest need only the Python 3.12 standard library.
+numpy==2.5.5
+rasterio==1.5.2
+geopandas==1.2.1
+shapely==2.2.0
+pyogrio==0.13.0
+pyproj==3.8.0
+pandas==3.1.2

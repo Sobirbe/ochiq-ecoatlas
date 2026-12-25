@@ -30,7 +30,7 @@
   "ru",
   "en"
  ],
- "licence": "Data compilation CC BY 4.0; code MIT; boundary GeoJSON ODbL (see LICENSE-DATA.md)",
+ "licence": "Data compilation CC BY 4.0 with carve-outs (UNEP tables non-commercial educational; IMRS/CAREC transcribed notes not licensed for reuse and not deployed; GSA mandatory clause; boundary ODbL) — see LICENSE-DATA.md",
  "limitations": [
   "Karakalpak native review pending; Karakalpak district names not yet sourced (0/206), Uzbek Latin fallback",
   "Boundaries are candidate research geometry, not official",
@@ -40,7 +40,7 @@
   "Aqueduct water stress is modelled basin context allocated by area, not district measurement",
   "Summer land-surface temperature covers 177 of 205 district groups; forest area is regional, 13 regions, to 2023",
   "Plate IX hazard indices are percentile-rank composites of modelled/coarse inputs (order indicative); SSP1-2.6 not published (no open ensemble held); glacier/dust/flood baseline-current only, no scenario layer; IMRS/HSE book ensemble/baseline differ (5-model CMIP6 2040-2059 vs 1981-2010)",
-  "Groundwater storage anomaly is Uzbekistan-territory mean of the G3P 250 km-filtered grid (trend 2003-2022 -3.58 mm/yr), national/basin context only; district level/salinity still a gap; book basin rate -5.2±1.3 mm/yr is a different footprint",
+  "Groundwater storage anomaly is Uzbekistan-territory mean of the G3P 250 km-filtered grid (trend 2003-2022 -3.02±0.26 mm/yr, calendar-time OLS, 209/240 months), national/basin context only; district level/salinity still a gap; book basin rate -5.2±1.3 mm/yr is a different footprint",
   "CHELSA Jan/Jul normals are 1981-2010 district means; ERA5 annual normals on site are 1991-2020 points — baselines differ and are never mixed (ERA5 monthly blocked by Open-Meteo daily limit 2026-12-25)",
   "Solar PVOUT/GHI are Global Solar Atlas point values (country GIS bundle 404), no exclusion zones unlike the IMRS/HSE map; wind yield derived from district-mean capacity factor, screening only",
   "Summer wind change is NEX-GDDP mean-wind change, not the book strong-wind (>10 m/s) day count, which remains a gap (no open ensemble held)",
@@ -53,11 +53,16 @@
  "repository": "https://github.com/Sobirbe/ochiq-ecoatlas",
  "roadmap": "docs/ROADMAP.md",
  "scope": {
+  "rule": "ecological + labelled pressure/resource context; context only temperature/population/area",
   "pm25": "included ecological",
-  "rule": "solely ecological; context only temperature/population/area",
-  "temperature": "allowed context"
+  "temperature": "allowed context",
+  "pressure_or_resource_context": 31,
+  "ecological": 75,
+  "allowed_context": 5
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
- "status": "pre-release: 111 series; atlas-cover design; plates I-XIII (IX climate-risk hazards; X CHELSA Jan/Jul normals 1981-2010; XI G3P groundwater national context; XII solar/wind potential; XIII Koeppen/ecoregion names); nothing announced",
- "version": "0.7.0"
+ "status": "pre-release: 111 series (63 in district profile, 48 elsewhere); plates I-XIII; v0.7.4 critical-review fixes (data/licence/scope/SEO/a11y/reproducibility) + mobile/legend localisation fixes (all legend units five languages, short search placeholder, mobile title); nothing announced",
+ "version": "0.7.4",
+ "indicators_in_district_profile": 63,
+ "indicators_not_in_district_profile": 48
 }

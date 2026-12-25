@@ -35,8 +35,11 @@ Site series 95 → 111; canonical published 83 → 99, candidate_later
   205 district groups (Uzbekistan territory).
 - Published as a national-context chart + annual series
   (`groundwater_storage_anomaly_g3p`, values keyed `1700` only) with
-  an OLS trend for 2003–2022 (calendar-month effects; SE ignores
-  autocorrelation, so ± is a lower bound). **No district values**:
+  an OLS trend for 2003–2022: **−3.02 ± 0.26 mm/yr** (calendar-month
+  effects, calendar time; 209 of 240 months present, 31 GRACE gap
+  months missing not compressed — corrected in v0.7.1 from an
+  index-time fit that gave −3.58 ± 0.31; SE ignores autocorrelation,
+  so ± is a lower bound). **No district values**:
   effective resolution ~250 km makes district allocation dishonest.
 - The book reports −5.2±1.3 mm/yr for the Amu Darya + Syr Darya
   basins 2002–2023 from the same product; the territory footprint

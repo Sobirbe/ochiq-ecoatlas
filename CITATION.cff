@@ -8,20 +8,20 @@ title: "Ochiq EcoAtlas — Environment and climate of Uzbekistan's districts and
 abstract: >-
   Environmental and climate observatory for the districts and regions of
   Uzbekistan, sister site to Ochiq Tuman: water and the Aral Sea, land and
-  vegetation, air (excluding PM2.5), drought and dust, waste and emissions,
-  and living conditions, in five languages (Uzbek Latin, Uzbek Cyrillic,
-  Karakalpak, Russian, English). Air temperature and PM2.5 are excluded by
-  design and remain on Ochiq Tuman; land-surface temperature is included
-  and labelled as surface, not air, temperature. Every figure carries its
+  vegetation, air (including PM2.5 as ecological), drought and dust, waste
+  and emissions, in five languages (Uzbek Latin, Uzbek Cyrillic,
+  Karakalpak, Russian, English). Scope: ecological indicators plus
+  labelled pressure/resource context and allowed context only
+  (temperature, population, territory area); land-surface temperature is
+  labelled as surface, not air, temperature. Every figure carries its
   source, year and spatial-support class; missing values stay missing, and
   regional or national values are never presented as district values.
-  Pre-release version 0.1.0: registry and documentation, Phase 0
-  foundations.
+  Pre-release: 111 series (63 in district profile), atlas plates I-XIII.
 # Author is the project name; the site carries no personal author credit.
 authors:
   - name: "Ochiq EcoAtlas project"
-version: "0.1.0"
-date-released: "2026-12-23"
+version: "0.7.2"
+date-released: "2026-12-25"
 url: "https://sobirbe.github.io/ochiq-ecoatlas/"
 repository-code: "https://github.com/Sobirbe/ochiq-ecoatlas"
 keywords:
@@ -35,7 +35,9 @@ keywords:
   - SIAT
   - Karakalpak
 license: >-
-  Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE);
-  boundary GeoJSON ODbL derivative. Mixed underlying sources as documented
-  in LICENSE-DATA.md, docs/METHODS.md and the per-indicator licence field
-  in data/indicator_registry.json.
+  Data compilation CC BY 4.0 with carve-outs (LICENSE-DATA.md: UNEP
+  digitised tables non-commercial educational only; IMRS/CAREC
+  transcribed notes not licensed for reuse; Global Solar Atlas
+  mandatory dispute clause); code MIT (LICENSE); boundary GeoJSON ODbL
+  derivative. Per-indicator licence field in
+  data/indicator_registry.json wins.
