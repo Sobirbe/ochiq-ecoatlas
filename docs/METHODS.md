@@ -141,7 +141,7 @@ specific indicator wins over this summary.
 
 ## Languages
 
-Five from launch: O‘zbekcha (Latin), Ўзбекча (Cyrillic), Qaraqalpaqsha,
+Five from launch: Özbekça (Latin), Ўзбекча (Cyrillic), Qaraqalpaqsha,
 Русский, English. Registry language keys are `uz-Latn`, `uz-Cyrl`, `kaa`,
 `ru`, `en`. Environmental vocabulary (dust storm, water deficit, land
 degradation, surface water) goes into the shared glossary with native

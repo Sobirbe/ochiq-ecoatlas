@@ -2,7 +2,7 @@
 
 Renamed from **Ochiq Iqlim** on 23 December 2026; repository and site moved to `ochiq-ecoatlas` (GitHub redirects the old repository URL).
 
-**O‘zbekiston tumanlari va hududlarining atrof-muhit va iqlimi**
+**Özbekiston tumanlari va hududlarining atrof-muhit va iqlimi**
 **Ўзбекистон туманлари ва ҳудудларининг атроф-муҳити ва иқлими**
 **Ózbekstan rayonları hám aymaqlarınıń qorshaǵan ortalıǵı hám klimatı**
 **Окружающая среда и климат районов и регионов Узбекистана**
@@ -29,7 +29,7 @@ water/heating) and drinking-water provision are socio-economic and
 live on Ochiq Tuman; their data files were deleted from this
 repository on 2026-12-25.
 
-Status: **pre-release, version 0.7.2**, live at
+Status: **pre-release, version 0.7.5**, live at
 https://sobirbe.github.io/ochiq-ecoatlas/ — 111 series (63 shown in a
 district profile; 48 in the data centre / plates / Aral / region context
 only), atlas plates I–XIII.
@@ -51,7 +51,7 @@ Repository setup steps are in [`docs/REPO_SETUP.md`](docs/REPO_SETUP.md).
 
 Every indicator carries its source, unit, spatial-support class, coverage,
 licence, update path, status, and five-language labels and definitions
-(O‘zbekcha Latin, Ўзбекча Cyrillic, Qaraqalpaqsha, Русский, English).
+(Özbekça Latin, Ўзбекча Cyrillic, Qaraqalpaqsha, Русский, English).
 
 - **12 ecological carry-over series** from Ochiq Tuman's environment
   theme (housing amenities and drinking-water provision removed by the
@@ -88,6 +88,9 @@ and national values are never presented as district values.
   admission test, scope decisions, licence/source-terms table.
 - [`docs/GAPS.md`](docs/GAPS.md) — what is not published and why,
   including the air-temperature / PM2.5 exclusion.
+- [`docs/ORTHOGRAPHY.md`](docs/ORTHOGRAPHY.md) — Uzbek Latin spelling
+  (Law ZRU-1184: Ö/Ğ/Ş/Ç, tutuq ʼ), what was converted, the documented
+  exceptions, and old+new search normalisation.
 - [`docs/REPO_SETUP.md`](docs/REPO_SETUP.md) — exact manual steps to create
   the repository and enable GitHub Pages.
 - [`version.json`](version.json) — version, counts, limitations.
@@ -95,7 +98,9 @@ and national values are never presented as district values.
 
 ## Languages and limitations
 
-Five languages from launch. Karakalpak labels and definitions are drafts
+Five languages from launch. Uzbek Latin uses the new orthography of
+Law ZRU-1184 (Ö/Ğ/Ş/Ç, tutuq ʼ; see `docs/ORTHOGRAPHY.md`); search
+accepts old and new spellings. Karakalpak labels and definitions are drafts
 pending native review (the Karakalpak subtitle above included), and
 Karakalpak district names are not yet sourced — they fall back to Uzbek
 Latin and are never invented. District boundaries are candidate research

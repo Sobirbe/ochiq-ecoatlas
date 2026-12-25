@@ -61,8 +61,8 @@
   "allowed_context": 5
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
- "status": "pre-release: 111 series (63 in district profile, 48 elsewhere); plates I-XIII; v0.7.4 critical-review fixes (data/licence/scope/SEO/a11y/reproducibility) + mobile/legend localisation fixes (all legend units five languages, short search placeholder, mobile title); nothing announced",
- "version": "0.7.4",
+ "status": "pre-release: 111 series (63 in district profile, 48 elsewhere); plates I-XIII; v0.7.5 Uzbek Latin orthography (Law ZRU-1184: Ö/Ğ/Ş/Ç, tutuq ʼ) across UI, names, plates, labels/definitions and downloads, search accepts old+new spellings; nothing announced",
+ "version": "0.7.5",
  "indicators_in_district_profile": 63,
  "indicators_not_in_district_profile": 48
 }

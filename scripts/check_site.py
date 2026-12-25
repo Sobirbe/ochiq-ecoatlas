@@ -303,8 +303,8 @@ for doc in ["README.md", "docs/METHODS.md", "docs/SITE_SKELETON.md"]:
 
 # Rename guard (2026-12-23): Ochiq EcoAtlas everywhere user-facing;
 # old name only as former-name note in README/version/ROADMAP.
-check('"Ochiq EcoAtlas", "Очиқ EcoAtlas", "Ashıq EcoAtlas", "Открытый EcoAtlas"' in lang_js,
-      "site_name Ochiq EcoAtlas in five languages")
+check('"Oçiq EcoAtlas", "Очиқ EcoAtlas", "Ashıq EcoAtlas", "Открытый EcoAtlas", "Ochiq EcoAtlas"' in lang_js,
+      "site_name Oçiq (uz) / Ochiq (en) EcoAtlas in five languages")
 check("Ochiq Iqlim" not in site_text and "ochiq-iqlim" not in site_text,
       "no old brand in site files")
 check("SOATO code" not in lang_js and "SOATO kodi" not in lang_js,
@@ -338,7 +338,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.7.4", "version 0.7.4 critical-review fixes")
+check(ver["version"] == "0.7.5", "version 0.7.5 Uzbek Latin orthography (ZRU-1184)")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -609,7 +609,7 @@ for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.7.4" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.7.5" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -622,7 +622,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.7.4"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.7.5"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -676,7 +676,7 @@ for _u in sorted({i["unit"] for i in inds}):
           f"unit localised in five languages: {_u!r}")
 check(_units.get("% land degraded", [""])[0] == "% (degradatsiyalangan yer)",
       "land-degradation legend unit Uzbek, not English")
-check(_units.get("people", [""])[0] == "kishi"
+check(_units.get("people", [""])[0] == "kişi"
       and _units.get("people", ["", "", "", ""])[3] == "человек",
       "population unit localised (was 'people' on Uzbek profile)")
 for _needle, _msg in [
@@ -702,7 +702,7 @@ _short = re.search(r'\["search_ph_short",([^\]]*)\]', lang_js, re.S)
 _short_vals = re.findall(r'"([^"]*)"', _short.group(1)) if _short else []
 check(len(_short_vals) == 5 and all(0 < len(v) <= 24 for v in _short_vals),
       f"short placeholders fit mobile in five languages {_short_vals}")
-for _word in ["taxminan", "oyna", "modellashtirilgan"]:
+for _word in ["taxminan", "oyna", "modellaştirilgan"]:
     check(_word in app, f"period word localised in captions: {_word}")
 check("p.length > 48" in app,
       "long English method periods shortened to year span in captions")
@@ -717,6 +717,86 @@ for _needle, _msg in [
         (".legend{display:inline-block;max-width:100%",
          "legend wraps inside viewport")]:
     check(_needle in css, f"mobile CSS: {_msg}")
+
+# --- Uzbek Latin orthography guard (v0.7.5, Law ZRU-1184) ---
+# No Oʻ/Gʻ/Sh/Ch (any apostrophe variant, either case) may remain in
+# Uzbek Latin display strings, outside the documented exceptions in
+# scripts/uz_latn.py (CHELSA, Chang, UNEP title "Change", BSh code,
+# Qaraqalpaqsha, English fragments in registry definitions).
+# Karakalpak/Russian/English/Uzbek-Cyrillic strings are not scanned.
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from uz_latn import convert as _uz_convert, violations as _uz_violations  # noqa: E402
+
+check(_uz_convert("O‘zbekiston shahar cho‘l G‘arbiy ma’lumot")
+      == "Özbekiston şahar çöl Ğarbiy maʼlumot",
+      "uz_latn convert: Ö/Ğ/Ş/Ç + tutuq ʼ")
+check(_uz_convert("Chang va boshq. CHELSA BSh Atlas of Environmental Change")
+      == "Chang va boşq. CHELSA BSh Atlas of Environmental Change",
+      "uz_latn convert: documented exceptions untouched")
+check(_uz_convert("Chang bo‘ronlari") == "Çang böronlari",
+      "uz_latn convert: dust chang -> çang (surname only in citation)")
+check(_uz_convert("dengiz yangi") == "dengiz yangi",
+      "uz_latn convert: ng spelling unchanged")
+
+_uz_bad = []
+
+
+def _uz_scan(label, value):
+    if isinstance(value, str) and _uz_violations(value):
+        _uz_bad.append(f"{label}: {value[:70]!r}")
+
+
+_rows_block = lang_js[lang_js.index("const ROWS = ["):]
+_rows_block = _rows_block[:_rows_block.index("\n];")]
+_lits = re.findall(r'"([^"\\]*)"', _rows_block)
+check(len(_lits) % 6 == 0, f"language ROWS parse for orthography ({len(_lits)} strings)")
+for _i in range(0, len(_lits), 6):
+    _key, _uz, _kaa = _lits[_i], _lits[_i + 1], _lits[_i + 3]
+    if _key != "kaa_names_note":  # Karakalpak text, kaa-only display
+        _uz_scan(f"language.js {_key} uz", _uz)
+    if _key.startswith("eco_"):  # kaa column = Uzbek Latin fallback
+        _uz_scan(f"language.js {_key} kaa-fallback", _kaa)
+
+
+def _uz_walk(label, obj):
+    if isinstance(obj, dict):
+        _uz_scan(label + " uz-Latn", obj.get("uz-Latn"))
+        _uz_scan(label + " name_uz_lat", obj.get("name_uz_lat"))
+        for _v in obj.values():
+            _uz_walk(label, _v)
+    elif isinstance(obj, list):
+        for _x in obj:
+            _uz_walk(label, _x)
+
+
+for _rel in ["data/registry.json", "data/indicator_registry.json",
+             "data/district_names.json",
+             "data/aqueduct_district_water_stress.json",
+             "data/gsw_district_surface_water.json"]:
+    _uz_walk(_rel, load(_rel))
+import csv as _csv, io as _io  # noqa: E402
+for _rel in ["data/aqueduct_district_water_stress.csv",
+             "data/gsw_district_surface_water.csv"]:
+    for _row in _csv.DictReader(_io.StringIO(text(_rel))):
+        _uz_scan(_rel + " name_uz_lat", _row.get("name_uz_lat"))
+for _m in re.finditer(r'\["([^"\\]*)", "[^"\\]*[Ѐ-ӿ]', app):
+    _uz_scan("app.js uz array", _m.group(1))
+check(not _uz_bad,
+      "no old Uzbek Latin (Oʻ/Gʻ/Sh/Ch) outside documented exceptions"
+      + (f" bad={_uz_bad[:5]}" if _uz_bad else ""))
+_names = load("data/district_names.json")
+_all_names = " ".join(r["name_uz_lat"]
+                      for r in _names["regions"] + _names["districts"])
+check(all(c in _all_names for c in "ÖöĞğŞşÇç"),
+      "district/region names carry Ö/Ğ/Ş/Ç")
+check("Özbekiston tumanlari" in text("README.md")
+      and "ZRU-1184" in text("docs/ORTHOGRAPHY.md"),
+      "README Uzbek subtitle new spelling + orthography doc")
+for _fold in ['.replace(/ö/g, "o\'")', '.replace(/ğ/g, "g\'")',
+              '.replace(/ş/g, "sh")', '.replace(/ç/g, "ch")']:
+    check(_fold in app, f"search folds new letter: {_fold}")
+check(app.index('.replace(/ş/g, "sh")') < app.index('.normalize("NFD")'),
+      "search fold runs before NFD diacritic stripping")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)
