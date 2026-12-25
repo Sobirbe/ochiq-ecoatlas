@@ -21,12 +21,16 @@ summary — including current air temperature and PM2.5, which are
 Land-surface temperature is included here and always labelled
 "surface temperature — not air temperature".
 
-Status: **pre-release, version 0.6.1**, live at
-https://sobirbe.github.io/ochiq-ecoatlas/ — 95 series, atlas plates I–IX.
+Status: **pre-release, version 0.7.0**, live at
+https://sobirbe.github.io/ochiq-ecoatlas/ — 111 series, atlas plates I–XIII.
 Plate IX (v0.6.0) publishes the five IMRS/HSE climate hazards hazard-only
 (baseline + SSP2-4.5/SSP5-8.5 where open data exists; SSP1-2.6 gap stated);
-the full adaptation rating lives on Ochiq Tuman. See
-[`docs/CLIMATE_HAZARDS.md`](docs/CLIMATE_HAZARDS.md). Nothing is announced.
+the full adaptation rating lives on Ochiq Tuman. Plates X–XIII (v0.7.0)
+add CHELSA January/July climate normals 1981–2010, G3P groundwater
+storage anomaly as national context (no district values), solar/wind
+potential, and Köppen/ecoregion names. See
+[`docs/CLIMATE_HAZARDS.md`](docs/CLIMATE_HAZARDS.md) and
+[`docs/IMRS_PLATES_V07.md`](docs/IMRS_PLATES_V07.md). Nothing is announced.
 Repository setup steps are in [`docs/REPO_SETUP.md`](docs/REPO_SETUP.md).
 
 ## What is registered

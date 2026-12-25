@@ -69,7 +69,7 @@ ids = [i["id"] for i in inds]
 by_id = {i["id"]: i for i in inds}
 EXCLUDED = {"temperature_current", "pm25_current",
             "pm25_exposure_population_weighted"}
-check(len(inds) == 95, f"95 ecology+context indicators on site (got {len(inds)})")
+check(len(inds) == 111, f"111 ecology+context indicators on site (got {len(inds)})")
 check(len(ids) == len(set(ids)), "registry ids unique")
 check("pm25_exposure_population_weighted" in ids, "PM2.5 included as ecological (2026-12-24)")
 check(not (set(ids) & {"sewage_share","gas_share","hot_water_share","heating_share","drinking_water_provision_share"}), "socio-economic/housing amenities removed (ecology-only scope)")
@@ -81,7 +81,7 @@ check(registry["themes"] == ["water", "land", "air", "hazards", "biodiversity"],
       "five themes in switcher order")
 check(registry["map_indicator"]["water"] == "surface_water_permanent_share", "landing water map defaults to permanent surface water")
 check("flood_hazard_undefended_100y_area_share" in registry.get("map_options",{}).get("hazards",[]), "hazards map options IMRS flood")
-check(not ({"irrigated_area_share_meier","river_network_density_grit","aral_west_east_water_area_cawater_september","solar_pv_potential"} & set(ids)), "NC/no-licence/blocked IMRS series held off site")
+check(not ({"irrigated_area_share_meier","river_network_density_grit","aral_west_east_water_area_cawater_september"} & set(ids)), "NC/no-licence IMRS series held off site")
 check({"cams_dust_concentration_mean_annual_point","era5_precipitation_normal_1991_2020_point","wind_speed_100m_mean","crop_cotton_harvested_area_share_cropgrids","landcover_crops_share_esri"} <= set(ids), "IMRS P1 series on site")
 for theme, mid in registry["map_indicator"].items():
     check(mid in ids, f"map indicator for {theme}: {mid}")
@@ -106,13 +106,13 @@ carry = [i["indicator_id"] for i in full["indicators"]
 published = [i["indicator_id"] for i in full["indicators"]
              if i["status"] == "published"]
 check(len(carry) == 12 and set(carry) <= set(ids), "canonical ecological carry_over 12 on site")
-check(len(published) == 83, "canonical published 83")
+check(len(published) == 99, "canonical published 99")
 check(sorted(carry + published) == sorted(ids),
       "site registry == canonical carry_over + published")
 check(not [i for i in full["indicators"]
            if i["status"] == "candidate_phase_1"],
       "no candidate_phase_1 left (all landed)")
-check(full["counts"]["total_registered"] == 118 and full["counts"]["removed_scope"] == 5, f"canonical counts {full['counts']}")
+check(full["counts"]["total_registered"] == 131 and full["counts"]["removed_scope"] == 5 and full["counts"]["candidate_later"] == 13, f"canonical counts {full['counts']}")
 check("canonical" in full.get("canonical_note", ""),
       "indicator_registry.json declares itself canonical")
 check(any(i["indicator_id"]=="pm25_exposure_population_weighted" and i["status"]=="published" for i in full["indicators"]), "catalogue PM2.5 published ecological")
@@ -305,7 +305,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.6.1", "version 0.6.1 adaptation rating deep link")
+check(ver["version"] == "0.7.0", "version 0.7.0 IMRS plates X-XIII")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -421,6 +421,93 @@ check(os.path.isfile(os.path.join(ROOT, "docs/CLIMATE_HAZARDS.md"))
           ROOT, "scripts/build_climate_hazards.py")),
       "hazard docs + build script shipped")
 check(".hazard{" in css, "hazard article CSS (mobile inherits plate)")
+
+# Plates X-XIII guard (v0.7.0): CHELSA Jan/Jul normals (CC0, district
+# means, 1981-2010 baseline stated, not ERA5 1991-2020), G3P groundwater
+# national context only (no district values, book basin rate cited),
+# solar PVOUT promoted from candidate via GSA point API (CC BY, point
+# labelled, exclusion-zone difference stated), wind yield derived from
+# district-mean CF, summer mean-wind change (not strong-wind days),
+# Koeppen/ecoregion names categorical with five-language labels.
+V07 = ["chelsa_temperature_january_1981_2010",
+       "chelsa_temperature_july_1981_2010",
+       "chelsa_precipitation_january_1981_2010",
+       "chelsa_precipitation_july_1981_2010",
+       "solar_pv_potential", "solar_ghi_point",
+       "wind_capacity_factor_iec3_100m", "wind_power_density_100m",
+       "wind_yield_3mw_theoretical",
+       "cmip6_summer_wind_speed_historical_1995_2014_nex",
+       "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
+       "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex",
+       "groundwater_storage_anomaly_g3p",
+       "koppen_geiger_dominant_class_1991_2020",
+       "koppen_geiger_dominant_class_2041_2070_ssp245",
+       "ecoregion_dominant_name"]
+check(set(V07) <= set(ids), "v0.7.0 series on site (16)")
+for sid in V07:
+    s7 = load(by_id[sid]["series_file"])
+    if sid == "groundwater_storage_anomaly_g3p":
+        check(list(s7["values"]) == ["1700"]
+              and by_id[sid]["spatial_support"] == "national_context",
+              "groundwater national context only, no district values")
+    else:
+        check(len(s7["values"]) == 205, f"{sid}: 205 district groups")
+jan = load(by_id["chelsa_temperature_january_1981_2010"]["series_file"])["values"]
+jul = load(by_id["chelsa_temperature_july_1981_2010"]["series_file"])["values"]
+check(-12 < min(jan.values()) and max(jan.values()) < 8,
+      f"CHELSA January district means plausible ({min(jan.values()):.1f}..{max(jan.values()):.1f} C)")
+check(12 < min(jul.values()) and max(jul.values()) < 35,
+      f"CHELSA July district means plausible ({min(jul.values()):.1f}..{max(jul.values()):.1f} C)")
+check("1981" in by_id["chelsa_temperature_january_1981_2010"]["source"]
+      and "ERA5 1991" in by_id["chelsa_temperature_january_1981_2010"]["source"],
+      "CHELSA baseline difference vs ERA5 stated in source")
+pv = load(by_id["solar_pv_potential"]["series_file"])["values"]
+check(1200 < min(pv.values()) and max(pv.values()) < 1800,
+      f"solar PVOUT point range plausible ({min(pv.values()):.0f}..{max(pv.values()):.0f})")
+check(by_id["solar_pv_potential"]["spatial_support"] == "point_station"
+      and "404" in by_id["solar_pv_potential"]["source"],
+      "solar promoted as labelled point values, bundle 404 stated")
+cf = load(by_id["wind_capacity_factor_iec3_100m"]["series_file"])["values"]
+wy = load(by_id["wind_yield_3mw_theoretical"]["series_file"])["values"]
+check(all(abs(wy[c] - cf[c] / 100 * 3 * 8760) < 2 for c in cf),
+      "wind 3MW yield = district-mean CF x 3MW x 8760h (derived)")
+gw = load("data/groundwater_g3p.json")
+check(gw["months"][0] == "2002-04" and gw["months"][-1] == "2023-09"
+      and len(gw["monthly_anomaly_mm"]) == len(gw["months"]),
+      "G3P monthly anomaly 2002-04..2023-09")
+check(gw["trend_2003_2022_mm_per_year"] < 0
+      and "5.2" in gw["book_comparison"]
+      and "250 km" in gw["method"],
+      f"G3P territory trend negative ({gw['trend_2003_2022_mm_per_year']} mm/yr), book basin rate + resolution stated")
+kop = load(by_id["koppen_geiger_dominant_class_1991_2020"]["series_file"])["values"]
+check(set(kop.values()) <= {"BWh", "BWk", "BSh", "BSk", "Csa", "Dsa", "Dsb", "Dsc", "ET"},
+      f"Koeppen dominant classes within book legend 9 ({sorted(set(kop.values()))})")
+eco = load(by_id["ecoregion_dominant_name"]["series_file"])["values"]
+check(len(set(eco.values())) == 6, "6 ecoregions dominate some district")
+for needle, msg in [
+        ('"plate-10"', "plate X section"),
+        ('id="plate-11"', "plate XI groundwater section"),
+        ('"plate-12"', "plate XII solar/wind section"),
+        ('"plate-13"', "plate XIII zones section"),
+        ("drawCategorical", "categorical choropleth"),
+        ("gwChartSvg", "groundwater chart"),
+        ("data/groundwater_g3p.json", "groundwater data loaded"),
+        ("isCategorical", "categorical profile guard (no rank/median)"),
+        ("KOPPEN_COLOURS", "fixed Koeppen colours")]:
+    check(needle in app, f"plates X-XIII: {msg}")
+for key in ["plate_climate_normals", "normals_intro", "plate_groundwater",
+            "gw_intro", "gw_trend", "gw_book", "plate_solar_wind",
+            "solarwind_intro", "plate_zones", "zones_intro",
+            "kop_BWh", "kop_BWk", "kop_BSh", "kop_BSk", "kop_Csa",
+            "kop_Dsa", "kop_Dsb", "kop_Dsc", "kop_ET",
+            "eco_alai", "eco_badghyz", "eco_north_desert", "eco_riparian",
+            "eco_south_desert", "eco_gissaro", "eco_pamir", "eco_tianshan"]:
+    check(f'["{key}",' in lang_js, f"plates X-XIII language key {key}")
+check(os.path.isfile(os.path.join(ROOT, "docs/IMRS_PLATES_V07.md"))
+      and os.path.isfile(os.path.join(
+          ROOT, "scripts/build_imrs_plates_v07.py")),
+      "v0.7.0 docs + build script shipped")
+
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

@@ -8,7 +8,7 @@
   "ru": "Окружающая среда и климат районов и регионов Узбекистана",
   "en": "Environment and climate of Uzbekistan's districts and regions"
  },
- "version": "0.3.0",
+ "version": "0.7.0",
  "generated": "2026-12-24 IMRS/HSE source download integration",
  "status": "pre-release registry: 16 carry-over + 8 Phase 1 water series published on Ochiq EcoAtlas (local, not announced); later candidates and gaps registered with status",
  "languages": [
@@ -60,12 +60,12 @@
  },
  "counts": {
   "carry_over": 12,
-  "published": 83,
+  "published": 99,
   "candidate_phase_1": 0,
-  "candidate_later": 16,
+  "candidate_later": 13,
   "gap": 2,
   "removed_scope": 5,
-  "total_registered": 118
+  "total_registered": 131
  },
  "notes": "Missing values stay missing, never zero. Regional/national values are never substituted for district values or used to rank districts. Modelled values are labelled modelled wherever the number travels. One shared pipeline writes Ochiq Tuman and Ochiq EcoAtlas environmental JSON; no figure is computed twice. See docs/METHODS.md, docs/GAPS.md, docs/ROADMAP.md, LICENSE-DATA.md.",
  "indicators": [
@@ -6540,96 +6540,6 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed"
   },
   {
-   "indicator_id": "koppen_geiger_dominant_class_1991_2020",
-   "subtheme": "climate",
-   "status": "candidate_later",
-   "phase": null,
-   "tier": "context",
-   "spatial_support": "district_aggregated_grid",
-   "unit": "Köppen-Geiger class (categorical)",
-   "polarity": "context",
-   "quality_flag": "modelled",
-   "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.",
-   "source_urls": [
-    "https://doi.org/10.6084/m9.figshare.21789074",
-    "https://doi.org/10.1038/s41597-023-02549-6"
-   ],
-   "calculation": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
-   "licence": "CC BY 4.0 (Beck et al. 2023).",
-   "coverage": {
-    "districts_with_data": 205,
-    "district_groups": 205,
-    "districts_total": 206,
-    "years": [],
-    "period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
-   },
-   "update_frequency": "on source release / re-run scripts in work/imrs/batchC/scripts",
-   "update_path": "work/imrs/batchC/scripts (batch C, not yet integrated into site)",
-   "labels": {
-    "uz-Latn": "Köppen-Geiger iqlim sinfi 1991–2020 (ustun)",
-    "uz-Cyrl": "Köppen-Geiger иқлим синфи 1991–2020 (устун)",
-    "kaa": "Köppen-Geiger klimat klassı 1991–2020 (ústem)",
-    "ru": "Класс климата Кёппена-Гейгера 1991–2020 (доминирующий)",
-    "en": "Köppen-Geiger climate class 1991–2020 (dominant)"
-   },
-   "definition": {
-    "uz-Latn": "Köppen-Geiger iqlim sinfi 1991–2020 (ustun). Birlik: Köppen-Geiger class (categorical). Davr: 1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Fazoviy asos: district_aggregated_grid (205 tuman guruhi; Namangan shahri+tumani birlashtirilgan). Modellashtirilgan/panjara qiymat — bevosita tuman o‘lchovi emas.",
-    "uz-Cyrl": "Köppen-Geiger иқлим синфи 1991–2020 (устун). Бирлик: Köppen-Geiger class (categorical). Давр: 1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Фазовий асос: district_aggregated_grid (205 туман гуруҳи; Наманган шаҳри+тумани бирлаштирилган). Моделлаштирилган/панжара қиймат — бевосита туман ўлчови эмас.",
-    "kaa": "Köppen-Geiger klimat klassı 1991–2020 (ústem). Birlik: Köppen-Geiger class (categorical). Dáwir: 1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Keńislik tiykarı: district_aggregated_grid (205 rayon toparı; Namangan qalası+rayonı birlestirilgen). Modellestirilgen/tor mánis — tikkeley rayon ólshewi emes. (Qaraqalpaqsha tekst joybar, native tekseriw kútiledi.)",
-    "ru": "Класс климата Кёппена-Гейгера 1991–2020 (доминирующий). Единица: Köppen-Geiger class (categorical). Период: 1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Пространственная основа: district_aggregated_grid (205 групп районов; город Наманган+район объединены). Модельное/сеточное значение — не прямое измерение по району.",
-    "en": "Köppen-Geiger climate class 1991–2020 (dominant). Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only. Unit: Köppen-Geiger class (categorical). Period: 1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Spatial support: district_aggregated_grid (205 district groups; Namangan city+district combined). Modelled/gridded value — not a direct district measurement; missing stays missing."
-   },
-   "theme": "land",
-   "series_file": "work/imrs/batchC/series/koppen_geiger_dominant_class_1991_2020.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "hold_reason": "held: categorical class label, share series published instead"
-  },
-  {
-   "indicator_id": "koppen_geiger_dominant_class_2041_2070_ssp245",
-   "subtheme": "climate",
-   "status": "candidate_later",
-   "phase": null,
-   "tier": "context",
-   "spatial_support": "district_aggregated_grid",
-   "unit": "Köppen-Geiger class (categorical)",
-   "polarity": "context",
-   "quality_flag": "modelled",
-   "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.",
-   "source_urls": [
-    "https://doi.org/10.6084/m9.figshare.21789074",
-    "https://doi.org/10.1038/s41597-023-02549-6"
-   ],
-   "calculation": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
-   "licence": "CC BY 4.0 (Beck et al. 2023).",
-   "coverage": {
-    "districts_with_data": 205,
-    "district_groups": 205,
-    "districts_total": 206,
-    "years": [],
-    "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
-   },
-   "update_frequency": "on source release / re-run scripts in work/imrs/batchC/scripts",
-   "update_path": "work/imrs/batchC/scripts (batch C, not yet integrated into site)",
-   "labels": {
-    "uz-Latn": "Köppen-Geiger sinfi 2041–2070 SSP2-4.5 (ustun, prognoz)",
-    "uz-Cyrl": "Köppen-Geiger синфи 2041–2070 SSP2-4.5 (устун, прогноз)",
-    "kaa": "Köppen-Geiger klassı 2041–2070 SSP2-4.5 (ústem, boljaw)",
-    "ru": "Класс Кёппена-Гейгера 2041–2070 SSP2-4.5 (доминирующий, проекция)",
-    "en": "Köppen-Geiger class 2041–2070 SSP2-4.5 (dominant, projected)"
-   },
-   "definition": {
-    "uz-Latn": "Köppen-Geiger sinfi 2041–2070 SSP2-4.5 (ustun, prognoz). Birlik: Köppen-Geiger class (categorical). Davr: 2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Fazoviy asos: district_aggregated_grid (205 tuman guruhi; Namangan shahri+tumani birlashtirilgan). Modellashtirilgan/panjara qiymat — bevosita tuman o‘lchovi emas.",
-    "uz-Cyrl": "Köppen-Geiger синфи 2041–2070 SSP2-4.5 (устун, прогноз). Бирлик: Köppen-Geiger class (categorical). Давр: 2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Фазовий асос: district_aggregated_grid (205 туман гуруҳи; Наманган шаҳри+тумани бирлаштирилган). Моделлаштирилган/панжара қиймат — бевосита туман ўлчови эмас.",
-    "kaa": "Köppen-Geiger klassı 2041–2070 SSP2-4.5 (ústem, boljaw). Birlik: Köppen-Geiger class (categorical). Dáwir: 2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Keńislik tiykarı: district_aggregated_grid (205 rayon toparı; Namangan qalası+rayonı birlestirilgen). Modellestirilgen/tor mánis — tikkeley rayon ólshewi emes. (Qaraqalpaqsha tekst joybar, native tekseriw kútiledi.)",
-    "ru": "Класс Кёппена-Гейгера 2041–2070 SSP2-4.5 (доминирующий, проекция). Единица: Köppen-Geiger class (categorical). Период: 2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Пространственная основа: district_aggregated_grid (205 групп районов; город Наманган+район объединены). Модельное/сеточное значение — не прямое измерение по району.",
-    "en": "Köppen-Geiger class 2041–2070 SSP2-4.5 (dominant, projected). Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only. Unit: Köppen-Geiger class (categorical). Period: 2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only. Spatial support: district_aggregated_grid (205 district groups; Namangan city+district combined). Modelled/gridded value — not a direct district measurement; missing stays missing."
-   },
-   "theme": "land",
-   "series_file": "work/imrs/batchC/series/koppen_geiger_dominant_class_2041_2070_ssp245.json",
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "hold_reason": "held: categorical class label, share series published instead"
-  },
-  {
    "indicator_id": "koppen_geiger_dominant_class_share_1991_2020",
    "subtheme": "climate",
    "status": "published",
@@ -6917,50 +6827,612 @@
    "theme": "biodiversity"
   },
   {
-   "indicator_id": "solar_pv_potential",
+   "indicator_id": "chelsa_temperature_january_1981_2010",
    "subtheme": "context",
-   "status": "candidate_later",
-   "phase": 3,
+   "status": "published",
+   "phase": null,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
+   "unit": "°C",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+   "source_urls": [],
+   "calculation": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+   "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/chelsa_temperature_january_1981_2010.json",
+   "labels": {
+    "uz-Latn": "Yanvar o‘rtacha harorati 1981–2010 (CHELSA)",
+    "uz-Cyrl": "Январ ўртача ҳарорати 1981–2010 (CHELSA)",
+    "kaa": "Yanvar ortasha temperaturası 1981–2010 (CHELSA)",
+    "ru": "Средняя температура января 1981–2010 (CHELSA)",
+    "en": "Mean January temperature 1981–2010 (CHELSA)"
+   },
+   "definition": {
+    "uz-Latn": "Yanvar o‘rtacha harorati 1981–2010 (CHELSA). Birlik: °C. Manba va usul: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "uz-Cyrl": "Январ ўртача ҳарорати 1981–2010 (CHELSA). Бирлик: °C. Манба ва усул: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "kaa": "Yanvar ortasha temperaturası 1981–2010 (CHELSA). Birlik: °C. Derek hám usıl: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "ru": "Средняя температура января 1981–2010 (CHELSA). Единица: °C. Источник и метод: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "en": "District-area mean January air temperature, CHELSA V2.1 1981–2010 climatology (context)."
+   }
+  },
+  {
+   "indicator_id": "chelsa_temperature_july_1981_2010",
+   "subtheme": "context",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "°C",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+   "source_urls": [],
+   "calculation": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+   "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/chelsa_temperature_july_1981_2010.json",
+   "labels": {
+    "uz-Latn": "Iyul o‘rtacha harorati 1981–2010 (CHELSA)",
+    "uz-Cyrl": "Июл ўртача ҳарорати 1981–2010 (CHELSA)",
+    "kaa": "Iyul ortasha temperaturası 1981–2010 (CHELSA)",
+    "ru": "Средняя температура июля 1981–2010 (CHELSA)",
+    "en": "Mean July temperature 1981–2010 (CHELSA)"
+   },
+   "definition": {
+    "uz-Latn": "Iyul o‘rtacha harorati 1981–2010 (CHELSA). Birlik: °C. Manba va usul: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "uz-Cyrl": "Июл ўртача ҳарорати 1981–2010 (CHELSA). Бирлик: °C. Манба ва усул: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "kaa": "Iyul ortasha temperaturası 1981–2010 (CHELSA). Birlik: °C. Derek hám usıl: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "ru": "Средняя температура июля 1981–2010 (CHELSA). Единица: °C. Источник и метод: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "en": "District-area mean July air temperature, CHELSA V2.1 1981–2010 climatology (context)."
+   }
+  },
+  {
+   "indicator_id": "chelsa_precipitation_january_1981_2010",
+   "subtheme": "water",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "mm/month",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+   "source_urls": [],
+   "calculation": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+   "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/chelsa_precipitation_january_1981_2010.json",
+   "labels": {
+    "uz-Latn": "Yanvar yog‘ini 1981–2010 (CHELSA)",
+    "uz-Cyrl": "Январ ёғини 1981–2010 (CHELSA)",
+    "kaa": "Yanvar jawını 1981–2010 (CHELSA)",
+    "ru": "Осадки января 1981–2010 (CHELSA)",
+    "en": "January precipitation 1981–2010 (CHELSA)"
+   },
+   "definition": {
+    "uz-Latn": "Yanvar yog‘ini 1981–2010 (CHELSA). Birlik: mm/month. Manba va usul: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "uz-Cyrl": "Январ ёғини 1981–2010 (CHELSA). Бирлик: mm/month. Манба ва усул: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "kaa": "Yanvar jawını 1981–2010 (CHELSA). Birlik: mm/month. Derek hám usıl: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "ru": "Осадки января 1981–2010 (CHELSA). Единица: mm/month. Источник и метод: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "en": "District-area mean January precipitation total, CHELSA V2.1 1981–2010 climatology."
+   }
+  },
+  {
+   "indicator_id": "chelsa_precipitation_july_1981_2010",
+   "subtheme": "water",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "mm/month",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+   "source_urls": [],
+   "calculation": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+   "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/chelsa_precipitation_july_1981_2010.json",
+   "labels": {
+    "uz-Latn": "Iyul yog‘ini 1981–2010 (CHELSA)",
+    "uz-Cyrl": "Июл ёғини 1981–2010 (CHELSA)",
+    "kaa": "Iyul jawını 1981–2010 (CHELSA)",
+    "ru": "Осадки июля 1981–2010 (CHELSA)",
+    "en": "July precipitation 1981–2010 (CHELSA)"
+   },
+   "definition": {
+    "uz-Latn": "Iyul yog‘ini 1981–2010 (CHELSA). Birlik: mm/month. Manba va usul: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "uz-Cyrl": "Июл ёғини 1981–2010 (CHELSA). Бирлик: mm/month. Манба ва усул: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "kaa": "Iyul jawını 1981–2010 (CHELSA). Birlik: mm/month. Derek hám usıl: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "ru": "Осадки июля 1981–2010 (CHELSA). Единица: mm/month. Источник и метод: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+    "en": "District-area mean July precipitation total, CHELSA V2.1 1981–2010 climatology."
+   }
+  },
+  {
+   "indicator_id": "solar_pv_potential",
+   "subtheme": "land",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "point_station",
    "unit": "kWh/kWp/year",
    "polarity": "context",
    "quality_flag": "modelled",
-   "source": "Global Solar Atlas 2.x (World Bank ESMAP / Solargis) — PVOUT long-term average; NOT YET DOWNLOADED (see blockers)",
-   "source_urls": [
-    "https://globalsolaratlas.info/download/uzbekistan",
-    "https://datacatalog.worldbank.org/search/dataset/0040270/uzbekistan-solar-irradiation-and-pv-power-potential-maps"
-   ],
-   "calculation": "Planned: Uzbekistan PVOUT GeoTIFF (30 arcsec, EPSG:4326), daily totals x365.25 = yearly kWh/kWp, area-weighted district mean on 250 m-1 km EPSG:6933 grid (same zonal code as wind). Blocked 2026-12-24: legacy api.globalsolaratlas.info/download/... file URLs (World and Uzbekistan variants) return 404 after site rebuild; country GIS bundle must be taken from the download page UI or a refreshed World Bank catalog resource. Do not substitute PVGIS/other model silently — different model, owner decision.",
-   "licence": "CC BY 4.0 (Global Solar Atlas data/map products; World Bank dataset 0040270 licence CC BY 4.0). Attribution to World Bank Group/ESMAP/Solargis required.",
+   "source": "Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+   "source_urls": [],
+   "calculation": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
+   "licence": "CC BY 4.0 (Global Solar Atlas data products; World Bank dataset 0040270). Attribution: World Bank Group / ESMAP / Solargis.",
    "coverage": {
-    "district_groups_with_data": 0,
+    "district_groups_with_data": 205,
     "district_groups_total": 205,
-    "observations": 0,
-    "period": "long-term average (Solargis, to 2018 in v2.0)"
+    "observations": 205,
+    "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)"
    },
-   "update_frequency": "on GSA version release",
-   "update_path": "pending download (blockers.md)",
-   "series_file": null,
-   "spot_checks": {},
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/solar_pv_potential.json",
    "labels": {
-    "uz-Latn": "Fotoelektr salohiyati (nomzod, hali yuklanmagan)",
-    "uz-Cyrl": "Фотоэлектрик салоҳияти (номзод, ҳали юкланмаган)",
-    "kaa": "Fotoelektr potencialı (kandidat, ele júklenbegen)",
-    "ru": "Фотоэлектрический потенциал (кандидат, ещё не загружен)",
-    "en": "Photovoltaic power potential (candidate, not yet downloaded)"
+    "uz-Latn": "Fotoelektr salohiyati (PVOUT, nuqta)",
+    "uz-Cyrl": "Фотоэлектрик салоҳияти (PVOUT, нуқта)",
+    "kaa": "Fotoelektr potencialı (PVOUT, noqat)",
+    "ru": "Фотоэлектрический потенциал (PVOUT, точка)",
+    "en": "Photovoltaic power potential (PVOUT, point)"
    },
    "definition": {
-    "uz-Latn": "Global Solar Atlas bo‘yicha 1 kVt cho‘qqi quvvatga yiliga ishlab chiqarilishi mumkin bo‘lgan elektr energiyasi (PVOUT), tuman bo‘yicha o‘rtacha. Modellashtirilgan resurs, o‘lchov emas. Birlik — kVt·soat/kVt-cho‘qqi/yil.",
-    "uz-Cyrl": "Global Solar Atlas бўйича 1 кВт чўққи қувватга йилига ишлаб чиқарилиши мумкин бўлган электр энергияси (PVOUT), туман бўйича ўртача. Моделлаштирилган ресурс, ўлчов эмас. Бирлик — кВт·соат/кВт-чўққи/йил.",
-    "kaa": "Global Solar Atlas boyınsha 1 kVt shıń quwatqa jılına islep shıǵarılıwı múmkin bolǵan elektr energiyası (PVOUT), rayon boyınsha ortasha. Modellestirilgen resurs, ólshew emes. Birlik — kVt·saat/kVt-shıń/jıl.",
-    "ru": "Средняя по району потенциальная выработка электроэнергии на 1 кВт пиковой мощности в год (PVOUT) по Global Solar Atlas. Модельный ресурс, не измерение. Единица — кВт·ч/кВт-пик/год.",
-    "en": "District mean potential electricity yield per 1 kWp installed per year (PVOUT) from the Global Solar Atlas. A modelled resource, not a measurement. Unit: kWh/kWp/year."
+    "uz-Latn": "Fotoelektr salohiyati (PVOUT, nuqta). Birlik: kWh/kWp/year. Manba va usul: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+    "uz-Cyrl": "Фотоэлектрик салоҳияти (PVOUT, нуқта). Бирлик: kWh/kWp/year. Манба ва усул: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+    "kaa": "Fotoelektr potencialı (PVOUT, noqat). Birlik: kWh/kWp/year. Derek hám usıl: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+    "ru": "Фотоэлектрический потенциал (PVOUT, точка). Единица: kWh/kWp/year. Источник и метод: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+    "en": "Long-term average PV yield per kWp at the district representative point (Global Solar Atlas PVOUT_csi). Resource context, not a site assessment; no exclusion zones applied, unlike the IMRS/HSE atlas map."
+   }
+  },
+  {
+   "indicator_id": "solar_ghi_point",
+   "subtheme": "land",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "point_station",
+   "unit": "kWh/m²/year",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+   "source_urls": [],
+   "calculation": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
+   "licence": "CC BY 4.0 (Global Solar Atlas data products). Attribution: World Bank Group / ESMAP / Solargis.",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)"
    },
-   "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
-   "definition_status": "drafted 2026-12-24 for batch D fragment; native review pending",
-   "theme": "land",
-   "hold_reason": "download URLs 404 — candidate, no values"
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/solar_ghi_point.json",
+   "labels": {
+    "uz-Latn": "Global gorizontal nurlanish (GHI, nuqta)",
+    "uz-Cyrl": "Глобал горизонтал нурланиш (GHI, нуқта)",
+    "kaa": "Global gorizontal nurlanıw (GHI, noqat)",
+    "ru": "Глобальная горизонтальная радиация (GHI, точка)",
+    "en": "Global horizontal irradiation (GHI, point)"
+   },
+   "definition": {
+    "uz-Latn": "Global gorizontal nurlanish (GHI, nuqta). Birlik: kWh/m²/year. Manba va usul: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+    "uz-Cyrl": "Глобал горизонтал нурланиш (GHI, нуқта). Бирлик: kWh/m²/year. Манба ва усул: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+    "kaa": "Global gorizontal nurlanıw (GHI, noqat). Birlik: kWh/m²/year. Derek hám usıl: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+    "ru": "Глобальная горизонтальная радиация (GHI, точка). Единица: kWh/m²/year. Источник и метод: Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
+    "en": "Long-term average global horizontal irradiation at the district representative point (Global Solar Atlas)."
+   }
+  },
+  {
+   "indicator_id": "wind_capacity_factor_iec3_100m",
+   "subtheme": "land",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "%",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+   "source_urls": [],
+   "calculation": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)",
+   "licence": "CC BY 4.0 (GWA Terms of Use, amended 2025-05-01). Attribution: Global Wind Atlas 4.0, DTU / World Bank Group ESMAP, data by Vortex.",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/wind_capacity_factor_iec3_100m.json",
+   "labels": {
+    "uz-Latn": "Shamol quvvat koeffitsienti IEC3, 100 m",
+    "uz-Cyrl": "Шамол қувват коэффициенти IEC3, 100 м",
+    "kaa": "Samal quwat koefficienti IEC3, 100 m",
+    "ru": "Коэффициент использования мощности IEC3, 100 м",
+    "en": "Wind capacity factor IEC3 at 100 m"
+   },
+   "definition": {
+    "uz-Latn": "Shamol quvvat koeffitsienti IEC3, 100 m. Birlik: %. Manba va usul: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+    "uz-Cyrl": "Шамол қувват коэффициенти IEC3, 100 м. Бирлик: %. Манба ва усул: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+    "kaa": "Samal quwat koefficienti IEC3, 100 m. Birlik: %. Derek hám usıl: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+    "ru": "Коэффициент использования мощности IEC3, 100 м. Единица: %. Источник и метод: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+    "en": "District-area mean gross capacity factor for an IEC class III reference turbine at 100 m (Global Wind Atlas 4.0). Screening climatology, not measured output."
+   }
+  },
+  {
+   "indicator_id": "wind_power_density_100m",
+   "subtheme": "land",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "W/m²",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+   "source_urls": [],
+   "calculation": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)",
+   "licence": "CC BY 4.0 (GWA Terms of Use, amended 2025-05-01). Attribution: Global Wind Atlas 4.0, DTU / World Bank Group ESMAP, data by Vortex.",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/wind_power_density_100m.json",
+   "labels": {
+    "uz-Latn": "Shamol quvvat zichligi, 100 m",
+    "uz-Cyrl": "Шамол қувват зичлиги, 100 м",
+    "kaa": "Samal quwat tıǵızlıǵı, 100 m",
+    "ru": "Плотность мощности ветра на 100 м",
+    "en": "Wind power density at 100 m"
+   },
+   "definition": {
+    "uz-Latn": "Shamol quvvat zichligi, 100 m. Birlik: W/m². Manba va usul: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+    "uz-Cyrl": "Шамол қувват зичлиги, 100 м. Бирлик: W/m². Манба ва усул: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+    "kaa": "Samal quwat tıǵızlıǵı, 100 m. Birlik: W/m². Derek hám usıl: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+    "ru": "Плотность мощности ветра на 100 м. Единица: W/m². Источник и метод: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
+    "en": "District-area mean wind power density at 100 m (Global Wind Atlas 4.0)."
+   }
+  },
+  {
+   "indicator_id": "wind_yield_3mw_theoretical",
+   "subtheme": "land",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "MWh/year",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only. Yield derived here: district-mean IEC3 capacity factor × 3 MW × 8760 h.",
+   "source_urls": [],
+   "calculation": "derived: district-mean IEC3 capacity factor × 3 MW × 8760 h (Global Wind Atlas 4.0 climatology; theoretical screening value, not a site yield)",
+   "licence": "CC BY 4.0 (GWA Terms of Use, amended 2025-05-01). Attribution: Global Wind Atlas 4.0, DTU / World Bank Group ESMAP, data by Vortex.",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "derived: district-mean IEC3 capacity factor × 3 MW × 8760 h (Global Wind Atlas 4.0 climatology; theoretical screening value, not a site yield)"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/wind_yield_3mw_theoretical.json",
+   "labels": {
+    "uz-Latn": "3 MVt turbina nazariy ishlab chiqarishi",
+    "uz-Cyrl": "3 МВт турбина назарий ишлаб чиқариши",
+    "kaa": "3 MVt turbina teoriyalıq islep shıǵarıwı",
+    "ru": "Теоретическая выработка турбины 3 МВт",
+    "en": "Theoretical yield of a 3 MW turbine"
+   },
+   "definition": {
+    "uz-Latn": "3 MVt turbina nazariy ishlab chiqarishi. Birlik: MWh/year. Manba va usul: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only. Yield derived here: district-mean IEC3 capacity factor × 3 MW × 8760 h.",
+    "uz-Cyrl": "3 МВт турбина назарий ишлаб чиқариши. Бирлик: MWh/year. Манба ва усул: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only. Yield derived here: district-mean IEC3 capacity factor × 3 MW × 8760 h.",
+    "kaa": "3 MVt turbina teoriyalıq islep shıǵarıwı. Birlik: MWh/year. Derek hám usıl: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only. Yield derived here: district-mean IEC3 capacity factor × 3 MW × 8760 h.",
+    "ru": "Теоретическая выработка турбины 3 МВт. Единица: MWh/year. Источник и метод: Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only. Yield derived here: district-mean IEC3 capacity factor × 3 MW × 8760 h.",
+    "en": "Derived theoretical annual yield of a 3 MW IEC3 turbine at the district-mean capacity factor. District means hide the best sites and include unsuitable land; screening only, never a project yield."
+   }
+  },
+  {
+   "indicator_id": "cmip6_summer_wind_speed_historical_1995_2014_nex",
+   "subtheme": "hazards",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "m/s",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+   "source_urls": [],
+   "calculation": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; 1995–2014",
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; 1995–2014"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/cmip6_summer_wind_speed_historical_1995_2014_nex.json",
+   "labels": {
+    "uz-Latn": "Yozgi o‘rtacha shamol 1995–2014 (CMIP6)",
+    "uz-Cyrl": "Ёзги ўртача шамол 1995–2014 (CMIP6)",
+    "kaa": "Jazǵı ortasha samal 1995–2014 (CMIP6)",
+    "ru": "Средний летний ветер 1995–2014 (CMIP6)",
+    "en": "Summer mean wind speed 1995–2014 (CMIP6)"
+   },
+   "definition": {
+    "uz-Latn": "Yozgi o‘rtacha shamol 1995–2014 (CMIP6). Birlik: m/s. Manba va usul: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "uz-Cyrl": "Ёзги ўртача шамол 1995–2014 (CMIP6). Бирлик: m/s. Манба ва усул: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "kaa": "Jazǵı ortasha samal 1995–2014 (CMIP6). Birlik: m/s. Derek hám usıl: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "ru": "Средний летний ветер 1995–2014 (CMIP6). Единица: m/s. Источник и метод: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "en": "May–September mean near-surface wind speed, NEX-GDDP-CMIP6 ensemble median 1995–2014, coarse grid area-weighted to district."
+   }
+  },
+  {
+   "indicator_id": "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
+   "subtheme": "hazards",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "m/s",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+   "source_urls": [],
+   "calculation": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp245 minus 1995–2014",
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp245 minus 1995–2014"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/cmip6_summer_wind_speed_change_2041_2060_ssp245_nex.json",
+   "labels": {
+    "uz-Latn": "Yozgi shamol o‘zgarishi 2041–2060, SSP2-4.5",
+    "uz-Cyrl": "Ёзги шамол ўзгариши 2041–2060, SSP2-4.5",
+    "kaa": "Jazǵı samal ózgerisi 2041–2060, SSP2-4.5",
+    "ru": "Изменение летнего ветра 2041–2060, SSP2-4.5",
+    "en": "Summer wind speed change 2041–2060, SSP2-4.5"
+   },
+   "definition": {
+    "uz-Latn": "Yozgi shamol o‘zgarishi 2041–2060, SSP2-4.5. Birlik: m/s. Manba va usul: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "uz-Cyrl": "Ёзги шамол ўзгариши 2041–2060, SSP2-4.5. Бирлик: m/s. Манба ва усул: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "kaa": "Jazǵı samal ózgerisi 2041–2060, SSP2-4.5. Birlik: m/s. Derek hám usıl: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "ru": "Изменение летнего ветра 2041–2060, SSP2-4.5. Единица: m/s. Источник и метод: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "en": "Change in May–September mean wind speed, 2041–2060 SSP2-4.5 minus 1995–2014 (NEX-GDDP-CMIP6 ensemble median). Mean wind change, not the IMRS/HSE strong-wind day count."
+   }
+  },
+  {
+   "indicator_id": "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex",
+   "subtheme": "hazards",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "m/s",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+   "source_urls": [],
+   "calculation": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp585 minus 1995–2014",
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp585 minus 1995–2014"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/cmip6_summer_wind_speed_change_2041_2060_ssp585_nex.json",
+   "labels": {
+    "uz-Latn": "Yozgi shamol o‘zgarishi 2041–2060, SSP5-8.5",
+    "uz-Cyrl": "Ёзги шамол ўзгариши 2041–2060, SSP5-8.5",
+    "kaa": "Jazǵı samal ózgerisi 2041–2060, SSP5-8.5",
+    "ru": "Изменение летнего ветра 2041–2060, SSP5-8.5",
+    "en": "Summer wind speed change 2041–2060, SSP5-8.5"
+   },
+   "definition": {
+    "uz-Latn": "Yozgi shamol o‘zgarishi 2041–2060, SSP5-8.5. Birlik: m/s. Manba va usul: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "uz-Cyrl": "Ёзги шамол ўзгариши 2041–2060, SSP5-8.5. Бирлик: m/s. Манба ва усул: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "kaa": "Jazǵı samal ózgerisi 2041–2060, SSP5-8.5. Birlik: m/s. Derek hám usıl: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "ru": "Изменение летнего ветра 2041–2060, SSP5-8.5. Единица: m/s. Источник и метод: NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
+    "en": "Change in May–September mean wind speed, 2041–2060 SSP5-8.5 minus 1995–2014 (NEX-GDDP-CMIP6 ensemble median). Mean wind change, not the IMRS/HSE strong-wind day count."
+   }
+  },
+  {
+   "indicator_id": "groundwater_storage_anomaly_g3p",
+   "subtheme": "water",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "mm",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
+   "source_urls": [],
+   "calculation": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)",
+   "licence": "CC BY 4.0 (GFZ Data Services).",
+   "coverage": {
+    "district_groups_with_data": 1,
+    "district_groups_total": 1,
+    "observations": 1,
+    "period": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/groundwater_storage_anomaly_g3p.json",
+   "labels": {
+    "uz-Latn": "Yer osti suvi zaxirasi anomaliyasi (G3P, mamlakat)",
+    "uz-Cyrl": "Ер ости суви захираси аномалияси (G3P, мамлакат)",
+    "kaa": "Jer astı suwı qorı anomaliyası (G3P, mámleket)",
+    "ru": "Аномалия запасов подземных вод (G3P, страна)",
+    "en": "Groundwater storage anomaly (G3P, national)"
+   },
+   "definition": {
+    "uz-Latn": "Yer osti suvi zaxirasi anomaliyasi (G3P, mamlakat). Birlik: mm. Manba va usul: Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
+    "uz-Cyrl": "Ер ости суви захираси аномалияси (G3P, мамлакат). Бирлик: mm. Манба ва усул: Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
+    "kaa": "Jer astı suwı qorı anomaliyası (G3P, mámleket). Birlik: mm. Derek hám usıl: Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
+    "ru": "Аномалия запасов подземных вод (G3P, страна). Единица: mm. Источник и метод: Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
+    "en": "Annual mean groundwater storage anomaly (mm equivalent water height), Uzbekistan-territory mean of the G3P GRACE-derived grid. Effective resolution ~250 km: national/basin context only, never a district value. District groundwater level and salinity remain a documented gap."
+   }
+  },
+  {
+   "indicator_id": "koppen_geiger_dominant_class_1991_2020",
+   "subtheme": "land",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "Köppen-Geiger class (categorical)",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
+   "source_urls": [],
+   "calculation": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
+   "licence": "CC BY 4.0 (Beck et al. 2023).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/koppen_geiger_dominant_class_1991_2020.json",
+   "labels": {
+    "uz-Latn": "Köppen-Geiger iqlim sinfi 1991–2020 (ustun)",
+    "uz-Cyrl": "Köppen-Geiger иқлим синфи 1991–2020 (устун)",
+    "kaa": "Köppen-Geiger klimat klassı 1991–2020 (ústem)",
+    "ru": "Класс климата Кёппена-Гейгера 1991–2020 (доминирующий)",
+    "en": "Köppen-Geiger climate class 1991–2020 (dominant)"
+   },
+   "definition": {
+    "uz-Latn": "Köppen-Geiger iqlim sinfi 1991–2020 (ustun). Birlik: Köppen-Geiger class (categorical). Manba va usul: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
+    "uz-Cyrl": "Köppen-Geiger иқлим синфи 1991–2020 (устун). Бирлик: Köppen-Geiger class (categorical). Манба ва усул: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
+    "kaa": "Köppen-Geiger klimat klassı 1991–2020 (ústem). Birlik: Köppen-Geiger class (categorical). Derek hám usıl: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
+    "ru": "Класс климата Кёппена-Гейгера 1991–2020 (доминирующий). Единица: Köppen-Geiger class (categorical). Источник и метод: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
+    "en": "Dominant (modal by area) Köppen-Geiger class 1991–2020. Class names in five languages on Plate XIII; Karakalpak class names are drafts pending native review."
+   }
+  },
+  {
+   "indicator_id": "koppen_geiger_dominant_class_2041_2070_ssp245",
+   "subtheme": "land",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "Köppen-Geiger class (categorical)",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
+   "source_urls": [],
+   "calculation": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
+   "licence": "CC BY 4.0 (Beck et al. 2023).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/koppen_geiger_dominant_class_2041_2070_ssp245.json",
+   "labels": {
+    "uz-Latn": "Köppen-Geiger sinfi 2041–2070 SSP2-4.5 (ustun, prognoz)",
+    "uz-Cyrl": "Köppen-Geiger синфи 2041–2070 SSP2-4.5 (устун, прогноз)",
+    "kaa": "Köppen-Geiger klassı 2041–2070 SSP2-4.5 (ústem, boljaw)",
+    "ru": "Класс Кёппена-Гейгера 2041–2070 SSP2-4.5 (доминирующий, проекция)",
+    "en": "Köppen-Geiger class 2041–2070 SSP2-4.5 (dominant, projected)"
+   },
+   "definition": {
+    "uz-Latn": "Köppen-Geiger sinfi 2041–2070 SSP2-4.5 (ustun, prognoz). Birlik: Köppen-Geiger class (categorical). Manba va usul: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
+    "uz-Cyrl": "Köppen-Geiger синфи 2041–2070 SSP2-4.5 (устун, прогноз). Бирлик: Köppen-Geiger class (categorical). Манба ва усул: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
+    "kaa": "Köppen-Geiger klassı 2041–2070 SSP2-4.5 (ústem, boljaw). Birlik: Köppen-Geiger class (categorical). Derek hám usıl: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
+    "ru": "Класс Кёппена-Гейгера 2041–2070 SSP2-4.5 (доминирующий, проекция). Единица: Köppen-Geiger class (categorical). Источник и метод: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
+    "en": "Projected dominant Köppen-Geiger class 2041–2070 under SSP2-4.5 (Beck et al. 2023). Projection, not observation."
+   }
+  },
+  {
+   "indicator_id": "ecoregion_dominant_name",
+   "subtheme": "biodiversity",
+   "status": "published",
+   "phase": null,
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "ecoregion (categorical)",
+   "polarity": "context",
+   "quality_flag": "modelled",
+   "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
+   "source_urls": [],
+   "calculation": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name",
+   "licence": "CC BY 4.0 (RESOLVE Ecoregions 2017).",
+   "coverage": {
+    "district_groups_with_data": 205,
+    "district_groups_total": 205,
+    "observations": 205,
+    "period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name"
+   },
+   "update_frequency": "on source release",
+   "update_path": "scripts/build_imrs_plates_v07.py",
+   "series_file": "data/series/ecoregion_dominant_name.json",
+   "labels": {
+    "uz-Latn": "Ustun ekoregion (nomi)",
+    "uz-Cyrl": "Устун экорегион (номи)",
+    "kaa": "Ústem ekoregion (atı)",
+    "ru": "Доминирующий экорегион (название)",
+    "en": "Dominant ecoregion (name)"
+   },
+   "definition": {
+    "uz-Latn": "Ustun ekoregion (nomi). Birlik: ecoregion (categorical). Manba va usul: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
+    "uz-Cyrl": "Устун экорегион (номи). Бирлик: ecoregion (categorical). Манба ва усул: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
+    "kaa": "Ústem ekoregion (atı). Birlik: ecoregion (categorical). Derek hám usıl: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
+    "ru": "Доминирующий экорегион (название). Единица: ecoregion (categorical). Источник и метод: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
+    "en": "Name of the dominant RESOLVE ecoregion by district area (2017 static map). Muynak district is only 48% covered by terrestrial ecoregions in the source (rest Aral water); read with the dominant-share series."
+   }
   }
  ],
  "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is only an integration-status manifest and carries no values. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win."
