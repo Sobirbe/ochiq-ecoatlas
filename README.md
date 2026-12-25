@@ -29,10 +29,10 @@ water/heating) and drinking-water provision are socio-economic and
 live on Ochiq Tuman; their data files were deleted from this
 repository on 2026-12-25.
 
-Status: **pre-release, version 0.8.0**, live at
+Status: **pre-release, version 0.8.1**, live at
 https://sobirbe.github.io/ochiq-ecoatlas/ — 111 series (63 shown in a
 district profile; 48 in the data centre / plates / Aral / region context
-only), atlas plates I–XIII. Version 0.8.0 adds an analytical ecological
+only), atlas plates I–XIII. Version 0.8.1 adds an analytical ecological
 report for every district and region (five languages, core argument
 first, ecological only — context population/area/temperature only, no
 socio-economic indicators; latest annual ACAG PM2.5 and the current
