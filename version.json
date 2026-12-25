@@ -4,13 +4,13 @@
  "districts": 206,
  "former_name": "Ochiq Iqlim (until 2026-12-23)",
  "gaps": "docs/GAPS.md",
- "indicators_candidate_later": 3,
+ "indicators_candidate_later": 16,
  "indicators_candidate_phase_1": 0,
  "indicators_carry_over": 12,
  "indicators_gap": 2,
- "indicators_on_site": 30,
- "indicators_published": 18,
- "indicators_registered": 40,
+ "indicators_on_site": 95,
+ "indicators_published": 83,
+ "indicators_registered": 118,
  "languages": [
   "uz-Latn",
   "uz-Cyrl",
@@ -27,7 +27,8 @@
   "GSW ever-water (1984-2024) is not current water; permanent share is the 2022-2024 epoch; Aral published series are not spliced and GSW window metrics include the delta",
   "Aqueduct water stress is modelled basin context allocated by area, not district measurement",
   "Summer land-surface temperature covers 177 of 205 district groups; forest area is regional, 13 regions, to 2023",
-  "Groundwater and river-flow series are documented gaps"
+  "Groundwater and river-flow series are documented gaps",
+  "IMRS held: irrigated/GRIT CC BY-NC, CAWater no licence, land-productivity window unverified, solar/glacier/dust-auth blockers — docs/IMRS_DOWNLOAD_2026-12-24.md"
  ],
  "methods": "docs/METHODS.md",
  "name": "Ochiq EcoAtlas — Environment and climate of Uzbekistan's districts and regions",
@@ -41,6 +42,6 @@
   "temperature": "allowed context"
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
- "status": "pre-release: atlas-cover redesign (approved wireframe); ecology-only scope; nothing announced",
- "version": "0.4.0"
+ "status": "pre-release: IMRS/HSE sources downloaded, 65 new ecological series; atlas-cover design; nothing announced",
+ "version": "0.5.0"
 }
