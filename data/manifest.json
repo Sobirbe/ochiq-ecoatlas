@@ -1,17 +1,17 @@
 {
  "generated": "2026-12-25",
- "version": "0.7.4",
+ "version": "0.7.5",
  "note": "sha256 of staged data files; regenerate with scripts/build_manifest.py after data changes",
  "files": [
   {
    "path": "data/aqueduct_district_water_stress.csv",
-   "bytes": 43246,
-   "sha256": "05259d729d39a88e26a77c0c71f40e29765be34d32c5aeff958e965b2f8f89af"
+   "bytes": 42909,
+   "sha256": "d524d483043a3929afcbdd4716c0bd4bc6aa0905c3fdcf29572f47d099549d8a"
   },
   {
    "path": "data/aqueduct_district_water_stress.json",
-   "bytes": 195437,
-   "sha256": "237b8be1d4c28cfcda4d311ecebd992140c58b7a4eeeeb6f53002afc273a4512"
+   "bytes": 195306,
+   "sha256": "86104e4ad4274c5514b225eabae3839df8fa414641b1bca113d5ada1fa537a72"
   },
   {
    "path": "data/aral_area_published.csv",
@@ -140,8 +140,8 @@
   },
   {
    "path": "data/district_names.json",
-   "bytes": 62923,
-   "sha256": "5281394069d68759a869a13b32df50e090d93a303227fe222f2acdb9a6a2558b"
+   "bytes": 62788,
+   "sha256": "c2e7c83b2535834c385f48d0dbcded470fcb0642944a5cdc22908a92ddd2ade2"
   },
   {
    "path": "data/environment.csv",
@@ -155,23 +155,23 @@
   },
   {
    "path": "data/gsw_district_surface_water.csv",
-   "bytes": 50418,
-   "sha256": "9cc257b152675f8ac84d26f70ef97ab7691ae7f09a6942504a66fc7198ba77c8"
+   "bytes": 50081,
+   "sha256": "ffc1e2328f5bcafa8435744017aa1b6dcca4c77b837ce0e7beb614008afaffe4"
   },
   {
    "path": "data/gsw_district_surface_water.json",
-   "bytes": 229946,
-   "sha256": "4016963f1dd0e8f5b4c8f360195c09c151cce18aecbc6e86d05ce624825401de"
+   "bytes": 229815,
+   "sha256": "60f702bf93a0536814bd74323db565b2187b117e709964b2d56399a3829d3016"
   },
   {
    "path": "data/indicator_registry.json",
-   "bytes": 526333,
-   "sha256": "e96d2a1775e265576ffcd25e31bcaafdeb2e08d3e3ce0ecdeeab882d784b210f"
+   "bytes": 525533,
+   "sha256": "96e994b584550d20f653e4a87abfe1dce98caa65b713819e8fe26b461f004226"
   },
   {
    "path": "data/registry.json",
-   "bytes": 144787,
-   "sha256": "58c0ce2dc8a80c8f183a4e101916df270d0d4c8665a841b705d7193f7ef73157"
+   "bytes": 144674,
+   "sha256": "8edad031eddb2075663f1bc99130e10389245549d0fbeddee05431d1870a72fa"
   },
   {
    "path": "data/series/air_pollutant_emissions.json",

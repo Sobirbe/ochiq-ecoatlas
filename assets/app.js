@@ -13,7 +13,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "0.7.4";  /* cache-busting, matches version.json */
+const BUILD = "0.7.5";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -133,23 +133,23 @@ const UNITS = {
   "% of district": ["% (tuman maydoni)", "% (туман майдони)", "% (rayon maydanı)", "% площади района", "% of district"],
   "% of district area": ["% (tuman maydoni)", "% (туман майдони)", "% (rayon maydanı)", "% площади района", "% of district area"],
   "% of district area (valid classified pixels)": ["% (tuman maydoni, tasniflangan piksellar)", "% (туман майдони, таснифланган пикселлар)", "% (rayon maydanı, klassifikaciyalanǵan pikseller)", "% площади района (классифицированные пиксели)", "% of district area (valid classified pixels)"],
-  "% of district area in dominant ecoregion": ["% (ustun ekohudud ulushi)", "% (устун экоҳудуд улуши)", "% (ústin ekoaymaq úlesi)", "% площади района (доминантный экорегион)", "% of district area in dominant ecoregion"],
+  "% of district area in dominant ecoregion": ["% (ustun ekohudud uluşi)", "% (устун экоҳудуд улуши)", "% (ústin ekoaymaq úlesi)", "% площади района (доминантный экорегион)", "% of district area in dominant ecoregion"],
   "MSA 0-1": ["MSA (0–1)", "MSA (0–1)", "MSA (0–1)", "MSA (0–1)", "MSA (0–1)"],
-  "MW (design capacity, located plants)": ["MVt (loyihaviy quvvat, joylashgan stansiyalar)", "МВт (лойиҳавий қувват, жойлашган станциялар)", "MVt (joybar quwatı, jaylasqan stanciyalar)", "МВт (проектная мощность, расположенные станции)", "MW (design capacity, located plants)"],
-  "MW (design capacity, located planned plants)": ["MVt (loyihaviy quvvat, joylashgan rejalashtirilgan stansiyalar)", "МВт (лойиҳавий қувват, жойлашган режалаштирилган станциялар)", "MVt (joybar quwatı, jaylasqan jobarlanǵan stanciyalar)", "МВт (проектная мощность, расположенные планируемые станции)", "MW (design capacity, located planned plants)"],
+  "MW (design capacity, located plants)": ["MVt (loyihaviy quvvat, joylaşgan stansiyalar)", "МВт (лойиҳавий қувват, жойлашган станциялар)", "MVt (joybar quwatı, jaylasqan stanciyalar)", "МВт (проектная мощность, расположенные станции)", "MW (design capacity, located plants)"],
+  "MW (design capacity, located planned plants)": ["MVt (loyihaviy quvvat, joylaşgan rejalaştirilgan stansiyalar)", "МВт (лойиҳавий қувват, жойлашган режалаштирилган станциялар)", "MVt (joybar quwatı, jaylasqan jobarlanǵan stanciyalar)", "МВт (проектная мощность, расположенные планируемые станции)", "MW (design capacity, located planned plants)"],
   "MWh/year": ["MVt·soat/yil", "МВт·соат/йил", "MVt·saat/jıl", "МВт·ч/год", "MWh/year"],
   "W/m²": ["Vt/m²", "Вт/м²", "Vt/m²", "Вт/м²", "W/m²"],
   "days": ["kun", "кун", "kún", "дней", "days"],
   "days/year": ["kun/yil", "кун/йил", "kún/jıl", "дней/год", "days/year"],
   "degrees": ["daraja (°)", "даража (°)", "dáreje (°)", "градусов (°)", "degrees (°)"],
-  "dimensionless": ["o‘lchovsiz", "ўлчовсиз", "ólshemsiz", "безразмерная", "dimensionless"],
+  "dimensionless": ["ölçovsiz", "ўлчовсиз", "ólshemsiz", "безразмерная", "dimensionless"],
   "ecoregion (categorical)": ["ekohudud", "экоҳудуд", "ekoaymaq", "экорегион", "ecoregion"],
   "Köppen-Geiger class (categorical)": ["Köppen-Geiger sinfi", "Köppen-Geiger синфи", "Köppen-Geiger klassı", "класс Кёппена-Гейгера", "Köppen-Geiger class"],
-  "kWh/kWp/year": ["kVt·soat/kVt-cho‘qqi/yil", "кВт·соат/кВт-чоққи/йил", "kVt·saat/kVt-shıń/jıl", "кВт·ч/кВт-пик/год", "kWh/kWp/year"],
+  "kWh/kWp/year": ["kVt·soat/kVt-çöqqi/yil", "кВт·соат/кВт-чоққи/йил", "kVt·saat/kVt-shıń/jıl", "кВт·ч/кВт-пик/год", "kWh/kWp/year"],
   "kWh/m²/year": ["kVt·soat/m²/yil", "кВт·соат/м²/йил", "kVt·saat/m²/jıl", "кВт·ч/м²/год", "kWh/m²/year"],
   "km2": ["km²", "км²", "km²", "км²", "km²"],
   "km²": ["km²", "км²", "km²", "км²", "km²"],
-  "lakes/reservoirs intersecting district": ["ko‘l/suv ombori (tuman bilan kesishgan)", "кўл/сув омбори (туман билан кесишган)", "kól/suw saqlaǵıshı (rayon menen kesilisken)", "озёр/водохранилищ (пересекают район)", "lakes/reservoirs intersecting district"],
+  "lakes/reservoirs intersecting district": ["köl/suv ombori (tuman bilan kesişgan)", "кўл/сув омбори (туман билан кесишган)", "kól/suw saqlaǵıshı (rayon menen kesilisken)", "озёр/водохранилищ (пересекают район)", "lakes/reservoirs intersecting district"],
   "m above sea level (DSM)": ["m (dengiz sathidan, DSM)", "м (денгиз сатҳидан, DSM)", "m (teńiz qáddinen, DSM)", "м над уровнем моря (DSM)", "m above sea level (DSM)"],
   "m/s": ["m/s", "м/с", "m/s", "м/с", "m/s"],
   "m³/m³": ["m³/m³", "м³/м³", "m³/m³", "м³/м³", "m³/m³"],
@@ -159,9 +159,9 @@ const UNITS = {
   "mm/day": ["mm/kun", "мм/кун", "mm/kún", "мм/день", "mm/day"],
   "mm/month": ["mm/oy", "мм/ой", "mm/ay", "мм/месяц", "mm/month"],
   "mm/year": ["mm/yil", "мм/йил", "mm/jıl", "мм/год", "mm/year"],
-  "people": ["kishi", "киши", "adam", "человек", "people"],
+  "people": ["kişi", "киши", "adam", "человек", "people"],
   "percentage points": ["foiz punkti", "фоиз пункти", "procent punkti", "проц. пунктов", "percentage points"],
-  "plants (located)": ["stansiya (joylashgan)", "станция (жойлашган)", "stanciya (jaylasqan)", "станций (расположенных)", "plants (located)"],
+  "plants (located)": ["stansiya (joylaşgan)", "станция (жойлашган)", "stanciya (jaylasqan)", "станций (расположенных)", "plants (located)"],
   "score 0-5": ["ball (0–5)", "балл (0–5)", "ball (0–5)", "балл (0–5)", "score (0–5)"],
   "t/ha": ["t/ga", "т/га", "t/ga", "т/га", "t/ha"],
   "thousand cubic meters": ["ming m³", "минг м³", "mıń m³", "тыс. м³", "thousand m³"],
@@ -191,14 +191,14 @@ const periodOf = m => {
     return years.length ? circa + years[0].replace(/\s*-\s*/, "–") : "";
   }
   const words = [
-    [/share of dominant class/gi, ["ustun sinf ulushi", "устун синф улуши", "ústin klass úlesi", "доля доминирующего класса", "share of dominant class"]],
-    [/long-term mean climatology \(static, no year\)/gi, ["uzoq muddatli o‘rtacha (statik, yilsiz)", "узоқ муддатли ўртача (статик, йилсиз)", "uzaq múddetli ortasha (statik, jılsız)", "долгосрочное среднее (статика, без года)", "long-term mean climatology (static, no year)"]],
-    [/modelled susceptibility/gi, ["modellashtirilgan moyillik", "моделлаштирилган мойиллик", "modellestirilgen beyimlilik", "модельная подверженность", "modelled susceptibility"]],
+    [/share of dominant class/gi, ["ustun sinf uluşi", "устун синф улуши", "ústin klass úlesi", "доля доминирующего класса", "share of dominant class"]],
+    [/long-term mean climatology \(static, no year\)/gi, ["uzoq muddatli örtaça (statik, yilsiz)", "узоқ муддатли ўртача (статик, йилсиз)", "uzaq múddetli ortasha (statik, jılsız)", "долгосрочное среднее (статика, без года)", "long-term mean climatology (static, no year)"]],
+    [/modelled susceptibility/gi, ["modellaştirilgan moyillik", "моделлаштирилган мойиллик", "modellestirilgen beyimlilik", "модельная подверженность", "modelled susceptibility"]],
     [/candidate geometry/gi, ["nomzod geometriya", "номзод геометрия", "kandidat geometriya", "кандидатная геометрия", "candidate geometry"]],
-    [/gross loss/gi, ["yalpi yo‘qotish", "ялпи йўқотиш", "jalpı joǵaltıw", "валовая потеря", "gross loss"]],
+    [/gross loss/gi, ["yalpi yöqotiş", "ялпи йўқотиш", "jalpı joǵaltıw", "валовая потеря", "gross loss"]],
     [/\bcirca\b/gi, ["taxminan", "тахминан", "shama menen", "около", "circa"]],
     [/\bwindow\b/gi, ["oyna", "ойна", "ayna", "окно", "window"]],
-    [/\bmodelled\b/gi, ["modellashtirilgan", "моделлаштирилган", "modellestirilgen", "модельный", "modelled"]],
+    [/\bmodelled\b/gi, ["modellaştirilgan", "моделлаштирилган", "modellestirilgen", "модельный", "modelled"]],
     [/\bbaseline\b/gi, ["bazaviy", "базавий", "bazalıq", "базовый", "baseline"]],
     [/\bsummer\b/gi, ["yoz", "ёз", "jaz", "лето", "summer"]],
   ];
@@ -408,9 +408,18 @@ const CYR = {а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",ж:"j",з:"z",и:
   к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"x",ц:"ts",
   ч:"ch",ш:"sh",щ:"sh",ъ:"",ы:"i",ь:"",э:"e",ю:"yu",я:"ya",ў:"o",ғ:"g",қ:"q",ҳ:"h",
   ә:"a",ғ:"g",қ:"q",ң:"n",ө:"o",ү:"u",ұ:"u",һ:"h",і:"i"};
+/* Old and new Uzbek Latin spellings search alike (ZRU-1184): both the
+   query and the index pass through norm(), which folds the new
+   letters back to the old digraphs (ö->o', ğ->g', ş->sh, ç->ch)
+   before apostrophe variants are dropped, so "Özbekiston",
+   "O‘zbekiston", "O'zbekiston" and "Ozbekiston" all match, as do
+   "Şaxrixon"/"Shaxrixon" and "Çimboy"/"Chimboy". The fold must run
+   before NFD diacritic stripping, which would turn ş into plain s. */
 function norm(s) {
   return String(s || "").toLowerCase()
     .split("").map(c => CYR[c] ?? c).join("")
+    .replace(/ö/g, "o'").replace(/ğ/g, "g'")
+    .replace(/ş/g, "sh").replace(/ç/g, "ch")
     .normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[‘’'`ʻʼ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -1381,6 +1390,7 @@ async function dataCentre() {
 
 /* ---------- boot ---------- */
 window.OIApp = {
+  norm,  /* exposed for search-normalisation QA */
   async page(kind) {
     try {
       await loadCore();

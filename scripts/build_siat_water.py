@@ -99,7 +99,7 @@ def main():
         elif code == "1700":
             level, support = "national", "national_context"
             nm = {"name_en": "Republic of Uzbekistan",
-                  "name_uz_lat": "O‘zbekiston Respublikasi"}
+                  "name_uz_lat": "Özbekiston Respublikasi"}
         else:
             raise ValueError(f"2631: unexpected geography code {code!r}")
         levels[level] += 1

@@ -14,7 +14,7 @@ removed to Ochiq Tuman. Name Ochiq EcoAtlas (renamed from Ochiq
 Iqlim on 23 December 2026); land-surface temperature always labelled
 "surface temperature — not air temperature".
 
-Current state (2026-12-25): v0.7.4, 111 series published (63 in a
+Current state (2026-12-25): v0.7.5 (Uzbek Latin orthography, ZRU-1184; see docs/ORTHOGRAPHY.md), 111 series published (63 in a
 district profile, 48 data-centre/plates/Aral/region only), plates
 I–XIII. Phase notes below are historical; their counts (16 carry-over,
 24 series) describe the phase, not the current site.

@@ -6,7 +6,7 @@
  "regions": [
   {
    "code": "1735",
-   "name_uz_lat": "Qoraqalpog‘iston Respublikasi",
+   "name_uz_lat": "Qoraqalpoğiston Respublikasi",
    "name_uz_cyrl": "Қорақалпоғистон Республикаси",
    "name_ru": "Республика Каракалпакстан",
    "name_en": "Republic of Karakalpakstan",
@@ -42,7 +42,7 @@
   },
   {
    "code": "1710",
-   "name_uz_lat": "Qashqadaryo viloyati",
+   "name_uz_lat": "Qaşqadaryo viloyati",
    "name_uz_cyrl": "Қашқадарё вилояти",
    "name_ru": "Кашкадарьинская область",
    "name_en": "Kashkadarya region",
@@ -96,7 +96,7 @@
   },
   {
    "code": "1727",
-   "name_uz_lat": "Toshkent viloyati",
+   "name_uz_lat": "Toşkent viloyati",
    "name_uz_cyrl": "Тошкент вилояти",
    "name_ru": "Ташкентская область",
    "name_en": "Tashkent region",
@@ -105,7 +105,7 @@
   },
   {
    "code": "1730",
-   "name_uz_lat": "Farg‘ona  viloyati",
+   "name_uz_lat": "Farğona  viloyati",
    "name_uz_cyrl": "Фарғона вилояти",
    "name_ru": "Ферганская область",
    "name_en": "Fergana region",
@@ -123,7 +123,7 @@
   },
   {
    "code": "1726",
-   "name_uz_lat": "Toshkent shahri",
+   "name_uz_lat": "Toşkent şahri",
    "name_uz_cyrl": "Тошкент шаҳри",
    "name_ru": "город Ташкент",
    "name_en": "Tashkent city",
@@ -135,7 +135,7 @@
   {
    "soato_code": "1735401",
    "region_code": "1735",
-   "name_uz_lat": "Nukus shahri",
+   "name_uz_lat": "Nukus şahri",
    "name_uz_cyrl": "Нукус шаҳри",
    "name_ru": "Город Нукус",
    "name_en": "Nukus city",
@@ -165,7 +165,7 @@
   {
    "soato_code": "1735209",
    "region_code": "1735",
-   "name_uz_lat": "Bo‘zatov tumani",
+   "name_uz_lat": "Bözatov tumani",
    "name_uz_cyrl": "Бўзатов тумани",
    "name_ru": "Бозатауский район",
    "name_en": "Bozatau district",
@@ -175,7 +175,7 @@
   {
    "soato_code": "1735211",
    "region_code": "1735",
-   "name_uz_lat": "Qorao‘zak tumani",
+   "name_uz_lat": "Qoraözak tumani",
    "name_uz_cyrl": "Қораўзак тумани",
    "name_ru": "Караузякский район",
    "name_en": "Karauzak district",
@@ -195,7 +195,7 @@
   {
    "soato_code": "1735215",
    "region_code": "1735",
-   "name_uz_lat": "Qo‘ng‘irot tumani",
+   "name_uz_lat": "Qönğirot tumani",
    "name_uz_cyrl": "Қўнғирот тумани",
    "name_ru": "Кунградский район",
    "name_en": "Kungrad district",
@@ -205,7 +205,7 @@
   {
    "soato_code": "1735218",
    "region_code": "1735",
-   "name_uz_lat": "Qanliko‘l tumani",
+   "name_uz_lat": "Qanliköl tumani",
    "name_uz_cyrl": "Қанликўл тумани",
    "name_ru": "Канлыкульский район",
    "name_en": "Kanlykul district",
@@ -215,7 +215,7 @@
   {
    "soato_code": "1735222",
    "region_code": "1735",
-   "name_uz_lat": "Mo‘ynoq tumani",
+   "name_uz_lat": "Möynoq tumani",
    "name_uz_cyrl": "Мўйноқ тумани",
    "name_ru": "Муйнакский район",
    "name_en": "Muynak district",
@@ -235,7 +235,7 @@
   {
    "soato_code": "1735228",
    "region_code": "1735",
-   "name_uz_lat": "Taxiatosh tumani",
+   "name_uz_lat": "Taxiatoş tumani",
    "name_uz_cyrl": "Тахиатош тумани",
    "name_ru": "Тахиаташский район",
    "name_en": "Takhiatash district",
@@ -245,7 +245,7 @@
   {
    "soato_code": "1735230",
    "region_code": "1735",
-   "name_uz_lat": "Taxtako‘pir tumani",
+   "name_uz_lat": "Taxtaköpir tumani",
    "name_uz_cyrl": "Тахтакўпир тумани",
    "name_ru": "Тахтакупырский район",
    "name_en": "Takhtakupyr district",
@@ -255,7 +255,7 @@
   {
    "soato_code": "1735233",
    "region_code": "1735",
-   "name_uz_lat": "To‘rtko‘l tumani",
+   "name_uz_lat": "Törtköl tumani",
    "name_uz_cyrl": "Тўрткўл тумани",
    "name_ru": "Турткульский район",
    "name_en": "Turtkul district",
@@ -265,7 +265,7 @@
   {
    "soato_code": "1735236",
    "region_code": "1735",
-   "name_uz_lat": "Xo‘jayli tumani",
+   "name_uz_lat": "Xöjayli tumani",
    "name_uz_cyrl": "Хўжайли тумани",
    "name_ru": "Ходжейлийский район",
    "name_en": "Khojeyli district",
@@ -275,7 +275,7 @@
   {
    "soato_code": "1735240",
    "region_code": "1735",
-   "name_uz_lat": "Chimboy tumani",
+   "name_uz_lat": "Çimboy tumani",
    "name_uz_cyrl": "Чимбой тумани",
    "name_ru": "Чимбайский район",
    "name_en": "Chimbay district",
@@ -285,7 +285,7 @@
   {
    "soato_code": "1735243",
    "region_code": "1735",
-   "name_uz_lat": "Shumanay tumani",
+   "name_uz_lat": "Şumanay tumani",
    "name_uz_cyrl": "Шуманай тумани",
    "name_ru": "Шуманайский район",
    "name_en": "Shumanai district",
@@ -305,7 +305,7 @@
   {
    "soato_code": "1703401",
    "region_code": "1703",
-   "name_uz_lat": "Andijon shahri",
+   "name_uz_lat": "Andijon şahri",
    "name_uz_cyrl": "Андижон шаҳри",
    "name_ru": "Город Андижан",
    "name_en": "Andijan city",
@@ -315,7 +315,7 @@
   {
    "soato_code": "1703408",
    "region_code": "1703",
-   "name_uz_lat": "Xonobod shahri",
+   "name_uz_lat": "Xonobod şahri",
    "name_uz_cyrl": "Хонобод шаҳри",
    "name_ru": "Город Ханабад",
    "name_en": "Khanabadcity",
@@ -325,7 +325,7 @@
   {
    "soato_code": "1703202",
    "region_code": "1703",
-   "name_uz_lat": "Oltinko‘l tumani",
+   "name_uz_lat": "Oltinköl tumani",
    "name_uz_cyrl": "Олтинкўл тумани",
    "name_ru": "Алтынкульский район",
    "name_en": "Altynkul  district",
@@ -345,7 +345,7 @@
   {
    "soato_code": "1703206",
    "region_code": "1703",
-   "name_uz_lat": "Baliqchi tumani",
+   "name_uz_lat": "Baliqçi tumani",
    "name_uz_cyrl": "Балиқчи тумани",
    "name_ru": "Балыкчинский район",
    "name_en": "Balykchi district",
@@ -355,7 +355,7 @@
   {
    "soato_code": "1703209",
    "region_code": "1703",
-   "name_uz_lat": "Bo‘ston tumani",
+   "name_uz_lat": "Böston tumani",
    "name_uz_cyrl": "Бўстон тумани",
    "name_ru": "Бустонский район",
    "name_en": "Bustan district",
@@ -365,7 +365,7 @@
   {
    "soato_code": "1703210",
    "region_code": "1703",
-   "name_uz_lat": "Buloqboshi tumani",
+   "name_uz_lat": "Buloqboşi tumani",
    "name_uz_cyrl": "Булоқбоши тумани",
    "name_ru": "Булакбашинский район",
    "name_en": "Bulakbashi district",
@@ -395,7 +395,7 @@
   {
    "soato_code": "1703217",
    "region_code": "1703",
-   "name_uz_lat": "Ulug‘nor tumani",
+   "name_uz_lat": "Uluğnor tumani",
    "name_uz_cyrl": "Улуғнор тумани",
    "name_ru": "Улугнорский район",
    "name_en": "Ulugnor district",
@@ -405,7 +405,7 @@
   {
    "soato_code": "1703220",
    "region_code": "1703",
-   "name_uz_lat": "Qo‘rg‘ontepa tumani",
+   "name_uz_lat": "Qörğontepa tumani",
    "name_uz_cyrl": "Қўрғонтепа тумани",
    "name_ru": "Кургантепинский район",
    "name_en": "Kurgantepa district",
@@ -435,7 +435,7 @@
   {
    "soato_code": "1703230",
    "region_code": "1703",
-   "name_uz_lat": "Shaxrixon tumani",
+   "name_uz_lat": "Şaxrixon tumani",
    "name_uz_cyrl": "Шахрихон тумани",
    "name_ru": "Шахриханский район",
    "name_en": "Shakhrikhan district",
@@ -455,7 +455,7 @@
   {
    "soato_code": "1703236",
    "region_code": "1703",
-   "name_uz_lat": "Xo‘jaobod tumani",
+   "name_uz_lat": "Xöjaobod tumani",
    "name_uz_cyrl": "Хўжаобод тумани",
    "name_ru": "Ходжаабадский район",
    "name_en": "Khojaabad district",
@@ -465,7 +465,7 @@
   {
    "soato_code": "1706401",
    "region_code": "1706",
-   "name_uz_lat": "Buxoro shahri",
+   "name_uz_lat": "Buxoro şahri",
    "name_uz_cyrl": "Бухоро шаҳри",
    "name_ru": "Город Бухара",
    "name_en": "Bukhara city",
@@ -475,7 +475,7 @@
   {
    "soato_code": "1706403",
    "region_code": "1706",
-   "name_uz_lat": "Kogon shahri",
+   "name_uz_lat": "Kogon şahri",
    "name_uz_cyrl": "Когон шаҳри",
    "name_ru": "Город Каган",
    "name_en": "Kagan city",
@@ -515,7 +515,7 @@
   {
    "soato_code": "1706215",
    "region_code": "1706",
-   "name_uz_lat": "G‘ijduvon tumani",
+   "name_uz_lat": "Ğijduvon tumani",
    "name_uz_cyrl": "Ғиждувон тумани",
    "name_ru": "Гиждуванский район",
    "name_en": "Gijduvan district",
@@ -535,7 +535,7 @@
   {
    "soato_code": "1706230",
    "region_code": "1706",
-   "name_uz_lat": "Qorako‘l tumani",
+   "name_uz_lat": "Qoraköl tumani",
    "name_uz_cyrl": "Қоракўл тумани",
    "name_ru": "Каракульский район",
    "name_en": "Karakul district",
@@ -555,7 +555,7 @@
   {
    "soato_code": "1706240",
    "region_code": "1706",
-   "name_uz_lat": "Peshku tumani",
+   "name_uz_lat": "Peşku tumani",
    "name_uz_cyrl": "Пешку тумани",
    "name_ru": "Пешкунский  район",
    "name_en": "Peshkun district",
@@ -585,7 +585,7 @@
   {
    "soato_code": "1706258",
    "region_code": "1706",
-   "name_uz_lat": "Shofirkon tumani",
+   "name_uz_lat": "Şofirkon tumani",
    "name_uz_cyrl": "Шофиркон тумани",
    "name_ru": "Шафирканский район",
    "name_en": "Shafirkan district",
@@ -595,7 +595,7 @@
   {
    "soato_code": "1708401",
    "region_code": "1708",
-   "name_uz_lat": "Jizzax shahri",
+   "name_uz_lat": "Jizzax şahri",
    "name_uz_cyrl": "Жиззах шаҳри",
    "name_ru": "Город Джизак",
    "name_en": "Jizzakh city",
@@ -625,7 +625,7 @@
   {
    "soato_code": "1708209",
    "region_code": "1708",
-   "name_uz_lat": "G‘allaorol tumani",
+   "name_uz_lat": "Ğallaorol tumani",
    "name_uz_cyrl": "Ғаллаорол тумани",
    "name_ru": "Галляаральский район",
    "name_en": "Gallaaral district",
@@ -635,7 +635,7 @@
   {
    "soato_code": "1708212",
    "region_code": "1708",
-   "name_uz_lat": "Sharof Rashidov tumani",
+   "name_uz_lat": "Şarof Raşidov tumani",
    "name_uz_cyrl": "Шароф Рашидов тумани",
    "name_ru": "Шароф-Рашидовский  район",
    "name_en": "Sharof Rashidov  district",
@@ -645,7 +645,7 @@
   {
    "soato_code": "1708215",
    "region_code": "1708",
-   "name_uz_lat": "Do‘stlik tumani",
+   "name_uz_lat": "Döstlik tumani",
    "name_uz_cyrl": "Дўстлик тумани",
    "name_ru": "Дустликский район",
    "name_en": "Dustlik district",
@@ -675,7 +675,7 @@
   {
    "soato_code": "1708223",
    "region_code": "1708",
-   "name_uz_lat": "Mirzacho‘l tumani",
+   "name_uz_lat": "Mirzaçöl tumani",
    "name_uz_cyrl": "Мирзачўл тумани",
    "name_ru": "Мирзачульский район",
    "name_en": "Mirzachul district",
@@ -705,7 +705,7 @@
   {
    "soato_code": "1708235",
    "region_code": "1708",
-   "name_uz_lat": "Forish tumani",
+   "name_uz_lat": "Foriş tumani",
    "name_uz_cyrl": "Фориш тумани",
    "name_ru": "Фаришский район",
    "name_en": "Farish district",
@@ -725,7 +725,7 @@
   {
    "soato_code": "1710401",
    "region_code": "1710",
-   "name_uz_lat": "Qarshi  shahri",
+   "name_uz_lat": "Qarşi  şahri",
    "name_uz_cyrl": "Қарши шаҳри",
    "name_ru": "Город Карши",
    "name_en": "Karshi city",
@@ -735,7 +735,7 @@
   {
    "soato_code": "1710405",
    "region_code": "1710",
-   "name_uz_lat": "Shahrisabz shahri",
+   "name_uz_lat": "Şahrisabz şahri",
    "name_uz_cyrl": "Шаҳрисабз шаҳри",
    "name_ru": "Город Шахрисабз",
    "name_en": "Shakhrisabz city",
@@ -745,7 +745,7 @@
   {
    "soato_code": "1710240",
    "region_code": "1710",
-   "name_uz_lat": "Ko‘kdala tumani",
+   "name_uz_lat": "Kökdala tumani",
    "name_uz_cyrl": "Кўкдала тумани",
    "name_ru": "Кукдалинский район",
    "name_en": "Kukdala district",
@@ -755,7 +755,7 @@
   {
    "soato_code": "1710207",
    "region_code": "1710",
-   "name_uz_lat": "G‘uzor tumani",
+   "name_uz_lat": "Ğuzor tumani",
    "name_uz_cyrl": "Ғузор тумани",
    "name_ru": "Гузарский район",
    "name_en": "Gissar district",
@@ -775,7 +775,7 @@
   {
    "soato_code": "1710220",
    "region_code": "1710",
-   "name_uz_lat": "Qamashi tumani",
+   "name_uz_lat": "Qamaşi tumani",
    "name_uz_cyrl": "Қамаши тумани",
    "name_ru": "Камашинский район",
    "name_en": "Kamashi district",
@@ -785,7 +785,7 @@
   {
    "soato_code": "1710224",
    "region_code": "1710",
-   "name_uz_lat": "Qarshi tumani",
+   "name_uz_lat": "Qarşi tumani",
    "name_uz_cyrl": "Қарши тумани",
    "name_ru": "Каршинский район",
    "name_en": "Karshi district",
@@ -815,7 +815,7 @@
   {
    "soato_code": "1710233",
    "region_code": "1710",
-   "name_uz_lat": "Mirishkor tumani",
+   "name_uz_lat": "Mirişkor tumani",
    "name_uz_cyrl": "Миришкор тумани",
    "name_ru": "Миришкорский район",
    "name_en": "Mirishkor district",
@@ -835,7 +835,7 @@
   {
    "soato_code": "1710235",
    "region_code": "1710",
-   "name_uz_lat": "Nishon tumani",
+   "name_uz_lat": "Nişon tumani",
    "name_uz_cyrl": "Нишон тумани",
    "name_ru": "Нишанский  район",
    "name_en": "Nishon district",
@@ -855,7 +855,7 @@
   {
    "soato_code": "1710242",
    "region_code": "1710",
-   "name_uz_lat": "Chiroqchi tumani",
+   "name_uz_lat": "Çiroqçi tumani",
    "name_uz_cyrl": "Чироқчи тумани",
    "name_ru": "Чиракчинский район",
    "name_en": "Chirakchi district",
@@ -865,7 +865,7 @@
   {
    "soato_code": "1710245",
    "region_code": "1710",
-   "name_uz_lat": "Shahrisabz tumani",
+   "name_uz_lat": "Şahrisabz tumani",
    "name_uz_cyrl": "Шаҳрисабз тумани",
    "name_ru": "Шахрисабзский район",
    "name_en": "Shakhrisabz district",
@@ -875,7 +875,7 @@
   {
    "soato_code": "1710250",
    "region_code": "1710",
-   "name_uz_lat": "Yakkabog‘ tumani",
+   "name_uz_lat": "Yakkaboğ tumani",
    "name_uz_cyrl": "Яккабоғ тумани",
    "name_ru": "Яккабагский район",
    "name_en": "Yakkabag district",
@@ -885,7 +885,7 @@
   {
    "soato_code": "1712401",
    "region_code": "1712",
-   "name_uz_lat": "Navoiy shahri",
+   "name_uz_lat": "Navoiy şahri",
    "name_uz_cyrl": "Навоий шаҳри",
    "name_ru": "Город Навои",
    "name_en": "Navoi city",
@@ -895,7 +895,7 @@
   {
    "soato_code": "1712408",
    "region_code": "1712",
-   "name_uz_lat": "Zarafshon shahri",
+   "name_uz_lat": "Zarafşon şahri",
    "name_uz_cyrl": "Зарафшон шаҳри",
    "name_ru": "Город Зарафшан",
    "name_en": "Zarafshan city",
@@ -905,7 +905,7 @@
   {
    "soato_code": "1712412",
    "region_code": "1712",
-   "name_uz_lat": "G‘ozg‘on shahri",
+   "name_uz_lat": "Ğozğon şahri",
    "name_uz_cyrl": "Ғозғон шаҳри",
    "name_ru": "Город Газган",
    "name_en": "Gazgan city",
@@ -975,7 +975,7 @@
   {
    "soato_code": "1712248",
    "region_code": "1712",
-   "name_uz_lat": "Uchquduq tumani",
+   "name_uz_lat": "Uçquduq tumani",
    "name_uz_cyrl": "Учқудуқ тумани",
    "name_ru": "Учкудукский район",
    "name_en": "Uchkuduk district",
@@ -985,7 +985,7 @@
   {
    "soato_code": "1712251",
    "region_code": "1712",
-   "name_uz_lat": "Xatirchi tumani",
+   "name_uz_lat": "Xatirçi tumani",
    "name_uz_cyrl": "Хатирчи тумани",
    "name_ru": "Хатырчинский район",
    "name_en": "Khatyrchi district",
@@ -995,7 +995,7 @@
   {
    "soato_code": "1714401",
    "region_code": "1714",
-   "name_uz_lat": "Namangan shahri",
+   "name_uz_lat": "Namangan şahri",
    "name_uz_cyrl": "Наманган шаҳри",
    "name_ru": "Город Наманган",
    "name_en": "Namangan city",
@@ -1055,7 +1055,7 @@
   {
    "soato_code": "1714224",
    "region_code": "1714",
-   "name_uz_lat": "To‘raqo‘rg‘on tumani",
+   "name_uz_lat": "Töraqörğon tumani",
    "name_uz_cyrl": "Тўрақўрғон тумани",
    "name_ru": "Туракурганский район",
    "name_en": "Turakurgan district",
@@ -1065,7 +1065,7 @@
   {
    "soato_code": "1714229",
    "region_code": "1714",
-   "name_uz_lat": "Uychi tumani",
+   "name_uz_lat": "Uyçi tumani",
    "name_uz_cyrl": "Уйчи тумани",
    "name_ru": "Уйчинский район",
    "name_en": "Uychi district",
@@ -1075,7 +1075,7 @@
   {
    "soato_code": "1714234",
    "region_code": "1714",
-   "name_uz_lat": "Uchqo‘rg‘on tumani",
+   "name_uz_lat": "Uçqörğon tumani",
    "name_uz_cyrl": "Учқўрғон тумани",
    "name_ru": "Учкурганский район",
    "name_en": "Uchkurgan district",
@@ -1085,7 +1085,7 @@
   {
    "soato_code": "1714236",
    "region_code": "1714",
-   "name_uz_lat": "Chortoq tumani",
+   "name_uz_lat": "Çortoq tumani",
    "name_uz_cyrl": "Чортоқ тумани",
    "name_ru": "Чартакский район",
    "name_en": "Chartak district",
@@ -1095,7 +1095,7 @@
   {
    "soato_code": "1714237",
    "region_code": "1714",
-   "name_uz_lat": "Chust tumani",
+   "name_uz_lat": "Çust tumani",
    "name_uz_cyrl": "Чуст тумани",
    "name_ru": "Чустский район",
    "name_en": "Chust district",
@@ -1105,7 +1105,7 @@
   {
    "soato_code": "1714242",
    "region_code": "1714",
-   "name_uz_lat": "Yangiqo‘rg‘on tumani",
+   "name_uz_lat": "Yangiqörğon tumani",
    "name_uz_cyrl": "Янгиқўрғон тумани",
    "name_ru": "Янгикурганский район",
    "name_en": "Yangikurgan district",
@@ -1115,7 +1115,7 @@
   {
    "soato_code": "1718401",
    "region_code": "1718",
-   "name_uz_lat": "Samarqand shahri",
+   "name_uz_lat": "Samarqand şahri",
    "name_uz_cyrl": "Самарқанд шаҳри",
    "name_ru": "Город Самарканд",
    "name_en": "Samarkand city",
@@ -1125,7 +1125,7 @@
   {
    "soato_code": "1718406",
    "region_code": "1718",
-   "name_uz_lat": "Kattaqo'rg'on shahar",
+   "name_uz_lat": "Kattaqörğon şahar",
    "name_uz_cyrl": "Каттақўрғон шаҳар",
    "name_ru": "Город  Каттакурган",
    "name_en": "Kattaqo'rg'on city",
@@ -1145,7 +1145,7 @@
   {
    "soato_code": "1718206",
    "region_code": "1718",
-   "name_uz_lat": "Bulung‘ur tumani",
+   "name_uz_lat": "Bulunğur tumani",
    "name_uz_cyrl": "Булунғур тумани",
    "name_ru": "Булунгурский район",
    "name_en": "Bulungur district",
@@ -1165,7 +1165,7 @@
   {
    "soato_code": "1718212",
    "region_code": "1718",
-   "name_uz_lat": "Ishtixon tumani",
+   "name_uz_lat": "Iştixon tumani",
    "name_uz_cyrl": "Иштихон тумани",
    "name_ru": "Иштыханский район",
    "name_en": "Ishtykhan district",
@@ -1175,7 +1175,7 @@
   {
    "soato_code": "1718215",
    "region_code": "1718",
-   "name_uz_lat": "Kattaqo‘rg‘on tumani",
+   "name_uz_lat": "Kattaqörğon tumani",
    "name_uz_cyrl": "Каттақўрғон тумани",
    "name_ru": "Каттакурганский район",
    "name_en": "Kattakurgan district",
@@ -1185,7 +1185,7 @@
   {
    "soato_code": "1718216",
    "region_code": "1718",
-   "name_uz_lat": "Qo‘shrabot tumani",
+   "name_uz_lat": "Qöşrabot tumani",
    "name_uz_cyrl": "Қўшработ тумани",
    "name_ru": "Кошрабадский район",
    "name_en": "Koshrabad district",
@@ -1215,7 +1215,7 @@
   {
    "soato_code": "1718227",
    "region_code": "1718",
-   "name_uz_lat": "Pastdarg‘om tumani",
+   "name_uz_lat": "Pastdarğom tumani",
    "name_uz_cyrl": "Пастдарғом тумани",
    "name_ru": "Пастдаргомский район",
    "name_en": "Pastdargom district",
@@ -1225,7 +1225,7 @@
   {
    "soato_code": "1718230",
    "region_code": "1718",
-   "name_uz_lat": "Paxtachi tumani",
+   "name_uz_lat": "Paxtaçi tumani",
    "name_uz_cyrl": "Пахтачи тумани",
    "name_ru": "Пахтачийский район",
    "name_en": "Pakhtachi district",
@@ -1275,7 +1275,7 @@
   {
    "soato_code": "1722401",
    "region_code": "1722",
-   "name_uz_lat": "Termiz shahri",
+   "name_uz_lat": "Termiz şahri",
    "name_uz_cyrl": "Термиз шаҳри",
    "name_ru": "Город Термез",
    "name_en": "Termiz  city",
@@ -1345,7 +1345,7 @@
   {
    "soato_code": "1722212",
    "region_code": "1722",
-   "name_uz_lat": "Jarqo‘rg‘on tumani",
+   "name_uz_lat": "Jarqörğon tumani",
    "name_uz_cyrl": "Жарқўрғон тумани",
    "name_ru": "Джаркурганский район",
    "name_en": "Jarkurgan district",
@@ -1355,7 +1355,7 @@
   {
    "soato_code": "1722214",
    "region_code": "1722",
-   "name_uz_lat": "Qumqo‘rg‘on tumani",
+   "name_uz_lat": "Qumqörğon tumani",
    "name_uz_cyrl": "Қумқўрғон тумани",
    "name_ru": "Кумкурганский район",
    "name_en": "Kumkurgan district",
@@ -1405,7 +1405,7 @@
   {
    "soato_code": "1722223",
    "region_code": "1722",
-   "name_uz_lat": "Sherobod tumani",
+   "name_uz_lat": "Şerobod tumani",
    "name_uz_cyrl": "Шеробод тумани",
    "name_ru": "Шерабадский район",
    "name_en": "Sherabad district",
@@ -1415,7 +1415,7 @@
   {
    "soato_code": "1722226",
    "region_code": "1722",
-   "name_uz_lat": "Sho‘rchi tumani",
+   "name_uz_lat": "Şörçi tumani",
    "name_uz_cyrl": "Шўрчи тумани",
    "name_ru": "Шурчинский район",
    "name_en": "Shurchi district",
@@ -1425,7 +1425,7 @@
   {
    "soato_code": "1724401",
    "region_code": "1724",
-   "name_uz_lat": "Guliston shahri",
+   "name_uz_lat": "Guliston şahri",
    "name_uz_cyrl": "Гулистон шаҳри",
    "name_ru": "Город Гулистан",
    "name_en": "Gulistan city",
@@ -1435,7 +1435,7 @@
   {
    "soato_code": "1724410",
    "region_code": "1724",
-   "name_uz_lat": "Shirin shahri",
+   "name_uz_lat": "Şirin şahri",
    "name_uz_cyrl": "Ширин шаҳри",
    "name_ru": "Город Ширин",
    "name_en": "Shirin city",
@@ -1445,7 +1445,7 @@
   {
    "soato_code": "1724413",
    "region_code": "1724",
-   "name_uz_lat": "Yangiyer shahri",
+   "name_uz_lat": "Yangiyer şahri",
    "name_uz_cyrl": "Янгийер шаҳри",
    "name_ru": "Город Янгиер",
    "name_en": "Yangier city",
@@ -1535,7 +1535,7 @@
   {
    "soato_code": "1727401",
    "region_code": "1727",
-   "name_uz_lat": "Nurafshon shahri",
+   "name_uz_lat": "Nurafşon şahri",
    "name_uz_cyrl": "Нурафшон шаҳри",
    "name_ru": "Город Нурафшон",
    "name_en": "Nurafshan city",
@@ -1545,7 +1545,7 @@
   {
    "soato_code": "1727404",
    "region_code": "1727",
-   "name_uz_lat": "Olmaliq shahri",
+   "name_uz_lat": "Olmaliq şahri",
    "name_uz_cyrl": "Олмалиқ шаҳри",
    "name_ru": "Город Алмалык",
    "name_en": "Almalyk city",
@@ -1555,7 +1555,7 @@
   {
    "soato_code": "1727407",
    "region_code": "1727",
-   "name_uz_lat": "Angren shahri",
+   "name_uz_lat": "Angren şahri",
    "name_uz_cyrl": "Ангрен шаҳри",
    "name_ru": "Город Ангрен",
    "name_en": "Angren city",
@@ -1565,7 +1565,7 @@
   {
    "soato_code": "1727413",
    "region_code": "1727",
-   "name_uz_lat": "Bekobod shahri",
+   "name_uz_lat": "Bekobod şahri",
    "name_uz_cyrl": "Бекобод шаҳри",
    "name_ru": "Город Бекабад",
    "name_en": "Bekabad city",
@@ -1575,7 +1575,7 @@
   {
    "soato_code": "1727419",
    "region_code": "1727",
-   "name_uz_lat": "Chirchiq shahri",
+   "name_uz_lat": "Çirçiq şahri",
    "name_uz_cyrl": "Чирчиқ шаҳри",
    "name_ru": "Город Чирчик",
    "name_en": "Chirchik city",
@@ -1585,7 +1585,7 @@
   {
    "soato_code": "1727415",
    "region_code": "1727",
-   "name_uz_lat": "Ohangaron shahri",
+   "name_uz_lat": "Ohangaron şahri",
    "name_uz_cyrl": "Оҳангарон шаҳри",
    "name_ru": "Город Ахангаран",
    "name_en": "Akhangaran city",
@@ -1595,7 +1595,7 @@
   {
    "soato_code": "1727424",
    "region_code": "1727",
-   "name_uz_lat": "Yangiyo‘lshahri",
+   "name_uz_lat": "Yangiyölşahri",
    "name_uz_cyrl": "Янгийўлшаҳри",
    "name_ru": "Город Янгиюль",
    "name_en": "Yangiyul city",
@@ -1605,7 +1605,7 @@
   {
    "soato_code": "1727206",
    "region_code": "1727",
-   "name_uz_lat": "Oqqo‘rg‘on tumani",
+   "name_uz_lat": "Oqqörğon tumani",
    "name_uz_cyrl": "Оққўрғон тумани",
    "name_ru": "Аккурганский район",
    "name_en": "Akkurgan district",
@@ -1635,7 +1635,7 @@
   {
    "soato_code": "1727224",
    "region_code": "1727",
-   "name_uz_lat": "Bo‘stonliq tumani",
+   "name_uz_lat": "Böstonliq tumani",
    "name_uz_cyrl": "Бўстонлиқ тумани",
    "name_ru": "Бостанлыкский район",
    "name_en": "Bostanlyk district",
@@ -1645,7 +1645,7 @@
   {
    "soato_code": "1727228",
    "region_code": "1727",
-   "name_uz_lat": "Bo‘ka tumani",
+   "name_uz_lat": "Böka tumani",
    "name_uz_cyrl": "Бўка тумани",
    "name_ru": "Букинский район",
    "name_en": "Buka district",
@@ -1655,7 +1655,7 @@
   {
    "soato_code": "1727233",
    "region_code": "1727",
-   "name_uz_lat": "Quyichirchiq tumani",
+   "name_uz_lat": "Quyiçirçiq tumani",
    "name_uz_cyrl": "Қуйичирчиқ тумани",
    "name_ru": "Куйичирчикский район",
    "name_en": "Kuyichirchik district",
@@ -1675,7 +1675,7 @@
   {
    "soato_code": "1727239",
    "region_code": "1727",
-   "name_uz_lat": "Yuqorichirchiq tumani",
+   "name_uz_lat": "Yuqoriçirçiq tumani",
    "name_uz_cyrl": "Юқоричирчиқ тумани",
    "name_ru": "Юкоричирчикский район",
    "name_en": "Yukorichirchik district",
@@ -1715,7 +1715,7 @@
   {
    "soato_code": "1727253",
    "region_code": "1727",
-   "name_uz_lat": "O‘rtachirchiq tumani",
+   "name_uz_lat": "Örtaçirçiq tumani",
    "name_uz_cyrl": "Ўртачирчиқ тумани",
    "name_ru": "Уртачирчикский район",
    "name_en": "Urtachirchik district",
@@ -1725,7 +1725,7 @@
   {
    "soato_code": "1727256",
    "region_code": "1727",
-   "name_uz_lat": "Chinoz tumani",
+   "name_uz_lat": "Çinoz tumani",
    "name_uz_cyrl": "Чиноз тумани",
    "name_ru": "Чиназский район",
    "name_en": "Chinaz district",
@@ -1735,7 +1735,7 @@
   {
    "soato_code": "1727259",
    "region_code": "1727",
-   "name_uz_lat": "Yangiyo‘l tumani",
+   "name_uz_lat": "Yangiyöl tumani",
    "name_uz_cyrl": "Янгийўл тумани",
    "name_ru": "Янгиюльский район",
    "name_en": "Yangiyul district",
@@ -1745,7 +1745,7 @@
   {
    "soato_code": "1727265",
    "region_code": "1727",
-   "name_uz_lat": "Toshkent tumani",
+   "name_uz_lat": "Toşkent tumani",
    "name_uz_cyrl": "Тошкент тумани",
    "name_ru": "Ташкентский район",
    "name_en": "Tashkent district",
@@ -1755,7 +1755,7 @@
   {
    "soato_code": "1730401",
    "region_code": "1730",
-   "name_uz_lat": "Farg‘ona shahri",
+   "name_uz_lat": "Farğona şahri",
    "name_uz_cyrl": "Фарғона шаҳри",
    "name_ru": "Город Фергана",
    "name_en": "Fergana city",
@@ -1765,7 +1765,7 @@
   {
    "soato_code": "1730405",
    "region_code": "1730",
-   "name_uz_lat": "Qo‘qon shahri",
+   "name_uz_lat": "Qöqon şahri",
    "name_uz_cyrl": "Қўқон шаҳри",
    "name_ru": "Город Коканд",
    "name_en": "Kokand city",
@@ -1775,7 +1775,7 @@
   {
    "soato_code": "1730408",
    "region_code": "1730",
-   "name_uz_lat": "Quvasoy shahri",
+   "name_uz_lat": "Quvasoy şahri",
    "name_uz_cyrl": "Қувасой шаҳри",
    "name_ru": "Город Кувасай",
    "name_en": "Kuvasay city",
@@ -1785,7 +1785,7 @@
   {
    "soato_code": "1730412",
    "region_code": "1730",
-   "name_uz_lat": "Marg‘ilon shahri",
+   "name_uz_lat": "Marğilon şahri",
    "name_uz_cyrl": "Марғилон шаҳри",
    "name_ru": "Город Маргилан",
    "name_en": "Margilan city",
@@ -1805,7 +1805,7 @@
   {
    "soato_code": "1730206",
    "region_code": "1730",
-   "name_uz_lat": "Qo‘shtepa tumani",
+   "name_uz_lat": "Qöştepa tumani",
    "name_uz_cyrl": "Қўштепа тумани",
    "name_ru": "Куштепинский район",
    "name_en": "Kushtepa district",
@@ -1815,7 +1815,7 @@
   {
    "soato_code": "1730209",
    "region_code": "1730",
-   "name_uz_lat": "Bog‘dod tumani",
+   "name_uz_lat": "Boğdod tumani",
    "name_uz_cyrl": "Боғдод тумани",
    "name_ru": "Багдадский район",
    "name_en": "Baghdad district",
@@ -1835,7 +1835,7 @@
   {
    "soato_code": "1730215",
    "region_code": "1730",
-   "name_uz_lat": "Beshariq tumani",
+   "name_uz_lat": "Beşariq tumani",
    "name_uz_cyrl": "Бешариқ тумани",
    "name_ru": "Бешарыкский район",
    "name_en": "Besharik district",
@@ -1855,7 +1855,7 @@
   {
    "soato_code": "1730221",
    "region_code": "1730",
-   "name_uz_lat": "Uchko‘prik tumani",
+   "name_uz_lat": "Uçköprik tumani",
    "name_uz_cyrl": "Учкўприк тумани",
    "name_ru": "Учкуприкский район",
    "name_en": "Uchkuprik district",
@@ -1865,7 +1865,7 @@
   {
    "soato_code": "1730224",
    "region_code": "1730",
-   "name_uz_lat": "Rishton tumani",
+   "name_uz_lat": "Rişton tumani",
    "name_uz_cyrl": "Риштон тумани",
    "name_ru": "Риштанский район",
    "name_en": "Rishtan district",
@@ -1875,7 +1875,7 @@
   {
    "soato_code": "1730226",
    "region_code": "1730",
-   "name_uz_lat": "So‘x tumani",
+   "name_uz_lat": "Söx tumani",
    "name_uz_cyrl": "Сўх тумани",
    "name_ru": "Сохский район",
    "name_en": "Sokh district",
@@ -1885,7 +1885,7 @@
   {
    "soato_code": "1730227",
    "region_code": "1730",
-   "name_uz_lat": "Toshloq tumani",
+   "name_uz_lat": "Toşloq tumani",
    "name_uz_cyrl": "Тошлоқ тумани",
    "name_ru": "Ташлакский район",
    "name_en": "Tashlak district",
@@ -1895,7 +1895,7 @@
   {
    "soato_code": "1730230",
    "region_code": "1730",
-   "name_uz_lat": "O‘zbekiston tumani",
+   "name_uz_lat": "Özbekiston tumani",
    "name_uz_cyrl": "Ўзбекистон тумани",
    "name_ru": "Узбекистанский район",
    "name_en": "Uzbekistan district",
@@ -1905,7 +1905,7 @@
   {
    "soato_code": "1730233",
    "region_code": "1730",
-   "name_uz_lat": "Farg‘ona tumani",
+   "name_uz_lat": "Farğona tumani",
    "name_uz_cyrl": "Фарғона тумани",
    "name_ru": "Ферганский район",
    "name_en": "Fergana district",
@@ -1915,7 +1915,7 @@
   {
    "soato_code": "1730236",
    "region_code": "1730",
-   "name_uz_lat": "Dang‘ara tumani",
+   "name_uz_lat": "Danğara tumani",
    "name_uz_cyrl": "Данғара тумани",
    "name_ru": "Дангаринский район",
    "name_en": "Dangara district",
@@ -1945,7 +1945,7 @@
   {
    "soato_code": "1733401",
    "region_code": "1733",
-   "name_uz_lat": "Urganch shahri",
+   "name_uz_lat": "Urganç şahri",
    "name_uz_cyrl": "Урганч шаҳри",
    "name_ru": "Город Ургенч",
    "name_en": "Urgench city",
@@ -1955,7 +1955,7 @@
   {
    "soato_code": "1733406",
    "region_code": "1733",
-   "name_uz_lat": "Xiva shahri",
+   "name_uz_lat": "Xiva şahri",
    "name_uz_cyrl": "Хива шаҳри",
    "name_ru": "Город Хива",
    "name_en": "Khiva city",
@@ -1965,7 +1965,7 @@
   {
    "soato_code": "1733204",
    "region_code": "1733",
-   "name_uz_lat": "Bog‘ot tumani",
+   "name_uz_lat": "Boğot tumani",
    "name_uz_cyrl": "Боғот тумани",
    "name_ru": "Багатский район",
    "name_en": "Bagat district",
@@ -1985,7 +1985,7 @@
   {
    "soato_code": "1733212",
    "region_code": "1733",
-   "name_uz_lat": "Qo‘shko‘pir tumani",
+   "name_uz_lat": "Qöşköpir tumani",
    "name_uz_cyrl": "Қўшкўпир тумани",
    "name_ru": "Кошкупырский район",
    "name_en": "Kushkupyr district",
@@ -1995,7 +1995,7 @@
   {
    "soato_code": "1733217",
    "region_code": "1733",
-   "name_uz_lat": "Urganch tumani",
+   "name_uz_lat": "Urganç tumani",
    "name_uz_cyrl": "Урганч тумани",
    "name_ru": "Ургенчский район",
    "name_en": "Urgench district",
@@ -2015,7 +2015,7 @@
   {
    "soato_code": "1733221",
    "region_code": "1733",
-   "name_uz_lat": "Tuproqqal’a tumani",
+   "name_uz_lat": "Tuproqqalʼa tumani",
    "name_uz_cyrl": "Тупроққалъа тумани",
    "name_ru": "Тупроккалинский район",
    "name_en": "Tuprakkala district",
@@ -2045,7 +2045,7 @@
   {
    "soato_code": "1733230",
    "region_code": "1733",
-   "name_uz_lat": "Shovot tumani",
+   "name_uz_lat": "Şovot tumani",
    "name_uz_cyrl": "Шовот тумани",
    "name_ru": "Шаватский район",
    "name_en": "Shavat district",
@@ -2075,7 +2075,7 @@
   {
    "soato_code": "1726262",
    "region_code": "1726",
-   "name_uz_lat": "Uchtepa tumani",
+   "name_uz_lat": "Uçtepa tumani",
    "name_uz_cyrl": "Учтепа тумани",
    "name_ru": "Учтепинский район",
    "name_en": "Uchtepa district",
@@ -2105,7 +2105,7 @@
   {
    "soato_code": "1726269",
    "region_code": "1726",
-   "name_uz_lat": "Mirzo Ulug‘bek tumani",
+   "name_uz_lat": "Mirzo Uluğbek tumani",
    "name_uz_cyrl": "Мирзо Улуғбек тумани",
    "name_ru": "Мирзо Улугбекский район",
    "name_en": "Mirzo Ulugbek district",
@@ -2125,7 +2125,7 @@
   {
    "soato_code": "1726277",
    "region_code": "1726",
-   "name_uz_lat": "Shayxontoxur tumani",
+   "name_uz_lat": "Şayxontoxur tumani",
    "name_uz_cyrl": "Шайхонтохур тумани",
    "name_ru": "Шайхантахурский район",
    "name_en": "Shaykhantakhur district",
@@ -2145,7 +2145,7 @@
   {
    "soato_code": "1726283",
    "region_code": "1726",
-   "name_uz_lat": "Sirg‘ali tumani",
+   "name_uz_lat": "Sirğali tumani",
    "name_uz_cyrl": "Сирғали тумани",
    "name_ru": "Сергелийский район",
    "name_en": "Sergeli district",
@@ -2165,7 +2165,7 @@
   {
    "soato_code": "1726290",
    "region_code": "1726",
-   "name_uz_lat": "Yashnobod tumani",
+   "name_uz_lat": "Yaşnobod tumani",
    "name_uz_cyrl": "Яшнобод тумани",
    "name_ru": "Яшнободский район",
    "name_en": "Yashnabad district",
@@ -2185,7 +2185,7 @@
   {
    "soato_code": "1726294",
    "region_code": "1726",
-   "name_uz_lat": "Chilonzor tumani",
+   "name_uz_lat": "Çilonzor tumani",
    "name_uz_cyrl": "Чилонзор тумани",
    "name_ru": "Чиланзарский район",
    "name_en": "Chilanzar district",

@@ -22,7 +22,7 @@
    "theme": "air",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Atmosferaga chiqarilgan ifloslantiruvchi moddalar",
+    "uz-Latn": "Atmosferaga çiqarilgan ifloslantiruvçi moddalar",
     "uz-Cyrl": "Атмосферага чиқарилган ифлослантирувчи моддалар",
     "kaa": "Atmosferaǵa shıǵarılǵan pataslandırıwshı zatlar",
     "ru": "Выбросы загрязняющих веществ в атмосферу",
@@ -124,7 +124,7 @@
    "theme": "land",
    "also_in": [],
    "labels": {
-    "uz-Latn": "O‘rmon maydoni",
+    "uz-Latn": "Örmon maydoni",
     "uz-Cyrl": "Ўрмон майдони",
     "kaa": "Toǵay maydanı",
     "ru": "Площадь лесов",
@@ -171,7 +171,7 @@
    "theme": "land",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Olib chiqilgan qattiq maishiy chiqindilar",
+    "uz-Latn": "Olib çiqilgan qattiq maişiy çiqindilar",
     "uz-Cyrl": "Олиб чиқилган қаттиқ маиший чиқиндилар",
     "kaa": "Alıp shıǵılǵan qattı turmıs shıǵındıları",
     "ru": "Вывезено твёрдых бытовых отходов",
@@ -222,7 +222,7 @@
    "theme": "land",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Qayta ishlash zavodlariga olib borilgan chiqindilar",
+    "uz-Latn": "Qayta işlaş zavodlariga olib borilgan çiqindilar",
     "uz-Cyrl": "Қайта ишлаш заводларига олиб борилган чиқиндилар",
     "kaa": "Qayta islew zavodlarına alıp barılǵan shıǵındılar",
     "ru": "Отходы, вывезенные на перерабатывающие заводы",
@@ -273,7 +273,7 @@
    "theme": "land",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Chiqindi to‘plash shoxobchalari soni",
+    "uz-Latn": "Çiqindi töplaş şoxobçalari soni",
     "uz-Cyrl": "Чиқинди тўплаш шохобчалари сони",
     "kaa": "Shıǵındı jıynaw punktleri sanı",
     "ru": "Число пунктов сбора отходов",
@@ -319,7 +319,7 @@
    "theme": "water",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Jami suv olish",
+    "uz-Latn": "Jami suv oliş",
     "uz-Cyrl": "Жами сув олиш",
     "kaa": "Ulıwma suw alıw",
     "ru": "Общий водозабор",
@@ -369,7 +369,7 @@
    "theme": "land",
    "also_in": [],
    "labels": {
-    "uz-Latn": "O‘simlik qoplami ulushi (Sentinel-2, yoz)",
+    "uz-Latn": "Ösimlik qoplami uluşi (Sentinel-2, yoz)",
     "uz-Cyrl": "Ўсимлик қоплами улуши (Sentinel-2, ёз)",
     "kaa": "Ósimlik qaplamı úlesi (Sentinel-2, jaz)",
     "ru": "Доля растительного покрова (Sentinel-2, лето)",
@@ -404,7 +404,7 @@
    "theme": "land",
    "also_in": [],
    "labels": {
-    "uz-Latn": "O‘simlik qoplami o‘zgarishi",
+    "uz-Latn": "Ösimlik qoplami özgarişi",
     "uz-Cyrl": "Ўсимлик қоплами ўзгариши",
     "kaa": "Ósimlik qaplamı ózgerisi",
     "ru": "Изменение растительного покрова",
@@ -480,7 +480,7 @@
     "living"
    ],
    "labels": {
-    "uz-Latn": "Qurilgan hudud ulushi (GHSL)",
+    "uz-Latn": "Qurilgan hudud uluşi (GHSL)",
     "uz-Cyrl": "Қурилган ҳудуд улуши (GHSL)",
     "kaa": "Qurılǵan aymaq úlesi (GHSL)",
     "ru": "Доля застроенной территории (GHSL)",
@@ -554,7 +554,7 @@
    "theme": "water",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Tuman maydonida 1984–2024-yillarda kamida bir marta suv bo‘lgan ulush",
+    "uz-Latn": "Tuman maydonida 1984–2024-yillarda kamida bir marta suv bölgan uluş",
     "uz-Cyrl": "Туман майдонида 1984–2024-йилларда камида бир марта сув бўлган улуш",
     "kaa": "Rayon maydanında 1984–2024-jıllarda keminde bir márte suw bolǵan úles",
     "ru": "Доля площади района, где вода была хотя бы раз в 1984–2024 гг.",
@@ -593,7 +593,7 @@
    "theme": "water",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Doimiy suv ulushi (2022–2024, yilning 12 oyi)",
+    "uz-Latn": "Doimiy suv uluşi (2022–2024, yilning 12 oyi)",
     "uz-Cyrl": "Доимий сув улуши (2022–2024, йилнинг 12 ойи)",
     "kaa": "Turaqlı suw úlesi (2022–2024, jıldıń 12 ayı)",
     "ru": "Доля постоянных вод (2022–2024, 12 месяцев в году)",
@@ -632,7 +632,7 @@
    "theme": "water",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Bazaviy suv stressi balli (0–5, modellashtirilgan havza)",
+    "uz-Latn": "Bazaviy suv stressi balli (0–5, modellaştirilgan havza)",
     "uz-Cyrl": "Базавий сув стресси балли (0–5, моделлаштирилган ҳавза)",
     "kaa": "Bazalıq suw stressi ballı (0–5, modellestirilgen basseyn)",
     "ru": "Балл базового водного стресса (0–5, модельный бассейн)",
@@ -671,7 +671,7 @@
    "theme": "water",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Sohalar bo‘yicha suv olish (milliy)",
+    "uz-Latn": "Sohalar böyiça suv oliş (milliy)",
     "uz-Cyrl": "Соҳалар бўйича сув олиш (миллий)",
     "kaa": "Tarawlar boyınsha suw alıw (milliy)",
     "ru": "Водозабор по секторам (национальный)",
@@ -784,7 +784,7 @@
    "theme": "water",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Orol dengizi suv maydoni (Chang va boshq. 2025)",
+    "uz-Latn": "Orol dengizi suv maydoni (Chang va boşq. 2025)",
     "uz-Cyrl": "Орол денгизи сув майдони (Chang ва бошқ. 2025)",
     "kaa": "Aral teńizi suw maydanı (Chang hám basq. 2025)",
     "ru": "Площадь воды Аральского моря (Chang и др. 2025)",
@@ -829,7 +829,7 @@
    "theme": "water",
    "also_in": [],
    "labels": {
-    "uz-Latn": "Orol+delta oynasida ochilgan tub proksisi (GSW)",
+    "uz-Latn": "Orol+delta oynasida oçilgan tub proksisi (GSW)",
     "uz-Cyrl": "Орол+delta ойнасида очилган туб проксиси (GSW)",
     "kaa": "Aral+delta aynasında ashılǵan túbi proksisi (GSW)",
     "ru": "Прокси обнажившегося дна в окне Арал+дельта (GSW)",
@@ -871,7 +871,7 @@
    "spatial_support": "district_aggregated_modelled_basin",
    "source": "WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded",
    "labels": {
-    "uz-Latn": "Suv toshqini xavfi (ball)",
+    "uz-Latn": "Suv toşqini xavfi (ball)",
     "uz-Cyrl": "Сув тошқини хавфи (балл)",
     "kaa": "Suw tasqını qáwpi (ball)",
     "ru": "Риск речных наводнений (балл)",
@@ -900,7 +900,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0",
    "labels": {
-    "uz-Latn": "Daraxt qoplami ≥30% ulushi, 2000",
+    "uz-Latn": "Daraxt qoplami ≥30% uluşi, 2000",
     "uz-Cyrl": "Дарахт қоплами ≥30% улуши, 2000",
     "kaa": "Terek qaplamı ≥30% úlesi, 2000",
     "ru": "Доля древесного покрова ≥30%, 2000",
@@ -929,7 +929,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly",
    "labels": {
-    "uz-Latn": "Daraxt qoplami yo‘qotilishi 2001–2025",
+    "uz-Latn": "Daraxt qoplami yöqotilişi 2001–2025",
     "uz-Cyrl": "Дарахт қоплами йўқотилиши 2001–2025",
     "kaa": "Terek qaplamı joǵaltıwı 2001–2025",
     "ru": "Потеря древесного покрова 2001–2025",
@@ -958,7 +958,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "SDG 15.3.1 land degradation, 2008-2023 window, modelled",
    "labels": {
-    "uz-Latn": "Yer degradatsiyasi ulushi (SDG 15.3.1)",
+    "uz-Latn": "Yer degradatsiyasi uluşi (SDG 15.3.1)",
     "uz-Cyrl": "Ер деградацияси улуши (SDG 15.3.1)",
     "kaa": "Jer degradaciyası úlesi (SDG 15.3.1)",
     "ru": "Доля деградации земель (ЦУР 15.3.1)",
@@ -987,7 +987,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
    "labels": {
-    "uz-Latn": "Sho‘rlangan tuproq ulushi (ECe>4)",
+    "uz-Latn": "Şörlangan tuproq uluşi (ECe>4)",
     "uz-Cyrl": "Шўрланган тупроқ улуши (ECe>4)",
     "kaa": "Duzlanǵan topıraq úlesi (ECe>4)",
     "ru": "Доля засоленных почв (ECe>4)",
@@ -1070,7 +1070,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Landslide susceptibility modelled, high/very-high share",
    "labels": {
-    "uz-Latn": "Ko‘chki xavfi yuqori hudud ulushi",
+    "uz-Latn": "Köçki xavfi yuqori hudud uluşi",
     "uz-Cyrl": "Кўчки хавфи юқори ҳудуд улуши",
     "kaa": "Kóshki qáwpi joqarı aymaq úlesi",
     "ru": "Доля территории с высокой оползневой опасностью",
@@ -1095,7 +1095,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
    "labels": {
-    "uz-Latn": "PM2.5 ta’siri (aholi bilan tortilgan)",
+    "uz-Latn": "PM2.5 taʼsiri (aholi bilan tortilgan)",
     "uz-Cyrl": "PM2.5 таъсири (аҳоли билан тортилган)",
     "kaa": "PM2.5 tásiri (xalıq penen ólshemli)",
     "ru": "Воздействие PM2.5 (взвешено по населению)",
@@ -1178,7 +1178,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "GHSL GHS-BUILT-V R2023A (Pesaresi & Politis 2023, European Commission JRC), 100 m World Mollweide grid via AWS Open Data jrc-ghsl",
    "labels": {
-    "uz-Latn": "Bino hajmi zichligi (GHSL)",
+    "uz-Latn": "Bino hajmi ziçligi (GHSL)",
     "uz-Cyrl": "Бино ҳажми зичлиги (GHSL)",
     "kaa": "Imarat kólemi tıǵızlıǵı (GHSL)",
     "ru": "Плотность объёма зданий (GHSL)",
@@ -1234,7 +1234,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Beda — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Beda — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Беда — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Beda — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Люцерна — доля уборочной площади (CROPGRIDS)",
@@ -1262,7 +1262,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Barcha 173 ekin yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Barça 173 ekin yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Барча 173 экин йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Barlıq 173 egin jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Доля уборочной площади всех 173 культур (CROPGRIDS)",
@@ -1290,7 +1290,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Barcha 173 ekin fizik maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Barça 173 ekin fizik maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Барча 173 экин физик майдони улуши (CROPGRIDS)",
     "kaa": "Barlıq 173 egin fizikalıq maydanı úlesi (CROPGRIDS)",
     "ru": "Доля физической площади всех 173 культур (CROPGRIDS)",
@@ -1318,7 +1318,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Arpa — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Arpa — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Арпа — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Arpa — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Ячмень — доля уборочной площади (CROPGRIDS)",
@@ -1346,7 +1346,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Paxta — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Paxta — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Пахта — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Paxta — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Хлопчатник — доля уборочной площади (CROPGRIDS)",
@@ -1374,7 +1374,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Uzum — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Uzum — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Узум — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Júzim — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Виноград — доля уборочной площади (CROPGRIDS)",
@@ -1402,7 +1402,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Makkajo‘xori — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Makkajöxori — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Маккажўхори — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Mákke — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Кукуруза — доля уборочной площади (CROPGRIDS)",
@@ -1430,7 +1430,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Asosiy 10 ekin yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Asosiy 10 ekin yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Асосий 10 экин йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Tiykarǵı 10 egin jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Доля уборочной площади 10 основных культур (CROPGRIDS)",
@@ -1458,7 +1458,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Kartoshka — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Kartoşka — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Картошка — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Kartoshka — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Картофель — доля уборочной площади (CROPGRIDS)",
@@ -1486,7 +1486,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Sholi — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Şoli — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Шоли — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Salı — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Рис — доля уборочной площади (CROPGRIDS)",
@@ -1514,7 +1514,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Kungaboqar — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Kungaboqar — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Кунгабоқар — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Kúnbaǵar — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Подсолнечник — доля уборочной площади (CROPGRIDS)",
@@ -1542,7 +1542,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Pomidor — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Pomidor — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Помидор — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Pomidor — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Томат — доля уборочной площади (CROPGRIDS)",
@@ -1570,7 +1570,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CROPGRIDS v1.08 (Tang et al. 2024, Scientific Data 11:413), figshare 22491997, 0.05 degree, circa 2020",
    "labels": {
-    "uz-Latn": "Bug‘doy — yig‘im maydoni ulushi (CROPGRIDS)",
+    "uz-Latn": "Buğdoy — yiğim maydoni uluşi (CROPGRIDS)",
     "uz-Cyrl": "Буғдой — йиғим майдони улуши (CROPGRIDS)",
     "kaa": "Biyday — jıynaw maydanı úlesi (CROPGRIDS)",
     "ru": "Пшеница — доля уборочной площади (CROPGRIDS)",
@@ -1598,7 +1598,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
    "labels": {
-    "uz-Latn": "Yalang yer ulushi (Esri)",
+    "uz-Latn": "Yalang yer uluşi (Esri)",
     "uz-Cyrl": "Яланг ер улуши (Esri)",
     "kaa": "Jalań jer úlesi (Esri)",
     "ru": "Доля голой земли (Esri)",
@@ -1627,7 +1627,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
    "labels": {
-    "uz-Latn": "Qurilgan hudud ulushi (Esri)",
+    "uz-Latn": "Qurilgan hudud uluşi (Esri)",
     "uz-Cyrl": "Қурилган ҳудуд улуши (Esri)",
     "kaa": "Qurılǵan aymaq úlesi (Esri)",
     "ru": "Доля застроенной территории (Esri)",
@@ -1656,7 +1656,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
    "labels": {
-    "uz-Latn": "Ekin maydoni ulushi (Esri)",
+    "uz-Latn": "Ekin maydoni uluşi (Esri)",
     "uz-Cyrl": "Экин майдони улуши (Esri)",
     "kaa": "Egin maydanı úlesi (Esri)",
     "ru": "Доля посевных площадей (Esri)",
@@ -1685,7 +1685,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
    "labels": {
-    "uz-Latn": "Suv bosgan o‘simlik ulushi (Esri)",
+    "uz-Latn": "Suv bosgan ösimlik uluşi (Esri)",
     "uz-Cyrl": "Сув босган ўсимлик улуши (Esri)",
     "kaa": "Suw basqan ósimlik úlesi (Esri)",
     "ru": "Доля затопленной растительности (Esri)",
@@ -1714,7 +1714,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
    "labels": {
-    "uz-Latn": "Yaylov/butazor ulushi (Esri)",
+    "uz-Latn": "Yaylov/butazor uluşi (Esri)",
     "uz-Cyrl": "Яйлов/бутазор улуши (Esri)",
     "kaa": "Jaylaǵıw/putazor úlesi (Esri)",
     "ru": "Доля пастбищ и кустарников (Esri)",
@@ -1743,7 +1743,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
    "labels": {
-    "uz-Latn": "Qor/muz ulushi (Esri)",
+    "uz-Latn": "Qor/muz uluşi (Esri)",
     "uz-Cyrl": "Қор/муз улуши (Esri)",
     "kaa": "Qar/muz úlesi (Esri)",
     "ru": "Доля снега и льда (Esri)",
@@ -1772,7 +1772,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
    "labels": {
-    "uz-Latn": "Daraxtzor ulushi (Esri)",
+    "uz-Latn": "Daraxtzor uluşi (Esri)",
     "uz-Cyrl": "Дарахтзор улуши (Esri)",
     "kaa": "Terekzor úlesi (Esri)",
     "ru": "Доля древесной растительности (Esri)",
@@ -1801,7 +1801,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
    "labels": {
-    "uz-Latn": "Suv qoplami ulushi (Esri)",
+    "uz-Latn": "Suv qoplami uluşi (Esri)",
     "uz-Cyrl": "Сув қоплами улуши (Esri)",
     "kaa": "Suw qaplamı úlesi (Esri)",
     "ru": "Доля водной поверхности (Esri)",
@@ -1830,7 +1830,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "labels": {
-    "uz-Latn": "Suv toshqini xavfi: 10 yillik qaytarilish davrida suv bosadigan maydon ulushi",
+    "uz-Latn": "Suv toşqini xavfi: 10 yillik qaytariliş davrida suv bosadigan maydon uluşi",
     "uz-Cyrl": "Сув тошқини хавфи: 10 йиллик қайтарилиш даврида сув босадиган майдон улуши",
     "kaa": "Suw tasqını qáwpi: 10 jıllıq qaytalanıp turatuǵın dáwirde suw basatuǵın maydan úlesi",
     "ru": "Опасность наводнений: доля площади, затапливаемой при 10-летнем периоде повторяемости",
@@ -1858,7 +1858,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "labels": {
-    "uz-Latn": "Suv toshqini xavfi: 100 yillik qaytarilish davrida suv bosadigan maydon ulushi",
+    "uz-Latn": "Suv toşqini xavfi: 100 yillik qaytariliş davrida suv bosadigan maydon uluşi",
     "uz-Cyrl": "Сув тошқини хавфи: 100 йиллик қайтарилиш даврида сув босадиган майдон улуши",
     "kaa": "Suw tasqını qáwpi: 100 jıllıq qaytalanıp turatuǵın dáwirde suw basatuǵın maydan úlesi",
     "ru": "Опасность наводнений: доля площади, затапливаемой при 100-летнем периоде повторяемости",
@@ -1886,7 +1886,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "labels": {
-    "uz-Latn": "Suv toshqini xavfi: 500 yillik qaytarilish davrida suv bosadigan maydon ulushi",
+    "uz-Latn": "Suv toşqini xavfi: 500 yillik qaytariliş davrida suv bosadigan maydon uluşi",
     "uz-Cyrl": "Сув тошқини хавфи: 500 йиллик қайтарилиш даврида сув босадиган майдон улуши",
     "kaa": "Suw tasqını qáwpi: 500 jıllıq qaytalanıp turatuǵın dáwirde suw basatuǵın maydan úlesi",
     "ru": "Опасность наводнений: доля площади, затапливаемой при 500-летнем периоде повторяемости",
@@ -1914,7 +1914,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "labels": {
-    "uz-Latn": "Suv toshqini xavfi: 100 yillik davrda chuqurligi kamida 1 m bo‘lgan maydon ulushi",
+    "uz-Latn": "Suv toşqini xavfi: 100 yillik davrda çuqurligi kamida 1 m bölgan maydon uluşi",
     "uz-Cyrl": "Сув тошқини хавфи: 100 йиллик даврда чуқурлиги камида 1 м бўлган майдон улуши",
     "kaa": "Suw tasqını qáwpi: 100 jıllıq dáwirde tereńligi keminde 1 m bolǵan maydan úlesi",
     "ru": "Опасность наводнений: доля площади с глубиной не менее 1 м при 100-летнем периоде",
@@ -1942,7 +1942,7 @@
    "spatial_support": "point_station",
    "source": "HP:CA v1 — A geodatabase on hydropower plants in Central Asia (De Keyser et al. 2025), Zenodo 13320645, doi:10.5281/zenodo.13320645",
    "labels": {
-    "uz-Latn": "Ishlayotgan GESlar quvvati (joylashuvi aniqlangan)",
+    "uz-Latn": "Işlayotgan GESlar quvvati (joylaşuvi aniqlangan)",
     "uz-Cyrl": "Ишлаётган ГЭСлар қуввати (жойлашуви аниқланган)",
     "kaa": "Islep turǵan GESler quwatı (jaylasıwı anıqlanǵan)",
     "ru": "Мощность действующих ГЭС (с установленным местоположением)",
@@ -1970,7 +1970,7 @@
    "spatial_support": "point_station",
    "source": "HP:CA v1 — A geodatabase on hydropower plants in Central Asia (De Keyser et al. 2025), Zenodo 13320645, doi:10.5281/zenodo.13320645",
    "labels": {
-    "uz-Latn": "Ishlayotgan GESlar soni (joylashuvi aniqlangan)",
+    "uz-Latn": "Işlayotgan GESlar soni (joylaşuvi aniqlangan)",
     "uz-Cyrl": "Ишлаётган ГЭСлар сони (жойлашуви аниқланган)",
     "kaa": "Islep turǵan GESler sanı (jaylasıwı anıqlanǵan)",
     "ru": "Число действующих ГЭС (с установленным местоположением)",
@@ -1998,7 +1998,7 @@
    "spatial_support": "point_station",
    "source": "HP:CA v1 — A geodatabase on hydropower plants in Central Asia (De Keyser et al. 2025), Zenodo 13320645, doi:10.5281/zenodo.13320645",
    "labels": {
-    "uz-Latn": "Rejalashtirilgan GESlar quvvati (joylashuvi aniqlangan)",
+    "uz-Latn": "Rejalaştirilgan GESlar quvvati (joylaşuvi aniqlangan)",
     "uz-Cyrl": "Режалаштирилган ГЭСлар қуввати (жойлашуви аниқланган)",
     "kaa": "Rejelestirilgen GESler quwatı (jaylasıwı anıqlanǵan)",
     "ru": "Мощность планируемых ГЭС (с установленным местоположением)",
@@ -2026,7 +2026,7 @@
    "spatial_support": "feature_polygon",
    "source": "HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS",
    "labels": {
-    "uz-Latn": "Ko‘l va suv omborlari maydoni ulushi (HydroLAKES)",
+    "uz-Latn": "Köl va suv omborlari maydoni uluşi (HydroLAKES)",
     "uz-Cyrl": "Кўл ва сув омборлари майдони улуши (HydroLAKES)",
     "kaa": "Kól hám suw saqlaǵıshları maydanı úlesi (HydroLAKES)",
     "ru": "Доля площади озёр и водохранилищ (HydroLAKES)",
@@ -2054,7 +2054,7 @@
    "spatial_support": "feature_polygon",
    "source": "HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS",
    "labels": {
-    "uz-Latn": "Ko‘l va suv omborlari soni (HydroLAKES)",
+    "uz-Latn": "Köl va suv omborlari soni (HydroLAKES)",
     "uz-Cyrl": "Кўл ва сув омборлари сони (HydroLAKES)",
     "kaa": "Kól hám suw saqlaǵıshları sanı (HydroLAKES)",
     "ru": "Число озёр и водохранилищ (HydroLAKES)",
@@ -2113,7 +2113,7 @@
    "spatial_support": "point_station",
    "source": "Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.",
    "labels": {
-    "uz-Latn": "Modellashtirilgan chang konsentratsiyasi (CAMS), nuqta",
+    "uz-Latn": "Modellaştirilgan çang konsentratsiyasi (CAMS), nuqta",
     "uz-Cyrl": "Моделлаштирилган чанг концентрацияси (CAMS), нуқта",
     "kaa": "Modellestirilgen shań kontsentratsiyası (CAMS), noqat",
     "ru": "Модельная концентрация пыли (CAMS), точка",
@@ -2144,7 +2144,7 @@
    "spatial_support": "point_station",
    "source": "Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.",
    "labels": {
-    "uz-Latn": "Modellashtirilgan chang >100 mkg/m³ kunlar (CAMS), nuqta",
+    "uz-Latn": "Modellaştirilgan çang >100 mkg/m³ kunlar (CAMS), nuqta",
     "uz-Cyrl": "Моделлаштирилган чанг >100 мкг/м³ кунлар (CAMS), нуқта",
     "kaa": "Modellestirilgen shań >100 mkg/m³ kúnler (CAMS), noqat",
     "ru": "Дни с модельной пылью >100 мкг/м³ (CAMS), точка",
@@ -2175,7 +2175,7 @@
    "spatial_support": "point_station",
    "source": "Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.",
    "labels": {
-    "uz-Latn": "Modellashtirilgan chang >50 mkg/m³ kunlar (CAMS), nuqta",
+    "uz-Latn": "Modellaştirilgan çang >50 mkg/m³ kunlar (CAMS), nuqta",
     "uz-Cyrl": "Моделлаштирилган чанг >50 мкг/м³ кунлар (CAMS), нуқта",
     "kaa": "Modellestirilgen shań >50 mkg/m³ kúnler (CAMS), noqat",
     "ru": "Дни с модельной пылью >50 мкг/м³ (CAMS), точка",
@@ -2206,7 +2206,7 @@
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
    "labels": {
-    "uz-Latn": ">20 mm yog‘in kunlari, tarixiy",
+    "uz-Latn": ">20 mm yoğin kunlari, tarixiy",
     "uz-Cyrl": ">20 мм ёғин кунлари, тарихий",
     "kaa": ">20 mm jawın kúnleri, tariyxıy",
     "ru": "Дни с осадками >20 мм, исторический",
@@ -2233,7 +2233,7 @@
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
    "labels": {
-    "uz-Latn": ">20 mm yog‘in kunlari, tarixiy",
+    "uz-Latn": ">20 mm yoğin kunlari, tarixiy",
     "uz-Cyrl": ">20 мм ёғин кунлари, тарихий",
     "kaa": ">20 mm jawın kúnleri, tariyxıy",
     "ru": "Дни с осадками >20 мм, исторический",
@@ -2314,7 +2314,7 @@
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
    "labels": {
-    "uz-Latn": "Yilning eng yomg‘irli kuni (Rx1day), tarixiy",
+    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), tarixiy",
     "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), тарихий",
     "kaa": "Jıldıń eń jawınlı kúni (Rx1day), tariyxıy",
     "ru": "Самый влажный день года (Rx1day), исторический",
@@ -2341,7 +2341,7 @@
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
    "labels": {
-    "uz-Latn": "Yilning eng yomg‘irli kuni (Rx1day), tarixiy",
+    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), tarixiy",
     "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), тарихий",
     "kaa": "Jıldıń eń jawınlı kúni (Rx1day), tariyxıy",
     "ru": "Самый влажный день года (Rx1day), исторический",
@@ -2368,7 +2368,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
    "labels": {
-    "uz-Latn": "Yillik yog‘in 2041–2060, SSP2-4.5",
+    "uz-Latn": "Yillik yoğin 2041–2060, SSP2-4.5",
     "uz-Cyrl": "Йиллик ёғин 2041–2060, SSP2-4.5",
     "kaa": "Jıllıq jawın 2041–2060, SSP2-4.5",
     "ru": "Годовые осадки 2041–2060, SSP2-4.5",
@@ -2395,7 +2395,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
    "labels": {
-    "uz-Latn": "Yillik yog‘in 2041–2060, SSP5-8.5",
+    "uz-Latn": "Yillik yoğin 2041–2060, SSP5-8.5",
     "uz-Cyrl": "Йиллик ёғин 2041–2060, SSP5-8.5",
     "kaa": "Jıllıq jawın 2041–2060, SSP5-8.5",
     "ru": "Годовые осадки 2041–2060, SSP5-8.5",
@@ -2422,7 +2422,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
    "labels": {
-    "uz-Latn": "Yillik yog‘in 1995–2014, CMIP6 ansambli",
+    "uz-Latn": "Yillik yoğin 1995–2014, CMIP6 ansambli",
     "uz-Cyrl": "Йиллик ёғин 1995–2014, CMIP6 ансамбли",
     "kaa": "Jıllıq jawın 1995–2014, CMIP6 ansambli",
     "ru": "Годовые осадки 1995–2014, ансамбль CMIP6",
@@ -2449,7 +2449,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
    "labels": {
-    "uz-Latn": "Yog‘in o‘zgarishi 2041–2060, SSP2-4.5",
+    "uz-Latn": "Yoğin özgarişi 2041–2060, SSP2-4.5",
     "uz-Cyrl": "Ёғин ўзгариши 2041–2060, SSP2-4.5",
     "kaa": "Jawın ózgerisi 2041–2060, SSP2-4.5",
     "ru": "Изменение осадков 2041–2060, SSP2-4.5",
@@ -2476,7 +2476,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
    "labels": {
-    "uz-Latn": "Yog‘in o‘zgarishi 2041–2060, SSP5-8.5",
+    "uz-Latn": "Yoğin özgarişi 2041–2060, SSP5-8.5",
     "uz-Cyrl": "Ёғин ўзгариши 2041–2060, SSP5-8.5",
     "kaa": "Jawın ózgerisi 2041–2060, SSP5-8.5",
     "ru": "Изменение осадков 2041–2060, SSP5-8.5",
@@ -2503,7 +2503,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
    "labels": {
-    "uz-Latn": "Yog‘in o‘zgarishi 2041–2060, SSP2-4.5 (%)",
+    "uz-Latn": "Yoğin özgarişi 2041–2060, SSP2-4.5 (%)",
     "uz-Cyrl": "Ёғин ўзгариши 2041–2060, SSP2-4.5 (%)",
     "kaa": "Jawın ózgerisi 2041–2060, SSP2-4.5 (%)",
     "ru": "Изменение осадков 2041–2060, SSP2-4.5 (%)",
@@ -2530,7 +2530,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
    "labels": {
-    "uz-Latn": "Yog‘in o‘zgarishi 2041–2060, SSP5-8.5 (%)",
+    "uz-Latn": "Yoğin özgarişi 2041–2060, SSP5-8.5 (%)",
     "uz-Cyrl": "Ёғин ўзгариши 2041–2060, SSP5-8.5 (%)",
     "kaa": "Jawın ózgerisi 2041–2060, SSP5-8.5 (%)",
     "ru": "Изменение осадков 2041–2060, SSP5-8.5 (%)",
@@ -2584,7 +2584,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
    "labels": {
-    "uz-Latn": "O‘rtacha balandlik (Copernicus DEM GLO-90)",
+    "uz-Latn": "Örtaça balandlik (Copernicus DEM GLO-90)",
     "uz-Cyrl": "Ўртача баландлик (Copernicus DEM GLO-90)",
     "kaa": "Ortasha biyiklik (Copernicus DEM GLO-90)",
     "ru": "Средняя высота (Copernicus DEM GLO-90)",
@@ -2638,7 +2638,7 @@
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
    "labels": {
-    "uz-Latn": "O‘rtacha havo harorati, ERA5 nuqtasi (kontekst)",
+    "uz-Latn": "Örtaça havo harorati, ERA5 nuqtasi (kontekst)",
     "uz-Cyrl": "Ўртача ҳаво ҳарорати, ERA5 нуқтаси (контекст)",
     "kaa": "Ortasha hawa temperaturası, ERA5 noqatı (kontekst)",
     "ru": "Средняя температура воздуха, точка ERA5 (контекст)",
@@ -2700,7 +2700,7 @@
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
    "labels": {
-    "uz-Latn": "Yillik yog‘in, ERA5 nuqtasi",
+    "uz-Latn": "Yillik yoğin, ERA5 nuqtasi",
     "uz-Cyrl": "Йиллик ёғин, ERA5 нуқтаси",
     "kaa": "Jıllıq jawın-shashın, ERA5 noqatı",
     "ru": "Годовые осадки, точка ERA5",
@@ -2762,7 +2762,7 @@
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
    "labels": {
-    "uz-Latn": "Yog‘in normasi 1991–2020, ERA5 nuqtasi",
+    "uz-Latn": "Yoğin normasi 1991–2020, ERA5 nuqtasi",
     "uz-Cyrl": "Ёғин нормаси 1991–2020, ERA5 нуқтаси",
     "kaa": "Jawın norması 1991–2020, ERA5 noqatı",
     "ru": "Норма осадков 1991–2020, точка ERA5",
@@ -2954,7 +2954,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.",
    "labels": {
-    "uz-Latn": "Ustun Köppen-Geiger sinfi ulushi 1991–2020",
+    "uz-Latn": "Ustun Köppen-Geiger sinfi uluşi 1991–2020",
     "uz-Cyrl": "Устун Köppen-Geiger синфи улуши 1991–2020",
     "kaa": "Ústem Köppen-Geiger klassı úlesi 1991–2020",
     "ru": "Доля доминирующего класса Кёппена-Гейгера 1991–2020",
@@ -2981,7 +2981,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.",
    "labels": {
-    "uz-Latn": "Ustun sinf ulushi 2041–2070 SSP2-4.5",
+    "uz-Latn": "Ustun sinf uluşi 2041–2070 SSP2-4.5",
     "uz-Cyrl": "Устун синф улуши 2041–2070 SSP2-4.5",
     "kaa": "Ústem klass úlesi 2041–2070 SSP2-4.5",
     "ru": "Доля доминирующего класса 2041–2070 SSP2-4.5",
@@ -3008,7 +3008,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
    "labels": {
-    "uz-Latn": "O‘rtacha qiyalik, 250 m panjara",
+    "uz-Latn": "Örtaça qiyalik, 250 m panjara",
     "uz-Cyrl": "Ўртача қиялик, 250 м панжара",
     "kaa": "Ortasha qıyalıq, 250 m tor",
     "ru": "Средний уклон, сетка 250 м",
@@ -3035,7 +3035,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
    "labels": {
-    "uz-Latn": "Qiyalik ≥15° maydon ulushi, 250 m panjara",
+    "uz-Latn": "Qiyalik ≥15° maydon uluşi, 250 m panjara",
     "uz-Cyrl": "Қиялик ≥15° майдон улуши, 250 м панжара",
     "kaa": "Qıyalıq ≥15° maydan úlesi, 250 m tor",
     "ru": "Доля площади с уклоном ≥15°, сетка 250 м",
@@ -3062,7 +3062,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, mean wind speed 100 m",
    "labels": {
-    "uz-Latn": "Shamol tezligi, 100 m balandlikda (o‘rtacha, modellashtirilgan)",
+    "uz-Latn": "Şamol tezligi, 100 m balandlikda (örtaça, modellaştirilgan)",
     "uz-Cyrl": "Шамол тезлиги, 100 м баландликда (ўртача, моделлаштирилган)",
     "kaa": "Samal tezligi, 100 m bálentlikte (ortasha, modellestirilgen)",
     "ru": "Скорость ветра на высоте 100 м (средняя, модельная)",
@@ -3091,7 +3091,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017)",
    "labels": {
-    "uz-Latn": "Ustun ekoregion ulushi (kontekst)",
+    "uz-Latn": "Ustun ekoregion uluşi (kontekst)",
     "uz-Cyrl": "Устун экорегион улуши (контекст)",
     "kaa": "Ústem ekoregion úlesi (kontekst)",
     "ru": "Доля доминирующего экорегиона (контекст)",
@@ -3126,7 +3126,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
    "labels": {
-    "uz-Latn": "Yanvar o‘rtacha harorati 1981–2010 (CHELSA)",
+    "uz-Latn": "Yanvar örtaça harorati 1981–2010 (CHELSA)",
     "uz-Cyrl": "Январ ўртача ҳарорати 1981–2010 (CHELSA)",
     "kaa": "Yanvar ortasha temperaturası 1981–2010 (CHELSA)",
     "ru": "Средняя температура января 1981–2010 (CHELSA)",
@@ -3156,7 +3156,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
    "labels": {
-    "uz-Latn": "Iyul o‘rtacha harorati 1981–2010 (CHELSA)",
+    "uz-Latn": "Iyul örtaça harorati 1981–2010 (CHELSA)",
     "uz-Cyrl": "Июл ўртача ҳарорати 1981–2010 (CHELSA)",
     "kaa": "Iyul ortasha temperaturası 1981–2010 (CHELSA)",
     "ru": "Средняя температура июля 1981–2010 (CHELSA)",
@@ -3186,7 +3186,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
    "labels": {
-    "uz-Latn": "Yanvar yog‘ini 1981–2010 (CHELSA)",
+    "uz-Latn": "Yanvar yoğini 1981–2010 (CHELSA)",
     "uz-Cyrl": "Январ ёғини 1981–2010 (CHELSA)",
     "kaa": "Yanvar jawını 1981–2010 (CHELSA)",
     "ru": "Осадки января 1981–2010 (CHELSA)",
@@ -3215,7 +3215,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
    "labels": {
-    "uz-Latn": "Iyul yog‘ini 1981–2010 (CHELSA)",
+    "uz-Latn": "Iyul yoğini 1981–2010 (CHELSA)",
     "uz-Cyrl": "Июл ёғини 1981–2010 (CHELSA)",
     "kaa": "Iyul jawını 1981–2010 (CHELSA)",
     "ru": "Осадки июля 1981–2010 (CHELSA)",
@@ -3270,7 +3270,7 @@
    "spatial_support": "point_station",
    "source": "Global Solar Atlas 2.2 (World Bank Group ESMAP / Solargis), long-term average to 2025 at district representative point; modelled point value, not a district-area mean. Country GIS bundle URLs returned 404 (checked 2026-12-25), so point values from the atlas data API are published instead.",
    "labels": {
-    "uz-Latn": "Global gorizontal nurlanish (GHI, nuqta)",
+    "uz-Latn": "Global gorizontal nurlaniş (GHI, nuqta)",
     "uz-Cyrl": "Глобал горизонтал нурланиш (GHI, нуқта)",
     "kaa": "Global gorizontal nurlanıw (GHI, noqat)",
     "ru": "Глобальная горизонтальная радиация (GHI, точка)",
@@ -3296,7 +3296,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
    "labels": {
-    "uz-Latn": "Shamol quvvat koeffitsienti IEC3, 100 m",
+    "uz-Latn": "Şamol quvvat koeffitsienti IEC3, 100 m",
     "uz-Cyrl": "Шамол қувват коэффициенти IEC3, 100 м",
     "kaa": "Samal quwat koefficienti IEC3, 100 m",
     "ru": "Коэффициент использования мощности IEC3, 100 м",
@@ -3322,7 +3322,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only.",
    "labels": {
-    "uz-Latn": "Shamol quvvat zichligi, 100 m",
+    "uz-Latn": "Şamol quvvat ziçligi, 100 m",
     "uz-Cyrl": "Шамол қувват зичлиги, 100 м",
     "kaa": "Samal quwat tıǵızlıǵı, 100 m",
     "ru": "Плотность мощности ветра на 100 м",
@@ -3348,7 +3348,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "Global Wind Atlas 4.0 (DTU Wind / World Bank Group ESMAP, data by Vortex) — UZB country GeoTIFF, district-area mean; modelled climatology, screening only. Yield derived here: district-mean IEC3 capacity factor × 3 MW × 8760 h.",
    "labels": {
-    "uz-Latn": "3 MVt turbina nazariy ishlab chiqarishi",
+    "uz-Latn": "3 MVt turbina nazariy işlab çiqarişi",
     "uz-Cyrl": "3 МВт турбина назарий ишлаб чиқариши",
     "kaa": "3 MVt turbina teoriyalıq islep shıǵarıwı",
     "ru": "Теоретическая выработка турбины 3 МВт",
@@ -3374,7 +3374,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
    "labels": {
-    "uz-Latn": "Yozgi o‘rtacha shamol 1995–2014 (CMIP6)",
+    "uz-Latn": "Yozgi örtaça şamol 1995–2014 (CMIP6)",
     "uz-Cyrl": "Ёзги ўртача шамол 1995–2014 (CMIP6)",
     "kaa": "Jazǵı ortasha samal 1995–2014 (CMIP6)",
     "ru": "Средний летний ветер 1995–2014 (CMIP6)",
@@ -3403,7 +3403,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
    "labels": {
-    "uz-Latn": "Yozgi shamol o‘zgarishi 2041–2060, SSP2-4.5",
+    "uz-Latn": "Yozgi şamol özgarişi 2041–2060, SSP2-4.5",
     "uz-Cyrl": "Ёзги шамол ўзгариши 2041–2060, SSP2-4.5",
     "kaa": "Jazǵı samal ózgerisi 2041–2060, SSP2-4.5",
     "ru": "Изменение летнего ветра 2041–2060, SSP2-4.5",
@@ -3432,7 +3432,7 @@
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 ensemble-median monthly sfcWind (0.25°), May–September mean area-weighted to district; modelled projection context, coarse grid shared by neighbours — do not rank districts. Mean wind, not strong-wind day count.",
    "labels": {
-    "uz-Latn": "Yozgi shamol o‘zgarishi 2041–2060, SSP5-8.5",
+    "uz-Latn": "Yozgi şamol özgarişi 2041–2060, SSP5-8.5",
     "uz-Cyrl": "Ёзги шамол ўзгариши 2041–2060, SSP5-8.5",
     "kaa": "Jazǵı samal ózgerisi 2041–2060, SSP5-8.5",
     "ru": "Изменение летнего ветра 2041–2060, SSP5-8.5",

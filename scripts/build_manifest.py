@@ -34,7 +34,7 @@ def main():
         data = open(path, "rb").read()
         entries.append({"path": rel, "bytes": len(data),
                         "sha256": hashlib.sha256(data).hexdigest()})
-    manifest = {"generated": "2026-12-25", "version": "0.7.4",
+    manifest = {"generated": "2026-12-25", "version": "0.7.5",
                 "note": "sha256 of staged data files; regenerate with "
                         "scripts/build_manifest.py after data changes",
                 "files": entries}
