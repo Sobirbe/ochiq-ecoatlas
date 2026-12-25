@@ -88,44 +88,159 @@ def bbox_of(feats, pad=0.0):
     return (min(xs) - dx, max(xs) + dx, min(ys) - dy, max(ys) + dy)
 
 _LOC_CACHE = {}
-def locator(geo, code, region_code, li):
-    if code in _LOC_CACHE:
-        return _LOC_CACHE[code].replace("{NATION}", html.escape(T["nation"][li]))
-    html_out = _locator(geo, code, region_code)
-    _LOC_CACHE[code] = html_out
-    return html_out.replace("{NATION}", html.escape(T["nation"][li]))
+def _centroid(feat):
+    """Area centroid of the largest polygon ring."""
+    best, ba = None, -1
+    for r in rings(feat["geometry"]):
+        a = cx = cy = 0.0
+        for i in range(len(r) - 1):
+            cr = r[i][0] * r[i+1][1] - r[i+1][0] * r[i][1]
+            a += cr; cx += (r[i][0] + r[i+1][0]) * cr
+            cy += (r[i][1] + r[i+1][1]) * cr
+        if abs(a) > ba:
+            ba = abs(a); best = (cx / (3 * a), cy / (3 * a)) if a else r[0]
+    return best
+
+def locator(geo, code, region_code, li, name, rname, dlabels, rlabels):
+    """Locator v5, same contract as the profile/report (assets/app.js):
+    small nation map top-left, small region map top-right, district +
+    region names centred between them (above the district map),
+    enlarged district dominant and centred below with muted labelled
+    neighbours; no caption under the district panel."""
+    if code not in _LOC_CACHE:
+        _LOC_CACHE[code] = _locator(geo, code, region_code)
+    out = _LOC_CACHE[code]
+    out = out.replace("{NATION}", html.escape(T["nation"][li]))
+    out = out.replace("{NAME}", html.escape(name))
+    out = out.replace("{RNAME}", html.escape(rname))
+    out = re.sub(r"\{D:(\d+)\}",
+                 lambda m: html.escape(dlabels.get(m.group(1), "")), out)
+    out = re.sub(r"\{R:(\d+)\}",
+                 lambda m: html.escape(rlabels.get(m.group(1), "")), out)
+    return out
 
 def _locator(geo, code, region_code):
     feats = geo["features"]
     mine = [f for f in feats if code in f["properties"]["map_group"].split("+")]
     sibs = [f for f in feats if f["properties"]["map_group"][:4] == region_code]
-    nat = paths(feats, bbox_of(feats), 220, 140, 16)
-    reg = paths(sibs, bbox_of(sibs), 220, 140, 40)
-    bb = bbox_of(mine, 0.55)
+    nat = paths(feats, bbox_of(feats), 300, 190, 20)
+    reg = paths(sibs, bbox_of(sibs), 300, 190, 60)
+    # District frame: tight crop on the main polygons, expanded to the
+    # 1000x580 panel aspect (mirrors drawLocator in assets/app.js).
+    W, H = 1000, 580
+    polys = [r for f in mine for r in rings(f["geometry"])]
+    areas = []
+    for r in polys:
+        areas.append(abs(sum(r[i][0]*r[i+1][1] - r[i+1][0]*r[i][1]
+                             for i in range(len(r)-1)) / 2))
+    tot = sum(areas) or 1
+    keep = [r for r, a in zip(polys, areas) if a >= tot * 0.03] or polys
+    pts = [p for r in keep for p in r]
+    x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    import math
+    kx = math.cos((y0 + y1) / 2 * math.pi / 180)
+    fw, fh = (x1 - x0) * kx * 1.16, (y1 - y0) * 1.16
+    if fw / fh < W / H:
+        fw = fh * W / H
+    else:
+        fh = fw * H / W
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    frame = (cx - fw / (2 * kx), cx + fw / (2 * kx), cy - fh / 2, cy + fh / 2)
     near = [f for f in feats
-            if not (bbox_of([f])[1] < bb[0] or bbox_of([f])[0] > bb[1]
-                    or bbox_of([f])[3] < bb[2] or bbox_of([f])[2] > bb[3])]
-    big = paths(near, bb, 560, 340, 80)
-    def svg(W, H, pd, cls):
+            if not (bbox_of([f])[1] < frame[0] or bbox_of([f])[0] > frame[1]
+                    or bbox_of([f])[3] < frame[2] or bbox_of([f])[2] > frame[3])]
+    # Projector matching paths(): uniform scale, centred.
+    fx0, fx1, fy0, fy1 = frame
+    sc = min(W / (fx1 - fx0), H / (fy1 - fy0)) * 0.96
+    ox, oy = (W - (fx1 - fx0) * sc) / 2, (H - (fy1 - fy0) * sc) / 2
+    proj = lambda p: (ox + (p[0] - fx0) * sc, H - (oy + (p[1] - fy0) * sc))
+    big = paths(near, frame, W, H, 110)
+    def svg(w, h, pd, cls, label, extra=""):
         parts = []
         for g, d in pd.items():
             codes = g.split("+")
             if code in codes:
-                fill, stroke, sw = "#e07b24", "#10283d", "1.4"
+                fill, stroke, sw = "#d97706", "#92400e", "2" if cls == "big" else "1.2"
             elif cls == "nat" and g[:4] == region_code:
-                fill, stroke, sw = "#7fa8c9", "#5a7186", "0.5"
+                fill, stroke, sw = "#287a86", "#15344e", "0.8"
+            elif cls == "nat":
+                fill, stroke, sw = "#b9c9d6", "#b6c4d0", "0.4"
+            elif cls == "reg":
+                fill, stroke, sw = "#aecadd", "#7d97ab", "0.6"
             elif g[:4] == region_code:
-                fill, stroke, sw = "#aecadd", "#5a7186", "0.7"
+                fill, stroke, sw = "#d7e2ea", "#9fb0bd", "0.8"
             else:
-                fill, stroke, sw = "#e3ddd0", "#9aa7b4", "0.5"
+                fill, stroke, sw = "#cfd6dc", "#9fb0bd", "0.8"
             parts.append(f'<path d="{d}" style="fill:{fill};stroke:{stroke};stroke-width:{sw}"/>')
-        return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{{NATION}}" '
-                f'style="width:100%;height:auto;background:#ede9df;border:1px solid #5a7186;border-radius:6px">'
-                + "".join(parts) + "</svg>")
-    return (f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
-            f'<figure style="margin:0">{svg(220,140,nat,"nat")}<figcaption style="text-align:center;font-size:.85em">{{NATION}}</figcaption></figure>'
-            f'<figure style="margin:0">{svg(220,140,reg,"reg")}</figure></div>'
-            f'<div style="margin-top:8px">{svg(560,340,big,"big")}</div>')
+        return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{label}">'
+                + "".join(parts) + extra + "</svg>")
+    # Orange district dot on the nation inset.
+    dot = ""
+    if mine:
+        dx, dy = proj(_centroid(mine[0]))
+        # nation inset has its own projection; recompute against it
+        nb = bbox_of(feats)
+        nsc = min(300 / (nb[1]-nb[0]), 190 / (nb[3]-nb[2])) * 0.96
+        nox = (300 - (nb[1]-nb[0]) * nsc) / 2
+        noy = (190 - (nb[3]-nb[2]) * nsc) / 2
+        c = _centroid(mine[0])
+        dot = (f'<circle cx="{nox+(c[0]-nb[0])*nsc:.1f}" '
+               f'cy="{190-(noy+(c[1]-nb[2])*nsc):.1f}" r="3.2" '
+               f'style="fill:#d97706;stroke:#92400e;stroke-width:1"/>')
+    # Neighbour labels with collision dropping (same-region district
+    # names; other regions once by region name).
+    sel_rect = [proj((x0, y1))[0], proj((x0, y1))[1],
+                proj((x1, y0))[0], proj((x1, y0))[1]]
+    cands = []
+    for f in near:
+        if code in f["properties"]["map_group"].split("+"):
+            continue
+        r = f["properties"]["map_group"][:4]
+        b = bbox_of([f])
+        vis = (max(0, min(b[1], fx1) - max(b[0], fx0)) *
+               max(0, min(b[3], fy1) - max(b[2], fy0)))
+        if not vis:
+            continue
+        token = ("{D:%s}" % f["properties"]["map_group"].split("+")[0]
+                 if r == region_code else "{R:%s}" % r)
+        cls = "neighbour-label" if r == region_code else "neighbour-region-label"
+        anchors = [proj(_centroid(f)),
+                   proj(((max(b[0], fx0) + min(b[1], fx1)) / 2,
+                         (max(b[2], fy0) + min(b[3], fy1)) / 2))]
+        cands.append((vis, token, cls, anchors, r))
+    cands.sort(key=lambda c: -c[0])
+    placed, used, labels = [], set(), []
+    for vis, token, cls, anchors, r in cands:
+        if len(placed) >= 12:
+            break
+        if cls == "neighbour-region-label" and r in used:
+            continue
+        w_est, h_est = 150, 18  # label width estimate at 14px in panel units
+        for x, y in anchors:
+            if x - w_est/2 < 4 or x + w_est/2 > W - 4 or y - h_est/2 < 4 or y + h_est/2 > H - 4:
+                continue
+            rect = [x - w_est/2, y - h_est/2, x + w_est/2, y + h_est/2]
+            if any(rect[0] < p[2]+4 and rect[2] > p[0]-4 and
+                   rect[1] < p[3]+3 and rect[3] > p[1]-3 for p in placed):
+                continue
+            if sel_rect[0]+8 < x < sel_rect[2]-8 and sel_rect[1]+8 < y < sel_rect[3]-8:
+                continue
+            placed.append(rect); used.add(r)
+            labels.append(f'<text class="{cls}" x="{x:.1f}" y="{y:.1f}" '
+                          f'style="font-size:14px" text-anchor="middle" '
+                          f'dominant-baseline="middle">{token}</text>')
+            break
+    return (
+        '<div class="locator-v5">'
+        f'<figure class="loc-nation">{svg(300, 190, nat, "nat", "{NATION}", dot)}'
+        '<figcaption>{NATION}</figcaption></figure>'
+        '<div class="loc-names"><h1>{NAME}</h1>'
+        '<p class="loc-region-name">{RNAME}</p></div>'
+        f'<figure class="loc-region">{svg(300, 190, reg, "reg", "{RNAME}")}'
+        '<figcaption>{RNAME}</figcaption></figure>'
+        f'<figure class="loc-district">{svg(W, H, big, "big", "{NAME}", "".join(labels))}</figure>'
+        '</div>')
 
 def value(series, code):
     vals = series["values"]
@@ -164,6 +279,10 @@ def generate(out_root):
         if s in seen:
             s = f"{s}-{d['soato_code']}"
         seen[s] = d["soato_code"]; slugs[d["soato_code"]] = s
+    dlabels = [{d["soato_code"]: (d[f] or d["name_uz_lat"]) for d in districts}
+               for _, _, _, _, f, _ in LANGS]
+    rlabels = [{r["code"]: (r[f] or r["name_uz_lat"]) for r in names["regions"]}
+               for _, _, _, _, f, _ in LANGS]
     out = os.path.join(out_root, "district")
     os.makedirs(out, exist_ok=True)
     urls = []
@@ -212,14 +331,12 @@ def generate(out_root):
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=0.8.1">
-</head><body><main style="max-width:760px;margin:0 auto;padding:16px">
+<link rel="stylesheet" href="../assets/style.css?v=0.8.2">
+</head><body><main style="max-width:940px;margin:0 auto;padding:16px">
 <p style="text-align:center"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
-<h1 style="text-align:center">{html.escape(name)}</h1>
-<p style="text-align:center">{html.escape(rname)}</p>
-{locator(geo, code, d['region_code'], li)}
+{locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li])}
 <h2 style="text-align:center">{html.escape(T['headline'][li])}</h2>
-<table style="width:100%;border-collapse:collapse">{''.join(rows)}</table>
+<table style="width:100%;max-width:760px;margin:0 auto;border-collapse:collapse">{''.join(rows)}</table>
 {('<p>' + html.escape(T['combined'][li]) + '</p>') if combined_any else ''}
 {('<p>' + html.escape(T['kaa_note'][li]) + '</p>') if T['kaa_note'][li] else ''}
 <p><a href="../index.html?soato={code}&amp;lang={lang_q}">{html.escape(T['profile'][li])}</a> ·
