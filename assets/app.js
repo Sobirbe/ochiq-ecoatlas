@@ -16,7 +16,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g,
 const fmt = new Intl.NumberFormat(LANG === "en" ? "en-GB" : "ru-RU",
   {maximumFractionDigits: 1});
 const fmtVal = v => v == null || Number.isNaN(v) ? "—" : fmt.format(v);
-const fmtInd = (m, v) => v == null || Number.isNaN(v) ? "—"
+const fmtInd = (m, v) => typeof v === "string" ? esc(catLabel(m, v))
+  : v == null || Number.isNaN(v) ? "—"
   : (m.unit === "score 0-5" || m.unit === "% of district area")
     ? new Intl.NumberFormat(LANG === "en" ? "en-GB" : "ru-RU",
         {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(v)
@@ -34,7 +35,43 @@ const PALETTES = {
 const IND_PALETTES = {  /* higher = worse stays warm even in the water theme */
   baseline_water_stress: ["#fdf0c0", "#f5c04e", "#e07b2a", "#a8321e"],
   climatic_water_deficit: ["#f7e8c9", "#e8b04b", "#c96a1e", "#8a3b12"],
+  chelsa_temperature_january_1981_2010: ["#2c7fb8", "#a6bddb", "#fdae61", "#d7301f"],
+  chelsa_temperature_july_1981_2010: ["#2c7fb8", "#a6bddb", "#fdae61", "#d7301f"],
+  solar_pv_potential: ["#ffffcc", "#fed976", "#fd8d3c", "#bd0026"],
+  solar_ghi_point: ["#ffffcc", "#fed976", "#fd8d3c", "#bd0026"],
+  wind_capacity_factor_iec3_100m: ["#f1eef6", "#bdc9e1", "#74a9cf", "#0570b0"],
+  wind_yield_3mw_theoretical: ["#f1eef6", "#bdc9e1", "#74a9cf", "#0570b0"],
+  cmip6_summer_wind_speed_change_2041_2060_ssp245_nex:
+    ["#1a9850", "#a6d96a", "#fdae61", "#d7301f"],
+  cmip6_summer_wind_speed_change_2041_2060_ssp585_nex:
+    ["#1a9850", "#a6d96a", "#fdae61", "#d7301f"],
 };
+/* Categorical series (Plate XIII): fixed colours, names in five
+   languages via language.js keys; Karakalpak ecoregion names fall
+   back to Uzbek Latin there, never invented. */
+const KOPPEN_COLOURS = {BWh: "#d95f26", BWk: "#d9c27a", BSh: "#e8b04b",
+  BSk: "#cdd87a", Csa: "#7fb069", Dsa: "#9b7ebd", Dsb: "#7a9cc6",
+  Dsc: "#5b7fa6", ET: "#e8e8e8"};
+const ECO_KEYS = {
+  "Alai-Western Tian Shan steppe": "eco_alai",
+  "Badghyz and Karabil semi-desert": "eco_badghyz",
+  "Central Asian northern desert": "eco_north_desert",
+  "Central Asian riparian woodlands": "eco_riparian",
+  "Central Asian southern desert": "eco_south_desert",
+  "Gissaro-Alai open woodlands": "eco_gissaro",
+  "Pamir alpine desert and tundra": "eco_pamir",
+  "Tian Shan montane steppe and meadows": "eco_tianshan"};
+const ECO_COLOURS = {eco_alai: "#a8c686", eco_badghyz: "#d9b380",
+  eco_north_desert: "#c9a86a", eco_riparian: "#4a90c2",
+  eco_south_desert: "#f2d492", eco_gissaro: "#3d9970",
+  eco_pamir: "#b8a9c9", eco_tianshan: "#7a9cc6"};
+const isCategorical = m => /categorical/.test(m.unit || "");
+function catLabel(m, v) {
+  if (v == null) return "—";
+  if (m.id.startsWith("koppen")) return T("kop_" + v);
+  if (m.id.startsWith("ecoregion")) return T(ECO_KEYS[v] || v);
+  return String(v);
+}
 const TUMAN = "https://sobirbe.github.io/ochiq-tuman/";
 
 /* ---------- lazy data ---------- */
@@ -81,6 +118,14 @@ function indLabel(m) {
 const UNITS = {
   "%": ["%", "%", "%", "%", "%"], "°C": ["°C", "°C", "°C", "°C", "°C"],
   "mm/year": ["mm/yil", "мм/йил", "mm/jıl", "мм/год", "mm/year"],
+  "mm/month": ["mm/oy", "мм/ой", "mm/ay", "мм/месяц", "mm/month"],
+  "kWh/kWp/year": ["kVt·soat/kVt-cho‘qqi/yil", "кВт·соат/кВт-чоққи/йил", "kVt·saat/kVt-shıń/jıl", "кВт·ч/кВт-пик/год", "kWh/kWp/year"],
+  "kWh/m²/year": ["kVt·soat/m²/yil", "кВт·соат/м²/йил", "kVt·saat/m²/jıl", "кВт·ч/м²/год", "kWh/m²/year"],
+  "MWh/year": ["MVt·soat/yil", "МВт·соат/йил", "MVt·saat/jıl", "МВт·ч/год", "MWh/year"],
+  "W/m²": ["Vt/m²", "Вт/м²", "Vt/m²", "Вт/м²", "W/m²"],
+  "m/s": ["m/s", "м/с", "m/s", "м/с", "m/s"],
+  "mm": ["mm", "мм", "mm", "мм", "mm"],
+  "%": ["%", "%", "%", "%", "%"],
   "thousand tons": ["ming tonna", "минг тонна", "mıń tonna", "тыс. тонн", "thousand tons"],
   "thousand hectares": ["ming gektar", "минг гектар", "mıń gektar", "тыс. га", "thousand hectares"],
   "thousand cubic meters": ["ming m³", "минг м³", "mıń m³", "тыс. м³", "thousand m³"],
@@ -340,7 +385,8 @@ async function cardHtml(m, code, regionCode) {
   let l = latest(s, geoCode);
   const all = latestAll(s);
   let regionMedianNote = "";
-  if (!l && m.spatial_support.startsWith("district") && code.length === 4) {
+  if (!l && !isCategorical(m) && m.spatial_support.startsWith("district")
+      && code.length === 4) {
     const vals = NAMES.districts.filter(d => d.region_code === code)
       .map(d => all.get(d.soato_code)).filter(v => v != null);
     if (vals.length) {
@@ -349,7 +395,8 @@ async function cardHtml(m, code, regionCode) {
     }
   }
   let bench = "";
-  if (l && !regionMedianNote && m.spatial_support.startsWith("district")) {
+  if (l && !regionMedianNote && !isCategorical(m)
+      && m.spatial_support.startsWith("district")) {
     /* Aqueduct is modelled basin context: median with label, never a rank */
     const rk = m.id === "baseline_water_stress" ? null : rankOf(all, resolveKey(s, geoCode));
     const regVals = [...all.entries()]
@@ -368,8 +415,9 @@ async function cardHtml(m, code, regionCode) {
   if (m.id === "water_withdrawal_by_sector" && s.sectors) extra = sectorTable(s);
   if (m.id === "baseline_water_stress") extra = await aqueductExtra(resolveKey(s, geoCode));
   const combined = resolveKey(s, geoCode).includes("+");
-  const detail = trendSvg(points(s, geoCode), m.unit,
-             m.id === "drinking_water_provision_share" ? 2020 : null) +
+  const detail = (isCategorical(m) ? ""
+      : trendSvg(points(s, geoCode), m.unit,
+             m.id === "drinking_water_provision_share" ? 2020 : null)) +
     extra +
     (m.note_key ? `<div class="meta">${esc(T(m.note_key))}</div>` : "") +
     (m.id === "summer_lst_population_weighted"
@@ -978,6 +1026,10 @@ async function plates() {
     chapters.map(([key], i) =>
       `<a href="#plate-${i + 1}">${esc(T(key))}<span>${numerals[i]}</span></a>`).join("") +
     `<a href="#plate-9">${esc(T("plate_climate_risk"))}<span>IX</span></a>` +
+    `<a href="#plate-10">${esc(T("plate_climate_normals"))}<span>X</span></a>` +
+    `<a href="#plate-11">${esc(T("plate_groundwater"))}<span>XI</span></a>` +
+    `<a href="#plate-12">${esc(T("plate_solar_wind"))}<span>XII</span></a>` +
+    `<a href="#plate-13">${esc(T("plate_zones"))}<span>XIII</span></a>` +
     `</nav>`;
   chapters.forEach(([key, id, link], i) => {
     const m = meta(id);
@@ -1013,6 +1065,43 @@ async function plates() {
       `<p><small>${esc(T(srcKey))}</small></p>` +
       `<p><a href="${TUMAN}?sector=environment&amp;lang=${LANG}#imrs-rating">${esc(T("hazard_adaptation"))}</a></p></article>`).join("") +
     `</section>`;
+  /* Plates X-XIII (v0.7.0, IMRS/HSE atlas pp. 14-20, 36-37, 48-51):
+     climate normals, groundwater context chart, solar/wind resource,
+     climate zones and ecoregions. One map + one source line each. */
+  const extraPlates = [
+    ["plate-10", "X", "plate_climate_normals", "normals_intro", [
+      "chelsa_temperature_january_1981_2010",
+      "chelsa_temperature_july_1981_2010",
+      "chelsa_precipitation_january_1981_2010",
+      "chelsa_precipitation_july_1981_2010",
+      "era5_precipitation_normal_1991_2020_point"]],
+    ["plate-12", "XII", "plate_solar_wind", "solarwind_intro", [
+      "solar_pv_potential", "solar_ghi_point",
+      "wind_capacity_factor_iec3_100m", "wind_yield_3mw_theoretical",
+      "wind_speed_100m_mean",
+      "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
+      "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex"]],
+    ["plate-13", "XIII", "plate_zones", "zones_intro", [
+      "koppen_geiger_dominant_class_1991_2020",
+      "koppen_geiger_dominant_class_2041_2070_ssp245",
+      "ecoregion_dominant_name"]],
+  ];
+  for (const [pid, num, titleKey, introKey, ids] of extraPlates) {
+    html += `<section class="plate" id="${pid}"><h2>${num}. ${esc(T(titleKey))}</h2>` +
+      `<p>${esc(T(introKey))}</p>` +
+      ids.map(id => `<article class="hazard" id="extra-${id}">` +
+        `<h3>${esc(indLabel(meta(id)))}</h3>` +
+        `<div class="mapframe"><svg id="extra-map-${id}" role="img" aria-label="${esc(indLabel(meta(id)))}"></svg></div>` +
+        `<p class="mapcaption" id="extra-cap-${id}"></p></article>`).join("") +
+      `</section>`;
+    if (pid === "plate-10") {
+      html += `<section class="plate" id="plate-11"><h2>XI. ${esc(T("plate_groundwater"))}</h2>` +
+        `<p>${esc(T("gw_intro"))}</p>` +
+        `<div class="mapframe" id="gw-chart"></div>` +
+        `<p class="mapcaption" id="gw-cap"></p>` +
+        `<p class="note">${esc(T("gw_book"))}</p></section>`;
+    }
+  }
   html += `<p class="note">${esc(T("unep_attribution"))}</p>`;
   $("app").innerHTML = html;
   for (let i = 0; i < chapters.length; i++) {
@@ -1057,6 +1146,92 @@ async function plates() {
     b.addEventListener("click", () => showHazards(b.dataset.hzview)));
   showHazards(qs.get("hzview") === "ssp245" || qs.get("hzview") === "ssp585"
     ? qs.get("hzview") : "baseline");
+  for (const [, , , , ids] of extraPlates)
+    for (const id of ids) {
+      const m = meta(id), ser = await series(id);
+      if (isCategorical(m)) {
+        const present = drawCategorical($("extra-map-" + id), m, ser);
+        $("extra-cap-" + id).innerHTML =
+          `<span class="legend">` + present.map(([v, colour]) =>
+            `<span class="sw" style="background:${colour}"></span> ${esc(catLabel(m, v))}`).join(" · ") +
+          `</span><br><small>${esc(T("source"))}: ${esc(m.source)}</small>`;
+      } else {
+        const scale = drawChoropleth($("extra-map-" + id), m, ser, 980, 560);
+        const pal = IND_PALETTES[m.id] || PALETTES[m.theme] || PALETTES.land;
+        $("extra-cap-" + id).innerHTML =
+          `<span class="legend">${fmtVal(scale.lo)} ` +
+          pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
+          ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))}</span><br>` +
+          `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
+      }
+    }
+  const gw = await loadJSON("data/groundwater_g3p.json");
+  $("gw-chart").innerHTML = gwChartSvg(gw);
+  $("gw-cap").innerHTML =
+    `<b>${esc(T("gw_trend"))}: ${fmtVal(gw.trend_2003_2022_mm_per_year)} ± ` +
+    `${fmtVal(gw.trend_se_mm_per_year)} mm</b><br>` +
+    `<small>${esc(T("source"))}: ${esc(gw.source)}</small>`;
+}
+
+/* Categorical choropleth (Köppen class / ecoregion name): fixed
+   colours per category, legend lists only categories present as a
+   district dominant. Returns [[value, colour], ...] sorted. */
+function drawCategorical(svg, m, s) {
+  const vals = latestAll(s);
+  const colourOf = v => m.id.startsWith("koppen")
+    ? (KOPPEN_COLOURS[v] || "#d9d9d9")
+    : (ECO_COLOURS[ECO_KEYS[v]] || "#d9d9d9");
+  const w = 980, h = 560;
+  const proj = projector(GEO.features, w, h, {includeAral: true});
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const paths = [];
+  let html = "";
+  for (const f of GEO.features) {
+    const codes = f.properties.map_group.split("+");
+    const v = vals.get(f.properties.map_group);
+    const d = pathFor(f.geometry, proj);
+    paths.push({group: f.properties.map_group, d});
+    html += `<path class="district" data-code="${codes[0]}" d="${d}" style="fill:${v ? colourOf(v) : "#d9d9d9"}"><title>${esc(codes.map(districtName).join(" + "))}: ${esc(catLabel(m, v))}</title></path>`;
+  }
+  svg.innerHTML = html + aralSvg(proj) +
+    regionBorderOverlay(paths, w, h,
+      "cat" + Math.random().toString(36).slice(2, 7), 1.7);
+  svg.querySelectorAll("path.district").forEach(p =>
+    p.addEventListener("click", () => location.href = profileUrl(p.dataset.code)));
+  return [...new Set(vals.values())].sort().map(v => [v, colourOf(v)]);
+}
+
+/* Groundwater storage anomaly chart (Plate XI): monthly G3P territory
+   mean with the 2003-2022 OLS trend (seasonal cycle removed in the
+   fit, shown in the data). National context, no district map. */
+function gwChartSvg(gw) {
+  const w = 980, h = 380, pad = 46;
+  const xs = gw.months.map((_, i) => i), ys = gw.monthly_anomaly_mm;
+  const y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const X = i => pad + (w - 2 * pad) * i / (xs.length - 1);
+  const Y = v => h - 30 - (h - 60) * (v - y0) / Math.max(1, y1 - y0);
+  const line = ys.map((v, i) =>
+    (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+  const i03 = gw.months.indexOf("2003-01"), i22 = gw.months.indexOf("2022-12");
+  const mid = (i03 + i22) / 2;
+  const meanMid = ys.slice(i03, i22 + 1).reduce((a, b) => a + b, 0)
+    / (i22 - i03 + 1);
+  const slope = gw.trend_2003_2022_mm_per_year / 12;
+  const trend = `M${X(i03).toFixed(1)} ${Y(meanMid + slope * (i03 - mid)).toFixed(1)}` +
+    `L${X(i22).toFixed(1)} ${Y(meanMid + slope * (i22 - mid)).toFixed(1)}`;
+  const zero = y0 < 0 && y1 > 0
+    ? `<line x1="${pad}" y1="${Y(0).toFixed(1)}" x2="${w - pad}" y2="${Y(0).toFixed(1)}" style="stroke:#b6c4d0;stroke-width:1"/>` : "";
+  const yearLab = y => {
+    const i = gw.months.indexOf(y + "-01");
+    return i < 0 ? "" : `<text x="${X(i).toFixed(1)}" y="${h - 8}" style="font:11px sans-serif;fill:#5a7186" text-anchor="middle">${y}</text>`;
+  };
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(T("plate_groundwater"))}" style="width:100%;height:auto">` +
+    zero +
+    `<path d="${line}" style="fill:none;stroke:#4a90c2;stroke-width:1.4"/>` +
+    `<path d="${trend}" style="fill:none;stroke:#a8321e;stroke-width:2;stroke-dasharray:6 4"/>` +
+    `<text x="${pad}" y="18" style="font:12px sans-serif;fill:#5a7186">${fmtVal(y1)} mm</text>` +
+    `<text x="${pad}" y="${h - 34}" style="font:12px sans-serif;fill:#5a7186">${fmtVal(y0)} mm</text>` +
+    [2005, 2010, 2015, 2020].map(yearLab).join("") + `</svg>`;
 }
 
 /* ---------- data centre ---------- */
@@ -1079,7 +1254,7 @@ async function dataCentre() {
      "data/district_names.json", "data/boundaries.geojson", "data/aral_rivers.json",
      "data/gsw_district_surface_water.csv", "data/aqueduct_district_water_stress.csv",
      "data/aral_area_published.csv", "data/aral_gsw_window.csv",
-     "data/climate_hazards.json",
+     "data/climate_hazards.json", "data/groundwater_g3p.json",
      "data/atlas/provenance.json", "data/atlas/qa_checks.json"]
       .map(href => `<a href="${href}" download>${esc(href.split("/").pop())}</a>`).join(" · ") +
     `</p>` +

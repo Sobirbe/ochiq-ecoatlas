@@ -23,7 +23,10 @@ the two sites cannot drift apart on the same figure.
 
 | Indicator | Theme | Where it exists | Why not published | Roadmap |
 |---|---|---|---|---|
-| Groundwater level / salinity (`groundwater_level_salinity`) | Water | National monitoring | No open structured source found; no reuse terms | Revisit only if an open source with terms appears |
+| Groundwater level / salinity (`groundwater_level_salinity`) | Water | National monitoring | No open structured source found; no reuse terms. G3P storage anomaly is published as national context only (Plate XI, v0.7.0) — not a district level/salinity substitute | Revisit only if an open source with terms appears |
+| Strong-wind (>10 m/s) summer day-count change by SSP | Hazards | IMRS/HSE Atlas p. 51 (5-model CMIP6) | No licence-clear held ensemble for the day-count metric; NEX-GDDP mean-wind change published instead (Plate XII) | Revisit if CDS/Open-Meteo access allows |
+| Solar PVOUT district-area means | Land | Global Solar Atlas country GIS bundle | Bundle URLs 404 after site rebuild (rechecked 2026-12-25); point values published instead | Revisit on refreshed catalog resource |
+| ERA5 January/July monthly normals | Context | Open-Meteo archive | Free API daily limit exhausted 2026-12-25; CHELSA 1981–2010 district means published instead (Plate X) | Optional later; baselines must stay labelled |
 | River flow, Amu Darya / Syr Darya gauges (`river_flow_gauges`) | Water | Uzhydromet / CAWater stations | No reuse terms published; station flow is not a district value in any case | Negotiate a data agreement; do not scrape |
 | Station air-quality readings | Air | Uzhydromet automatic stations (~14+2 known) | No reuse terms published | Negotiate; Phase 3 uses CAMS modelled points meanwhile, labelled modelled |
 | Station climate normals | Climate | Uzhydromet (~120 stations) | Archives not openly structured | Negotiate; gridded normals (Phase 4) are the interim, labelled modelled |
