@@ -16,6 +16,10 @@
   2022
  ],
  "period": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)",
+ "source_short": "G3P (Güntner et al. 2024)",
+ "source": "Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
+ "licence": "CC BY 4.0 (GFZ Data Services).",
+ "source_urls": [],
  "values": {
   "1700": [
    23.5,

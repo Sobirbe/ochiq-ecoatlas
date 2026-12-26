@@ -4,6 +4,10 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "candidate geometry",
+ "source_short": "OpenStreetMap + HDX (ODbL)",
+ "source": "Candidate boundary geometry area, context only",
+ "licence": "ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
+ "source_urls": [],
  "values": {
   "1703202": [
    209.161

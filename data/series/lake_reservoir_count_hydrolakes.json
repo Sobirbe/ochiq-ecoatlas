@@ -4,6 +4,13 @@
  "spatial_support": "feature_polygon",
  "years": [],
  "period": "HydroLAKES v1.0 polygons >=10 ha (2016 shorelines)",
+ "source_short": "HydroLAKES v1.0",
+ "source": "HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS",
+ "licence": "CC BY 4.0 (verified on official HydroLAKES page + technical documentation). The inventory/task non-commercial assumption is NOT borne out for HydroLAKES itself; no NC restriction found. Attribute HydroLAKES/Messager et al. 2016.",
+ "source_urls": [
+  "https://www.hydrosheds.org/products/hydrolakes",
+  "https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10.gdb.zip"
+ ],
  "values": {
   "1703202": [
    0

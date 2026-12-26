@@ -15,6 +15,10 @@
   2024
  ],
  "period": "2015-2024 modelled",
+ "source_short": "ACAG PM2.5",
+ "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
+ "licence": "CC BY 4.0 (ACAG satellite PM2.5, Washington University in St. Louis, via Ochiq Mahalla; exact citation/DOI unverified)",
+ "source_urls": [],
  "values": {
   "1703202": [
    33.27,

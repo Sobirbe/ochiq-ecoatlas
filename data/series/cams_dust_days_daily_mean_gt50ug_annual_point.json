@@ -8,6 +8,12 @@
   2025
  ],
  "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement",
+ "source_short": "Copernicus CAMS via Open-Meteo",
+ "source": "Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.",
+ "licence": "CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+ "source_urls": [
+  "https://open-meteo.com/en/docs/air-quality-api"
+ ],
  "values": {
   "1703202": [
    1,

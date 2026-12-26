@@ -22,6 +22,10 @@
   2026
  ],
  "period": "2010-2026",
+ "source_short": "SIAT",
+ "source": "SIAT population, context only — allowed non-ecological context",
+ "licence": "Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)",
+ "source_urls": [],
  "values": {
   "1735401": [
    280700.0,

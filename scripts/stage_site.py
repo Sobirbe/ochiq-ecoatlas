@@ -23,7 +23,7 @@ if not os.path.isabs(OUT):
 # Root files that are public.
 ROOT_FILES = ["index.html", "aral.html", "data.html", "plates.html",
               "profile.html", "robots.txt", "sitemap.xml", "og.png",
-              "version.json", "LICENSE", "LICENSE-DATA.md",
+              "version.json", "LICENSE", "LICENSE-DATA.md", "CHANGELOG.md",
               "CITATION.cff", "README.md"]
 # Public docs only. Internal notes stay in the repo, never deployed:
 # IMRS_ATLAS_PAGES.md, IMRS_DOWNLOAD_2026-12-24.md,

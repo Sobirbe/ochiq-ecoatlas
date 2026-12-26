@@ -4,6 +4,12 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; maximum of 250 m cells, not summit elevation",
+ "source_short": "Copernicus DEM GLO-90",
+ "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
+ "licence": "Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+ "source_urls": [
+  "https://registry.opendata.aws/copernicus-dem/"
+ ],
  "values": {
   "1703202": 488.4,
   "1703203": 845.5,

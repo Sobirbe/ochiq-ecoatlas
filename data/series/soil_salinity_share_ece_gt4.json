@@ -6,6 +6,10 @@
   2024
  ],
  "period": "2024 modelled",
+ "source_short": "Wang et al. soil salinity maps",
+ "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
+ "licence": "CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
+ "source_urls": [],
  "values": {
   "1703202": [
    0.0

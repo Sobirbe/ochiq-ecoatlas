@@ -39,6 +39,13 @@
   2024
  ],
  "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)",
+ "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
+ "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
+ "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+ "source_urls": [
+  "https://open-meteo.com/en/docs/historical-weather-api",
+  "https://doi.org/10.24381/cds.f17050d7"
+ ],
  "values": {
   "1703202": [
    364.5,

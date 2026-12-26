@@ -4,6 +4,10 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name",
+ "source_short": "RESOLVE Ecoregions 2017",
+ "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
+ "licence": "CC BY 4.0 (RESOLVE Ecoregions 2017).",
+ "source_urls": [],
  "values": {
   "1703202": "Alai-Western Tian Shan steppe",
   "1703203": "Alai-Western Tian Shan steppe",

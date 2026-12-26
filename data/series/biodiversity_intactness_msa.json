@@ -6,6 +6,10 @@
   2015
  ],
  "period": "2015 modelled",
+ "source_short": "GLOBIO4 (Schipper et al. 2020)",
+ "source": "GLOBIO mean species abundance 2015 modelled, not observed richness",
+ "licence": "CC BY 4.0 (GLOBIO4 mean species abundance 2015, Schipper et al. 2020)",
+ "source_urls": [],
  "values": {
   "1703202": [
    0.2794

@@ -4,6 +4,10 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "modelled susceptibility",
+ "source_short": "NASA LHASA",
+ "source": "Landslide susceptibility modelled, high/very-high share",
+ "licence": "NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
+ "source_urls": [],
  "values": {
   "1703202": [
    0.0

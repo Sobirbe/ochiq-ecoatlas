@@ -6,6 +6,10 @@
   2025
  ],
  "period": "2001-2025 gross loss",
+ "source_short": "Hansen GFC 2025 v1.13",
+ "source": "Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly",
+ "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
+ "source_urls": [],
  "values": {
   "1703202": [
    0.032

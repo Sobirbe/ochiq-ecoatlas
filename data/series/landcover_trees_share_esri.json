@@ -8,6 +8,14 @@
   2025
  ],
  "period": "2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample",
+ "source_short": "Esri/Impact Observatory/Microsoft",
+ "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
+ "licence": "CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
+ "source_urls": [
+  "https://livingatlas.arcgis.com/landcover/",
+  "https://registry.opendata.aws/io-lulc/",
+  "https://io-10m-annual-lulc.s3.us-west-2.amazonaws.com/"
+ ],
  "values": {
   "1703202": [
    0.011,
