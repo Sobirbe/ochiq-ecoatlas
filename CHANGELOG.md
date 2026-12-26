@@ -1,5 +1,27 @@
 # Changelog — Ochiq EcoAtlas
 
+## 0.9.2 — 2026-12-26 (rankings)
+
+- New Rankings page (`rankings.html`, nav + landing): best/worst
+  districts by ecological indicator among the 205 boundary groups
+  (206 units; Namangan city+district combined, population summed).
+  Indicator selector (40 district-level numeric series), region
+  filter with national ranks retained, top/bottom 10 (ties at the
+  cut shown in full), full sortable table, choropleth with
+  top/bottom map highlight and row-hover highlight, district click
+  to profile, deep link `rankings.html?indicator=<id>&region=<code>`.
+- Directionality: best/worst only for normative indicators
+  (PM2.5, degradation, salinity, tree-cover loss, landslide and
+  flood hazard, water deficit, land-surface temperature lower is
+  better; vegetation, tree cover, soil carbon and biodiversity
+  intactness higher is better). Climate/context/land-cover shares
+  use highest/lowest. Regional/national/Aral context, modelled
+  basin, coarse NEX, representative-point and categorical series
+  are not ranked. Missing values excluded and counted, never
+  zero; tied values share a competition rank. Short source +
+  period beside the ranking; full citations stay in Data
+  About/Sources. Five languages, latest Uzbek Latin.
+
 ## 0.9.1 — 2026-12-26 (citations)
 
 - Full citation/reference repetition removed from every district,

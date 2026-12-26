@@ -19,7 +19,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "0.9.1";  /* cache-busting, matches version.json */
+const BUILD = "0.9.2";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -368,7 +368,7 @@ const pointNote = m => m.spatial_support === "point_station"
 function drawChoropleth(svg, m, s, w = 860, h = 500) {
   const vals = latestAll(s);
   const regional = m.spatial_support === "regional_context";
-  const scale = colourScale(vals.values(), IND_PALETTES[m.id] || PALETTES[m.theme]);
+  const scale = colourScale(vals.values(), IND_PALETTES[m.id] || PALETTES[m.theme] || PALETTES.land);
   const proj = projector(GEO.features, w, h, {includeAral: true});
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   const paths = [];
@@ -378,7 +378,10 @@ function drawChoropleth(svg, m, s, w = 860, h = 500) {
     const key = regional ? codes[0].slice(0, 4)
                          : vals.has(f.properties.map_group) ? f.properties.map_group
                          : codes.find(c => vals.has(c)) || codes[0];
-    const v = vals.get(key);
+    let v = vals.get(key);
+    if (m.id === "population_context" && codes.length > 1 &&
+        codes.every(c => vals.has(c)))
+      v = codes.reduce((a, c) => a + vals.get(c), 0); /* combined group */
     const d = pathFor(f.geometry, proj);
     paths.push({group: f.properties.map_group, d});
     const name = regional ? regionName(key) : codes.map(districtName).join(" + ");
@@ -392,7 +395,8 @@ function drawChoropleth(svg, m, s, w = 860, h = 500) {
 
 /* ---------- chrome ---------- */
 function renderChrome(active) {
-  const nav = [["plates.html", "plates"], ["data.html", "data_short"]]
+  const nav = [["plates.html", "plates"], ["rankings.html", "rankings"],
+               ["data.html", "data_short"]]
     .map(([href, k]) =>
       `<a href="${href}?lang=${LANG}"${active === href ? ' aria-current="page"' : ""}>${esc(T(k))}</a>`)
     .join("");
@@ -576,6 +580,7 @@ async function landing() {
     `<div class="tasks">
        <a href="#q" id="task-profile"><b>${esc(T("task_profile"))}</b>${esc(T("task_profile_d"))}</a>
        <a href="plates.html?lang=${LANG}"><b>${esc(T("plates"))}</b>${esc(T("task_atlas_d"))}</a>
+       <a href="rankings.html?lang=${LANG}"><b>${esc(T("rankings"))}</b>${esc(T("task_rankings_d"))}</a>
        <a href="data.html?lang=${LANG}"><b>${esc(T("task_data"))}</b>${esc(T("task_data_d"))}</a>
      </div>`;
   wireSearch($("q"), $("qbox"));
@@ -1305,7 +1310,7 @@ async function plates() {
     const m = meta(chapter[1]);
     const ser = await series(m.id);
     const scale = drawChoropleth($("plate-map-" + i), m, ser, 980, 560);
-    const pal = IND_PALETTES[m.id] || PALETTES[m.theme];
+    const pal = IND_PALETTES[m.id] || PALETTES[m.theme] || PALETTES.land;
     $("plate-cap-" + i).innerHTML =
       `<b>${esc(indLabel(m))}</b>${periodOf(m) ? " · " + esc(periodOf(m)) : ""} · ` +
       `<span class="legend">${fmtVal(scale.lo)} ` +
@@ -1358,7 +1363,7 @@ async function plates() {
           `</span><br><small>${sourceLine(m)}</small>`;
       } else {
         const scale = drawChoropleth($("extra-map-" + id), m, ser, 980, 560);
-        const pal = IND_PALETTES[m.id] || PALETTES[m.theme] || PALETTES.land;
+        const pal = IND_PALETTES[m.id] || PALETTES[m.theme] || PALETTES.land || PALETTES.land;
         $("extra-cap-" + id).innerHTML =
           `<span class="legend">${fmtVal(scale.lo)} ` +
           pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
@@ -1446,6 +1451,208 @@ function gwChartSvg(gw) {
    non-commercial educational acknowledgement, OpenStreetMap/HDX
    ODbL boundaries, Open-Meteo/Copernicus CC BY 4.0, IMRS/HSE
    structure. Downloads keep the full attribution in the files. */
+
+/* ---------- rankings: best/worst by indicator (v0.9.2) ----------
+   District-level numeric series only: rankable !== false, district
+   spatial support, non-categorical. Regional/national/Aral context,
+   modelled-basin, coarse NEX and representative-point series are
+   excluded (registry rankable:false). Universe is the 205 boundary
+   groups (206 units; Namangan city+district combined, population
+   summed). Best/worst wording only where direction is normative;
+   climate/context/land-cover shares use highest/lowest. Missing
+   values are excluded from ranking and counted, never zero. */
+const RANK_DIRECTION = {
+  tree_cover_loss_share_2001_2025: "higher_worse",
+  land_degradation_share_sdg1531: "higher_worse",
+  soil_salinity_share_ece_gt4: "higher_worse",
+  soc_stock_0_30cm: "higher_better",
+  biodiversity_intactness_msa: "higher_better",
+  landslide_susceptibility_high_share: "higher_worse",
+  pm25_exposure_population_weighted: "higher_worse",
+};
+const rankDirection = m => RANK_DIRECTION[m.id] ||
+  (["higher_better", "higher_worse"].includes(m.polarity)
+    ? m.polarity : "neutral");
+const rankableIndicators = () => REGISTRY.indicators.filter(m =>
+  m.rankable !== false && !isCategorical(m) &&
+  ["district_aggregated_grid", "district_measured", "feature_polygon"]
+    .includes(m.spatial_support));
+async function rankings() {
+  renderChrome("rankings.html");
+  document.title = `${T("rankings")} — ${T("site_name")}`;
+  const inds = rankableIndicators();
+  const themes = [...THEMES, "context"];
+  const themeLabel = th => th === "context" ? T("theme_context")
+    : T("theme_" + th);
+  const options = themes.map(th => {
+    const list = inds.filter(m => m.theme === th);
+    return list.length ? `<optgroup label="${esc(themeLabel(th))}">` +
+      list.map(m => `<option value="${esc(m.id)}">${esc(indLabel(m))}</option>`)
+        .join("") + `</optgroup>` : "";
+  }).join("");
+  $("app").innerHTML =
+    `<h1>${esc(T("rankings"))}</h1><div class="rule"></div>` +
+    `<p class="tagline">${esc(T("rankings_intro"))}</p>` +
+    `<div class="rank-controls">` +
+    `<label>${esc(T("indicator"))}<select id="rank-ind">${options}</select></label>` +
+    `<label>${esc(T("region"))}<select id="rank-region">` +
+    `<option value="">${esc(T("all_regions"))}</option>` +
+    NAMES.regions.map(r =>
+      `<option value="${r.code}">${esc(regionName(r.code))}</option>`).join("") +
+    `</select></label></div>` +
+    `<div id="rank-body" aria-live="polite"></div>`;
+  const indSel = $("rank-ind"), regSel = $("rank-region");
+  const startInd = qs.get("indicator");
+  indSel.value = inds.some(m => m.id === startInd)
+    ? startInd : "pm25_exposure_population_weighted";
+  if (NAMES.regions.some(r => r.code === qs.get("region")))
+    regSel.value = qs.get("region");
+  let sortKey = "rank", sortDir = 1, rows = [], metaCur = null;
+  const groupName = codes => codes.map(districtName).join(" + ");
+  function buildRows(m, s) {
+    const dir = rankDirection(m);
+    const out = GEO.features.map(f => {
+      const group = f.properties.map_group, codes = group.split("+");
+      let value = null, when = "";
+      const direct = latest(s, group);
+      if (direct && typeof direct.value === "number") {
+        value = direct.value; when = direct.when;
+      } else if (codes.length > 1) {
+        const parts = codes.map(c => latest(s, c));
+        if (parts.every(x => x && typeof x.value === "number")) {
+          /* Only population is additive across the combined group;
+             other series publish the group value directly. */
+          if (m.id === "population_context") {
+            value = parts.reduce((a, x) => a + x.value, 0);
+            when = parts[0].when;
+          }
+        }
+      }
+      return {group, codes, code: codes[0], name: groupName(codes),
+        region: codes[0].slice(0, 4), value, when};
+    });
+    const ranked = out.filter(r => r.value != null);
+    /* Rank 1 = best (normative) or highest (neutral); competition
+       ranking, ties share a rank and the next rank skips. */
+    const better = dir === "higher_worse"
+      ? (a, b) => a - b : (a, b) => b - a;
+    const sorted = [...ranked].sort((a, b) =>
+      better(a.value, b.value) || a.name.localeCompare(b.name));
+    sorted.forEach((r, i) => {
+      r.rank = i && r.value === sorted[i - 1].value
+        ? sorted[i - 1].rank : i + 1;
+    });
+    return {rows: out, ranked, sorted, dir};
+  }
+  const rowHtml = r => `<tr data-group="${esc(r.group)}">` +
+    `<td class="num">${r.rank}</td>` +
+    `<td><a href="${profileUrl(r.code)}">${esc(r.name)}</a></td>` +
+    `<td>${esc(regionName(r.region))}</td>` +
+    `<td class="num"><b>${fmtInd(metaCur, r.value)}</b> ` +
+    `<small>${esc(unitLabel(metaCur))}</small></td></tr>`;
+  async function render() {
+    const m = meta(indSel.value); metaCur = m;
+    const s = await series(m.id);
+    const built = buildRows(m, s); rows = built.rows;
+    const region = regSel.value;
+    const inRegion = r => !region || r.region === region;
+    const ranked = built.ranked.filter(inRegion);
+    const sorted = built.sorted.filter(inRegion);
+    const missing = rows.filter(inRegion).length - ranked.length;
+    const normative = built.dir !== "neutral";
+    const topTitle = T(normative ? "best10" : "highest10");
+    const botTitle = T(normative ? "worst10" : "lowest10");
+    /* Top/bottom 10 rows, extended to include ties at the cut. */
+    const top = sorted.slice(0, 10);
+    while (top.length < sorted.length &&
+           sorted[top.length].value === top[top.length - 1].value)
+      top.push(sorted[top.length]);
+    const bottom = sorted.slice(-10).reverse();
+    while (bottom.length < sorted.length &&
+           sorted[sorted.length - bottom.length - 1].value ===
+             bottom[bottom.length - 1].value)
+      bottom.push(sorted[sorted.length - bottom.length - 1]);
+    const url = new URL(location.href);
+    url.searchParams.set("indicator", m.id);
+    if (region) url.searchParams.set("region", region);
+    else url.searchParams.delete("region");
+    url.searchParams.set("lang", LANG);
+    history.replaceState(null, "", url);
+    const tableRows = [...ranked].sort((a, b) => {
+      const k = sortKey;
+      const cmp = k === "name" ? a.name.localeCompare(b.name)
+        : k === "region" ? regionName(a.region).localeCompare(regionName(b.region))
+        : k === "value" ? a.value - b.value : a.rank - b.rank;
+      return sortDir * (cmp || a.rank - b.rank ||
+        a.name.localeCompare(b.name));
+    });
+    const th = (key, label, num) =>
+      `<th${num ? ' class="num"' : ""} aria-sort="` +
+      `${sortKey === key ? (sortDir > 0 ? "ascending" : "descending") : "none"}">` +
+      `<button type="button" class="sortbtn" data-sort="${key}">` +
+      `${esc(label)}${sortKey === key ? (sortDir > 0 ? " ↑" : " ↓") : ""}</button></th>`;
+    $("rank-body").innerHTML =
+      `<h2>${esc(indLabel(m))}</h2>` +
+      `<p class="mapcaption">${geoBadge(m)} · ${sourceLine(m)}<br>` +
+      `${esc(T("ranked_count").replace("{n}", ranked.length)
+        .replace("{total}", rows.filter(inRegion).length)
+        .replace("{missing}", missing))} · ` +
+      `${esc(T(normative ? "direction_normative" : "direction_neutral"))}` +
+      `${region ? " · " + esc(T("national_rank_note")) : ""}</p>` +
+      noteLine(m) +
+      `<div class="mapframe"><svg id="rankmap" role="group" ` +
+      `aria-label="${esc(indLabel(m))}"></svg></div>` +
+      `<p class="mapcaption"><span class="sw rank-sw-top"></span> ${esc(topTitle)} · ` +
+      `<span class="sw rank-sw-bottom"></span> ${esc(botTitle)} · ` +
+      `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</p>` +
+      `<div class="rank-cols">` +
+      `<section><h3>${esc(topTitle)}</h3><div class="tablewrap"><table>` +
+      `<thead><tr><th class="num">${esc(T("rank_col"))}</th><th>${esc(T("district"))}</th>` +
+      `<th>${esc(T("region"))}</th><th class="num">${esc(T("value_col"))}</th></tr></thead>` +
+      `<tbody>${top.map(rowHtml).join("")}</tbody></table></div></section>` +
+      `<section><h3>${esc(botTitle)}</h3><div class="tablewrap"><table>` +
+      `<thead><tr><th class="num">${esc(T("rank_col"))}</th><th>${esc(T("district"))}</th>` +
+      `<th>${esc(T("region"))}</th><th class="num">${esc(T("value_col"))}</th></tr></thead>` +
+      `<tbody>${bottom.map(rowHtml).join("")}</tbody></table></div></section></div>` +
+      `<h3>${esc(T("full_ranking"))}</h3>` +
+      `<div class="tablewrap rank-full"><table><thead><tr>` +
+      th("rank", T("rank_col"), true) + th("name", T("district")) +
+      th("region", T("region")) + th("value", T("value_col"), true) +
+      `</tr></thead><tbody>${tableRows.map(rowHtml).join("")}</tbody></table></div>` +
+      `<p class="note">${esc(T("ties_note"))}</p>`;
+    const scale = drawChoropleth($("rankmap"), m, s, 980, 560);
+    const topSet = new Set(top.map(r => r.group));
+    const botSet = new Set(bottom.map(r => r.group));
+    $("rankmap").querySelectorAll("path.district").forEach(p => {
+      if (topSet.has(p.dataset.group)) p.classList.add("rank-top");
+      if (botSet.has(p.dataset.group)) p.classList.add("rank-bottom");
+      if (region && !p.dataset.group.startsWith(region))
+        p.classList.add("rank-dim");
+    });
+    $("rank-body").querySelectorAll("[data-sort]").forEach(b =>
+      b.addEventListener("click", () => {
+        if (sortKey === b.dataset.sort) sortDir *= -1;
+        else { sortKey = b.dataset.sort; sortDir = 1; }
+        render();
+      }));
+    /* Row hover/focus highlights the district on the map. */
+    $("rank-body").querySelectorAll("tbody tr[data-group]").forEach(tr => {
+      const mark = on => {
+        const p = $("rankmap").querySelector(
+          `path[data-group="${CSS.escape(tr.dataset.group)}"]`);
+        if (p) p.classList.toggle("rank-hover", on);
+      };
+      tr.addEventListener("mouseenter", () => mark(true));
+      tr.addEventListener("mouseleave", () => mark(false));
+      tr.addEventListener("focusin", () => mark(true));
+      tr.addEventListener("focusout", () => mark(false));
+    });
+  }
+  indSel.addEventListener("change", () => { sortKey = "rank"; sortDir = 1; render(); });
+  regSel.addEventListener("change", render);
+  await render();
+}
+
 async function dataCentre() {
   renderChrome("data.html");
   document.title = `${T("data_centre")} — ${T("site_name")}`;
@@ -1571,6 +1778,7 @@ window.OIApp = {
       await loadCore();
       if (kind === "aral") return aral();
       if (kind === "plates") return plates();
+      if (kind === "rankings") return rankings();
       const soato = qs.get("soato") || qs.get("region") || "";
       const report = qs.get("report") === "analytical";
       if (/^\d{7}$/.test(soato) && districtObj(soato))

@@ -247,3 +247,32 @@ path.district:focus-visible,path.clickable:focus-visible{outline:none;stroke:#15
 .srcitem:target{background:#f2f8fa}
 section#about,section#sources{scroll-margin-top:12px}
 @media print{.srclink{text-decoration:none}}
+
+/* Rankings (v0.9.2): best/worst by indicator, map highlight. */
+.tasks{grid-template-columns:1fr 1fr 1fr 1fr;max-width:980px}
+.rank-controls{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center;max-width:900px;margin:8px auto 4px}
+.rank-controls label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#536779;text-align:left;min-width:min(340px,100%)}
+.rank-controls select{width:100%}
+.rank-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;max-width:980px;margin:0 auto}
+.rank-cols .tablewrap{margin-top:4px}
+.rank-full{max-width:900px}
+.rank-full table,.rank-cols table{min-width:430px}
+.sortbtn{font:inherit;font-weight:600;color:#15344e;background:none;border:0;padding:8px 2px;min-height:44px;cursor:pointer;text-align:inherit}
+.mapframe path.district.rank-top{stroke:#14532d;stroke-width:2.2}
+.mapframe path.district.rank-bottom{stroke:#a8321e;stroke-width:2.2}
+.mapframe path.district.rank-dim{opacity:.28}
+.mapframe path.district.rank-hover{stroke:#d97706!important;stroke-width:3!important}
+.rank-sw-top{background:#14532d}.rank-sw-bottom{background:#a8321e}
+.sw{display:inline-block;width:14px;height:9px;margin:0 1px;vertical-align:middle}
+@media(max-width:700px){
+  .tasks{grid-template-columns:1fr}
+  .rank-cols{grid-template-columns:1fr}
+  .rank-controls label{min-width:100%}
+}
+#rank-body>.meta{text-align:center;color:#5a7186;font-size:13px;max-width:760px;margin:6px auto}
+.rank-cols th,.rank-full th{white-space:nowrap}
+@media(max-width:700px){
+  .rank-cols table,.rank-full table{min-width:0}
+  .rank-cols th:nth-child(3),.rank-cols td:nth-child(3),
+  .rank-full th:nth-child(3),.rank-full td:nth-child(3){display:none}
+}

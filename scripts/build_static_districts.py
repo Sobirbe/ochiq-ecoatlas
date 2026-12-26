@@ -583,7 +583,7 @@ def generate(out_root):
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=0.9.1">
+<link rel="stylesheet" href="../assets/style.css?v=0.9.2">
 </head><body><main class="static-district">
 <p class="static-home"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
 {locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li], slugs, suffix, tips[li])}
@@ -595,7 +595,7 @@ def generate(out_root):
 <a href="../index.html?soato={code}&amp;report=analytical&amp;lang={lang_q}">{html.escape(T['report'][li])}</a></p>
 <p class="static-note">{html.escape(T['note'][li])} <a class="srclink" href="../data.html?lang={lang_q}#sources">{html.escape(T['sources'][li])}</a></p>
 <p class="static-note">{html.escape(T['cite'][li])}: {html.escape(T['site'][li])}, {html.escape(name)} ({code}), {self_url} (2026-12-26).</p>
-</main><script src="../assets/locator.js?v=0.9.1" defer></script></body></html>
+</main><script src="../assets/locator.js?v=0.9.2" defer></script></body></html>
 """
             with open(os.path.join(out, f"{slug}{suffix}.html"), "w", encoding="utf-8") as fh:
                 fh.write(page)
@@ -604,7 +604,7 @@ def generate(out_root):
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for path in ["", "plates.html", "data.html", "aral.html"]:
+    for path in ["", "plates.html", "rankings.html", "data.html", "aral.html"]:
         loc = f"{BASE}/{path}"
         alt = "".join(
             f'<xhtml:link rel="alternate" hreflang="{h}" href="{loc}?lang={q}"/>'

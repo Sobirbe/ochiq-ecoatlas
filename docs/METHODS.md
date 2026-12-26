@@ -214,3 +214,19 @@ keeps the full source, and the UNEP tables keep
 `data/atlas/provenance.json`. CC BY/CC0 and other licence-required
 attribution is therefore preserved in full in About/Sources and in
 every download; only the on-page repetition was removed.
+
+## Rankings (v0.9.2)
+
+`rankings.html` ranks the 205 boundary groups (206 units; Namangan
+city+district combined, population summed across the group) for the
+40 district-level numeric series that are not `rankable: false`.
+Regional/national/Aral context, modelled-basin, coarse NEX-grid,
+representative-point and categorical series are excluded. Rank 1 is
+the best value for normative indicators and the highest value for
+neutral climate/context/land-cover indicators, labelled
+highest/lowest rather than best/worst. Competition ranking: ties
+share a rank, the next rank skips, and ties at the top/bottom-10 cut
+are shown in full. Missing values are excluded and counted, never
+zero. Region filtering keeps national ranks. Each ranking shows the
+short source and period; full citations remain in Data
+About/Sources.
