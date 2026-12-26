@@ -331,7 +331,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.9.2", "version 0.9.2 rankings")
+check(ver["version"] == "0.9.3", "version 0.9.3 rankings")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -627,7 +627,7 @@ for _page in ["index.html", "plates.html", "rankings.html", "data.html", "aral.h
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.9.2" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.9.3" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -640,7 +640,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.9.2"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.9.3"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -690,7 +690,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "0.9.2", "manifest version 0.9.2 (regenerated)")
+check(_man["version"] == "0.9.3", "manifest version 0.9.3 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -947,8 +947,8 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=0.9.2' in _uz
-          and 'assets/style.css?v=0.9.2' in _uz
+          and 'assets/locator.js?v=0.9.3' in _uz
+          and 'assets/style.css?v=0.9.3' in _uz
           and "#src-pm25_exposure_population_weighted" in _uz
           and "ACAG PM2.5" in _uz
           and "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological" not in _uz
@@ -1190,7 +1190,7 @@ check("OE.sourceLine(m)" in _report and "OE.noteLine(m)" in _report
       "report short on page, full source in evidence CSV download")
 _bsd = text("scripts/build_static_districts.py")
 check("source_short" in _bsd and "#src-" in _bsd
-      and "caveat_" in _bsd and "?v=0.9.2" in _bsd,
+      and "caveat_" in _bsd and "?v=0.9.3" in _bsd,
       "static pages short source + caveat + Sources anchor")
 _env_head = _env.splitlines()[0]
 check(_env_head.endswith("source_short,source,licence"),
@@ -1202,15 +1202,15 @@ check("UNEP" in _prov["source"]["attribution_line"]
 check("ODbL" in text("data/boundaries.geojson")[:400],
       "boundary download ODbL attribution preserved")
 check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
-      and "## 0.9.2" in text("CHANGELOG.md")
+      and "## 0.9.3" in text("CHANGELOG.md")
       and "CHANGELOG.md" in _stage_src,
-      "CHANGELOG 0.9.2 present and staged")
-check(full["version"] == "0.9.2"
-      and "0.9.2" in text("CITATION.cff")
-      and "version 0.9.2" in _lic,
-      "canonical registry/CITATION/LICENSE-DATA at 0.9.2")
+      "CHANGELOG 0.9.3 present and staged")
+check(full["version"] == "0.9.3"
+      and "0.9.3" in text("CITATION.cff")
+      and "version 0.9.3" in _lic,
+      "canonical registry/CITATION/LICENSE-DATA at 0.9.3")
 
-# --- Rankings guard (v0.9.2) ---
+# --- Rankings guard (v0.9.3) ---
 _rankable = [i for i in inds if i.get("rankable") is not False
              and "categorical" not in i["unit"]
              and i["spatial_support"] in ("district_aggregated_grid",
@@ -1243,6 +1243,39 @@ check(".rank-cols{" in css and ".rank-top{" in css
       "rankings CSS desktop/mobile + map highlight")
 check("rankings.html" in _stage_src and "rankings.html" in _bsd,
       "rankings staged + in generated sitemap")
+
+
+# --- Benchmark A+B guard (v0.9.3) ---
+for needle, msg in [
+        ("chipsHtml", "state/trend/confidence/freshness chips"),
+        ("stateChip", "percentile-fifth state, no invented grade"),
+        ("trendChip", "trend only from comparable years"),
+        ("pts.length < 3", "trend needs >=3 points"),
+        ("confidenceChip", "confidence by spatial support"),
+        ("freshnessChip", "freshness badges"),
+        ("howHtml", "why/how-to-read per series"),
+        ("independent_note", "independent disclaimer"),
+        ("compareAndCard", "compare tray + district card"),
+        ("neighbourCodes", "neighbour median from shared boundary"),
+        ("compare_neighbours", "neighbour median column"),
+        ("district-card", "one-page printable card"),
+        ("printing-card", "print only card"),
+        ("tableTwinHtml", "table twin per map"),
+        ("twinCsv", "CSV of exact map view"),
+        ("landing-twin", "landing map twin"),
+        ("plate-twin-", "plate map twins"),
+        ("hz-twin-", "hazard map twins"),
+        ("extra-twin-", "extra plate twins")]:
+    check(needle in app or needle in lang_js, f"benchmark A+B: {msg}")
+for key in ["independent_note","chip_state","chip_trend","chip_confidence",
+            "chip_freshness","how_read","why_measure","compare_title",
+            "card_btn","table_twin","download_csv"]:
+    check(f'"{key}"' in lang_js, f"benchmark language key {key}")
+check(".chips{" in css and ".twin{" in css and ".district-card{" in css
+      and ".comparewrap" in css, "benchmark A+B CSS")
+check(ver.get("benchmark_ab", {}).get("phase_a")
+      and ver.get("benchmark_ab", {}).get("phase_b"),
+      "version.json benchmark A+B record")
 
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")

@@ -230,3 +230,16 @@ are shown in full. Missing values are excluded and counted, never
 zero. Region filtering keeps national ranks. Each ranking shows the
 short source and period; full citations remain in Data
 About/Sources.
+
+## Benchmark A+B (v0.9.3)
+
+State chip is the district percentile fifth among published units,
+not a grade. Trend is shown only from at least three comparable
+numeric years in the same series (first-to-last change); otherwise
+"insufficient series". Confidence follows spatial support and
+quality flag (point/modelled-basin/regional/national = low).
+Freshness follows the series period, with static normals/baselines
+and modelled futures labelled. Compare tray medians use neighbour
+districts sharing boundary vertices, region districts and all
+districts; added districts are URL state (`?compare=`). Table twins
+repeat the exact map values with extremes, no-data count and CSV.
