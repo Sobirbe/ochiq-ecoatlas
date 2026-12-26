@@ -1,11 +1,15 @@
-# Plates X–XIII (v0.7.0) — IMRS/HSE Atlas 2026 replication
+# Plates X–XII (v0.7.0, renumbered 2026-12-26) — IMRS/HSE Atlas 2026 replication
 
 Built 2026-12-25 from `docs/IMRS_ATLAS_PAGES.md` (transcribed book
 pages). Only licence-clear computed data is published; gaps are stated
 on the plates themselves. Build: `scripts/build_imrs_plates_v07.py`,
 registry integration: `scripts/integrate_v07_registry.py`.
-Site series 95 → 111; canonical published 83 → 99, candidate_later
-16 → 13, total registered 118 → 131.
+Site series 95 → 111 at build; canonical published 83 → 99,
+candidate_later 16 → 13, total registered 118 → 131. **Update
+2026-12-26:** former Plate XII (solar/wind) was removed from the
+site with all pressure series and former Plate XIII renumbered
+XII; plates run I–XII and 75 series are published. The solar/wind
+section below is the historical build record.
 
 ## Plate X — Climate normals: January and July (book pp. 16–18)
 
@@ -47,7 +51,7 @@ Site series 95 → 111; canonical published 83 → 99, candidate_later
 - District groundwater level/salinity (`groundwater_level_salinity`)
   remains a documented gap: no open structured source.
 
-## Plate XII — Solar and wind potential (book pp. 48–51)
+## Former Plate XII — Solar and wind potential (book pp. 48–51; removed 2026-12-26)
 
 - Solar promoted from candidate: Global Solar Atlas 2.2 (World Bank
   ESMAP / Solargis, **CC BY 4.0**) PVOUT_csi and GHI long-term
@@ -78,7 +82,7 @@ Site series 95 → 111; canonical published 83 → 99, candidate_later
   the book (2041–2060 vs 1995–2014 here; 2041–2060 vs 1981–2010,
   five models, in the book).
 
-## Plate XIII — Climate zones and ecoregions (book pp. 14, 20)
+## Plate XII — Climate zones and ecoregions (book pp. 14, 20; renumbered from XIII)
 
 - Köppen-Geiger dominant class promoted from candidate_later
   (Beck et al. 2023, **CC BY 4.0**, modal 1 km class by district
@@ -99,10 +103,11 @@ Site series 95 → 111; canonical published 83 → 99, candidate_later
 
 ## Held / gaps (unchanged unless noted)
 
-- Strong-wind day-count change by scenario — no open ensemble held.
+- Strong-wind day-count change by scenario — no open ensemble held;
+  summer-wind series removed with former Plate XII.
 - District groundwater level/salinity — no open source.
 - Solar district-area means — GSA country GIS bundle still 404;
-  point values published instead.
+  solar series removed from the site 2026-12-26.
 - ERA5 January/July normals — Open-Meteo daily limit 2026-12-25;
   CHELSA 1981–2010 published instead, baseline stated.
 - Karakalpak native review still pending (class/ecoregion names are

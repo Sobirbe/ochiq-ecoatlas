@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build Ochiq EcoAtlas data files from the Ochiq Tuman workspace copy.
+"""HISTORICAL bootstrap (2026-12-23) — do not rerun; it would
+overwrite the current registry. Kept for provenance. The waste trio
+below was removed from the site in v0.9.0 (docs/GAPS.md).
+
+Build Ochiq EcoAtlas data files from the Ochiq Tuman workspace copy.
 
 Carry-over: the 16 environmental series that remain after Sobir's
 2026-12-23 scope decision excludes air temperature and PM2.5

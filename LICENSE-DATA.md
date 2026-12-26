@@ -52,7 +52,9 @@ between them matters:
   **internal research notes: not deployed to the website (deploy
   allowlist, `scripts/stage_site.py`), not licensed for reuse**, and
   no rights are granted in the underlying book text/tables.
-- **Global Solar Atlas** (solar PVOUT/GHI point values): CC BY 4.0
+- **Global Solar Atlas** (solar PVOUT/GHI point values; removed
+  from the site 2026-12-26, files retained in the repository only):
+  CC BY 4.0
   **with the mandatory and binding addition** in the GSA terms of use
   (https://globalsolaratlas.info/support/terms-of-use): disputes
   under the licence that cannot be settled amicably are submitted to

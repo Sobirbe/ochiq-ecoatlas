@@ -2,10 +2,12 @@
    overlay, Aral/rivers overlay, locator hierarchy) adapted from Ochiq
    Tuman index.html / language.js. Data is lazy JSON: core files load
    once; each indicator series loads on first use from data/series/.
-   Phase 1 water is live: 8 series registered in data/registry.json
+   Phase 1 water is live: series registered in data/registry.json
    (theme "water", status published in the canonical
-   data/indicator_registry.json); data/water_phase1_hooks.json is the
-   integration-status manifest (all live, no values). */
+   data/indicator_registry.json). v0.9.0: 75 series (ecological only
+   + temperature/population/area context; pressure series removed);
+   data centre loads registry.json only; plates fetch in parallel;
+   hazards/Aqueduct use slim runtime JSON (full files are downloads). */
 (() => {
 "use strict";
 const T = k => window.OI.t(k);
@@ -13,7 +15,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "0.8.3";  /* cache-busting, matches version.json */
+const BUILD = "0.9.0";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -40,16 +42,8 @@ const IND_PALETTES = {  /* higher = worse stays warm even in the water theme */
   climatic_water_deficit: ["#f7e8c9", "#e8b04b", "#c96a1e", "#8a3b12"],
   chelsa_temperature_january_1981_2010: ["#2c7fb8", "#a6bddb", "#fdae61", "#d7301f"],
   chelsa_temperature_july_1981_2010: ["#2c7fb8", "#a6bddb", "#fdae61", "#d7301f"],
-  solar_pv_potential: ["#ffffcc", "#fed976", "#fd8d3c", "#bd0026"],
-  solar_ghi_point: ["#ffffcc", "#fed976", "#fd8d3c", "#bd0026"],
-  wind_capacity_factor_iec3_100m: ["#f1eef6", "#bdc9e1", "#74a9cf", "#0570b0"],
-  wind_yield_3mw_theoretical: ["#f1eef6", "#bdc9e1", "#74a9cf", "#0570b0"],
-  cmip6_summer_wind_speed_change_2041_2060_ssp245_nex:
-    ["#1a9850", "#a6d96a", "#fdae61", "#d7301f"],
-  cmip6_summer_wind_speed_change_2041_2060_ssp585_nex:
-    ["#1a9850", "#a6d96a", "#fdae61", "#d7301f"],
 };
-/* Categorical series (Plate XIII): fixed colours, names in five
+/* Categorical series (Plate XII): fixed colours, names in five
    languages via language.js keys; Karakalpak ecoregion names fall
    back to Uzbek Latin there, never invented. */
 const KOPPEN_COLOURS = {BWh: "#d95f26", BWk: "#d9c27a", BSh: "#e8b04b",
@@ -135,41 +129,26 @@ const UNITS = {
   "% of district area (valid classified pixels)": ["% (tuman maydoni, tasniflangan piksellar)", "% (туман майдони, таснифланган пикселлар)", "% (rayon maydanı, klassifikaciyalanǵan pikseller)", "% площади района (классифицированные пиксели)", "% of district area (valid classified pixels)"],
   "% of district area in dominant ecoregion": ["% (ustun ekohudud uluşi)", "% (устун экоҳудуд улуши)", "% (ústin ekoaymaq úlesi)", "% площади района (доминантный экорегион)", "% of district area in dominant ecoregion"],
   "MSA 0-1": ["MSA (0–1)", "MSA (0–1)", "MSA (0–1)", "MSA (0–1)", "MSA (0–1)"],
-  "MW (design capacity, located plants)": ["MVt (loyihaviy quvvat, joylaşgan stansiyalar)", "МВт (лойиҳавий қувват, жойлашган станциялар)", "MVt (joybar quwatı, jaylasqan stanciyalar)", "МВт (проектная мощность, расположенные станции)", "MW (design capacity, located plants)"],
-  "MW (design capacity, located planned plants)": ["MVt (loyihaviy quvvat, joylaşgan rejalaştirilgan stansiyalar)", "МВт (лойиҳавий қувват, жойлашган режалаштирилган станциялар)", "MVt (joybar quwatı, jaylasqan jobarlanǵan stanciyalar)", "МВт (проектная мощность, расположенные планируемые станции)", "MW (design capacity, located planned plants)"],
-  "MWh/year": ["MVt·soat/yil", "МВт·соат/йил", "MVt·saat/jıl", "МВт·ч/год", "MWh/year"],
-  "W/m²": ["Vt/m²", "Вт/м²", "Vt/m²", "Вт/м²", "W/m²"],
   "days": ["kun", "кун", "kún", "дней", "days"],
   "days/year": ["kun/yil", "кун/йил", "kún/jıl", "дней/год", "days/year"],
   "degrees": ["daraja (°)", "даража (°)", "dáreje (°)", "градусов (°)", "degrees (°)"],
   "dimensionless": ["ölçovsiz", "ўлчовсиз", "ólshemsiz", "безразмерная", "dimensionless"],
   "ecoregion (categorical)": ["ekohudud", "экоҳудуд", "ekoaymaq", "экорегион", "ecoregion"],
   "Köppen-Geiger class (categorical)": ["Köppen-Geiger sinfi", "Köppen-Geiger синфи", "Köppen-Geiger klassı", "класс Кёппена-Гейгера", "Köppen-Geiger class"],
-  "kWh/kWp/year": ["kVt·soat/kVt-çöqqi/yil", "кВт·соат/кВт-чоққи/йил", "kVt·saat/kVt-shıń/jıl", "кВт·ч/кВт-пик/год", "kWh/kWp/year"],
-  "kWh/m²/year": ["kVt·soat/m²/yil", "кВт·соат/м²/йил", "kVt·saat/m²/jıl", "кВт·ч/м²/год", "kWh/m²/year"],
   "km2": ["km²", "км²", "km²", "км²", "km²"],
   "km²": ["km²", "км²", "km²", "км²", "km²"],
   "lakes/reservoirs intersecting district": ["köl/suv ombori (tuman bilan kesişgan)", "кўл/сув омбори (туман билан кесишган)", "kól/suw saqlaǵıshı (rayon menen kesilisken)", "озёр/водохранилищ (пересекают район)", "lakes/reservoirs intersecting district"],
   "m above sea level (DSM)": ["m (dengiz sathidan, DSM)", "м (денгиз сатҳидан, DSM)", "m (teńiz qáddinen, DSM)", "м над уровнем моря (DSM)", "m above sea level (DSM)"],
-  "m/s": ["m/s", "м/с", "m/s", "м/с", "m/s"],
   "m³/m³": ["m³/m³", "м³/м³", "m³/m³", "м³/м³", "m³/m³"],
-  "million cubic meters": ["mln m³", "млн м³", "mln m³", "млн м³", "million m³"],
-  "million m³": ["mln m³", "млн м³", "mln m³", "млн м³", "million m³"],
   "mm": ["mm", "мм", "mm", "мм", "mm"],
   "mm/day": ["mm/kun", "мм/кун", "mm/kún", "мм/день", "mm/day"],
   "mm/month": ["mm/oy", "мм/ой", "mm/ay", "мм/месяц", "mm/month"],
   "mm/year": ["mm/yil", "мм/йил", "mm/jıl", "мм/год", "mm/year"],
   "people": ["kişi", "киши", "adam", "человек", "people"],
   "percentage points": ["foiz punkti", "фоиз пункти", "procent punkti", "проц. пунктов", "percentage points"],
-  "plants (located)": ["stansiya (joylaşgan)", "станция (жойлашган)", "stanciya (jaylasqan)", "станций (расположенных)", "plants (located)"],
   "score 0-5": ["ball (0–5)", "балл (0–5)", "ball (0–5)", "балл (0–5)", "score (0–5)"],
   "t/ha": ["t/ga", "т/га", "t/ga", "т/га", "t/ha"],
-  "thousand cubic meters": ["ming m³", "минг м³", "mıń m³", "тыс. м³", "thousand m³"],
   "thousand hectares": ["ming gektar", "минг гектар", "mıń gektar", "тыс. га", "thousand hectares"],
-  "thousand m³/km²": ["ming m³/km²", "минг м³/км²", "mıń m³/km²", "тыс. м³/км²", "thousand m³/km²"],
-  "thousand tons": ["ming tonna", "минг тонна", "mıń tonna", "тыс. тонн", "thousand tons"],
-  "tonne": ["tonna", "тонна", "tonna", "тонн", "tonnes"],
-  "units": ["dona", "дона", "dana", "единиц", "units"],
   "µg/m³": ["µg/m³", "мкг/м³", "µg/m³", "мкг/м³", "µg/m³"],
 };
 const unitLabel = m => (UNITS[m.unit] || [])[
@@ -396,10 +375,7 @@ function renderChrome(active) {
   $("foot").innerHTML = `<footer><p>${esc(T("footer_note"))}</p>` +
     `<p>${esc(T("unep_attribution"))}<br>` +
     `Weather/climate data: <a href="https://open-meteo.com/">Open-Meteo</a> ` +
-    `(Copernicus/ECMWF, CC BY 4.0) · Solar: ` +
-    `<a href="https://globalsolaratlas.info">Global Solar Atlas</a> ` +
-    `(Solargis / World Bank ESMAP, CC BY 4.0 + mandatory clause, ` +
-    `see LICENSE-DATA.md)</p></footer>`;
+    `(Copernicus/ECMWF, CC BY 4.0)</p></footer>`;
   /* page functions set document.title */
 }
 
@@ -509,12 +485,10 @@ async function cardHtml(m, code, regionCode) {
       .filter(Boolean).join(" · ");
   }
   let extra = "";
-  if (m.id === "water_withdrawal_by_sector" && s.sectors) extra = sectorTable(s);
   if (m.id === "baseline_water_stress") extra = await aqueductExtra(resolveKey(s, geoCode));
   const combined = resolveKey(s, geoCode).includes("+");
   const detail = (isCategorical(m) ? ""
-      : trendSvg(points(s, geoCode), unitLabel(m),
-             m.id === "drinking_water_provision_share" ? 2020 : null)) +
+      : trendSvg(points(s, geoCode), unitLabel(m), null)) +
     extra +
     (m.note_key ? `<div class="meta">${esc(T(m.note_key))}</div>` : "") +
     (m.id === "summer_lst_population_weighted"
@@ -526,37 +500,11 @@ async function cardHtml(m, code, regionCode) {
     (detail ? `<details><summary>${esc(T("details"))}</summary>${detail}</details>` : "") +
     `</article>`;
 }
-/* Withdrawal hierarchy as published: irrigation + industrial/communal/
-   technical + unlisted residual = total; energy total is a memo item. */
-function sectorTable(s) {
-  const i = s.years.length - 1, year = s.years[i];
-  const get = k => (s.sectors[k] || [])[i];
-  const total = s.values["1700"][i];
-  const residual = total - get("water_withdrawal_irrigation")
-                       - get("water_withdrawal_industrial_communal_technical");
-  const row = (lab, v, cls = "") =>
-    `<tr class="${cls}"><td>${esc(lab)}</td><td class="num">${fmtVal(v)}</td>` +
-    `<td class="num">${v == null ? "—" : fmtVal(Math.abs(v / total * 100) < 0.05 ? 0 : v / total * 100)}%</td></tr>`;
-  return `<div class="tablewrap sectortable"><table><thead><tr><th>${year}</th>` +
-    `<th class="num">${esc(unitLabel({unit: "million cubic meters"}))}</th><th class="num">${esc(T("share_of_total"))}</th></tr></thead><tbody>` +
-    row(T("sector_total"), total, "sectortotal") +
-    row(T("sector_irrigation"), get("water_withdrawal_irrigation")) +
-    row(T("sector_ict"), get("water_withdrawal_industrial_communal_technical")) +
-    row("· " + T("sector_communal"), get("water_withdrawal_communal_services"), "sub") +
-    row("· " + T("sector_industry"), get("water_withdrawal_industry"), "sub") +
-    row("· " + T("sector_fish"), get("water_withdrawal_fish_farming"), "sub") +
-    row("· " + T("sector_energy_irrev"), get("water_withdrawal_energy_irrevocable"), "sub") +
-    row("· " + T("sector_other"), get("water_withdrawal_other"), "sub") +
-    row(T("residual_unlisted"), residual) +
-    row(T("sector_energy_total") + " (" + T("memo_not_added") + ")",
-        get("water_withdrawal_energy_total"), "memo") +
-    `</tbody></table></div>`;
-}
 const CAT_KEYS = {"-1": "cat_arid", "0": "cat_low", "1": "cat_lowmed",
                   "2": "cat_medhigh", "3": "cat_high", "4": "cat_extreme"};
 async function aqueductExtra(group) {
   try {
-    const aq = await loadJSON("data/aqueduct_district_water_stress.json");
+    const aq = await loadJSON("data/aqueduct_runtime.json");
     const r = aq.records.find(x => x.map_group === group);
     if (!r) return "";
     let out = `<div class="meta">${esc(T("dominant_category"))}: ` +
@@ -570,7 +518,7 @@ async function aqueductExtra(group) {
 }
 const WATER_ORDER = ["drinking_water_provision_share", "surface_water_extent_share",
   "surface_water_permanent_share", "baseline_water_stress", "climatic_water_deficit",
-  "sewage_share", "water_withdrawal_by_sector"];
+  "sewage_share"];
 const themeIndicators = theme =>
   REGISTRY.indicators
     .filter(m => (m.theme === theme || (m.also_in||[]).includes(theme))
@@ -1059,8 +1007,7 @@ async function profile(code) {
 
   /* headline tiles from carry-over data */
   const tileIds = isDistrict ? HEADLINE
-    : ["air_pollutant_emissions", "protected_areas", "forest_area",
-       "solid_waste_removed", "water_withdrawal_total"];
+    : ["protected_areas", "forest_area"];
   $("tiles").innerHTML = (await Promise.all(tileIds.map(async id => {
     const m = meta(id), s = await series(id);
     const geoCode = m.spatial_support === "regional_context" ? regionCode
@@ -1169,8 +1116,7 @@ async function aral() {
     `<p class="note"><small>${esc(T("source"))}: ${esc(meta("aral_exposed_bed_area").source)}</small></p>`;
   $("aral-cards").innerHTML =
     await cardHtml(meta("aral_sea_remaining_water_area_kravtsova_2005"), "1700", "1700") +
-    await cardHtml(meta("aral_sea_remaining_water_area_chang_2025"), "1700", "1700") +
-    await cardHtml(meta("water_withdrawal_by_sector"), "1700", "1700");
+    await cardHtml(meta("aral_sea_remaining_water_area_chang_2025"), "1700", "1700");
 }
 
 /* Two published Aral area series, drawn separately — never spliced. */
@@ -1250,8 +1196,7 @@ async function plates() {
     `<a href="#plate-9">${esc(T("plate_climate_risk"))}<span>IX</span></a>` +
     `<a href="#plate-10">${esc(T("plate_climate_normals"))}<span>X</span></a>` +
     `<a href="#plate-11">${esc(T("plate_groundwater"))}<span>XI</span></a>` +
-    `<a href="#plate-12">${esc(T("plate_solar_wind"))}<span>XII</span></a>` +
-    `<a href="#plate-13">${esc(T("plate_zones"))}<span>XIII</span></a>` +
+    `<a href="#plate-12">${esc(T("plate_zones"))}<span>XII</span></a>` +
     `</nav>`;
   chapters.forEach(([key, id, link], i) => {
     const m = meta(id);
@@ -1287,9 +1232,10 @@ async function plates() {
       `<p><small>${esc(T(srcKey))}</small></p>` +
       `<p><a href="${TUMAN}?sector=environment&amp;lang=${TUMAN_LANG}#imrs-rating">${esc(T("hazard_adaptation"))}</a></p></article>`).join("") +
     `</section>`;
-  /* Plates X-XIII (v0.7.0, IMRS/HSE atlas pp. 14-20, 36-37, 48-51):
-     climate normals, groundwater context chart, solar/wind resource,
-     climate zones and ecoregions. One map + one source line each. */
+  /* Plates X-XII (v0.7.0, IMRS/HSE atlas pp. 14-20, 36-37):
+     climate normals, groundwater context chart, climate zones and
+     ecoregions. Former Plate XII solar/wind removed 2026-12-26
+     (pressure-scope decision); zones renumbered XIII -> XII. */
   const extraPlates = [
     ["plate-10", "X", "plate_climate_normals", "normals_intro", [
       "chelsa_temperature_january_1981_2010",
@@ -1297,13 +1243,7 @@ async function plates() {
       "chelsa_precipitation_january_1981_2010",
       "chelsa_precipitation_july_1981_2010",
       "era5_precipitation_normal_1991_2020_point"]],
-    ["plate-12", "XII", "plate_solar_wind", "solarwind_intro", [
-      "solar_pv_potential", "solar_ghi_point",
-      "wind_capacity_factor_iec3_100m", "wind_yield_3mw_theoretical",
-      "wind_speed_100m_mean",
-      "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
-      "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex"]],
-    ["plate-13", "XIII", "plate_zones", "zones_intro", [
+    ["plate-12", "XII", "plate_zones", "zones_intro", [
       "koppen_geiger_dominant_class_1991_2020",
       "koppen_geiger_dominant_class_2041_2070_ssp245",
       "ecoregion_dominant_name"]],
@@ -1326,8 +1266,14 @@ async function plates() {
   }
   html += `<p class="note">${esc(T("unep_attribution"))}</p>`;
   $("app").innerHTML = html;
-  for (let i = 0; i < chapters.length; i++) {
-    const m = meta(chapters[i][1]);
+  /* v0.9.0: all plate series fetch in parallel (was serial awaits);
+     every section is already in the DOM, so anchors/print behave
+     as before, maps fill in as their series arrives. Hazard and
+     groundwater files start loading alongside. */
+  const hzPromise = loadJSON("data/climate_hazards_runtime.json");
+  const gwPromise = loadJSON("data/groundwater_g3p.json");
+  await Promise.all(chapters.map(async (chapter, i) => {
+    const m = meta(chapter[1]);
     const ser = await series(m.id);
     const scale = drawChoropleth($("plate-map-" + i), m, ser, 980, 560);
     const pal = IND_PALETTES[m.id] || PALETTES[m.theme];
@@ -1339,8 +1285,8 @@ async function plates() {
       `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
       pointNote(m) + `<br>` +
       `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
-  }
-  const hzData = await loadJSON("data/climate_hazards.json");
+  }));
+  const hzData = await hzPromise;
   const viewLabel = {baseline: T("hazard_baseline"),
                      ssp245: "SSP2-4.5 · 2041–2060",
                      ssp585: "SSP5-8.5 · 2041–2060"};
@@ -1370,8 +1316,8 @@ async function plates() {
     b.addEventListener("click", () => showHazards(b.dataset.hzview)));
   showHazards(qs.get("hzview") === "ssp245" || qs.get("hzview") === "ssp585"
     ? qs.get("hzview") : "baseline");
-  for (const [, , , , ids] of extraPlates)
-    for (const id of ids) {
+  await Promise.all(extraPlates.flatMap(([, , , , ids]) => ids)
+    .map(async id => {
       const m = meta(id), ser = await series(id);
       if (isCategorical(m)) {
         const present = drawCategorical($("extra-map-" + id), m, ser);
@@ -1392,8 +1338,8 @@ async function plates() {
           pointNote(m) + `<br>` +
           `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
       }
-    }
-  const gw = await loadJSON("data/groundwater_g3p.json");
+    }));
+  const gw = await gwPromise;
   $("gw-chart").innerHTML = gwChartSvg(gw);
   $("gw-cap").innerHTML =
     `<b>${esc(T("gw_trend"))}: ${fmtVal(gw.trend_2003_2022_mm_per_year)} ± ` +
@@ -1482,6 +1428,7 @@ async function dataCentre() {
     ["data/environment.csv", "data/registry.json", "data/indicator_registry.json",
      "data/district_names.json", "data/boundaries.geojson", "data/aral_rivers.json",
      "data/gsw_district_surface_water.csv", "data/aqueduct_district_water_stress.csv",
+     "data/aqueduct_district_water_stress.json",
      "data/aral_area_published.csv", "data/aral_gsw_window.csv",
      "data/climate_hazards.json", "data/groundwater_g3p.json", "data/manifest.json",
      "data/atlas/provenance.json", "data/atlas/qa_checks.json"]
@@ -1490,11 +1437,7 @@ async function dataCentre() {
     `<h2>${esc(T("licences"))}</h2><p class="note">${esc(T("footer_note"))}</p>` +
     `<p class="note">${esc(T("unep_attribution"))}</p>` +
     `<p class="note">Weather/climate data: <a href="https://open-meteo.com/">Open-Meteo</a> ` +
-    `(Copernicus/ECMWF, CC BY 4.0). Solar data obtained from the ` +
-    `<a href="https://globalsolaratlas.info">Global Solar Atlas</a>, ` +
-    `developed and operated by Solargis s.r.o. on behalf of the World ` +
-    `Bank Group, utilizing Solargis data, funded by ESMAP (CC BY 4.0 ` +
-    `with mandatory dispute-resolution clause; no endorsement implied). ` +
+    `(Copernicus/ECMWF, CC BY 4.0). ` +
     `Full carve-outs: <a href="LICENSE-DATA.md">LICENSE-DATA.md</a>.</p>` +
     `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${TUMAN_LANG}">${esc(T("see_tuman"))}</a></p>`;
   function render(filter) {
@@ -1548,9 +1491,14 @@ window.OIApp = {
   norm,  /* exposed for search-normalisation QA */
   async page(kind) {
     try {
+      /* Data centre needs only the registry (v0.9.0): skip names /
+         boundaries / Aral geometry (~268k raw / ~56k gz). */
+      if (kind === "data") {
+        REGISTRY = await loadJSON("data/registry.json");
+        return dataCentre();
+      }
       await loadCore();
       if (kind === "aral") return aral();
-      if (kind === "data") return dataCentre();
       if (kind === "plates") return plates();
       const soato = qs.get("soato") || qs.get("region") || "";
       const report = qs.get("report") === "analytical";

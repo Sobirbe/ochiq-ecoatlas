@@ -67,8 +67,27 @@ h3{font-size:20px;margin:26px 0 6px}
 .locator-v5 .loc-district{grid-column:1/-1}
 .locator-v5 svg{display:block;width:100%;height:auto;border:1px solid #8aa0b2;border-radius:6px;background:#ede9df;box-sizing:border-box}
 .locator-v5 path.clickable{cursor:pointer}
-.neighbour-label{font:600 13px sans-serif;fill:#43525e;stroke:#f2f4f6;stroke-width:3.5;paint-order:stroke;pointer-events:none}
-.neighbour-region-label{font:italic 600 13px sans-serif;fill:#43525e;stroke:#f2f4f6;stroke-width:3.5;paint-order:stroke;pointer-events:none}
+.neighbour-label{font:600 13px sans-serif;fill:#43525e;stroke:#f2f4f6;stroke-width:3.5;paint-order:stroke;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+.neighbour-region-label{font:italic 600 13px sans-serif;fill:#43525e;stroke:#f2f4f6;stroke-width:3.5;paint-order:stroke;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+/* Static district pages (v0.9.0): locator fill classes instead of
+   inline style=fill on all 232 paths; same colours as before. */
+.locator-v5 .lf0,.locator-v5 .ln0{fill:#d97706;stroke:#92400e;stroke-width:1.2}
+.locator-v5 .loc-district .lf0{stroke-width:2}
+.locator-v5 .lf1,.locator-v5 .ln1{fill:#287a86;stroke:#15344e;stroke-width:.8}
+.locator-v5 .lf2,.locator-v5 .ln2{fill:#b9c9d6;stroke:#b6c4d0;stroke-width:.4}
+.locator-v5 .lf3,.locator-v5 .ln3{fill:#aecadd;stroke:#7d97ab;stroke-width:.6}
+.locator-v5 .lf4,.locator-v5 .ln4{fill:#d7e2ea;stroke:#9fb0bd;stroke-width:.8}
+.locator-v5 .lf5,.locator-v5 .ln5{fill:#cfd6dc;stroke:#9fb0bd;stroke-width:.8}
+.locator-v5 .loc-dot{fill:#d97706;stroke:#92400e;stroke-width:1}
+.locator-v5 .loc-district .neighbour-label,.locator-v5 .loc-district .neighbour-region-label{font-size:14px}
+main.static-district{max-width:940px;margin:0 auto;padding:16px}
+.static-home{text-align:center}
+table.static-headlines{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;table-layout:fixed}
+table.static-headlines th{text-align:left;padding:6px 8px;width:34%}
+table.static-headlines td{padding:6px 8px}
+table.static-headlines td:nth-child(2){width:18%}
+table.static-headlines td.src{font-size:.85em;overflow-wrap:break-word}
+.static-note{font-size:.9em}
 /* District hover/focus in the enlarged locator panel: chosen
    separately, a little enlarged, larger label, rest muted. */
 .locator-v5 path.loc-hoverable{transition:transform .18s ease,opacity .18s ease}
@@ -88,13 +107,13 @@ h3{font-size:20px;margin:26px 0 6px}
 .loc-tooltip small{display:block;color:#5a7186;margin-top:2px}
 .loc-tooltip .loc-tip-open{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:2px 14px;border:1px solid #1d5f8a;border-radius:18px;color:#15344e;font-weight:600;text-decoration:none}
 .loc-tooltip .loc-tip-open:hover{text-decoration:underline;text-underline-offset:3px}
-.locator-v5 a.loc-neighbour{cursor:pointer}
-.locator-v5 a.loc-neighbour path{transition:transform .18s ease,opacity .18s ease;transform-box:fill-box;transform-origin:center}
+.locator-v5 a.loc-neighbour,.locator-v5 a[class^="ln"]{cursor:pointer}
+.locator-v5 a.loc-neighbour path,.locator-v5 a[class^="ln"] path{transition:transform .18s ease,opacity .18s ease;transform-box:fill-box;transform-origin:center}
 .locator-v5 svg.has-hover a.loc-neighbour:not(.loc-active) path{opacity:.5}
-.locator-v5 a.loc-neighbour:hover path,.locator-v5 a.loc-neighbour:focus path,.locator-v5 a.loc-neighbour.loc-active path{fill:#f59e0b!important;stroke:#92400e!important;stroke-width:2.8!important;filter:drop-shadow(0 3px 5px rgba(21,52,78,.45))}
+.locator-v5 a.loc-neighbour:hover path,.locator-v5 a.loc-neighbour:focus path,.locator-v5 a.loc-neighbour.loc-active path,.locator-v5 a[class^="ln"]:hover path,.locator-v5 a[class^="ln"]:focus path{fill:#f59e0b!important;stroke:#92400e!important;stroke-width:2.8!important;filter:drop-shadow(0 3px 5px rgba(21,52,78,.45))}
 .locator-v5 .loc-district a.loc-neighbour:hover path,.locator-v5 .loc-district a.loc-neighbour:focus path,.locator-v5 .loc-district a.loc-neighbour.loc-active path{transform:scale(1.07)}
-.locator-v5 a.loc-neighbour:focus{outline:none}
-.locator-v5 a.loc-neighbour:focus-visible path{stroke:#15344e!important;stroke-width:2.2!important}
+.locator-v5 a.loc-neighbour:focus,.locator-v5 a[class^="ln"]:focus{outline:none}
+.locator-v5 a.loc-neighbour:focus-visible path,.locator-v5 a[class^="ln"]:focus-visible path{stroke:#15344e!important;stroke-width:2.2!important}
 @media(max-width:700px){.loc-tooltip{font-size:12px;min-width:168px}.loc-tooltip b{font-size:14px}}
 @media print{.loc-tooltip{display:none!important}}
 .context{display:flex;justify-content:center;gap:18px 48px;flex-wrap:wrap;max-width:900px;margin:28px auto 6px;text-align:center}

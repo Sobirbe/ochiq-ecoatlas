@@ -7,8 +7,8 @@ present, canonical-catalogue consistency (data/indicator_registry.json
 is canonical; data/registry.json is the published site view;
 data/water_phase1_hooks.json is status-only, all live), Phase 1 water
 warnings carried in metadata/labels/notes (drinking % of apartments +
-2020 break + placeholder zeros null, withdrawal national-only with
-residual/memo, GSW v1.5 ever vs permanent, Aral two published series
+2020 break + placeholder zeros null, pressure/withdrawal/Plate XII
+removed (ecological only), GSW v1.5 ever vs permanent, Aral series
 not spliced + GSW window labelled, Aqueduct modelled basin), spot
 values, five-language parity, names/boundaries, centred/mobile CSS,
 no author credit, no stale "Phase 1 pending" text.
@@ -40,7 +40,6 @@ def text(rel):
 
 WATER_IDS = ["surface_water_extent_share",
              "surface_water_permanent_share", "baseline_water_stress",
-             "water_withdrawal_by_sector",
              "aral_sea_remaining_water_area_kravtsova_2005",
              "aral_sea_remaining_water_area_chang_2025",
              "aral_exposed_bed_area"]
@@ -62,6 +61,9 @@ REQUIRED = ["index.html", "aral.html", "data.html", "profile.html",
             "data/aqueduct_district_water_stress.json",
             "data/aral_area_published.csv", "data/aral_area_published.json",
             "data/aral_gsw_window.csv", "data/aral_gsw_window.json",
+            "data/climate_hazards_runtime.json",
+            "data/aqueduct_runtime.json",
+            "scripts/build_slim_runtime.py",
             "docs/WATER.md"]
 for rel in REQUIRED:
     check(os.path.isfile(os.path.join(ROOT, rel)), f"exists {rel}")
@@ -72,20 +74,20 @@ ids = [i["id"] for i in inds]
 by_id = {i["id"]: i for i in inds}
 EXCLUDED = {"temperature_current", "pm25_current",
             "pm25_exposure_population_weighted"}
-check(len(inds) == 111, f"111 ecology+context indicators on site (got {len(inds)})")
+check(len(inds) == 75, f"75 ecology+context indicators on site (got {len(inds)})")
 check(len(ids) == len(set(ids)), "registry ids unique")
 check("pm25_exposure_population_weighted" in ids, "PM2.5 included as ecological (2026-12-24)")
 check(not (set(ids) & {"sewage_share","gas_share","hot_water_share","heating_share","drinking_water_provision_share"}), "socio-economic/housing amenities removed (ecology-only scope)")
 check({"population_context","district_area_context"} <= set(ids), "population+area context present")
 check("summer_lst_population_weighted" in ids, "LST included")
 check(all(w in by_id and by_id[w]["theme"] == "water" for w in WATER_IDS),
-      "7 Phase 1 water series registered under theme water (drinking removed by scope)")
+      "6 Phase 1 water series registered under theme water (drinking/withdrawal removed by scope)")
 check(registry["themes"] == ["water", "land", "air", "hazards", "biodiversity"],
       "five themes in switcher order")
 check(registry["map_indicator"]["water"] == "surface_water_permanent_share", "landing water map defaults to permanent surface water")
 check("flood_hazard_undefended_100y_area_share" in registry.get("map_options",{}).get("hazards",[]), "hazards map options IMRS flood")
 check(not ({"irrigated_area_share_meier","river_network_density_grit","aral_west_east_water_area_cawater_september"} & set(ids)), "NC/no-licence IMRS series held off site")
-check({"cams_dust_concentration_mean_annual_point","era5_precipitation_normal_1991_2020_point","wind_speed_100m_mean","crop_cotton_harvested_area_share_cropgrids","landcover_crops_share_esri"} <= set(ids), "IMRS P1 series on site")
+check({"cams_dust_concentration_mean_annual_point","era5_precipitation_normal_1991_2020_point","landcover_rangeland_share_esri"} <= set(ids), "IMRS P1 ecological series on site")
 for theme, mid in registry["map_indicator"].items():
     check(mid in ids, f"map indicator for {theme}: {mid}")
 check("canonical" in registry.get("canonical_note", "")
@@ -108,14 +110,14 @@ carry = [i["indicator_id"] for i in full["indicators"]
          if i["status"] == "carry_over"]
 published = [i["indicator_id"] for i in full["indicators"]
              if i["status"] == "published"]
-check(len(carry) == 12 and set(carry) <= set(ids), "canonical ecological carry_over 12 on site")
-check(len(published) == 99, "canonical published 99")
+check(len(carry) == 6 and set(carry) <= set(ids), "canonical ecological carry_over 6 on site")
+check(len(published) == 69, "canonical published 69")
 check(sorted(carry + published) == sorted(ids),
       "site registry == canonical carry_over + published")
 check(not [i for i in full["indicators"]
            if i["status"] == "candidate_phase_1"],
       "no candidate_phase_1 left (all landed)")
-check(full["counts"]["total_registered"] == 131 and full["counts"]["removed_scope"] == 5 and full["counts"]["candidate_later"] == 13, f"canonical counts {full['counts']}")
+check(full["counts"]["total_registered"] == 131 and full["counts"]["removed_scope"] == 26 and full["counts"]["removed_optimisation"] == 15 and full["counts"]["candidate_later"] == 13, f"canonical counts {full['counts']}")
 check("canonical" in full.get("canonical_note", ""),
       "indicator_registry.json declares itself canonical")
 check(any(i["indicator_id"]=="pm25_exposure_population_weighted" and i["status"]=="published" for i in full["indicators"]), "catalogue PM2.5 published ecological")
@@ -156,23 +158,16 @@ for _gone in ["data/water_drinking_water_provision_share.json",
           f"removed-scope file deleted from repo: {_gone}")
 _env = text("data/environment.csv")
 check(all(x not in _env for x in
-          ["sewage_share", "gas_share", "hot_water_share", "heating_share"]),
-      "environment.csv carries no removed-scope rows")
+          ["sewage_share", "gas_share", "hot_water_share", "heating_share",
+           "solid_waste_removed", "waste_to_recycling",
+           "waste_collection_points"]),
+      "environment.csv carries no removed-scope/optimisation rows")
 
-wd = load("data/water_water_withdrawal_by_sector.json")
-check(by_id["water_withdrawal_by_sector"]["spatial_support"]
-      == "national_context" and list(wd["values"]) == ["1700"],
-      "withdrawal by sector is national only (1700)")
-i25 = wd["years"].index(2025)
-resid = (wd["values"]["1700"][i25]
-         - wd["sectors"]["water_withdrawal_irrigation"][i25]
-         - wd["sectors"]["water_withdrawal_industrial_communal_technical"][i25])
-check(abs(resid - (-16.4)) < 0.01, f"withdrawal 2025 residual {resid:.1f} (unlisted)")
-check(wd["sectors"]["water_withdrawal_energy_total"][i25] == 3614.6,
-      "energy total memo item present (never added)")
-check(abs(wd["sectors"]["water_withdrawal_irrigation"][i25]
-          / wd["values"]["1700"][i25] * 100 - 89.3) < 0.05,
-      "irrigation share 2025 = 89.3%")
+check("water_withdrawal_by_sector" not in by_id
+      and "water_withdrawal_total" not in by_id
+      and os.path.isfile(os.path.join(
+          ROOT, "data/water_water_withdrawal_by_sector.json")),
+      "withdrawal removed from site, file retained in repo")
 
 for wid, nukus in [("surface_water_extent_share", 4.4732),
                    ("surface_water_permanent_share", 1.653),
@@ -214,11 +209,7 @@ app = text("assets/app.js")
 for needle, msg in [
         ("aralChartSvg", "Aral plate published-series chart"),
         ("aral_gsw_window.json", "Aral plate GSW window metrics"),
-        ("sectorTable", "withdrawal sector hierarchy table"),
-        ("residual_unlisted", "withdrawal residual row"),
-        ("memo_not_added", "energy memo labelled not added"),
-        ("breakYear", "drinking 2020 break marker"),
-        ("aqueduct_district_water_stress.json", "Aqueduct dominant category"),
+        ("aqueduct_runtime.json", "Aqueduct dominant category (slim runtime)"),
         ("CAT_KEYS", "modelled-basin category labels"),
         ("map_options", "landing water map selector"),
         ("combined_namangan", "combined Namangan badge"),
@@ -237,15 +228,15 @@ check("point_map_note" in app and '["point_map_note",' in text("assets/language.
       "point-choropleth + Esri residual notes in five languages")
 check(all(by_id[i].get("note_key") == "note_esri_residual"
           for i in ids if i.endswith("_esri")),
-      "all 8 Esri series carry the residual note (8 of 9 classes)")
+      "all 6 ecological Esri series carry the residual note (6 of 9 classes)")
 _th = {"water", "land", "air", "hazards", "biodiversity"}
 _prof = {i["id"] for i in inds
          if (i["theme"] in _th or set(i.get("also_in") or []) & _th)
          and i.get("show_in_profile") != False} | {
          "population_context", "district_area_context"}
-check(len(_prof) == 63 and registry["counts"]["in_district_profile"] == 63
-      and registry["counts"]["not_in_district_profile"] == 48,
-      "honest counts: 111 on site, 63 in district profile, 48 elsewhere")
+check(len(_prof) == 42 and registry["counts"]["in_district_profile"] == 42
+      and registry["counts"]["not_in_district_profile"] == 33,
+      "honest counts: 75 on site, 42 in district profile, 33 elsewhere")
 
 names = load("data/district_names.json")
 check(len(names["districts"]) == 206 and len(names["regions"]) == 14,
@@ -269,9 +260,9 @@ for code in ['"uz"', '"uz-Cyrl"', '"kaa"', '"ru"', '"en"']:
     check(code in lang_js, f"language {code} offered")
 for key in ["geo_district_aggregated_modelled_basin", "geo_aral_window_context",
             "note_drinking", "note_surface_extent", "note_surface_permanent",
-            "note_baseline_stress", "note_withdrawal_sector",
+            "note_baseline_stress",
             "note_aral_published", "note_aral_window", "aral_chart_title",
-            "aral_window_title", "sector_irrigation", "cat_extreme"]:
+            "aral_window_title", "cat_extreme"]:
     check(f'["{key}",' in lang_js, f"language key {key}")
 for m in inds:
     if m.get("note_key"):
@@ -339,7 +330,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.8.3", "version 0.8.3 neighbour interactivity")
+check(ver["version"] == "0.9.0", "version 0.9.0 optimisation")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -405,7 +396,7 @@ check('drawLocator(code, REGION, "report")' in text("assets/report.js"),
 for needle, msg in [
         (".loc-tooltip{", "tooltip CSS"),
         (".loc-tooltip .loc-tip-open{", "tooltip Open link CSS"),
-        ("a.loc-neighbour{cursor:pointer}", "neighbour cursor pointer"),
+        ("a.loc-neighbour,.locator-v5 a[class^=\"ln\"]{cursor:pointer}", "neighbour cursor pointer"),
         ("transform:scale(1.07)", "static neighbour hover enlarge"),
         ("@media print{.loc-tooltip{display:none!important}}",
          "tooltip hidden in print")]:
@@ -422,8 +413,9 @@ for needle, msg in [
 for key in ["loc_july_temp", "loc_open", "loc_tap_again"]:
     check(f'"{key}"' in lang_js, f"neighbour language key {key}")
 check("neighbour_interactivity" in ver
-      and "0.8.3" in ver["status"],
-      "version.json neighbour interactivity status")
+      and "0.9.0 optimisation" in ver["status"]
+      and "optimisation_v090" in ver,
+      "version.json neighbour interactivity + v0.9.0 optimisation status")
 
 # Plate IX climate-risk hazards guard (v0.6.0): five IMRS/HSE hazards,
 # hazard-only; scenario switch only where open data exists (baseline,
@@ -470,7 +462,7 @@ check(hz["hazards"]["heat_waves"]["views"]["ssp585"]
 for needle, msg in [
         ('id="plate-9"', "plate IX section"),
         ('href="#plate-9"', "plate IX in contents"),
-        ("data/climate_hazards.json", "hazard data loaded"),
+        ("data/climate_hazards_runtime.json", "hazard slim runtime loaded"),
         ("drawHazardMap", "hazard choropleth"),
         ('data-hzview="${view}"', "scenario switch buttons"),
         ('["ssp245", "SSP2-4.5"]', "SSP2-4.5 view offered"),
@@ -500,28 +492,20 @@ check(os.path.isfile(os.path.join(ROOT, "docs/CLIMATE_HAZARDS.md"))
       "hazard docs + build script shipped")
 check(".hazard{" in css, "hazard article CSS (mobile inherits plate)")
 
-# Plates X-XIII guard (v0.7.0): CHELSA Jan/Jul normals (CC0, district
-# means, 1981-2010 baseline stated, not ERA5 1991-2020), G3P groundwater
-# national context only (no district values, book basin rate cited),
-# solar PVOUT promoted from candidate via GSA point API (CC BY, point
-# labelled, exclusion-zone difference stated), wind yield derived from
-# district-mean CF, summer mean-wind change (not strong-wind days),
-# Koeppen/ecoregion names categorical with five-language labels.
+# Plates X-XII guard (v0.7.0, renumbered 2026-12-26): CHELSA Jan/Jul
+# normals (CC0, district means, 1981-2010 baseline stated, not ERA5
+# 1991-2020), G3P groundwater national context only (no district
+# values, book basin rate cited), Koeppen/ecoregion names categorical
+# with five-language labels. Former Plate XII solar/wind removed.
 V07 = ["chelsa_temperature_january_1981_2010",
        "chelsa_temperature_july_1981_2010",
        "chelsa_precipitation_january_1981_2010",
        "chelsa_precipitation_july_1981_2010",
-       "solar_pv_potential", "solar_ghi_point",
-       "wind_capacity_factor_iec3_100m", "wind_power_density_100m",
-       "wind_yield_3mw_theoretical",
-       "cmip6_summer_wind_speed_historical_1995_2014_nex",
-       "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
-       "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex",
        "groundwater_storage_anomaly_g3p",
        "koppen_geiger_dominant_class_1991_2020",
        "koppen_geiger_dominant_class_2041_2070_ssp245",
        "ecoregion_dominant_name"]
-check(set(V07) <= set(ids), "v0.7.0 series on site (16)")
+check(set(V07) <= set(ids), "v0.7.0 ecological series on site (8)")
 for sid in V07:
     s7 = load(by_id[sid]["series_file"])
     if sid == "groundwater_storage_anomaly_g3p":
@@ -539,16 +523,6 @@ check(12 < min(jul.values()) and max(jul.values()) < 35,
 check("1981" in by_id["chelsa_temperature_january_1981_2010"]["source"]
       and "ERA5 1991" in by_id["chelsa_temperature_january_1981_2010"]["source"],
       "CHELSA baseline difference vs ERA5 stated in source")
-pv = load(by_id["solar_pv_potential"]["series_file"])["values"]
-check(1200 < min(pv.values()) and max(pv.values()) < 1800,
-      f"solar PVOUT point range plausible ({min(pv.values()):.0f}..{max(pv.values()):.0f})")
-check(by_id["solar_pv_potential"]["spatial_support"] == "point_station"
-      and "404" in by_id["solar_pv_potential"]["source"],
-      "solar promoted as labelled point values, bundle 404 stated")
-cf = load(by_id["wind_capacity_factor_iec3_100m"]["series_file"])["values"]
-wy = load(by_id["wind_yield_3mw_theoretical"]["series_file"])["values"]
-check(all(abs(wy[c] - cf[c] / 100 * 3 * 8760) < 2 for c in cf),
-      "wind 3MW yield = district-mean CF x 3MW x 8760h (derived)")
 gw = load("data/groundwater_g3p.json")
 check(gw["months"][0] == "2002-04" and gw["months"][-1] == "2023-09"
       and len(gw["monthly_anomaly_mm"]) == len(gw["months"]),
@@ -600,22 +574,21 @@ check(len(set(eco.values())) == 6, "6 ecoregions dominate some district")
 for needle, msg in [
         ('"plate-10"', "plate X section"),
         ('id="plate-11"', "plate XI groundwater section"),
-        ('"plate-12"', "plate XII solar/wind section"),
-        ('"plate-13"', "plate XIII zones section"),
+        ('"plate-12"', "plate XII zones section (renumbered)"),
         ("drawCategorical", "categorical choropleth"),
         ("gwChartSvg", "groundwater chart"),
         ("data/groundwater_g3p.json", "groundwater data loaded"),
         ("isCategorical", "categorical profile guard (no rank/median)"),
         ("KOPPEN_COLOURS", "fixed Koeppen colours")]:
-    check(needle in app, f"plates X-XIII: {msg}")
+    check(needle in app, f"plates X-XII: {msg}")
 for key in ["plate_climate_normals", "normals_intro", "plate_groundwater",
-            "gw_intro", "gw_trend", "gw_book", "plate_solar_wind",
-            "solarwind_intro", "plate_zones", "zones_intro",
+            "gw_intro", "gw_trend", "gw_book",
+            "plate_zones", "zones_intro",
             "kop_BWh", "kop_BWk", "kop_BSh", "kop_BSk", "kop_Csa",
             "kop_Dsa", "kop_Dsb", "kop_Dsc", "kop_ET",
             "eco_alai", "eco_badghyz", "eco_north_desert", "eco_riparian",
             "eco_south_desert", "eco_gissaro", "eco_pamir", "eco_tianshan"]:
-    check(f'["{key}",' in lang_js, f"plates X-XIII language key {key}")
+    check(f'["{key}",' in lang_js, f"plates X-XII language key {key}")
 check(os.path.isfile(os.path.join(ROOT, "docs/IMRS_PLATES_V07.md"))
       and os.path.isfile(os.path.join(
           ROOT, "scripts/build_imrs_plates_v07.py")),
@@ -631,13 +604,12 @@ for _needle in ["Carve-outs", "non-commercial educational",
                 "not licensed for reuse", "WIPO Mediation",
                 "open-meteo.com", "Global Solar Atlas"]:
     check(_needle in _lic, f"LICENSE-DATA carve-out: {_needle}")
-check("open-meteo.com" in app and "globalsolaratlas.info" in app
+check("open-meteo.com" in app and "globalsolaratlas.info" not in app
       and "unep_attribution" in app,
-      "attribution on site: Open-Meteo + GSA + UNEP")
+      "attribution on site: Open-Meteo + UNEP, no solar (Plate XII removed)")
 from collections import Counter as _Counter
 _sc = _Counter(i.get("scope_class") for i in inds)
-check(_sc == {"ecological": 75, "pressure_or_resource_context": 31,
-              "allowed_context": 5},
+check(_sc == {"ecological": 70, "allowed_context": 5},
       f"scope_class counts {dict(_sc)}")
 for _doc in ["README.md", "docs/METHODS.md", "docs/GAPS.md", "CITATION.cff"]:
     _t = text(_doc)
@@ -654,7 +626,7 @@ for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.8.3" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.9.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -667,7 +639,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.8.3"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.9.0"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -682,13 +654,32 @@ with _tf.TemporaryDirectory() as _td:
     check(_r.returncode == 0, "stage_site.py allowlist staging succeeds")
     for _gone in ["docs/IMRS_ATLAS_PAGES.md", "docs/ECOATLAS_SOURCE.md",
                   "data/series/sewage_share.json",
-                  "data/siat_drinking_water.json"]:
+                  "data/siat_drinking_water.json",
+                  # v0.9.0 unstaged duplicates + removed series
+                  "data/gsw_district_surface_water.json",
+                  "data/water_phase1_hooks.json",
+                  "data/unep_atlas2025_built_up_area_region.csv",
+                  "data/aral_area_published.json",
+                  "data/series/solid_waste_removed.json",
+                  "data/series/crop_rice_harvested_area_share_cropgrids.json",
+                  "data/series/built_volume_total_ghsl.json",
+                  "data/series/hydropower_operating_plant_count.json",
+                  "data/atlas/table05_built_up_area_region.csv",
+                  "data/atlas/table07_aral_withdrawal_limits_by_country.csv",
+                  "data/series/solar_pv_potential.json",
+                  "data/series/built_up_share_ghsl.json",
+                  "data/water_water_withdrawal_by_sector.json"]:
         check(not os.path.isfile(os.path.join(_out, _gone)),
               f"not deployed: {_gone}")
     for _kept in ["index.html", "robots.txt", "sitemap.xml", "og.png",
                   "assets/report.js", "docs/REPORT.md",
                   "docs/METHODS.md", "docs/REPRODUCIBILITY.md",
                   "data/registry.json", "data/manifest.json",
+                  "data/climate_hazards.json",
+                  "data/climate_hazards_runtime.json",
+                  "data/aqueduct_district_water_stress.json",
+                  "data/aqueduct_runtime.json",
+                  "data/atlas/table11_12_cropland_primary_production_degradation_by_region.csv",
                   "data/atlas/provenance.json"]:
         check(os.path.isfile(os.path.join(_out, _kept)),
               f"deployed: {_kept}")
@@ -698,6 +689,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
+check(_man["version"] == "0.9.0", "manifest version 0.9.0 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -716,7 +708,7 @@ _units_block = app[app.index("const UNITS = {"):app.index("const unitLabel")]
 _units = {}
 for _k, _v in re.findall(r'^\s*"([^"]+)": \[([^\]]*)\],?$', _units_block, re.M):
     _units[_k] = re.findall(r'"([^"]*)"', _v)
-check(len(_units) >= 40, f"UNITS table parsed ({len(_units)} units)")
+check(len(_units) >= 30, f"UNITS table parsed ({len(_units)} units)")
 for _u in sorted({i["unit"] for i in inds}):
     check(_u in _units and len(_units[_u]) == 5 and all(_units[_u]),
           f"unit localised in five languages: {_u!r}")
@@ -734,8 +726,6 @@ for _needle, _msg in [
          "trend chart unit localised, not raw registry unit"),
         ('T("hazard_index")', "hazard legend index label localised"),
         ('T("aral_chang_legend")', "Aral chart legend 'et al.' localised"),
-        ('unitLabel({unit: "million cubic meters"})',
-         "sector table unit localised"),
         ('unitLabel({unit: "mm"})', "groundwater chart mm localised"),
         ('degradatsiyalangan yer', "Uzbek degraded-land unit present")]:
     check(_needle in app, f"legend i18n: {_msg}")
@@ -870,13 +860,13 @@ for _needle, _msg in [
     check(_needle in app, f"report: {_msg}")
 check('["report_btn",' in lang_js, "report_btn language row")
 _sec_block = _report[_report.index("const SECTIONS = ["):]
-_sec_block = _sec_block[:_sec_block.index("];\nconst PRESSURE")]
+_sec_block = _sec_block[:_sec_block.index("];\nconst HAZARDS")]
 _sec_ids = [x for x in re.findall(r'"([a-z0-9_]+)"', _sec_block)
             if x in by_id]
 check(len(_sec_ids) >= 40, f"report curated indicators ({len(_sec_ids)})")
 check(all(by_id[x].get("scope_class") in
-          ("ecological", "pressure_or_resource_context", "allowed_context")
-          for x in _sec_ids), "report indicators ecological/pressure/context only")
+          ("ecological", "allowed_context")
+          for x in _sec_ids), "report indicators ecological/context only")
 _ctx_ids = {i["id"] for i in inds if i.get("theme") == "context"}
 _used_ctx = {x for x in re.findall(r'"([a-z0-9_]+)"', _report) if x in _ctx_ids}
 check(_used_ctx <= {"population_context", "district_area_context",
@@ -888,8 +878,8 @@ for _banned in ["sewage", "drinking_water", "gas_share", "heating_share",
                 "employment", "income_per", "grp_per", "composite_score"]:
     check(_banned not in _report, f"report scope: no socio-economic {_banned}")
 _order = [_sec_block.index(f'"{x}"') for x in
-          ["water", "land", "air", "hazards", "biodiversity", "climate", "potential"]]
-check(_order == sorted(_order), "report section order water..potential")
+          ["water", "land", "air", "hazards", "biodiversity", "climate"]]
+check(_order == sorted(_order), "report section order water..climate")
 check(_report.index('id="report-core"') < _report.index("for (const [id] of SECTIONS)"),
       "core argument bullets before detailed sections")
 for _needle, _msg in [
@@ -902,8 +892,7 @@ for _needle, _msg in [
         ("text/csv", "evidence CSV download"),
         ("locatorHtml", "real locator in report"),
         ("drawReportMap", "real choropleths in report"),
-        ("exposure_label", "solar/wind labelled exposure/potential"),
-        ("pressure_label", "crops/built/emissions labelled pressure"),
+        ("exposure_label", "hazards labelled exposure"),
         ("region_median_note", "region report median labelled with n"),
         ("kaa_names_note", "Karakalpak names fallback note in report"),
         ("tumanUrl", "Ochiq Tuman crosslink only")]:
@@ -950,19 +939,19 @@ with _tf.TemporaryDirectory() as _td:
     # Neighbour interactivity on static pages (v0.8.3): neighbours
     # are same-language static links with headline tooltip data,
     # aria-labels and the progressive-enhancement script.
-    check('class="loc-neighbour" href="baysun-district.html"' in _uz
+    check('class="loc-neighbour lf4" href=baysun-district.html' in _uz
           and 'data-label="Boysun tumani"' in _uz
           and 'data-tip="PM2.5 (2024):' in _uz
           and "Iyul örtaça harorati (1981–2010):" in _uz
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=0.8.3' in _uz
-          and 'assets/style.css?v=0.8.3' in _uz,
+          and 'assets/locator.js?v=0.9.0' in _uz
+          and 'assets/style.css?v=0.9.0' in _uz,
           "static neighbour link + headline tooltip + aria + script")
     _ru = open(os.path.join(_td, "district", "kumkurgan-district.ru.html"),
                encoding="utf-8").read()
-    check('href="baysun-district.ru.html"' in _ru
+    check('href=baysun-district.ru.html' in _ru
           and "Средняя температура июля" in _ru,
           "static neighbour stays in same language (ru)")
     _all = set(_pages)
@@ -971,10 +960,175 @@ with _tf.TemporaryDirectory() as _td:
         _h = open(os.path.join(_td, "district", _f),
                   encoding="utf-8").read()
         for _href in __import__("re").findall(
-                r'class="loc-neighbour" href="([^"]+)"', _h):
+                r'class="(?:loc-neighbour|ln\d) [^"]*" href=([^ >]+)'
+                r'|class="ln\d" href=([^ >]+)', _h):
+            _href = _href[0] or _href[1]
             if _href not in _all:
                 _bad.append((_f, _href))
     check(not _bad, f"static neighbour hrefs all resolve ({len(_bad)} bad)")
+
+
+# --- Optimisation guard (v0.9.0) ---
+# 15 series removed from the site (files retained in repo, never
+# staged), slim runtime JSON identical to full downloads, data
+# centre registry-only, plates parallel, static locator lean but
+# complete (all links/titles/aria kept, insets carry no data-tip).
+_REMOVED_OPT = [
+    "crop_alfalfa_harvested_area_share_cropgrids",
+    "crop_barley_harvested_area_share_cropgrids",
+    "crop_grape_harvested_area_share_cropgrids",
+    "crop_maize_harvested_area_share_cropgrids",
+    "crop_potato_harvested_area_share_cropgrids",
+    "crop_rice_harvested_area_share_cropgrids",
+    "crop_sunflower_harvested_area_share_cropgrids",
+    "crop_tomato_harvested_area_share_cropgrids",
+    "crop_all173_physical_area_share_cropgrids",
+    "crop_major10_harvested_area_share_cropgrids",
+    "built_volume_total_ghsl", "hydropower_operating_plant_count",
+    "solid_waste_removed", "waste_to_recycling",
+    "waste_collection_points"]
+check(not (set(ids) & set(_REMOVED_OPT)),
+      "v0.9.0 removed series not in site registry")
+check(not ({"crop_all173_harvested_area_share_cropgrids",
+       "crop_cotton_harvested_area_share_cropgrids",
+       "crop_wheat_harvested_area_share_cropgrids"} & set(ids)),
+      "cropland pressure context removed 2026-12-26")
+for _rid in _REMOVED_OPT:
+    _entry = _canon[_rid]
+    check(_entry["status"] == "removed_optimisation"
+          and _entry["series_file"] is None
+          and "not staged/deployed" in _entry.get("scope_note", ""),
+          f"{_rid} removed_optimisation with reason")
+    check(os.path.isfile(os.path.join(
+        ROOT, f"data/series/{_rid}.json")),
+        f"{_rid} file retained in repo for provenance")
+    check(_rid not in app and _rid not in _report,
+          f"{_rid} not referenced by app/report")
+_man_paths = {e["path"] for e in _man["files"]}
+check(not any(any(r in mp for r in _REMOVED_OPT) for mp in _man_paths),
+      "manifest carries no removed_optimisation series")
+check({"data/climate_hazards_runtime.json",
+       "data/aqueduct_runtime.json"} <= _man_paths,
+      "manifest carries slim runtime files")
+_hz_slim = load("data/climate_hazards_runtime.json")
+check(all(_hz_slim["hazards"][h]["views"][v]["values"]
+          == hz["hazards"][h]["views"][v]["values"]
+          for h in hz["hazards"] for v in hz["hazards"][h]["views"]),
+      "slim hazards values identical to full climate_hazards.json")
+_aq_slim = load("data/aqueduct_runtime.json")
+_aq_full = {r["map_group"]: r for r in aq["records"]}
+check(len(_aq_slim["records"]) == 205 and all(
+    all(r[k] == _aq_full[r["map_group"]][k] for k in
+        ["bws_cat_dominant", "bws_score_valued_area_share_pct",
+         "bws_raw_capped9999_area_share_pct"])
+    for r in _aq_slim["records"]),
+    "slim aqueduct values identical to full records (205 groups)")
+check("data/climate_hazards_runtime.json" in _report
+      and 'loadJSON("data/climate_hazards.json")' not in app,
+      "plates/report fetch slim hazards, full file is download only")
+check('"data/climate_hazards.json"' in app
+      and '"data/aqueduct_district_water_stress.json"' in app,
+      "full hazards/aqueduct JSON stay in data-centre downloads")
+check('if (kind === "data")' in app
+      and 'REGISTRY = await loadJSON("data/registry.json")' in app
+      and app.index('if (kind === "data")') < app.index("await loadCore()"),
+      "data centre loads registry only, no loadCore")
+check("await Promise.all(chapters.map" in app
+      and "extraPlates.flatMap" in app
+      and "hzPromise" in app and "gwPromise" in app,
+      "plates series fetches parallel (Promise.all, no lazy-load)")
+check("svg.dataset.open" in _loc_js and "svg.dataset.tap" in _loc_js,
+      "locator.js reads hoisted panel data-open/data-tap")
+for _cls in [".lf0", ".lf1", ".lf2", ".lf3", ".lf4", ".lf5", ".ln0"]:
+    check(_cls in css, f"static locator fill class {_cls} in CSS")
+check("Douglas" in text("scripts/build_static_districts.py")
+      and "_dp_closed" in text("scripts/build_static_districts.py"),
+      "static paths Douglas-Peucker simplified")
+with _tf.TemporaryDirectory() as _td:
+    import build_static_districts as _bsd2
+    _bsd2.generate(_td)
+    _sizes = [os.path.getsize(os.path.join(_td, "district", f))
+              for f in os.listdir(os.path.join(_td, "district"))]
+    _mean = sum(_sizes) / len(_sizes)
+    check(_mean < 75000,
+          f"static district mean {_mean:,.0f} B (was 161,500 B)")
+    _page = open(os.path.join(_td, "district",
+                              "kumkurgan-district.html"),
+                 encoding="utf-8").read()
+    _links = _page.count('class="ln') + _page.count('class="loc-neighbour')
+    check(_links >= 230 and _page.count("<title>") >= 230
+          and _page.count("aria-label=") >= 230,
+          f"static locator links/titles/aria kept ({_links} links)")
+    check('style="fill' not in _page and "data-open=" in _page
+          and _page.count("data-open=") == 1
+          and _page.count("data-tap=") == 1,
+          "static fill classes, data-open/data-tap hoisted once")
+    _district_fig = _page[_page.index('class="loc-district"'):]
+    check(_page.count("data-tip=")
+          == _district_fig.count("data-tip="),
+          "data-tip only on enlarged district panel, not insets")
+
+
+# --- Pressure-scope removal guard (2026-12-26) ---
+# Owner decision: remove ALL pressure/resource series, water
+# withdrawal and Plate XII; plates I-XII (zones renumbered).
+_REMOVED_SCOPE = [
+    "built_up_share_ghsl", "air_pollutant_emissions",
+    "built_volume_density_ghsl",
+    "crop_all173_harvested_area_share_cropgrids",
+    "crop_cotton_harvested_area_share_cropgrids",
+    "crop_wheat_harvested_area_share_cropgrids",
+    "landcover_built_share_esri", "landcover_crops_share_esri",
+    "hydropower_operating_capacity_mw",
+    "hydropower_planned_capacity_mw", "wind_speed_100m_mean",
+    "solar_pv_potential", "solar_ghi_point",
+    "wind_capacity_factor_iec3_100m", "wind_power_density_100m",
+    "wind_yield_3mw_theoretical", "water_withdrawal_total",
+    "water_withdrawal_by_sector",
+    "cmip6_summer_wind_speed_historical_1995_2014_nex",
+    "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
+    "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex"]
+check(len(_REMOVED_SCOPE) == 21
+      and not (set(ids) & set(_REMOVED_SCOPE)),
+      "pressure/withdrawal/Plate XII series not in site registry (21)")
+check(all(_rid not in app and _rid not in _report
+          and _rid not in lang_js
+          and _rid not in text("data/registry.json")
+          for _rid in _REMOVED_SCOPE),
+      "no pressure ids in site registry/app/report/language")
+check("pressure_label" not in _report and '"potential"' not in _report,
+      "report has no pressure/potential section")
+for _rid in _REMOVED_SCOPE:
+    _entry = _canon[_rid]
+    check(_entry["status"] == "removed_scope"
+          and _entry["series_file"] is None
+          and "not staged/deployed" in _entry.get("scope_note", ""),
+          f"{_rid} removed_scope with reason")
+    _retained = ("data/water_water_withdrawal_by_sector.json"
+                 if _rid == "water_withdrawal_by_sector"
+                 else f"data/series/{_rid}.json")
+    check(os.path.isfile(os.path.join(ROOT, _retained)),
+          f"{_rid} file retained in repo for provenance")
+check(not any(any(r in mp for r in _REMOVED_SCOPE) for mp in _man_paths),
+      "manifest carries no removed_scope series")
+check("table05_built_up_area_region" not in _man_paths
+      and not any("table05" in mp or "table07" in mp for mp in _man_paths),
+      "manifest carries no built/withdrawal atlas tables")
+_stage_src = text("scripts/stage_site.py")
+check(all(_rid in _stage_src for _rid in _REMOVED_SCOPE)
+      and "table05_built_up_area_region" in _stage_src
+      and "table07_aral_withdrawal_limits_by_country" in _stage_src,
+      "stage_site excludes pressure series + atlas tables")
+check('"plate-13"' not in app and "plate_solar_wind" not in app
+      and "XIII" not in text("plates.html")
+      and "I–XII" in text("plates.html"),
+      "plates I-XII, zones renumbered, no Plate XIII")
+check(ver["indicators_on_site"] == 75
+      and ver["indicators_in_district_profile"] == 42
+      and ver["indicators_removed_scope"] == 26,
+      "version.json counts 75/42, removed_scope 26")
+check(all(x not in _env for x in _REMOVED_SCOPE),
+      "environment.csv carries no pressure rows")
 
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")

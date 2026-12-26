@@ -5,23 +5,28 @@ honest-geography badges, QA in every language as it actually renders, and
 deploy verified live before the phase is reported done. Data changes never
 merge without explicit approval; approval cards are batched.
 
-Scope restated 25 December 2026 (supersedes the 23 December wording
-below in phase notes): **ecological indicators + labelled
-pressure/resource context + allowed context only (temperature,
-population, territory area); PM2.5 included as ecological;
-temperature allowed context**. Housing amenities/drinking-water
-removed to Ochiq Tuman. Name Ochiq EcoAtlas (renamed from Ochiq
+Scope narrowed 26 December 2026 (supersedes earlier wording below
+in phase notes): **ecological indicators only + allowed context
+only (temperature, population, territory area); PM2.5 included as
+ecological; temperature allowed context**. Housing
+amenities/drinking-water removed to Ochiq Tuman; all
+pressure/resource series, water withdrawal and Plate XII solar/wind
+removed from the site (files retained in repo). Name Ochiq EcoAtlas (renamed from Ochiq
 Iqlim on 23 December 2026); land-surface temperature always labelled
 "surface temperature — not air temperature".
 
-Current state (2026-12-25): v0.8.3 (neighbour interactivity in the
+Current state (2026-12-26): v0.9.0 optimisation (15 series removed
+from the site, then 21 pressure/withdrawal/Plate XII series removed,
+static pages Douglas–Peucker-simplified, slim runtime
+JSON, parallel plate fetches; see docs/GAPS.md); v0.8.3 neighbour
+interactivity in the
 locator — hover/focus/first-tap headline tooltip, same-language
 same-context navigation on static pages, profile and analytical
 report; v0.8.2 static district pages 206×5; v0.8.1 analytical ecological report
 builder for every district and region, five languages, ecological
 only; see docs/REPORT.md; Uzbek Latin orthography ZRU-1184 from
-v0.7.5), 111 series published (63 in a district profile, 48
-data-centre/plates/Aral/region only), plates I–XIII. Phase notes below are historical; their counts (16 carry-over,
+v0.7.5), 75 series published (42 in a district profile, 33
+data-centre/plates/Aral/region only), plates I–XII. Phase notes below are historical; their counts (16 carry-over,
 24 series) describe the phase, not the current site.
 
 Catalogue arithmetic from the concept inventory: 16 carry-over series +
@@ -60,10 +65,9 @@ about 32 indicators at launch scope, about 53 across the full roadmap.
   remains a gap (YearlyHistory is Earth-Engine-only in v1.5).
 - WRI Aqueduct 4.0 baseline water stress, basin→district by area, labelled
   modelled basin, districts not ranked (`baseline_water_stress`).
-- SIAT water withdrawal by sector (`water_withdrawal_by_sector`, national
-  only, residual + energy memo flagged) and district drinking-water
-  provision (`drinking_water_provision_share`, % of apartments/houses,
-  2020 break, placeholder zeros null).
+- SIAT water withdrawal by sector and district drinking-water
+  provision were built in this phase and later removed by the scope
+  rule (withdrawal 2026-12-26; drinking-water to Ochiq Tuman).
 - Later water candidates (reservoir/lake change, depletion/variability,
   irrigated area) and gaps (groundwater, river flow) stay registered with
   status alongside them.
@@ -107,7 +111,10 @@ about 32 indicators at launch scope, about 53 across the full roadmap.
   heat-island intensity from Landsat LST. Air-temperature series remain
   excluded by decision.
 
-## Phase 5 — Waste, emissions, official depth
+## Phase 5 — Waste, emissions, official depth (out of scope since 2026-12-26)
+
+Pressure/resource series were removed from the site on 2026-12-26;
+this phase is retained as history only and is not planned work.
 
 - Derived regional waste indicators: waste removed per capita, recycling
   share; catalogued SIAT regional series (containers, special vehicles,

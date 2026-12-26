@@ -25,7 +25,8 @@ takes `_site`). `scripts/stage_site.py` is the single allowlist: root
 pages/SEO files, `assets/`, public docs only (METHODS/GAPS/ROADMAP/
 WATER/CLIMATE_HAZARDS/IMRS_PLATES_V07), registry series files only,
 listed downloads, and `data/atlas/` under the UNEP non-commercial
-carve-out. It fails if an excluded file (removed-scope series,
+carve-out (except pressure Tables 5/7, repo-only since 2026-12-26).
+It fails if an excluded file (removed-scope series,
 internal IMRS/ECOATLAS/OVERNIGHT/REPO_SETUP/SITE_SKELETON notes) would
 stage, and prints the staged list.
 

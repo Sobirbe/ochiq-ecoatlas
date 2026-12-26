@@ -8,9 +8,9 @@
   "ru": "Окружающая среда и климат районов и регионов Узбекистана",
   "en": "Environment and climate of Uzbekistan's districts and regions"
  },
- "version": "0.7.2",
- "generated": "2026-12-24 IMRS/HSE source download integration",
- "status": "pre-release registry: 16 carry-over + 8 Phase 1 water series published on Ochiq EcoAtlas (local, not announced); later candidates and gaps registered with status",
+ "version": "0.9.0",
+ "generated": "2026-12-26 v0.9.0 optimisation trim (111 -> 96) then pressure-scope removal (96 -> 75 on site)",
+ "status": "pre-release registry: 6 carry-over + 69 published = 75 series on Ochiq EcoAtlas; 15 removed_optimisation and 26 removed_scope (v0.9.0, files retained in repo, not deployed), 13 candidate_later, 2 gap; 131 registered",
  "languages": [
   "uz-Latn",
   "uz-Cyrl",
@@ -43,14 +43,16 @@
   "candidate_phase_1",
   "candidate_later",
   "watch",
-  "gap"
+  "gap",
+  "removed_optimisation",
+  "removed_scope"
  ],
  "scope_decisions": {
-  "decided": "2026-12-24, restated 2026-12-25",
-  "rule": "ecological indicators + labelled environmental pressure/resource context; allowed context only temperature, population, territory area",
+  "decided": "2026-12-24, restated 2026-12-25, narrowed 2026-12-26",
+  "rule": "ecological indicators only; allowed context only temperature, population, territory area",
   "pm25": "included as ecological",
   "temperature": "allowed context/headline (live Open-Meteo + LST + CHELSA/ERA5 normals)",
-  "pressure_or_resource_context": "cropland shares, hydropower, built share/volume, waste, pollutant emissions, solar/wind potential — labelled pressure/resource context in scope_class, never presented as ecological state",
+  "pressure_or_resource_context": "none on site: all 16 pressure/resource-context series, both water-withdrawal series and the 3 CMIP6 summer-wind series (Plate XII) removed_scope 2026-12-26; files retained in repo, not staged",
   "removed_socioeconomic": [
    "drinking_water_provision_share",
    "gas_share",
@@ -58,15 +60,40 @@
    "hot_water_share",
    "sewage_share"
   ],
-  "removed_note": "removed series deleted from this repository 2026-12-25 (duplicates of Ochiq Tuman environment panel); registry entries kept as gap/scope record"
+  "removed_note": "removed series deleted from this repository 2026-12-25 (duplicates of Ochiq Tuman environment panel); registry entries kept as gap/scope record",
+  "optimisation_2026_12_26": "v0.9.0: 15 series removed_optimisation, then at the owner's decision all pressure series removed (96 -> 75 on site, 42 in district profile, 33 elsewhere; plates I-XII, former Plate XIII zones renumbered XII); files retained in repo for provenance, not staged/deployed.",
+  "removed_pressure_2026_12_26": [
+   "built_up_share_ghsl",
+   "air_pollutant_emissions",
+   "built_volume_density_ghsl",
+   "crop_all173_harvested_area_share_cropgrids",
+   "crop_cotton_harvested_area_share_cropgrids",
+   "crop_wheat_harvested_area_share_cropgrids",
+   "landcover_built_share_esri",
+   "landcover_crops_share_esri",
+   "hydropower_operating_capacity_mw",
+   "hydropower_planned_capacity_mw",
+   "wind_speed_100m_mean",
+   "solar_pv_potential",
+   "solar_ghi_point",
+   "wind_capacity_factor_iec3_100m",
+   "wind_power_density_100m",
+   "wind_yield_3mw_theoretical",
+   "water_withdrawal_total",
+   "water_withdrawal_by_sector",
+   "cmip6_summer_wind_speed_historical_1995_2014_nex",
+   "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
+   "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex"
+  ]
  },
  "counts": {
-  "carry_over": 12,
-  "published": 99,
+  "carry_over": 6,
+  "published": 69,
   "candidate_phase_1": 0,
   "candidate_later": 13,
   "gap": 2,
-  "removed_scope": 5,
+  "removed_scope": 26,
+  "removed_optimisation": 15,
   "total_registered": 131
  },
  "notes": "Missing values stay missing, never zero. Regional/national values are never substituted for district values or used to rank districts. Modelled values are labelled modelled wherever the number travels. One shared pipeline writes Ochiq Tuman and Ochiq EcoAtlas environmental JSON; no figure is computed twice. See docs/METHODS.md, docs/GAPS.md, docs/ROADMAP.md, LICENSE-DATA.md.",
@@ -414,7 +441,7 @@
   {
    "indicator_id": "built_up_share_ghsl",
    "subtheme": "land",
-   "status": "carry_over",
+   "status": "removed_scope",
    "phase": 0,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
@@ -457,9 +484,10 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
    "ranking": "ranked_with_label",
-   "series_file": "data/series/built_up_share_ghsl.json",
+   "series_file": null,
    "period": "2025",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/built_up_share_ghsl.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "climatic_water_deficit",
@@ -514,7 +542,7 @@
   {
    "indicator_id": "air_pollutant_emissions",
    "subtheme": "air",
-   "status": "carry_over",
+   "status": "removed_scope",
    "phase": 0,
    "tier": "context",
    "spatial_support": "regional_context",
@@ -556,7 +584,7 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
    "ranking": "ranked_with_label",
-   "series_file": "data/series/air_pollutant_emissions.json",
+   "series_file": null,
    "period": "2010–2025",
    "years": [
     2010,
@@ -576,7 +604,8 @@
     2024,
     2025
    ],
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/air_pollutant_emissions.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "protected_areas",
@@ -711,7 +740,7 @@
   {
    "indicator_id": "solid_waste_removed",
    "subtheme": "waste",
-   "status": "carry_over",
+   "status": "removed_optimisation",
    "phase": 0,
    "tier": "context",
    "spatial_support": "regional_context",
@@ -753,7 +782,7 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
    "ranking": "ranked_with_label",
-   "series_file": "data/series/solid_waste_removed.json",
+   "series_file": null,
    "period": "2010–2025",
    "years": [
     2010,
@@ -773,12 +802,13 @@
     2024,
     2025
    ],
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): regional-only waste series in profile; no district waste series exists (docs/GAPS.md). Series file retained in the repository for provenance at data/series/solid_waste_removed.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "waste_to_recycling",
    "subtheme": "waste",
-   "status": "carry_over",
+   "status": "removed_optimisation",
    "phase": 0,
    "tier": "context",
    "spatial_support": "regional_context",
@@ -820,7 +850,7 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
    "ranking": "ranked_with_label",
-   "series_file": "data/series/waste_to_recycling.json",
+   "series_file": null,
    "period": "2010–2025",
    "years": [
     2010,
@@ -840,12 +870,13 @@
     2024,
     2025
    ],
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): regional-only waste series in profile; no district waste series exists (docs/GAPS.md). Series file retained in the repository for provenance at data/series/waste_to_recycling.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "waste_collection_points",
    "subtheme": "waste",
-   "status": "carry_over",
+   "status": "removed_optimisation",
    "phase": 0,
    "tier": "context",
    "spatial_support": "regional_context",
@@ -887,7 +918,7 @@
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
    "ranking": "ranked_with_label",
-   "series_file": "data/series/waste_collection_points.json",
+   "series_file": null,
    "period": "2015–2025",
    "years": [
     2015,
@@ -902,12 +933,13 @@
     2024,
     2025
    ],
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): regional-only waste series in profile; no district waste series exists (docs/GAPS.md). Series file retained in the repository for provenance at data/series/waste_collection_points.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "water_withdrawal_total",
    "subtheme": "water",
-   "status": "carry_over",
+   "status": "removed_scope",
    "phase": 0,
    "tier": "context",
    "spatial_support": "national_context",
@@ -949,7 +981,7 @@
    "theme": "water",
    "definition_status": "drafted 2026-12-23 from registry fields; native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series",
    "ranking": "ranked_with_label",
-   "series_file": "data/series/water_withdrawal_total.json",
+   "series_file": null,
    "period": "2013–2025",
    "years": [
     2013,
@@ -966,7 +998,8 @@
     2024,
     2025
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/water_withdrawal_total.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "drinking_water_provision_share",
@@ -1178,7 +1211,7 @@
   {
    "indicator_id": "water_withdrawal_by_sector",
    "subtheme": "water",
-   "status": "published",
+   "status": "removed_scope",
    "phase": 1,
    "tier": "context",
    "spatial_support": "national_context",
@@ -1227,7 +1260,7 @@
    "theme": "water",
    "translation_status": "draft five-language labels/definitions 2026-12-23; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "definition_status": "written 2026-12-23 from docs/WATER.md source warnings; native review pending",
-   "series_file": "data/water_water_withdrawal_by_sector.json",
+   "series_file": null,
    "note_key": "note_withdrawal_sector",
    "ranking": "ranked_with_label",
    "period": "2013–2025",
@@ -1246,7 +1279,8 @@
     2024,
     2025
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/water_water_withdrawal_by_sector.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "aral_sea_remaining_water_area_kravtsova_2005",
@@ -2192,7 +2226,7 @@
    "indicator_id": "built_volume_density_ghsl",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "thousand m³/km²",
@@ -2236,7 +2270,7 @@
     "ru": "«Плотность объёма зданий (GHSL)» — Агрегировано по границам районов (205 групп) из модельной сетки объёма зданий GHSL (100 м); не прямое измерение, высотная составляющая смоделирована.",
     "en": "«Building volume density (GHSL)» — Aggregated over district boundaries (205 groups) from the modelled GHSL building-volume grid (100 m); not a direct measurement, the height component is modelled."
    },
-   "series_file": "data/series/built_volume_density_ghsl.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2294,13 +2328,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/built_volume_density_ghsl.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "built_volume_total_ghsl",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "million m³",
@@ -2344,7 +2379,7 @@
     "ru": "«Общий объём зданий (GHSL)» — Агрегировано по границам районов (205 групп) из модельной сетки объёма зданий GHSL (100 м); не прямое измерение, высотная составляющая смоделирована.",
     "en": "«Total building volume (GHSL)» — Aggregated over district boundaries (205 groups) from the modelled GHSL building-volume grid (100 m); not a direct measurement, the height component is modelled."
    },
-   "series_file": "data/series/built_volume_total_ghsl.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2402,13 +2437,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only total; built-up share and built-volume density were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/built_volume_total_ghsl.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_alfalfa_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -2448,7 +2484,7 @@
     "ru": "«Люцерна — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Alfalfa harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_alfalfa_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2486,13 +2522,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_alfalfa_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_all173_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -2532,7 +2569,7 @@
     "ru": "«Доля уборочной площади всех 173 культур (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«All 173 crops harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_all173_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2570,13 +2607,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/crop_all173_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "crop_all173_physical_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -2616,7 +2654,7 @@
     "ru": "«Доля физической площади всех 173 культур (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«All 173 crops physical area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_all173_physical_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2654,13 +2692,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_all173_physical_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_barley_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -2700,7 +2739,7 @@
     "ru": "«Ячмень — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Barley harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_barley_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2738,13 +2777,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_barley_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_cotton_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -2784,7 +2824,7 @@
     "ru": "«Хлопчатник — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Cotton harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_cotton_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2822,13 +2862,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/crop_cotton_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "crop_grape_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -2868,7 +2909,7 @@
     "ru": "«Виноград — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Grape harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_grape_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2906,13 +2947,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_grape_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_maize_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -2952,7 +2994,7 @@
     "ru": "«Кукуруза — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Maize harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_maize_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -2990,13 +3032,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_maize_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_major10_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -3036,7 +3079,7 @@
     "ru": "«Доля уборочной площади 10 основных культур (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Major 10 crops harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_major10_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -3074,13 +3117,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_major10_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_potato_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -3120,7 +3164,7 @@
     "ru": "«Картофель — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Potato harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_potato_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -3158,13 +3202,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_potato_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_rice_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -3204,7 +3249,7 @@
     "ru": "«Рис — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Rice harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_rice_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -3242,13 +3287,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_rice_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_sunflower_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -3288,7 +3334,7 @@
     "ru": "«Подсолнечник — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Sunflower harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_sunflower_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -3326,13 +3372,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_sunflower_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_tomato_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_optimisation",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -3372,7 +3419,7 @@
     "ru": "«Томат — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Tomato harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_tomato_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -3410,13 +3457,14 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only per-crop share; all173 harvested, cotton and wheat were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/crop_tomato_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "crop_wheat_harvested_area_share_cropgrids",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area",
@@ -3456,7 +3504,7 @@
     "ru": "«Пшеница — доля уборочной площади (CROPGRIDS)» — Агрегировано по границам районов (205 групп) из сетки площадей культур 0,05 градуса около 2020 г.; из-за грубой сетки для малых городских районов значения лишь ориентировочные.",
     "en": "«Wheat harvested area share (CROPGRIDS)» — Aggregated over district boundaries (205 groups) from the 0.05-degree crop-area grid circa 2020; because of the coarse grid, values for small city districts are indicative only."
    },
-   "series_file": "data/series/crop_wheat_harvested_area_share_cropgrids.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -3494,7 +3542,8 @@
    "update_frequency": "on source release",
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/crop_wheat_harvested_area_share_cropgrids.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "irrigated_area_share_meier",
@@ -4077,7 +4126,7 @@
    "indicator_id": "landcover_built_share_esri",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area (valid classified pixels)",
@@ -4119,7 +4168,7 @@
     "ru": "«Доля застроенной территории (Esri)» — Агрегировано по границам районов (205 групп; город Наманган и район объединены) из ежегодной классификации земного покрова Sentinel-2 с разрешением 10 м; использована выборка обзорного уровня 160 м, поэтому это не прямое измерение.",
     "en": "«Built area share (Esri)» — Aggregated over district boundaries (205 groups; Namangan city and district combined) from the annual Sentinel-2 10 m land-cover classification, using the 160 m overview sample; not a direct measurement."
    },
-   "series_file": "data/series/landcover_built_share_esri.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -4168,13 +4217,14 @@
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
    "note_key": "note_esri_residual",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/landcover_built_share_esri.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "landcover_crops_share_esri",
    "theme": "land",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "tier": "extended",
    "spatial_support": "district_aggregated_grid",
    "unit": "% of district area (valid classified pixels)",
@@ -4216,7 +4266,7 @@
     "ru": "«Доля посевных площадей (Esri)» — Агрегировано по границам районов (205 групп; город Наманган и район объединены) из ежегодной классификации земного покрова Sentinel-2 с разрешением 10 м; использована выборка обзорного уровня 160 м, поэтому это не прямое измерение.",
     "en": "«Cropland share (Esri)» — Aggregated over district boundaries (205 groups; Namangan city and district combined) from the annual Sentinel-2 10 m land-cover classification, using the 160 m overview sample; not a direct measurement."
    },
-   "series_file": "data/series/landcover_crops_share_esri.json",
+   "series_file": null,
    "spot_values": {
     "1735401": {
      "name_en": "Nukus city",
@@ -4265,7 +4315,8 @@
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
    "note_key": "note_esri_residual",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/landcover_crops_share_esri.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "landcover_flooded_vegetation_share_esri",
@@ -5217,7 +5268,7 @@
    "unit": "MW (design capacity, located plants)",
    "spatial_support": "point_station",
    "period": "HP:CA v1 inventory (2025)",
-   "series_file": "data/series/hydropower_operating_capacity_mw.json",
+   "series_file": null,
    "coverage": {
     "district_groups": 205,
     "groups_with_value": 205,
@@ -5268,9 +5319,10 @@
    "quality_flag": "inventory",
    "polarity": "context",
    "theme": "water",
-   "status": "published",
+   "status": "removed_scope",
    "ranking": "not_ranked_coarse_modelled_or_point",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/hydropower_operating_capacity_mw.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "hydropower_operating_plant_count",
@@ -5291,7 +5343,7 @@
    "unit": "plants (located)",
    "spatial_support": "point_station",
    "period": "HP:CA v1 inventory (2025)",
-   "series_file": "data/series/hydropower_operating_plant_count.json",
+   "series_file": null,
    "coverage": {
     "district_groups": 205,
     "groups_with_value": 205,
@@ -5342,9 +5394,10 @@
    "quality_flag": "inventory",
    "polarity": "context",
    "theme": "water",
-   "status": "published",
+   "status": "removed_optimisation",
    "ranking": "not_ranked_coarse_modelled_or_point",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site in the v0.9.0 optimisation (2026-12-26): data-centre-only plant count; operating/planned capacity were then removed by the 2026-12-26 scope decision. Series file retained in the repository for provenance at data/series/hydropower_operating_plant_count.json; not staged/deployed (stage_site exclusion, checker-guarded), not in data/registry.json, environment.csv or the manifest."
   },
   {
    "indicator_id": "hydropower_planned_capacity_mw",
@@ -5365,7 +5418,7 @@
    "unit": "MW (design capacity, located planned plants)",
    "spatial_support": "point_station",
    "period": "HP:CA v1 inventory (2025)",
-   "series_file": "data/series/hydropower_planned_capacity_mw.json",
+   "series_file": null,
    "coverage": {
     "district_groups": 205,
     "groups_with_value": 205,
@@ -5416,9 +5469,10 @@
    "quality_flag": "inventory",
    "polarity": "context",
    "theme": "water",
-   "status": "published",
+   "status": "removed_scope",
    "ranking": "not_ranked_coarse_modelled_or_point",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/hydropower_planned_capacity_mw.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "lake_reservoir_area_share_hydrolakes",
@@ -7458,7 +7512,7 @@
   {
    "indicator_id": "wind_speed_100m_mean",
    "subtheme": "context",
-   "status": "published",
+   "status": "removed_scope",
    "phase": 3,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
@@ -7483,7 +7537,7 @@
    },
    "update_frequency": "on GWA version release",
    "update_path": "work/imrs/batchD/scripts/build_batchD.py",
-   "series_file": "data/series/wind_speed_100m_mean.json",
+   "series_file": null,
    "context_file": "work/imrs/batchD/series/context_wind_speed_100m.json",
    "spot_checks": {
     "1735215 Kungrad district": 7.833,
@@ -7510,7 +7564,8 @@
    "theme": "land",
    "ranking": "ranked_with_label",
    "period": "long-term mean climatology (static, no year)",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/wind_speed_100m_mean.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "ecoregion_dominant_share",
@@ -7745,7 +7800,7 @@
   {
    "indicator_id": "solar_pv_potential",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "phase": null,
    "tier": "context",
    "spatial_support": "point_station",
@@ -7764,7 +7819,7 @@
    },
    "update_frequency": "on source release",
    "update_path": "scripts/build_imrs_plates_v07.py",
-   "series_file": "data/series/solar_pv_potential.json",
+   "series_file": null,
    "labels": {
     "uz-Latn": "Fotoelektr salohiyati (PVOUT, nuqta)",
     "uz-Cyrl": "Фотоэлектрик салоҳияти (PVOUT, нуқта)",
@@ -7782,12 +7837,13 @@
    "ranking": "not_ranked_coarse_modelled_or_point",
    "theme": "land",
    "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/solar_pv_potential.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "solar_ghi_point",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "phase": null,
    "tier": "context",
    "spatial_support": "point_station",
@@ -7806,7 +7862,7 @@
    },
    "update_frequency": "on source release",
    "update_path": "scripts/build_imrs_plates_v07.py",
-   "series_file": "data/series/solar_ghi_point.json",
+   "series_file": null,
    "labels": {
     "uz-Latn": "Global gorizontal nurlaniş (GHI, nuqta)",
     "uz-Cyrl": "Глобал горизонтал нурланиш (GHI, нуқта)",
@@ -7824,12 +7880,13 @@
    "ranking": "not_ranked_coarse_modelled_or_point",
    "theme": "land",
    "period": "long-term average (Global Solar Atlas 2.2, Solargis model to 2025) at district representative point (modelled point, not district mean)",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/solar_ghi_point.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "wind_capacity_factor_iec3_100m",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "phase": null,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
@@ -7848,7 +7905,7 @@
    },
    "update_frequency": "on source release",
    "update_path": "scripts/build_imrs_plates_v07.py",
-   "series_file": "data/series/wind_capacity_factor_iec3_100m.json",
+   "series_file": null,
    "labels": {
     "uz-Latn": "Şamol quvvat koeffitsienti IEC3, 100 m",
     "uz-Cyrl": "Шамол қувват коэффициенти IEC3, 100 м",
@@ -7866,12 +7923,13 @@
    "ranking": "ranked_with_label",
    "theme": "land",
    "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/wind_capacity_factor_iec3_100m.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "wind_power_density_100m",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "phase": null,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
@@ -7890,7 +7948,7 @@
    },
    "update_frequency": "on source release",
    "update_path": "scripts/build_imrs_plates_v07.py",
-   "series_file": "data/series/wind_power_density_100m.json",
+   "series_file": null,
    "labels": {
     "uz-Latn": "Şamol quvvat ziçligi, 100 m",
     "uz-Cyrl": "Шамол қувват зичлиги, 100 м",
@@ -7908,12 +7966,13 @@
    "ranking": "ranked_with_label",
    "theme": "land",
    "period": "long-term mean climatology (Global Wind Atlas 4.0 modelled, 2008–2017; district-area mean, screening only)",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/wind_power_density_100m.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "wind_yield_3mw_theoretical",
    "subtheme": "land",
-   "status": "published",
+   "status": "removed_scope",
    "phase": null,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
@@ -7932,7 +7991,7 @@
    },
    "update_frequency": "on source release",
    "update_path": "scripts/build_imrs_plates_v07.py",
-   "series_file": "data/series/wind_yield_3mw_theoretical.json",
+   "series_file": null,
    "labels": {
     "uz-Latn": "3 MVt turbina nazariy işlab çiqarişi",
     "uz-Cyrl": "3 МВт турбина назарий ишлаб чиқариши",
@@ -7950,12 +8009,13 @@
    "ranking": "ranked_with_label",
    "theme": "land",
    "period": "derived: district-mean IEC3 capacity factor × 3 MW × 8760 h (Global Wind Atlas 4.0 climatology; theoretical screening value, not a site yield)",
-   "scope_class": "pressure_or_resource_context"
+   "scope_class": "pressure_or_resource_context",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/wind_yield_3mw_theoretical.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "cmip6_summer_wind_speed_historical_1995_2014_nex",
    "subtheme": "hazards",
-   "status": "published",
+   "status": "removed_scope",
    "phase": null,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
@@ -7974,7 +8034,7 @@
    },
    "update_frequency": "on source release",
    "update_path": "scripts/build_imrs_plates_v07.py",
-   "series_file": "data/series/cmip6_summer_wind_speed_historical_1995_2014_nex.json",
+   "series_file": null,
    "labels": {
     "uz-Latn": "Yozgi örtaça şamol 1995–2014 (CMIP6)",
     "uz-Cyrl": "Ёзги ўртача шамол 1995–2014 (CMIP6)",
@@ -7992,12 +8052,13 @@
    "ranking": "not_ranked_coarse_modelled_or_point",
    "theme": "hazards",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; 1995–2014",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/cmip6_summer_wind_speed_historical_1995_2014_nex.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "cmip6_summer_wind_speed_change_2041_2060_ssp245_nex",
    "subtheme": "hazards",
-   "status": "published",
+   "status": "removed_scope",
    "phase": null,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
@@ -8016,7 +8077,7 @@
    },
    "update_frequency": "on source release",
    "update_path": "scripts/build_imrs_plates_v07.py",
-   "series_file": "data/series/cmip6_summer_wind_speed_change_2041_2060_ssp245_nex.json",
+   "series_file": null,
    "labels": {
     "uz-Latn": "Yozgi şamol özgarişi 2041–2060, SSP2-4.5",
     "uz-Cyrl": "Ёзги шамол ўзгариши 2041–2060, SSP2-4.5",
@@ -8034,12 +8095,13 @@
    "ranking": "not_ranked_coarse_modelled_or_point",
    "theme": "hazards",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp245 minus 1995–2014",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/cmip6_summer_wind_speed_change_2041_2060_ssp245_nex.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "cmip6_summer_wind_speed_change_2041_2060_ssp585_nex",
    "subtheme": "hazards",
-   "status": "published",
+   "status": "removed_scope",
    "phase": null,
    "tier": "context",
    "spatial_support": "district_aggregated_grid",
@@ -8058,7 +8120,7 @@
    },
    "update_frequency": "on source release",
    "update_path": "scripts/build_imrs_plates_v07.py",
-   "series_file": "data/series/cmip6_summer_wind_speed_change_2041_2060_ssp585_nex.json",
+   "series_file": null,
    "labels": {
     "uz-Latn": "Yozgi şamol özgarişi 2041–2060, SSP5-8.5",
     "uz-Cyrl": "Ёзги шамол ўзгариши 2041–2060, SSP5-8.5",
@@ -8076,7 +8138,8 @@
    "ranking": "not_ranked_coarse_modelled_or_point",
    "theme": "hazards",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly near-surface wind, May–September mean, 0.25° coarse grid area-weighted to district; modelled projection context, do not rank districts; mean wind, not strong-wind day count; change 2041–2060 ssp585 minus 1995–2014",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "scope_note": "Removed from the site by the owner's scope decision 2026-12-26 (v0.9.0: ecological indicators only, plus allowed context temperature/population/area; all pressure/resource-context series, water withdrawal and Plate XII solar/wind removed). Series file retained in the repository for provenance at data/series/cmip6_summer_wind_speed_change_2041_2060_ssp585_nex.json; not staged/deployed (stage_site exclusion, checker-guarded), not in the site registry, profile, report, plates or data centre."
   },
   {
    "indicator_id": "groundwater_storage_anomaly_g3p",
@@ -8227,7 +8290,7 @@
    "unit": "ecoregion (categorical)",
    "polarity": "context",
    "quality_flag": "modelled",
-   "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
+   "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
    "source_urls": [],
    "calculation": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name",
    "licence": "CC BY 4.0 (RESOLVE Ecoregions 2017).",
@@ -8248,10 +8311,10 @@
     "en": "Dominant ecoregion (name)"
    },
    "definition": {
-    "uz-Latn": "Ustun ekoregion (nomi). Birlik: ecoregion (categorical). Manba va usul: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
-    "uz-Cyrl": "Устун экорегион (номи). Бирлик: ecoregion (categorical). Манба ва усул: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
-    "kaa": "Ústem ekoregion (atı). Birlik: ecoregion (categorical). Derek hám usıl: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
-    "ru": "Доминирующий экорегион (название). Единица: ecoregion (categorical). Источник и метод: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XIII, Karakalpak falls back to Uzbek Latin pending native review.",
+    "uz-Latn": "Ustun ekoregion (nomi). Birlik: ecoregion (categorical). Manba va usul: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
+    "uz-Cyrl": "Устун экорегион (номи). Бирлик: ecoregion (categorical). Манба ва усул: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
+    "kaa": "Ústem ekoregion (atı). Birlik: ecoregion (categorical). Derek hám usıl: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
+    "ru": "Доминирующий экорегион (название). Единица: ecoregion (categorical). Источник и метод: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
     "en": "Name of the dominant RESOLVE ecoregion by district area (2017 static map). Muynak district is only 48% covered by terrestrial ecoregions in the source (rest Aral water); read with the dominant-share series."
    },
    "ranking": "ranked_with_label",
@@ -8260,5 +8323,5 @@
    "scope_class": "ecological"
   }
  ],
- "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is only an integration-status manifest and carries no values. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win."
+ "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is a repo-only integration-status record, not deployed since v0.9.0. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win."
 }

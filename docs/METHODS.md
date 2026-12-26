@@ -3,23 +3,25 @@
 How a figure earns its place here, what its geography badge means, and under
 what terms the underlying data may be reused.
 
-**Which registry is canonical?** `data/indicator_registry.json` is the canonical catalogue — every indicator, every status (carry-over, published, candidate, gap), with definitions and licences. `data/registry.json` is the published site view derived from it (carry-over + published only) that the front end renders. `data/water_phase1_hooks.json` is only an integration-status manifest and carries no values. If metadata conflict, the canonical catalogue wins; for values, the series/dataset files win. The checker asserts the three agree.
+**Which registry is canonical?** `data/indicator_registry.json` is the canonical catalogue — every indicator, every status (carry-over, published, candidate, gap), with definitions and licences. `data/registry.json` is the published site view derived from it (carry-over + published only) that the front end renders. `data/water_phase1_hooks.json` is a repo-only integration-status record (not deployed since v0.9.0) and carries no values. If metadata conflict, the canonical catalogue wins; for values, the series/dataset files win. The checker asserts the three agree.
 
 The canonical catalogue is the machine-readable version of this document:
 every indicator carries its source, unit, spatial-support class, coverage,
 licence and update path there first, before any page shows it.
 
-## Scope decisions (23 December 2026, restated 25 December 2026)
+## Scope decisions (23 December 2026, narrowed 26 December 2026)
 
-**Rule: ecological indicators, plus labelled environmental
-pressure/resource context, plus allowed context only (temperature,
-population, territory area).** Every published series carries a
-`scope_class` in both registries: `ecological` (75),
-`pressure_or_resource_context` (31 — cropland shares, hydropower
-capacity/counts, built share/volume, waste series, pollutant
-emissions, solar/wind potential: human pressure on, or resource
-potential of, the environment, never presented as ecological state),
-`allowed_context` (5 — population, area, temperature series).
+**Rule: ecological indicators only, plus allowed context only
+(temperature, population, territory area).** Every published series
+carries a `scope_class` in both registries: `ecological` (70),
+`allowed_context` (5 — population, area, temperature series). All
+16 `pressure_or_resource_context` series (cropland shares,
+hydropower capacity, built share/volume density, pollutant
+emissions, solar/wind potential), both water-withdrawal series and
+the 3 CMIP6 summer-wind series of former Plate XII were removed
+from the site on 2026-12-26 (`removed_scope`; files retained in the
+repository, not staged). Former Plate XIII (climate zones) is now
+Plate XII; plates run I–XII.
 Housing amenities (sewage/gas/hot water/heating) and drinking-water
 provision are socio-economic, live on Ochiq Tuman, and their data
 files were deleted from this repository on 2026-12-25; the registry
@@ -83,7 +85,7 @@ Standing rules, inherited from Ochiq Tuman:
 An indicator is published only when all of the following hold; until then it
 sits in the canonical registry as `candidate_phase_1`, `candidate_later`,
 `watch` or `gap`, with its status stated. Phase 1 water passed this test on
-2026-12-23 and its 8 series carry status `published` (see `docs/WATER.md`
+2026-12-23 and its 6 remaining series carry status `published` (see `docs/WATER.md`
 for the warnings that travel with each figure).
 
 1. District granularity, or an honest spatial-support class from the table
@@ -102,9 +104,9 @@ for the warnings that travel with each figure).
    Karakalpak strings are drafts pending native review; Karakalpak district
    names are unsourced (0/206), fall back to Uzbek Latin, and are never
    invented.
-7. No scope conflict: ecological, or labelled pressure/resource
-   context, or allowed context (temperature/population/area) only;
-   socio-economic series belong on Ochiq Tuman.
+7. No scope conflict: ecological, or allowed context
+   (temperature/population/area) only; pressure/resource and
+   socio-economic series do not belong on this site.
 
 Data changes never merge without explicit approval; each phase is
 registry-first, then data, then presentation, and is verified on the live
@@ -128,7 +130,7 @@ records the terms per indicator. Summary:
 | ERA5 / ERA5-Land | CC BY 4.0 (since July 2025) | Temperature/precipitation/ET0/soil-moisture representative-point series published, labelled point values. |
 | UNEP Atlas of Environmental Change — Uzbekistan (2025), digitised tables in `data/atlas/` | Non-commercial educational reuse with acknowledgement; commercial use needs UNEP permission; stock photos excluded | **Carve-out from the CC BY compilation** (see LICENSE-DATA.md). Attribution on the plates page and data centre. |
 | IMRS/HSE Atlas (2026) and CAREC material | No reuse licence stated in the book; transcription with attribution is not a licence | Book structure/components cited; only licence-clear recomputed data published. Transcribed notes (`docs/IMRS_*.md`) are internal, not deployed, not licensed for reuse. |
-| Global Solar Atlas 2.2 (Solargis / World Bank ESMAP) | CC BY 4.0 **with mandatory addition** (WIPO mediation, then UNCITRAL arbitration at licensor seat) | Requested citation in LICENSE-DATA.md and registry; no endorsement implied. |
+| Global Solar Atlas 2.2 (Solargis / World Bank ESMAP) | CC BY 4.0 **with mandatory addition** (WIPO mediation, then UNCITRAL arbitration at licensor seat) | Solar series removed from the site 2026-12-26; terms retained here for the repo-only files. No endorsement implied. |
 | SPEIbase | ODbL (share-alike) | Phase 4 drought index: isolate this layer so share-alike does not contaminate the CC BY compilation; attribute and keep it separable in downloads. |
 | EDGAR (JRC) | EU reuse with attribution (verify current terms at build) | Phase 5; national totals downscaled by proxies — label hard. |
 | WDPA protected-area polygons | Terms to verify before any redistribution | Do not publish district shares until redistribution terms are confirmed. |
@@ -170,3 +172,20 @@ computed/cited/gap account and ensemble/baseline differences vs the
 book: `docs/CLIMATE_HAZARDS.md`. The canonical registry remains
 `data/indicator_registry.json`; hazard indices are a derived plate
 dataset (`data/climate_hazards.json`), not registered series.
+
+## Runtime files (v0.9.0 optimisation)
+
+The front end fetches slim runtime copies —
+`data/climate_hazards_runtime.json` (only `hazards[].views[].values`)
+and `data/aqueduct_runtime.json` (map group + the three fields the
+profile card shows) — generated from the full files by
+`scripts/build_slim_runtime.py` and committed so local dev without
+staging works. The full `climate_hazards.json` and
+`aqueduct_district_water_stress.json`/`.csv` stay staged as
+downloads; the checker verifies the slim values are identical to
+the full files. Regenerate after rebuilding either full file, then
+regenerate `data/manifest.json` (`scripts/build_manifest.py`).
+Static district locator paths are Douglas–Peucker-simplified in
+panel units (nation 0.75, region 0.75, district 0.5) with integer
+coordinates; tiny rings that would collapse fall back to the full
+rounded ring.

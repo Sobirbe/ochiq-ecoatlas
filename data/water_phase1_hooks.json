@@ -1,6 +1,6 @@
 {
  "status": "live",
- "note": "Phase 1 water integration manifest: all series landed and registered (theme 'water') in data/registry.json and as status 'published' in the canonical data/indicator_registry.json. This file carries status only, no values. Aral remaining-water is two published method series, never spliced; exposed bed is the GSW Aral+delta window proxy.",
+ "note": "Phase 1 water integration manifest: ecological water series landed and registered (theme water) in data/registry.json and as status published in the canonical data/indicator_registry.json; water withdrawal by sector was removed from the site by the 2026-12-26 scope decision (file retained in repo). This file carries status only, no values. Aral remaining-water is two published method series, never spliced; exposed bed is the GSW Aral+delta window proxy.",
  "planned_series": [
   {
    "id": "surface_water_extent_share",
@@ -21,13 +21,6 @@
    "file": "data/water_baseline_water_stress.json",
    "source": "WRI Aqueduct 4.0 baseline annual, HydroBASINS level 6 (modelled 1979–2019, PCR-GLOBWB 2); Source: WRI Aqueduct",
    "spatial_support": "district_aggregated_modelled_basin",
-   "status": "live"
-  },
-  {
-   "id": "water_withdrawal_by_sector",
-   "file": "data/water_water_withdrawal_by_sector.json",
-   "source": "SIAT 3505–3513 — National Statistics Committee of Uzbekistan (preparer: Ministry of Water Resources)",
-   "spatial_support": "national_context",
    "status": "live"
   },
   {

@@ -6,7 +6,7 @@
   "region": "district indicators as median of the region's districts, labelled with n and range",
   "scope": "ecological only; context population/area/temperature only; no socio-economic indicators (Ochiq Tuman crosslink only)"
  },
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "district_groups_grid_aggregated": 205,
  "districts": 206,
  "former_name": "Ochiq Iqlim (until 2026-12-23)",
@@ -21,16 +21,17 @@
    "baseline",
    "ssp245",
    "ssp585"
-  ]
+  ],
+  "runtime_file": "data/climate_hazards_runtime.json (slim; full file is the download)"
  },
  "indicators_candidate_later": 13,
  "indicators_candidate_phase_1": 0,
- "indicators_carry_over": 12,
+ "indicators_carry_over": 6,
  "indicators_gap": 2,
- "indicators_in_district_profile": 63,
- "indicators_not_in_district_profile": 48,
- "indicators_on_site": 111,
- "indicators_published": 99,
+ "indicators_in_district_profile": 42,
+ "indicators_not_in_district_profile": 33,
+ "indicators_on_site": 75,
+ "indicators_published": 69,
  "indicators_registered": 131,
  "languages": [
   "uz-Latn",
@@ -39,20 +40,16 @@
   "ru",
   "en"
  ],
- "licence": "Data compilation CC BY 4.0 with carve-outs (UNEP tables non-commercial educational; IMRS/CAREC transcribed notes not licensed for reuse and not deployed; GSA mandatory clause; boundary ODbL) — see LICENSE-DATA.md",
+ "licence": "Data compilation CC BY 4.0 with carve-outs (UNEP tables non-commercial educational; IMRS/CAREC transcribed notes not licensed for reuse and not deployed; boundary ODbL) — see LICENSE-DATA.md",
  "limitations": [
   "Karakalpak native review pending; Karakalpak district names not yet sourced (0/206), Uzbek Latin fallback",
   "Boundaries are candidate research geometry, not official",
-  "Drinking-water % is apartments (houses), not population or safety; 2020 break; placeholder zeros are null",
-  "Withdrawal by sector is national only with an unlisted residual and an overlapping energy memo item",
   "GSW ever-water (1984-2024) is not current water; permanent share is the 2022-2024 epoch; Aral published series are not spliced and GSW window metrics include the delta",
   "Aqueduct water stress is modelled basin context allocated by area, not district measurement",
   "Summer land-surface temperature covers 177 of 205 district groups; forest area is regional, 13 regions, to 2023",
   "Plate IX hazard indices are percentile-rank composites of modelled/coarse inputs (order indicative); SSP1-2.6 not published (no open ensemble held); glacier/dust/flood baseline-current only, no scenario layer; IMRS/HSE book ensemble/baseline differ (5-model CMIP6 2040-2059 vs 1981-2010)",
   "Groundwater storage anomaly is Uzbekistan-territory mean of the G3P 250 km-filtered grid (trend 2003-2022 -3.02±0.26 mm/yr, calendar-time OLS, 209/240 months), national/basin context only; district level/salinity still a gap; book basin rate -5.2±1.3 mm/yr is a different footprint",
   "CHELSA Jan/Jul normals are 1981-2010 district means; ERA5 annual normals on site are 1991-2020 points — baselines differ and are never mixed (ERA5 monthly blocked by Open-Meteo daily limit 2026-12-25)",
-  "Solar PVOUT/GHI are Global Solar Atlas point values (country GIS bundle 404), no exclusion zones unlike the IMRS/HSE map; wind yield derived from district-mean capacity factor, screening only",
-  "Summer wind change is NEX-GDDP mean-wind change, not the book strong-wind (>10 m/s) day count, which remains a gap (no open ensemble held)",
   "Koeppen Dsc/ET and 2 of 8 ecoregions occur but dominate no district; Karakalpak class/ecoregion names drafts, ecoregion names fall back to Uzbek Latin"
  ],
  "methods": "docs/METHODS.md",
@@ -75,10 +72,10 @@
  "roadmap": "docs/ROADMAP.md",
  "scope": {
   "allowed_context": 5,
-  "ecological": 75,
+  "ecological": 70,
   "pm25": "included ecological",
-  "pressure_or_resource_context": 31,
-  "rule": "ecological + labelled pressure/resource context; context only temperature/population/area",
+  "pressure_or_resource_context": 0,
+  "rule": "ecological only; context only temperature/population/area (pressure/resource, withdrawal and Plate XII removed 2026-12-26)",
   "temperature": "allowed context"
  },
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
@@ -88,8 +85,29 @@
   "generated_in_ci": "scripts/build_static_districts.py via stage_site.py",
   "languages": 5,
   "pages": 1030,
-  "sitemap_urls": 1034
+  "sitemap_urls": 1034,
+  "optimisation": "v0.9.0 Douglas-Peucker locator paths (nation 0.75, region 0.75, district 0.5 panel units), integer coordinates, fill classes, inset data attributes dropped, data-open/data-tap hoisted to district panel; all locator links/titles/aria-labels kept"
  },
- "status": "pre-release: 111 series (63 in district profile, 48 elsewhere); plates I-XIII; v0.8.1 analytical ecological report builder for every district and region in five languages (core argument first; water/land/air/hazards/biodiversity/climate-groundwater/solar-wind potential labelled; ecological only, context population/area/temperature only, no socio-economic indicators; latest annual ACAG PM2.5 and current CAMS/Open-Meteo snapshot separate and dated, never spliced; client-side print/PDF and evidence CSV; deep link ?soato=&report=analytical); Uzbek Latin orthography (Law ZRU-1184: Ö/Ğ/Ş/Ç, tutuq ʼ); nothing announced; v0.8.2 static district pages 206x5=1030 generated in CI with sitemap (ecological headlines, locator v5 as profile/report: small nation+region insets, names centred above dominant district map with labelled neighbours, citation, profile+analytical report links, hreflang/canonical/OG); v0.8.3 neighbour interactivity (hover/focus/first-tap tooltip with dated PM2.5 + July temperature 1981-2010 + population headlines, lift/enlarge + larger label, click/Enter/second-tap opens that district in same language and context: static->static, profile->profile, analytical report->analytical report; visible Open link in tooltip; keyboard focusable, aria-labels; locator v5 layout preserved)",
- "version": "0.8.3"
+ "status": "pre-release: 75 series (42 in district profile, 33 elsewhere); plates I-XII; v0.9.0 optimisation (2026-12-26: 15 series removed_optimisation, then owner decision removed all pressure/resource series + water withdrawal + Plate XII solar/wind = 21 removed_scope, 96 -> 75, former Plate XIII zones renumbered XII; files retained in repo, not staged; static locator paths Douglas-Peucker-simplified, data centre registry-only, plates parallel fetches, slim hazards/Aqueduct runtime JSON with full files as downloads, unused duplicates and pressure atlas tables unstaged; ecological core, report, static pages, neighbour interactivity, five languages and latest Uzbek Latin preserved; nothing announced); v0.8.1 analytical ecological report builder for every district and region in five languages (core argument first; water/land/air/hazards/biodiversity/climate-groundwater; ecological only, context population/area/temperature only; latest annual ACAG PM2.5 and current CAMS/Open-Meteo snapshot separate and dated, never spliced; client-side print/PDF and evidence CSV; deep link ?soato=&report=analytical); Uzbek Latin orthography (Law ZRU-1184: Ö/Ğ/Ş/Ç, tutuq ʼ); v0.8.2 static district pages 206x5=1030 generated in CI with sitemap; v0.8.3 neighbour interactivity",
+ "version": "0.9.0",
+ "indicators_removed_optimisation": 15,
+ "indicators_removed_scope": 26,
+ "optimisation_v090": {
+  "date": "2026-12-26",
+  "instruction": "owner: optimize EcoAtlas today, remove anything unnecessary; then remove all pressure series and ship",
+  "series": "111 -> 96 -> 75 (42 in district profile, 33 elsewhere); 15 removed_optimisation + 21 removed_scope, files retained in repo, not staged/deployed",
+  "static_pages": "166,344,567 B -> 68,403,212 B for 1,030 pages (mean 161,500 -> 66,411 B, gzip mean 35,791 -> 13,568 B)",
+  "data_centre": "registry.json only (skips names/boundaries/Aral ~268k raw / ~56k gz)",
+  "plates": "series fetches parallel (Promise.all), no lazy-load, anchors/print preserved",
+  "slim_runtime": "climate_hazards 281,747 -> 28,263 B fetched; aqueduct 195,306 -> 25,855 B fetched; full files stay downloads",
+  "unstaged_duplicates": [
+   "data/gsw_district_surface_water.json",
+   "data/water_phase1_hooks.json",
+   "data/unep_atlas2025_built_up_area_region.csv",
+   "data/aral_area_published.json"
+  ],
+  "decision_items": "docs/GAPS.md (pressure decision taken 2026-12-26; inset de-linking/sprite still open)",
+  "deployed_total": "170,676,188 B -> 72,416,143 B (optimisation) -> 72,214,087 B staged after pressure removal (gzip-sum 37,562,868 -> 14,629,496 -> 14,518,331 B)",
+  "pressure_removal": "96 -> 75; Plate XII removed, zones XIII -> XII; atlas Tables 5/7 unstaged; staged total 72,416,143 -> 72,214,087 B (gzip-sum 14,629,496 -> 14,518,331 B), measured 2026-12-26"
+ }
 }

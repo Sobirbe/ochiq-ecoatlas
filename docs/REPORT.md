@@ -13,8 +13,7 @@ English).
   context strip, **core argument bullets first** (bold claim +
   evidence number + section link, no causal claims), then detailed
   sections — Water, Land, Air, Hazards, Biodiversity, Climate and
-  groundwater, Solar and wind potential (labelled exposure/potential)
-  — then priorities and watchlist, methods and caveats, and an
+  groundwater — then priorities and watchlist, methods and caveats, and an
   evidence table (downloadable as CSV). Charts and real choropleths
   (205 district groups, chosen territory outlined, legend with the
   selected value and district median) throughout.
@@ -26,10 +25,10 @@ English).
 Ecological indicators only. The only context is **population, area
 and temperature**. There are no socio-economic indicators or
 sections in the report — those live on Ochiq Tuman, which the report
-crosslinks only. Cropland, built area and emissions appear as
-labelled pressure context; solar, wind and hydropower as labelled
-potential/resource context, never scored as ecological state. The
-site checker guards the report's indicator table against
+crosslinks only. Pressure/resource series (cropland, built area,
+emissions, solar/wind/hydropower potential, water withdrawal) were
+removed from the site 2026-12-26 and do not appear. The site checker
+guards the report's indicator table against pressure or
 socio-economic ids entering it.
 
 ## Evidence rules

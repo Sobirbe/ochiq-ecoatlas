@@ -1,7 +1,10 @@
 # Ochiq EcoAtlas Phase 1 — Water data
 
-Built 2026-12-23. Scope per Sobir's decisions: name Ochiq EcoAtlas, LST in,
-air temperature and PM2.5 excluded (this workstream is water only).
+Built 2026-12-23. **Update 2026-12-26:** scope is ecological only
+(+ temperature/population/area context); drinking-water provision
+lives on Ochiq Tuman and water withdrawal was removed from the site
+(files retained in the repository, not deployed). The drinking/
+withdrawal sections below are the historical build record.
 Boundaries/names shared with Ochiq Tuman: 205 boundary groups / 206 SOATO
 codes (`ochiq-tuman/data/boundary_source.geojson`, candidate not
 official; Namangan city + Namangan district share one geometry and are
@@ -57,7 +60,7 @@ then the returned `file` JSON. Verified live 2026-12-23 for 2631 and
 - Spot checks: Nukus city 97.6% (2025), Zangiota 91.6% (2025) with
   volatile history (98.4% in 2013, 78.1% in 2014), Qamashi 27.0% (2025).
 
-### Water withdrawal by sector (3505–3513)
+### Water withdrawal by sector (3505–3513) — removed from site 2026-12-26
 
 - Geography verified: **national row only** (1700) in every dataset,
   2013–2025, million m³, January–December, preparer Ministry of Water

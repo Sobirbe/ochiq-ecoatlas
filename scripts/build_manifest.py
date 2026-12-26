@@ -17,7 +17,9 @@ def staged_data_files():
     atlas = os.path.join(ROOT, stage_site.ATLAS_DIR)
     files += [f"{stage_site.ATLAS_DIR}/{n}"
               for n in sorted(os.listdir(atlas))
-              if os.path.isfile(os.path.join(atlas, n))]
+              if os.path.isfile(os.path.join(atlas, n))
+              and not any(x in n for x in
+                          stage_site.EXCLUDED_SUBSTRINGS)]
     with open(os.path.join(ROOT, "data/registry.json"),
               encoding="utf-8") as fh:
         registry = json.load(fh)
@@ -34,7 +36,7 @@ def main():
         data = open(path, "rb").read()
         entries.append({"path": rel, "bytes": len(data),
                         "sha256": hashlib.sha256(data).hexdigest()})
-    manifest = {"generated": "2026-12-25", "version": "0.8.1",
+    manifest = {"generated": "2026-12-26", "version": "0.9.0",
                 "note": "sha256 of staged data files; regenerate with "
                         "scripts/build_manifest.py after data changes",
                 "files": entries}
