@@ -4,6 +4,13 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585",
+ "source_short": "NASA NEX-GDDP-CMIP6",
+ "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
+ "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+ "source_urls": [
+  "https://registry.opendata.aws/nex-gddp-cmip6/",
+  "https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/"
+ ],
  "values": {
   "1703202": 332.3,
   "1703203": 356.3,

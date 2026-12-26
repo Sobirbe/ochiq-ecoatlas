@@ -4,6 +4,10 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "SoilGrids 2.0 baseline",
+ "source_short": "ISRIC SoilGrids 2.0",
+ "source": "ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%",
+ "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0)",
+ "source_urls": [],
  "values": {
   "1703202": [
    36.068

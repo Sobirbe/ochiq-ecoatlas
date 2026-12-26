@@ -7,7 +7,11 @@
    data/indicator_registry.json). v0.9.0: 75 series (ecological only
    + temperature/population/area context; pressure series removed);
    data centre loads registry.json only; plates fetch in parallel;
-   hazards/Aqueduct use slim runtime JSON (full files are downloads). */
+   hazards/Aqueduct use slim runtime JSON (full files are downloads).
+   v0.9.1 citations: figures show source_short + period only, linked
+   to data.html#src-<id>; full source/licence/URLs render once in the
+   Data page About/Sources section and stay in every download.
+   Denominator/caveat notes (note_key) stay visible beside figures. */
 (() => {
 "use strict";
 const T = k => window.OI.t(k);
@@ -15,7 +19,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "0.9.0";  /* cache-busting, matches version.json */
+const BUILD = "0.9.1";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -155,6 +159,23 @@ const unitLabel = m => (UNITS[m.unit] || [])[
   {uz: 0, "uz-Cyrl": 1, kaa: 2, ru: 3, en: 4}[LANG]] || m.unit;
 const geoBadge = m =>
   `<span class="badge">${esc(T("geo_" + m.spatial_support))}</span>`;
+/* v0.9.1: short source + period beside every figure, discreetly
+   linked to the full citation on the Data page (About/Sources).
+   periodOf is defined just below; these run after load. */
+const sourceShort = m => m.source_short || m.source;
+const sourcesUrl = id => `data.html?lang=${LANG}#src-${id}`;
+const sourceLine = m =>
+  `<a class="srclink" href="${sourcesUrl(m.id)}">` +
+  `${esc(T("source"))}: ${esc(sourceShort(m))}` +
+  `${periodOf(m) ? " · " + esc(periodOf(m)) : ""}</a>`;
+const sourcesLink = () =>
+  `<a class="srclink" href="data.html?lang=${LANG}#sources">${esc(T("sources"))}</a>`;
+/* Denominator/caveat note stays in place, visible (not in Details). */
+const noteLine = m => {
+  const note = m.id === "summer_lst_population_weighted" ? T("lst_note")
+             : m.note_key ? T(m.note_key) : "";
+  return note ? `<div class="meta">${esc(note)}</div>` : "";
+};
 const periodOf = m => {
   const p = m.period ||
     (m.years && m.years.length ? `${m.years[0]}–${m.years[m.years.length - 1]}` : "");
@@ -163,11 +184,20 @@ const periodOf = m => {
   /* Long registry periods are English method notes; the caption/legend
      shows the year span only (method stays in source/note), never a
      raw English sentence. Short periods get their words localised. */
-  if (p.length > 48) {
-    const years = p.match(/\d{4}\s*[\u2013-]\s*\d{4}|\d{4}/g) || [];
+  if (p.length > 40) {
+    /* Year span(s) only: two spans for change-vs-baseline periods,
+       first–last for year lists (Esri 2017, 2020, 2025 -> 2017–2025),
+       underscore spans (HighResMIP 2031_2050) read as spans. */
+    const spans = p.match(/\d{4}\s*[\u2013_-]\s*\d{4}/g) || [];
     const circa = /circa/i.test(p)
       ? ["taxminan ", "тахминан ", "shama menen ", "около ", "circa "][i] : "";
-    return years.length ? circa + years[0].replace(/\s*-\s*/, "–") : "";
+    if (spans.length)
+      return circa + spans.slice(0, 2)
+        .map(x => x.replace(/\s*[\u2013_-]\s*/, "–")).join(" / ");
+    const years = p.match(/\d{4}/g) || [];
+    if (years.length > 1)
+      return circa + years[0] + "–" + years[years.length - 1];
+    return years.length ? circa + years[0] : "";
   }
   const words = [
     [/share of dominant class/gi, ["ustun sinf uluşi", "устун синф улуши", "ústin klass úlesi", "доля доминирующего класса", "share of dominant class"]],
@@ -180,6 +210,7 @@ const periodOf = m => {
     [/\bmodelled\b/gi, ["modellaştirilgan", "моделлаштирилган", "modellestirilgen", "модельный", "modelled"]],
     [/\bbaseline\b/gi, ["bazaviy", "базавий", "bazalıq", "базовый", "baseline"]],
     [/\bsummer\b/gi, ["yoz", "ёз", "jaz", "лето", "summer"]],
+    [/static ecoregion map/gi, ["statik ekoregion xaritasi", "статик экорегион харитаси", "statik ekoregion kartası", "статичная карта экорегионов", "static ecoregion map"]],
   ];
   let out = p.replace(/\s+vs\s+/g, " / ").replace(/(\d{4})-(\d{4})/g, "$1–$2");
   for (const [re, w] of words) out = out.replace(re, w[i]);
@@ -373,9 +404,9 @@ function renderChrome(active) {
   $("chrome").querySelectorAll("[data-lang]").forEach(b =>
     b.addEventListener("click", () => window.OI.setLang(b.dataset.lang)));
   $("foot").innerHTML = `<footer><p>${esc(T("footer_note"))}</p>` +
-    `<p>${esc(T("unep_attribution"))}<br>` +
-    `Weather/climate data: <a href="https://open-meteo.com/">Open-Meteo</a> ` +
-    `(Copernicus/ECMWF, CC BY 4.0)</p></footer>`;
+    `<p>${esc(T("unep_attribution_short"))} ` +
+    `<a href="https://open-meteo.com/">Open-Meteo</a> ` +
+    `(Copernicus/ECMWF, CC BY 4.0) · ${sourcesLink()}</p></footer>`;
   /* page functions set document.title */
 }
 
@@ -488,15 +519,12 @@ async function cardHtml(m, code, regionCode) {
   if (m.id === "baseline_water_stress") extra = await aqueductExtra(resolveKey(s, geoCode));
   const combined = resolveKey(s, geoCode).includes("+");
   const detail = (isCategorical(m) ? ""
-      : trendSvg(points(s, geoCode), unitLabel(m), null)) +
-    extra +
-    (m.note_key ? `<div class="meta">${esc(T(m.note_key))}</div>` : "") +
-    (m.id === "summer_lst_population_weighted"
-      ? `<div class="meta">${esc(T("lst_note"))}</div>` : "");
+      : trendSvg(points(s, geoCode), unitLabel(m), null)) + extra;
   return `<article class="row"><div class="rhead">` +
-    `<div class="rname">${esc(indLabel(m))}<small>${geoBadge(m)}${combined ? " · " + esc(T("combined_namangan")) : ""} · ${esc(T("source"))}: ${esc(m.source)}</small></div>` +
+    `<div class="rname">${esc(indLabel(m))}<small>${geoBadge(m)}${combined ? " · " + esc(T("combined_namangan")) : ""} · ${sourceLine(m)}</small></div>` +
     `<div class="rval">${l ? fmtInd(m, l.value) + " <small>" + esc(unitLabel(m)) + "</small>" : "—"}</div></div>` +
     `<div class="rmeta">${l ? esc(whenLabel(m, l)) : esc(T("no_data"))}${bench ? " · " + esc(bench) : ""}${regionMedianNote ? " · " + esc(regionMedianNote) : ""}</div>` +
+    noteLine(m) +
     (detail ? `<details><summary>${esc(T("details"))}</summary>${detail}</details>` : "") +
     `</article>`;
 }
@@ -574,7 +602,7 @@ async function landing() {
       ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
       `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
       pointNote(m) +
-      `<br><small>${esc(T("source"))}: ${esc(m.source)}</small>`;
+      `<br><small>${sourceLine(m)}</small>`;
   }
   document.querySelectorAll("[data-theme]").forEach(b =>
     b.addEventListener("click", () => showTheme(b.dataset.theme)));
@@ -1017,7 +1045,8 @@ async function profile(code) {
       `<strong>${l ? fmtInd(m, l.value) + " <small>" + esc(unitLabel(m)) + "</small>" : "—"}</strong>` +
       `<div class="meta">${l && !/see series/i.test(whenLabel(m, l)) ? esc(whenLabel(m, l)) : l ? "" : esc(T("no_data"))}` +
       (resolveKey(s, geoCode).includes("+")
-        ? " · " + esc(T("combined_namangan")) : "") + `</div></div>`;
+        ? " · " + esc(T("combined_namangan")) : "") +
+      ` · ${sourceLine(m)}</div></div>`;
   }))).join("");
 
   /* temperature context tile (allowed context, live Open-Meteo point) */
@@ -1056,7 +1085,7 @@ async function profile(code) {
         data.map(mp => `<td class="num">${fmtVal(mp.get(d.soato_code))}</td>`).join("") + `</tr>`)
       .join("");
     $("regtable").innerHTML = `<table><thead><tr><th>${esc(T("district"))}</th>` +
-      cols.map(id => `<th class="num">${esc(indLabel(meta(id)))} (${esc(unitLabel(meta(id)))})</th>`).join("") +
+      cols.map(id => `<th class="num">${esc(indLabel(meta(id)))} (${esc(unitLabel(meta(id)))})<br><small>${sourceLine(meta(id))}</small></th>`).join("") +
       `</tr></thead><tbody>${rows}</tbody></table>`;
   }
 }
@@ -1096,9 +1125,9 @@ async function aral() {
   ]);
   $("aralchart").innerHTML = aralChartSvg(krav, chang);
   $("aralchartcap").innerHTML =
-    `<small>${esc(T("note_aral_published"))}<br>${esc(T("source"))}: ` +
-    `${esc(meta("aral_sea_remaining_water_area_kravtsova_2005").source)}; ` +
-    `${esc(meta("aral_sea_remaining_water_area_chang_2025").source)}</small>`;
+    `<small>${esc(T("note_aral_published"))}<br>` +
+    `${sourceLine(meta("aral_sea_remaining_water_area_kravtsova_2005"))} · ` +
+    `${sourceLine(meta("aral_sea_remaining_water_area_chang_2025"))}</small>`;
   const r = win.record;
   const metric = (k, v) =>
     `<tr><td>${esc(T(k))}</td><td class="num">${fmtVal(v)} ${esc(unitLabel({unit: "km2"}))}</td></tr>`;
@@ -1113,7 +1142,7 @@ async function aral() {
     metric("gsw_exposed_proxy", r.ever_water_minus_seasonality_any_km2) +
     metric("gsw_lost_permanent", r.transition_lost_permanent_km2) +
     `</tbody></table></div>` +
-    `<p class="note"><small>${esc(T("source"))}: ${esc(meta("aral_exposed_bed_area").source)}</small></p>`;
+    `<p class="note"><small>${sourceLine(meta("aral_exposed_bed_area"))}</small></p>`;
   $("aral-cards").innerHTML =
     await cardHtml(meta("aral_sea_remaining_water_area_kravtsova_2005"), "1700", "1700") +
     await cardHtml(meta("aral_sea_remaining_water_area_chang_2025"), "1700", "1700");
@@ -1264,7 +1293,7 @@ async function plates() {
         `<p class="note">${esc(T("gw_book"))}</p></section>`;
     }
   }
-  html += `<p class="note">${esc(T("unep_attribution"))}</p>`;
+  html += `<p class="note">${esc(T("unep_attribution_short"))} · ${sourcesLink()}</p>`;
   $("app").innerHTML = html;
   /* v0.9.0: all plate series fetch in parallel (was serial awaits);
      every section is already in the DOM, so anchors/print behave
@@ -1284,7 +1313,7 @@ async function plates() {
       ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
       `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
       pointNote(m) + `<br>` +
-      `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
+      `<small>${sourceLine(m)}</small>`;
   }));
   const hzData = await hzPromise;
   const viewLabel = {baseline: T("hazard_baseline"),
@@ -1326,7 +1355,7 @@ async function plates() {
             `<span class="sw" style="background:${colour}"></span> ${esc(catLabel(m, v))}`).join(" · ") +
           (Object.values(ser.values || {}).some(v => v == null)
             ? ` · <span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}` : "") +
-          `</span><br><small>${esc(T("source"))}: ${esc(m.source)}</small>`;
+          `</span><br><small>${sourceLine(m)}</small>`;
       } else {
         const scale = drawChoropleth($("extra-map-" + id), m, ser, 980, 560);
         const pal = IND_PALETTES[m.id] || PALETTES[m.theme] || PALETTES.land;
@@ -1336,7 +1365,7 @@ async function plates() {
           ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
           `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
           pointNote(m) + `<br>` +
-          `<small>${esc(T("source"))}: ${esc(m.source)}</small>`;
+          `<small>${sourceLine(m)}</small>`;
       }
     }));
   const gw = await gwPromise;
@@ -1344,7 +1373,7 @@ async function plates() {
   $("gw-cap").innerHTML =
     `<b>${esc(T("gw_trend"))}: ${fmtVal(gw.trend_2003_2022_mm_per_year)} ± ` +
     `${fmtVal(gw.trend_se_mm_per_year)} ${esc(unitLabel({unit: "mm"}))}</b><br>` +
-    `<small>${esc(T("source"))}: ${esc(gw.source)}</small>`;
+    `<small>${sourceLine(meta("groundwater_storage_anomaly_g3p"))}</small>`;
 }
 
 /* Categorical choropleth (Köppen class / ecoregion name): fixed
@@ -1409,10 +1438,29 @@ function gwChartSvg(gw) {
     [2005, 2010, 2015, 2020].map(yearLab).join("") + `</svg>`;
 }
 
-/* ---------- data centre ---------- */
+/* ---------- data centre + About/Sources (v0.9.1) ----------
+   The catalogue shows the short source + period; the full citation,
+   licence and source URLs for every series render once here, in
+   #sources (one anchored entry per series, #src-<id>), with the
+   site-level attributions that must be preserved in full: UNEP
+   non-commercial educational acknowledgement, OpenStreetMap/HDX
+   ODbL boundaries, Open-Meteo/Copernicus CC BY 4.0, IMRS/HSE
+   structure. Downloads keep the full attribution in the files. */
 async function dataCentre() {
   renderChrome("data.html");
   document.title = `${T("data_centre")} — ${T("site_name")}`;
+  const srcEntry = (id, title, short, body) =>
+    `<article class="srcitem" id="src-${id}"><h3>${esc(title)}</h3>` +
+    (short ? `<p class="meta">${esc(short)}</p>` : "") + body + `</article>`;
+  const fullEntry = m => srcEntry(m.id, indLabel(m),
+    `${sourceShort(m)}${periodOf(m) ? " · " + periodOf(m) : ""} · ` +
+    `${T("geo_" + m.spatial_support)} · ${unitLabel(m)}`,
+    `<p>${esc(T("source"))}: ${esc(m.source)}</p>` +
+    (m.licence ? `<p>${esc(T("licence_label"))}: ${esc(m.licence)}</p>` : "") +
+    ((m.source_urls || []).length
+      ? `<p>` + m.source_urls.map(u =>
+          `<a href="${esc(u)}">${esc(u)}</a>`).join("<br>") + `</p>` : "") +
+    `<p><a href="${esc(m.series_file)}" download>JSON</a></p>`);
   $("app").innerHTML =
     `<h1>${esc(T("data_centre"))}</h1><div class="rule"></div>` +
     `<p class="tagline">${esc(T("data_intro"))}</p>` +
@@ -1433,28 +1481,50 @@ async function dataCentre() {
      "data/climate_hazards.json", "data/groundwater_g3p.json", "data/manifest.json",
      "data/atlas/provenance.json", "data/atlas/qa_checks.json"]
       .map(href => `<a href="${href}" download>${esc(href.split("/").pop())}</a>`).join(" · ") +
-    `</p>` +
-    `<h2>${esc(T("licences"))}</h2><p class="note">${esc(T("footer_note"))}</p>` +
-    `<p class="note">${esc(T("unep_attribution"))}</p>` +
-    `<p class="note">Weather/climate data: <a href="https://open-meteo.com/">Open-Meteo</a> ` +
-    `(Copernicus/ECMWF, CC BY 4.0). ` +
-    `Full carve-outs: <a href="LICENSE-DATA.md">LICENSE-DATA.md</a>.</p>` +
-    `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${TUMAN_LANG}">${esc(T("see_tuman"))}</a></p>`;
+    `</p><p class="note">${esc(T("downloads_attribution_note"))}</p>` +
+    `<section id="about"><h2>${esc(T("about"))}</h2>` +
+    `<p class="note">${esc(T("about_intro"))}</p>` +
+    `<p class="note">${esc(T("cite_this"))}</p>` +
+    `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${TUMAN_LANG}">${esc(T("see_tuman"))}</a></p></section>` +
+    `<section id="sources"><h2>${esc(T("full_citations"))}</h2>` +
+    `<p class="note">${esc(T("sources_intro"))}</p>` +
+    srcEntry("boundaries", T("boundaries_attribution"), "OpenStreetMap + HDX (ODbL)",
+      `<p>${esc(T("footer_note"))}</p>` +
+      `<p><a href="data/boundaries.geojson" download>boundaries.geojson</a> · ` +
+      `<a href="LICENSE-DATA.md">LICENSE-DATA.md</a></p>`) +
+    srcEntry("unep", "UNEP (2025)", T("unep_attribution_short"),
+      `<p>${esc(T("unep_attribution"))}</p>` +
+      `<p><a href="data/atlas/provenance.json" download>provenance.json</a> · ` +
+      `<a href="LICENSE-DATA.md">LICENSE-DATA.md</a></p>`) +
+    srcEntry("imrs-hse", "IMRS/HSE Atlas (2026)", "",
+      `<p>${esc(T("imrs_attribution"))}</p>` +
+      `<p><a href="data/climate_hazards.json" download>climate_hazards.json</a></p>`) +
+    srcEntry("open-meteo", "Open-Meteo", T("openmeteo_attribution"),
+      `<p><a href="https://open-meteo.com/">https://open-meteo.com/</a> ` +
+      `(Copernicus/ECMWF, CC BY 4.0)</p>`) +
+    REGISTRY.indicators.map(fullEntry).join("") +
+    `<p class="note">${esc(T("licences"))}: ` +
+    `<a href="LICENSE-DATA.md">LICENSE-DATA.md</a> · ` +
+    `<a href="CITATION.cff">CITATION.cff</a></p></section>`;
   function render(filter) {
     $("catalogue").innerHTML = REGISTRY.indicators
       .filter(m => !filter || m.theme === filter || (m.also_in || []).includes(filter))
-      .map(m => `<tr><td>${esc(indLabel(m))}` +
-        (m.note_key ? `<div class="meta">${esc(T(m.note_key))}</div>` : "") +
-        (m.id === "summer_lst_population_weighted"
-          ? `<div class="meta">${esc(T("lst_note"))}</div>` : "") + `</td>` +
+      .map(m => `<tr><td>${esc(indLabel(m))}` + noteLine(m) + `</td>` +
         `<td>${esc(T("theme_" + m.theme))}</td>` +
         `<td>${esc(T("geo_" + m.spatial_support))}</td>` +
         `<td>${esc(periodOf(m))}</td><td>${esc(unitLabel(m))}</td>` +
-        `<td>${esc(m.source)}</td>` +
+        `<td><a class="srclink" href="#src-${esc(m.id)}">${esc(sourceShort(m))}</a></td>` +
         `<td><a href="${esc(m.series_file)}" download>JSON</a></td></tr>`).join("");
   }
   $("themefilter").addEventListener("change", e => render(e.target.value));
   render("");
+  /* Deep links from figures elsewhere (data.html#src-<id>, #sources,
+     #about): the section renders client-side, so scroll explicitly. */
+  if (location.hash) {
+    const el = document.getElementById(
+      decodeURIComponent(location.hash.slice(1)));
+    if (el) el.scrollIntoView();
+  }
 }
 
 /* ---------- analytical report module (assets/report.js) ---------- */
@@ -1467,6 +1537,7 @@ window.OE = {
   meta, series, loadJSON, indLabel, unitLabel, periodOf, whenLabel,
   latest, latestAll, points, resolveKey, mapValue, median,
   isCategorical, catLabel, geoBadge, districtName, regionName,
+  sourceShort, sourceLine, sourcesUrl, sourcesLink, noteLine,
   profileUrl, locatorUrl, renderChrome, locatorHtml, drawLocator,
   drawChoropleth,
   featCentroid, gwChartSvg,

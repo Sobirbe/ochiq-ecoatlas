@@ -330,7 +330,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.9.0", "version 0.9.0 optimisation")
+check(ver["version"] == "0.9.1", "version 0.9.1 citations")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -413,9 +413,9 @@ for needle, msg in [
 for key in ["loc_july_temp", "loc_open", "loc_tap_again"]:
     check(f'"{key}"' in lang_js, f"neighbour language key {key}")
 check("neighbour_interactivity" in ver
-      and "0.9.0 optimisation" in ver["status"]
-      and "optimisation_v090" in ver,
-      "version.json neighbour interactivity + v0.9.0 optimisation status")
+      and "v0.9.1 citations" in ver["status"]
+      and "optimisation_v090" in ver and "citations_v091" in ver,
+      "version.json neighbour interactivity + v0.9.1 citations status")
 
 # Plate IX climate-risk hazards guard (v0.6.0): five IMRS/HSE hazards,
 # hazard-only; scenario switch only where open data exists (baseline,
@@ -605,8 +605,8 @@ for _needle in ["Carve-outs", "non-commercial educational",
                 "open-meteo.com", "Global Solar Atlas"]:
     check(_needle in _lic, f"LICENSE-DATA carve-out: {_needle}")
 check("open-meteo.com" in app and "globalsolaratlas.info" not in app
-      and "unep_attribution" in app,
-      "attribution on site: Open-Meteo + UNEP, no solar (Plate XII removed)")
+      and "unep_attribution" in app and "unep_attribution_short" in app,
+      "attribution on site: Open-Meteo + UNEP short/full, no solar (Plate XII removed)")
 from collections import Counter as _Counter
 _sc = _Counter(i.get("scope_class") for i in inds)
 check(_sc == {"ecological": 70, "allowed_context": 5},
@@ -626,7 +626,7 @@ for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.9.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.9.1" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -639,7 +639,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.9.0"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.9.1"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -672,7 +672,7 @@ with _tf.TemporaryDirectory() as _td:
         check(not os.path.isfile(os.path.join(_out, _gone)),
               f"not deployed: {_gone}")
     for _kept in ["index.html", "robots.txt", "sitemap.xml", "og.png",
-                  "assets/report.js", "docs/REPORT.md",
+                  "assets/report.js", "docs/REPORT.md", "CHANGELOG.md",
                   "docs/METHODS.md", "docs/REPRODUCIBILITY.md",
                   "data/registry.json", "data/manifest.json",
                   "data/climate_hazards.json",
@@ -689,7 +689,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "0.9.0", "manifest version 0.9.0 (regenerated)")
+check(_man["version"] == "0.9.1", "manifest version 0.9.1 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -740,7 +740,7 @@ check(len(_short_vals) == 5 and all(0 < len(v) <= 24 for v in _short_vals),
       f"short placeholders fit mobile in five languages {_short_vals}")
 for _word in ["taxminan", "oyna", "modellaştirilgan"]:
     check(_word in app, f"period word localised in captions: {_word}")
-check("p.length > 48" in app,
+check("p.length > 40" in app,
       "long English method periods shortened to year span in captions")
 for _needle, _msg in [
         ("text-overflow:ellipsis", "search placeholder ellipsis guard"),
@@ -946,8 +946,12 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=0.9.0' in _uz
-          and 'assets/style.css?v=0.9.0' in _uz,
+          and 'assets/locator.js?v=0.9.1' in _uz
+          and 'assets/style.css?v=0.9.1' in _uz
+          and "#src-pm25_exposure_population_weighted" in _uz
+          and "ACAG PM2.5" in _uz
+          and "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological" not in _uz
+          and "Sentinel-2 vegetation fraction via Ochiq Mahalla stage" not in _uz,
           "static neighbour link + headline tooltip + aria + script")
     _ru = open(os.path.join(_td, "district", "kumkurgan-district.ru.html"),
                encoding="utf-8").read()
@@ -1130,6 +1134,80 @@ check(ver["indicators_on_site"] == 75
 check(all(x not in _env for x in _REMOVED_SCOPE),
       "environment.csv carries no pressure rows")
 
+
+
+# --- Citations guard (v0.9.1) ---
+# Owner: remove full citation/reference repetition every district/
+# page, move full to About/Data. Figures show source_short + period
+# linked to data.html#src-<id>; full source/licence/URLs render once
+# in Data About/Sources; denominator/caveat notes stay visible in
+# place; downloads retain full attribution (UNEP acknowledgement,
+# OSM/HDX ODbL, CC BY/CC0 licence text preserved in full there).
+for _m in inds:
+    _c = _canon[_m["id"]]
+    check(bool(_m.get("source_short"))
+          and len(_m["source_short"]) <= 48
+          and _m["source_short"] != _m["source"]
+          and _c.get("source_short") == _m["source_short"],
+          f"{_m['id']} source_short short + canonical mirror")
+    check(_m.get("licence") == _c.get("licence")
+          and (_m.get("source_urls") or []) == (_c.get("source_urls") or []),
+          f"{_m['id']} licence/source_urls synced canonical -> site")
+    if _m.get("note_key"):
+        check(f'["{_m["note_key"]}",' in lang_js
+              and _c.get("note_key") == _m["note_key"],
+              f"{_m['id']} caveat note_key five languages + canonical")
+    _sf = load(_m["series_file"])
+    check(_sf.get("source_short") == _m["source_short"]
+          and _sf.get("licence") == _m["licence"]
+          and (_sf.get("source") == _m["source"]
+               or _m["id"] == "aral_exposed_bed_area"),
+          f"{_m['id']} series download retains full attribution")
+for _key in ["sources", "about", "full_citations", "sources_intro",
+             "about_intro", "cite_this", "licence_label",
+             "unep_attribution_short", "boundaries_attribution",
+             "imrs_attribution", "openmeteo_attribution",
+             "downloads_attribution_note", "note_cams_point",
+             "note_era5_point", "note_nex_coarse", "note_chelsa_baseline",
+             "note_hansen_loss", "note_flood_risk_score"]:
+    check(f'["{_key}",' in lang_js, f"citations language key {_key}")
+check(app.count("esc(m.source)") == 1
+      and 'id="about"' in app and 'id="sources"' in app
+      and 'id="src-${id}"' in app
+      and 'srcEntry("boundaries"' in app
+      and 'srcEntry("unep"' in app
+      and 'srcEntry("imrs-hse"' in app
+      and 'srcEntry("open-meteo"' in app,
+      "full source renders once: Data About/Sources anchored entries")
+check("sourceLine(m)" in app and "noteLine(m)" in app
+      and "sourcesLink()" in app and "unep_attribution_short" in app
+      and ".srclink{" in css and ".srcitem{" in css,
+      "short source + visible caveat + discreet Sources link wired")
+check("OE.sourceLine(m)" in _report and "OE.noteLine(m)" in _report
+      and "sourceFull" in _report
+      and "r.sourceFull" in _report,
+      "report short on page, full source in evidence CSV download")
+_bsd = text("scripts/build_static_districts.py")
+check("source_short" in _bsd and "#src-" in _bsd
+      and "caveat_" in _bsd and "?v=0.9.1" in _bsd,
+      "static pages short source + caveat + Sources anchor")
+_env_head = _env.splitlines()[0]
+check(_env_head.endswith("source_short,source,licence"),
+      "environment.csv attribution columns travel with rows")
+_prov = load("data/atlas/provenance.json")
+check("UNEP" in _prov["source"]["attribution_line"]
+      and "non-commercial" in _prov["source"]["attribution_line"],
+      "UNEP atlas download acknowledgement preserved in provenance")
+check("ODbL" in text("data/boundaries.geojson")[:400],
+      "boundary download ODbL attribution preserved")
+check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
+      and "## 0.9.1" in text("CHANGELOG.md")
+      and "CHANGELOG.md" in _stage_src,
+      "CHANGELOG 0.9.1 present and staged")
+check(full["version"] == "0.9.1"
+      and "0.9.1" in text("CITATION.cff")
+      and "version 0.9.1" in _lic,
+      "canonical registry/CITATION/LICENSE-DATA at 0.9.1")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

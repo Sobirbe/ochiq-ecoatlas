@@ -4,6 +4,13 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "modelled undefended fluvial hazard, assessment 2022 (current climate), 10-year return period",
+ "source_short": "World Bank flood hazard (2022)",
+ "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
+ "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+ "source_urls": [
+  "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
+  "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
+ ],
  "values": {
   "1703202": [
    1.7512

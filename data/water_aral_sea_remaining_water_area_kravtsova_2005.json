@@ -1,1 +1,48 @@
-{"id": "aral_sea_remaining_water_area_kravtsova_2005", "unit": "km2", "spatial_support": "national_context", "years": [1957, 1961, 1977, 1984, 1989, 1991, 1993, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003], "period": "1957–2003", "values": {"aral": [67100.0, 66400.0, 54900.0, 47400.0, 41500.0, 36600.0, 36000.0, 31300.0, 31200.0, 29700.0, 29300.0, 26700.0, 24200.0, 19300.0, 19370.0]}}
+{
+ "id": "aral_sea_remaining_water_area_kravtsova_2005",
+ "unit": "km2",
+ "spatial_support": "national_context",
+ "years": [
+  1957,
+  1961,
+  1977,
+  1984,
+  1989,
+  1991,
+  1993,
+  1996,
+  1997,
+  1998,
+  1999,
+  2000,
+  2001,
+  2002,
+  2003
+ ],
+ "period": "1957–2003",
+ "source_short": "Kravtsova (2005)",
+ "source": "Kravtsova (2005), shoreline interpretation from space images, ISPRS Table 1 — published series, not spliced with Chang et al.",
+ "licence": "Published values transcribed with citation (Kravtsova 2005, ISPRS)",
+ "source_urls": [
+  "https://www.isprs.org/proceedings/2005/ISRSE/html/papers/264.pdf"
+ ],
+ "values": {
+  "aral": [
+   67100.0,
+   66400.0,
+   54900.0,
+   47400.0,
+   41500.0,
+   36600.0,
+   36000.0,
+   31300.0,
+   31200.0,
+   29700.0,
+   29300.0,
+   26700.0,
+   24200.0,
+   19300.0,
+   19370.0
+  ]
+ }
+}

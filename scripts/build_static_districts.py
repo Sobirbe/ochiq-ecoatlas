@@ -7,6 +7,9 @@ committed), plus the full sitemap.xml. Canonical page is Uzbek Latin
 Karakalpak district names unsourced (0/206): Uzbek Latin fallback,
 never invented. Namangan city+district grid values are combined and
 labelled. Boundaries candidate research geometry, not official.
+v0.9.1 citations: headline rows show the short source + period only,
+linked to ../data.html#src-<id> (full citations once there); the
+headline caveat stays in the row. No full reference per district page.
 """
 import html, json, os, re, sys
 
@@ -40,16 +43,54 @@ T = {
  "combined": ["Namangan şahri va tumani birlaştirilgan (setka yiğindisi)", "Наманган шаҳри ва тумани бирлаштирилган (сетка йиғиндиси)", "Namangan qalası hám rayonu birlestirilgen (setka jıyındısı)", "Город Наманган и район объединены (агрегация по сетке)", "Namangan city and district combined (grid aggregate)"],
  "kaa_note": ["", "", "Rayon atları ózbek latınında: qaraqalpaqsha atlar ele dereklenbegen (0/206), oylap tabılmaydı.", "", ""],
  "cite": ["Iqtibos", "Иқтибос", "Sıltama", "Цитирование", "Citation"],
- "note": ["Har bir raqamda davr va manba körsatilgan. Çegaralar tadqiqot geometriyasi, rasmiy emas. Yetişmayotgan maʼlumot nol bilan töldirilmaydi.",
-          "Ҳар бир рақамда давр ва манба кўрсатилган. Чегаралар тадқиқот геометрияси, расмий эмас. Етишмаётган маълумот ноль билан тўлдирилмайди.",
-          "Hár bir sanda dáwir hám derek kórsetilgen. Shegaralar izertlew geometriyası, rásmiy emes. Jetispeytuǵın maǵlıwmat nol menen toltırılmaydı.",
-          "У каждой цифры указаны период и источник. Границы — исследовательская геометрия, не официальная. Отсутствующие данные не заменяются нулями.",
-          "Every figure shows its period and source. Boundaries are candidate research geometry, not official. Missing data is never filled with zero."],
+ "note": ["Har bir raqamda davr va qisqa manba körsatilgan; töliq iqtiboslar Maʼlumotlar sahifasida. Çegaralar tadqiqot geometriyasi, rasmiy emas. Yetişmayotgan maʼlumot nol bilan töldirilmaydi.",
+          "Ҳар бир рақамда давр ва қисқа манба кўрсатилган; тўлиқ иқтибослар Маълумотлар саҳифасида. Чегаралар тадқиқот геометрияси, расмий эмас. Етишмаётган маълумот ноль билан тўлдирилмайди.",
+          "Hár bir sanda dáwir hám qısqa derek kórsetilgen; tolıq sıltamalar Maǵlıwmatlar betinde. Shegaralar izertlew geometriyası, rásmiy emes. Jetispeytuǵın maǵlıwmat nol menen toltırılmaydı.",
+          "У каждой цифры указаны период и короткий источник; полные ссылки — на странице данных. Границы — исследовательская геометрия, не официальная. Отсутствующие данные не заменяются нулями.",
+          "Every figure shows its period and short source; full citations are on the Data page. Boundaries are candidate research geometry, not official. Missing data is never filled with zero."],
  "nation": ["Özbekiston", "Ўзбекистон", "Ózbekstan", "Узбекистан", "Uzbekistan"],
  "loc_july": ["Iyul örtaça harorati (1981–2010)", "Июл ўртача ҳарорати (1981–2010)", "Iyul ortasha temperaturası (1981–2010)", "Средняя температура июля (1981–2010)", "Mean July temperature (1981–2010)"],
  "loc_open": ["Oçiş →", "Очиш →", "Ashıw →", "Открыть →", "Open →"],
  "loc_tap": ["Oçiş uçun yana bosing", "Очиш учун яна босинг", "Ashıw ushın qayta basıń", "Нажмите ещё раз, чтобы открыть", "Tap again to open"],
  "people": ["kişi", "киши", "adam", "человек", "people"],
+ "sources": ["Manbalar", "Манбалар", "Derekler", "Источники", "Sources"],
+ "candidate_geometry": ["nomzod geometriya", "номзод геометрия",
+   "kandidat geometriya", "кандидатная геометрия", "candidate geometry"],
+ # Headline caveats stay beside the figure (v0.9.1); full citations
+ # live once on the Data page. Keyed by indicator id.
+ "caveat_pm25_exposure_population_weighted": [
+   "Sunʼiy yöldoşdan modellaştirilgan, aholi böyiça vaznlangan.",
+   "Сунъий йўлдошдан моделлаштирилган, аҳоли бўйича вазнланган.",
+   "Jasalma joldastan modellestirilgen, xalıq boyınsha salmaqlanǵan.",
+   "Модельная спутниковая оценка, взвешенная по населению.",
+   "Modelled satellite estimate, population-weighted."],
+ "caveat_chelsa_temperature_july_1981_2010": [
+   "Modellaştirilgan, stansiya ölçovi emas; baza ERA5 1991–2020 dan farq qiladi.",
+   "Моделлаштирилган, станция ўлчови эмас; база ERA5 1991–2020 дан фарқ қилади.",
+   "Modellestirilgen, stanciya ólshewi emes; baza ERA5 1991–2020 dan parıq qıladı.",
+   "Модельная оценка, не станционное измерение; база отличается от ERA5 1991–2020.",
+   "Modelled, not a station observation; baseline differs from ERA5 1991–2020."],
+ "caveat_vegetation_fraction_sentinel": [
+   "Ekin maydonlari ham kiradi.", "Экин майдонлари ҳам киради.",
+   "Egin maydanları da kiredi.", "Пашня включена.", "Cropland is included."],
+ "caveat_land_degradation_share_sdg1531": [
+   "Modellaştirilgan; rasmiy UNCCD hisoboti emas.",
+   "Моделлаштирилган; расмий UNCCD ҳисоботи эмас.",
+   "Modellestirilgen; rásmiy UNCCD esabatı emes.",
+   "Модельная оценка; не официальная отчётность UNCCD.",
+   "Modelled; not official UNCCD reporting."],
+ "caveat_baseline_water_stress": [
+   "Modellaştirilgan havza, maydon böyiça taqsimlangan — tumanda ölçanmagan.",
+   "Моделлаштирилган ҳавза, майдон бўйича тақсимланган — туманда ўлчанмаган.",
+   "Modellestirilgen basseyn, maydan boyınsha bólistirilgen — rayonda ólshenbegen.",
+   "Модельный бассейн, распределён по площади — в районе не измерялся.",
+   "Modelled basin allocated by area — not measured in the district."],
+ "caveat_district_area_context": [
+   "Nomzod çegara geometriyasidan (ODbL) — rasmiy maydon emas.",
+   "Номзод чегара геометриясидан (ODbL) — расмий майдон эмас.",
+   "Kandidat shegara geometriyasınan (ODbL) — rásmiy maydan emes.",
+   "Из кандидатной геометрии границ (ODbL) — не официальная площадь.",
+   "From candidate boundary geometry (ODbL) — not an official area."],
 }
 
 def slugify(s):
@@ -401,6 +442,44 @@ def value(series, code):
         return None, "+" in key
     return (v, None), "+" in key
 
+_PERIOD_WORDS = {
+    "modelled": ["modellaştirilgan", "моделлаштирилган",
+                 "modellestirilgen", "модельный", "modelled"],
+    "summer": ["yoz", "ёз", "jaz", "лето", "summer"],
+    "window": ["oyna", "ойна", "ayna", "окно", "window"],
+    "baseline": ["bazaviy", "базавий", "bazalıq", "базовый", "baseline"],
+}
+# Headline units in five languages (never the raw English registry
+# unit on a localised static page).
+_UNITS = {
+    "µg/m³": ["µg/m³", "мкг/м³", "µg/m³", "мкг/м³", "µg/m³"],
+    "°C": ["°C"] * 5,
+    "%": ["%"] * 5,
+    "% land degraded": ["% (degradatsiyalangan yer)",
+                        "% (деградацияланган ер)",
+                        "% (degradaciyalanǵan jer)",
+                        "% деградированных земель", "% land degraded"],
+    "score 0-5": ["ball (0–5)", "балл (0–5)", "ball (0–5)",
+                  "балл (0–5)", "score (0–5)"],
+    "people": ["kişi", "киши", "adam", "человек", "people"],
+    "km²": ["km²", "км²", "km²", "км²", "km²"],
+}
+
+def period_short(ind, li):
+    """Short period beside the figure: year span only for long
+    English method-note periods (full text on the Data page);
+    short period words localised."""
+    p = ind.get("period") or ""
+    if p == "candidate geometry":
+        return T["candidate_geometry"][li]
+    if len(p) > 24:
+        years = re.findall(r"\d{4}\s*[\u2013-]\s*\d{4}|\d{4}", p)
+        return years[0].replace("-", "\u2013") if years else ""
+    out = p.replace("-", "\u2013")
+    for en, words in _PERIOD_WORDS.items():
+        out = re.sub(r"\b" + en + r"\b", words[li], out, flags=re.I)
+    return out
+
 def fmt(v, dec, li):
     s = f"{float(v):,.{dec}f}"
     if li in (0, 1, 2, 3):
@@ -474,14 +553,21 @@ def generate(out_root):
                     val = T["nodata"][li]
                 else:
                     v, yr = got
-                    val = f"{fmt(v, dec, li)} {html.escape(ind['unit'])}"
+                    unit = _UNITS.get(ind["unit"], [ind["unit"]] * 5)[li]
+                    val = f"{fmt(v, dec, li)} {html.escape(unit)}"
                     if yr:
                         val += f" ({yr})"
+                caveat = T.get("caveat_" + hid, [""] * 5)[li]
                 rows.append(
                     f"<tr><th>{html.escape(ind['labels'][label_key])}</th>"
                     f"<td>{val}</td>"
-                    f"<td class='src'>{html.escape(ind['period'])} · "
-                    f"{T['source'][li]}: {html.escape(ind['source'])}</td></tr>")
+                    f"<td class='src'>{html.escape(period_short(ind, li))} · "
+                    f"<a class='srclink' href='../data.html?lang="
+                    f"{'uz' if lk == 'uz' else ('uz-Cyrl' if lk == 'uzc' else lk)}"
+                    f"#src-{hid}'>{T['source'][li]}: "
+                    f"{html.escape(ind.get('source_short') or ind['source'])}</a>"
+                    + (f"<br>{html.escape(caveat)}" if caveat else "")
+                    + "</td></tr>")
             lang_q = "uz" if lk == "uz" else ("uz-Cyrl" if lk == "uzc" else lk)
             desc = f"{name}, {rname}: PM2.5, temperature, vegetation, land degradation, water stress — {T['site'][li]}."
             page = f"""<!doctype html>
@@ -497,7 +583,7 @@ def generate(out_root):
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=0.9.0">
+<link rel="stylesheet" href="../assets/style.css?v=0.9.1">
 </head><body><main class="static-district">
 <p class="static-home"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
 {locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li], slugs, suffix, tips[li])}
@@ -507,9 +593,9 @@ def generate(out_root):
 {('<p>' + html.escape(T['kaa_note'][li]) + '</p>') if T['kaa_note'][li] else ''}
 <p><a href="../index.html?soato={code}&amp;lang={lang_q}">{html.escape(T['profile'][li])}</a> ·
 <a href="../index.html?soato={code}&amp;report=analytical&amp;lang={lang_q}">{html.escape(T['report'][li])}</a></p>
-<p class="static-note">{html.escape(T['note'][li])}</p>
+<p class="static-note">{html.escape(T['note'][li])} <a class="srclink" href="../data.html?lang={lang_q}#sources">{html.escape(T['sources'][li])}</a></p>
 <p class="static-note">{html.escape(T['cite'][li])}: {html.escape(T['site'][li])}, {html.escape(name)} ({code}), {self_url} (2026-12-26).</p>
-</main><script src="../assets/locator.js?v=0.9.0" defer></script></body></html>
+</main><script src="../assets/locator.js?v=0.9.1" defer></script></body></html>
 """
             with open(os.path.join(out, f"{slug}{suffix}.html"), "w", encoding="utf-8") as fh:
                 fh.write(page)

@@ -34,5 +34,7 @@
   "transition_new_seasonal_km2": 2892.546,
   "ever_water_minus_seasonality_any_km2": 45127.477,
   "note": "Exposed-bed proxy = maximum extent 1984-2024 minus water in any month of 2022-2024 epoch, inside the window. Includes delta water bodies; do not label as Aral Sea area. Sea-only annual areas: aral_area_published.csv."
- }
+ },
+ "source_short": "EC JRC/Google GSW v1.5",
+ "licence": "Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016"
 }

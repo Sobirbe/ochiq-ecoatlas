@@ -8,8 +8,8 @@
   "ru": "Окружающая среда и климат районов и регионов Узбекистана",
   "en": "Environment and climate of Uzbekistan's districts and regions"
  },
- "version": "0.9.0",
- "generated": "2026-12-26 v0.9.0 optimisation trim (111 -> 96) then pressure-scope removal (96 -> 75 on site)",
+ "version": "0.9.1",
+ "generated": "2026-12-26 v0.9.1 citations (source_short + note_key caveats; full source/licence unchanged)",
  "status": "pre-release registry: 6 carry-over + 69 published = 75 series on Ochiq EcoAtlas; 15 removed_optimisation and 26 removed_scope (v0.9.0, files retained in repo, not deployed), 13 candidate_later, 2 gap; 131 registered",
  "languages": [
   "uz-Latn",
@@ -334,7 +334,9 @@
    "ranking": "ranked_with_label",
    "series_file": "data/series/vegetation_fraction_sentinel.json",
    "period": "summer 2025",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Sentinel-2 via Ochiq Mahalla",
+   "note_key": "note_veg_crops"
   },
   {
    "indicator_id": "vegetation_change",
@@ -384,7 +386,9 @@
    "ranking": "ranked_with_label",
    "series_file": "data/series/vegetation_change.json",
    "period": "2019–20 vs 2024–26",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Sentinel-2 via Ochiq Mahalla",
+   "note_key": "note_veg_crops"
   },
   {
    "indicator_id": "summer_lst_population_weighted",
@@ -436,7 +440,8 @@
    "ranking": "ranked_with_label",
    "series_file": "data/series/summer_lst_population_weighted.json",
    "period": "summer 2025",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Landsat via Ochiq Mahalla"
   },
   {
    "indicator_id": "built_up_share_ghsl",
@@ -537,7 +542,9 @@
    "ranking": "ranked_with_label",
    "series_file": "data/series/climatic_water_deficit.json",
    "period": "1991–2020 baseline",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "TerraClimate via Ochiq Mahalla",
+   "note_key": "note_climatic_deficit"
   },
   {
    "indicator_id": "air_pollutant_emissions",
@@ -672,7 +679,8 @@
     2024,
     2025
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "SIAT"
   },
   {
    "indicator_id": "forest_area",
@@ -735,7 +743,8 @@
     2022,
     2023
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "SIAT"
   },
   {
    "indicator_id": "solid_waste_removed",
@@ -1100,7 +1109,8 @@
    "years": [
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "EC JRC/Google GSW v1.5"
   },
   {
    "indicator_id": "surface_water_permanent_share",
@@ -1153,7 +1163,8 @@
    "years": [
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "EC JRC/Google GSW v1.5"
   },
   {
    "indicator_id": "baseline_water_stress",
@@ -1206,7 +1217,8 @@
    "years": [
     2019
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "WRI Aqueduct 4.0"
   },
   {
    "indicator_id": "water_withdrawal_by_sector",
@@ -1347,7 +1359,8 @@
     2002,
     2003
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Kravtsova (2005)"
   },
   {
    "indicator_id": "aral_sea_remaining_water_area_chang_2025",
@@ -1405,7 +1418,8 @@
     2015,
     2019
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Chang et al. (2025)"
   },
   {
    "indicator_id": "aral_exposed_bed_area",
@@ -1458,7 +1472,8 @@
    "years": [
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "EC JRC/Google GSW v1.5"
   },
   {
    "indicator_id": "reservoir_lake_area_change",
@@ -1726,7 +1741,9 @@
    "years": [
     2019
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "WRI Aqueduct 4.0",
+   "note_key": "note_flood_risk_score"
   },
   {
    "indicator_id": "tree_cover_ge30_share_2000",
@@ -1775,7 +1792,8 @@
    "years": [
     2000
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Hansen GFC 2025 v1.13"
   },
   {
    "indicator_id": "tree_cover_loss_share_2001_2025",
@@ -1824,7 +1842,9 @@
    "years": [
     2025
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Hansen GFC 2025 v1.13",
+   "note_key": "note_hansen_loss"
   },
   {
    "indicator_id": "land_degradation_share_sdg1531",
@@ -1873,7 +1893,9 @@
    "years": [
     2023
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Trends.Earth SDG 15.3.1",
+   "note_key": "note_land_degradation"
   },
   {
    "indicator_id": "soil_salinity_share_ece_gt4",
@@ -1922,7 +1944,9 @@
    "years": [
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Wang et al. soil salinity maps",
+   "note_key": "note_salinity_modelled"
   },
   {
    "indicator_id": "soc_stock_0_30cm",
@@ -1964,7 +1988,9 @@
    "ranking": "ranked_with_label",
    "theme": "land",
    "period": "SoilGrids 2.0 baseline",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "ISRIC SoilGrids 2.0",
+   "note_key": "note_soc_modelled"
   },
   {
    "indicator_id": "biodiversity_intactness_msa",
@@ -2013,7 +2039,9 @@
    "years": [
     2015
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "GLOBIO4 (Schipper et al. 2020)",
+   "note_key": "note_msa_modelled"
   },
   {
    "indicator_id": "landslide_susceptibility_high_share",
@@ -2055,7 +2083,9 @@
    "ranking": "ranked_with_label",
    "theme": "hazards",
    "period": "modelled susceptibility",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "NASA LHASA",
+   "note_key": "note_landslide_susceptibility"
   },
   {
    "indicator_id": "pm25_exposure_population_weighted",
@@ -2113,7 +2143,9 @@
     2023,
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "ACAG PM2.5",
+   "note_key": "note_pm25_modelled"
   },
   {
    "indicator_id": "population_context",
@@ -2178,7 +2210,8 @@
     2025,
     2026
    ],
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_short": "SIAT"
   },
   {
    "indicator_id": "district_area_context",
@@ -2220,7 +2253,9 @@
    "ranking": "ranked_with_label",
    "theme": "context",
    "period": "candidate geometry",
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_short": "OpenStreetMap + HDX (ODbL)",
+   "note_key": "note_area_candidate"
   },
   {
    "indicator_id": "built_volume_density_ghsl",
@@ -4120,7 +4155,8 @@
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
    "note_key": "note_esri_residual",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Esri/Impact Observatory/Microsoft"
   },
   {
    "indicator_id": "landcover_built_share_esri",
@@ -4413,7 +4449,8 @@
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
    "note_key": "note_esri_residual",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Esri/Impact Observatory/Microsoft"
   },
   {
    "indicator_id": "landcover_rangeland_share_esri",
@@ -4510,7 +4547,8 @@
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
    "note_key": "note_esri_residual",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Esri/Impact Observatory/Microsoft"
   },
   {
    "indicator_id": "landcover_snow_ice_share_esri",
@@ -4607,7 +4645,8 @@
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
    "note_key": "note_esri_residual",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Esri/Impact Observatory/Microsoft"
   },
   {
    "indicator_id": "landcover_trees_share_esri",
@@ -4704,7 +4743,8 @@
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
    "note_key": "note_esri_residual",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Esri/Impact Observatory/Microsoft"
   },
   {
    "indicator_id": "landcover_water_share_esri",
@@ -4801,7 +4841,8 @@
    "update_path": "work/imrs/batchA scripts (zonal.py, run_esri_ghsl.py, crop extraction); publish only after review",
    "ranking": "ranked_with_label",
    "note_key": "note_esri_residual",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Esri/Impact Observatory/Microsoft"
   },
   {
    "indicator_id": "flood_hazard_undefended_10y_area_share",
@@ -4876,7 +4917,9 @@
    "theme": "hazards",
    "status": "published",
    "ranking": "ranked_with_label",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "World Bank flood hazard (2022)",
+   "note_key": "note_flood_undefended"
   },
   {
    "indicator_id": "flood_hazard_undefended_100y_area_share",
@@ -4951,7 +4994,9 @@
    "theme": "hazards",
    "status": "published",
    "ranking": "ranked_with_label",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "World Bank flood hazard (2022)",
+   "note_key": "note_flood_undefended"
   },
   {
    "indicator_id": "flood_hazard_undefended_500y_area_share",
@@ -5026,7 +5071,9 @@
    "theme": "hazards",
    "status": "published",
    "ranking": "ranked_with_label",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "World Bank flood hazard (2022)",
+   "note_key": "note_flood_undefended"
   },
   {
    "indicator_id": "flood_hazard_undefended_100y_depth_ge1m_area_share",
@@ -5101,7 +5148,9 @@
    "theme": "hazards",
    "status": "published",
    "ranking": "ranked_with_label",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "World Bank flood hazard (2022)",
+   "note_key": "note_flood_undefended"
   },
   {
    "indicator_id": "river_network_density_grit",
@@ -5547,7 +5596,9 @@
    "theme": "water",
    "status": "published",
    "ranking": "ranked_with_label",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "HydroLAKES v1.0",
+   "note_key": "note_hydrolakes"
   },
   {
    "indicator_id": "lake_reservoir_count_hydrolakes",
@@ -5622,7 +5673,9 @@
    "theme": "water",
    "status": "published",
    "ranking": "ranked_with_label",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "HydroLAKES v1.0",
+   "note_key": "note_hydrolakes"
   },
   {
    "indicator_id": "aral_west_east_water_area_cawater_september",
@@ -5825,7 +5878,9 @@
     2024,
     2025
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus CAMS via Open-Meteo",
+   "note_key": "note_cams_point"
   },
   {
    "indicator_id": "cams_dust_concentration_mean_annual_point",
@@ -5880,7 +5935,9 @@
     2024,
     2025
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus CAMS via Open-Meteo",
+   "note_key": "note_cams_point"
   },
   {
    "indicator_id": "cams_dust_days_daily_mean_gt100ug_annual_point",
@@ -5935,7 +5992,9 @@
     2024,
     2025
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus CAMS via Open-Meteo",
+   "note_key": "note_cams_point"
   },
   {
    "indicator_id": "cams_dust_days_daily_mean_gt50ug_annual_point",
@@ -5990,7 +6049,9 @@
     2024,
     2025
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus CAMS via Open-Meteo",
+   "note_key": "note_cams_point"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point",
@@ -6036,7 +6097,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
+   "note_key": "note_highresmip_point"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point",
@@ -6082,7 +6145,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
+   "note_key": "note_highresmip_point"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point",
@@ -6128,7 +6193,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
+   "note_key": "note_highresmip_point"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point",
@@ -6174,7 +6241,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
+   "note_key": "note_highresmip_point"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point",
@@ -6220,7 +6289,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
+   "note_key": "note_highresmip_point"
   },
   {
    "indicator_id": "cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point",
@@ -6266,7 +6337,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
+   "note_key": "note_highresmip_point"
   },
   {
    "indicator_id": "cmip6_precipitation_annual_2041_2060_ssp245_nex",
@@ -6313,7 +6386,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp245",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "NASA NEX-GDDP-CMIP6",
+   "note_key": "note_nex_coarse"
   },
   {
    "indicator_id": "cmip6_precipitation_annual_2041_2060_ssp585_nex",
@@ -6360,7 +6435,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "NASA NEX-GDDP-CMIP6",
+   "note_key": "note_nex_coarse"
   },
   {
    "indicator_id": "cmip6_precipitation_annual_historical_1995_2014_nex",
@@ -6407,7 +6484,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 1995–2014 mean",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "NASA NEX-GDDP-CMIP6",
+   "note_key": "note_nex_coarse"
   },
   {
    "indicator_id": "cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex",
@@ -6454,7 +6533,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp245 minus 1995–2014",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "NASA NEX-GDDP-CMIP6",
+   "note_key": "note_nex_coarse"
   },
   {
    "indicator_id": "cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex",
@@ -6501,7 +6582,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp585 minus 1995–2014",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "NASA NEX-GDDP-CMIP6",
+   "note_key": "note_nex_coarse"
   },
   {
    "indicator_id": "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex",
@@ -6548,7 +6631,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp245 vs 1995–2014",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "NASA NEX-GDDP-CMIP6",
+   "note_key": "note_nex_coarse"
   },
   {
    "indicator_id": "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex",
@@ -6595,7 +6680,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp585 vs 1995–2014",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "NASA NEX-GDDP-CMIP6",
+   "note_key": "note_nex_coarse"
   },
   {
    "indicator_id": "elevation_max_copernicus_dem_glo90",
@@ -6641,7 +6728,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "ranked_with_label",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; maximum of 250 m cells, not summit elevation",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus DEM GLO-90",
+   "note_key": "note_dem_dsm"
   },
   {
    "indicator_id": "elevation_mean_copernicus_dem_glo90",
@@ -6687,7 +6776,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "ranked_with_label",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus DEM GLO-90",
+   "note_key": "note_dem_dsm"
   },
   {
    "indicator_id": "elevation_min_copernicus_dem_glo90",
@@ -6733,7 +6824,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "ranked_with_label",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus DEM GLO-90",
+   "note_key": "note_dem_dsm"
   },
   {
    "indicator_id": "era5_air_temperature_mean_annual_point_context",
@@ -6851,7 +6944,9 @@
     2023,
     2024
    ],
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
+   "note_key": "note_era5_point"
   },
   {
    "indicator_id": "era5_precipitation_annual_point",
@@ -6969,7 +7064,9 @@
     2023,
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
+   "note_key": "note_era5_point"
   },
   {
    "indicator_id": "era5_precipitation_normal_1991_2020_point",
@@ -7016,7 +7113,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "1991–2020 mean of annual totals, ERA5 point (modelled)",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
+   "note_key": "note_era5_point"
   },
   {
    "indicator_id": "era5_reference_evapotranspiration_et0_annual_point",
@@ -7134,7 +7233,9 @@
     2023,
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
+   "note_key": "note_era5_point"
   },
   {
    "indicator_id": "era5_reference_evapotranspiration_et0_normal_1991_2020_point",
@@ -7181,7 +7282,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "not_ranked_coarse_modelled_or_point",
    "period": "1991–2020 mean of annual totals, ERA5 point (modelled)",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
+   "note_key": "note_era5_point"
   },
   {
    "indicator_id": "era5_soil_moisture_0_7cm_annual_point",
@@ -7251,7 +7354,9 @@
     2023,
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
+   "note_key": "note_era5_point"
   },
   {
    "indicator_id": "era5_soil_moisture_7_28cm_annual_point",
@@ -7321,7 +7426,9 @@
     2023,
     2024
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
+   "note_key": "note_era5_point"
   },
   {
    "indicator_id": "koppen_geiger_dominant_class_share_1991_2020",
@@ -7368,7 +7475,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "ranked_with_label",
    "period": "1991–2020 share of dominant class",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Beck et al. (2023) Köppen-Geiger",
+   "note_key": "note_dominant_by_area"
   },
   {
    "indicator_id": "koppen_geiger_dominant_class_share_2041_2070_ssp245",
@@ -7415,7 +7524,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "ranked_with_label",
    "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) share of dominant class",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Beck et al. (2023) Köppen-Geiger",
+   "note_key": "note_dominant_by_area"
   },
   {
    "indicator_id": "slope_mean_250m_copernicus_dem_glo90",
@@ -7461,7 +7572,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "ranked_with_label",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; slope computed on 250 m grid",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus DEM GLO-90",
+   "note_key": "note_dem_dsm"
   },
   {
    "indicator_id": "slope_share_ge15deg_250m_copernicus_dem_glo90",
@@ -7507,7 +7620,9 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially — Karakalpak strings are drafts, never treat as reviewed",
    "ranking": "ranked_with_label",
    "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; share of 250 m cells with slope >=15 degrees",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Copernicus DEM GLO-90",
+   "note_key": "note_dem_dsm"
   },
   {
    "indicator_id": "wind_speed_100m_mean",
@@ -7627,7 +7742,9 @@
    "theme": "biodiversity",
    "ranking": "ranked_with_label",
    "period": "2017 static ecoregion map",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "RESOLVE Ecoregions 2017",
+   "note_key": "note_dominant_by_area"
   },
   {
    "indicator_id": "chelsa_temperature_january_1981_2010",
@@ -7669,7 +7786,9 @@
    "ranking": "ranked_with_label",
    "theme": "context",
    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_short": "CHELSA V2.1",
+   "note_key": "note_chelsa_baseline"
   },
   {
    "indicator_id": "chelsa_temperature_july_1981_2010",
@@ -7711,7 +7830,9 @@
    "ranking": "ranked_with_label",
    "theme": "context",
    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_short": "CHELSA V2.1",
+   "note_key": "note_chelsa_baseline"
   },
   {
    "indicator_id": "chelsa_precipitation_january_1981_2010",
@@ -7753,7 +7874,9 @@
    "ranking": "ranked_with_label",
    "theme": "water",
    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "CHELSA V2.1",
+   "note_key": "note_chelsa_baseline"
   },
   {
    "indicator_id": "chelsa_precipitation_july_1981_2010",
@@ -7795,7 +7918,9 @@
    "ranking": "ranked_with_label",
    "theme": "water",
    "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "CHELSA V2.1",
+   "note_key": "note_chelsa_baseline"
   },
   {
    "indicator_id": "solar_pv_potential",
@@ -8194,7 +8319,9 @@
     2021,
     2022
    ],
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "G3P (Güntner et al. 2024)",
+   "note_key": "note_groundwater_national"
   },
   {
    "indicator_id": "koppen_geiger_dominant_class_1991_2020",
@@ -8236,7 +8363,9 @@
    "ranking": "ranked_with_label",
    "theme": "land",
    "period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Beck et al. (2023) Köppen-Geiger",
+   "note_key": "note_dominant_by_area"
   },
   {
    "indicator_id": "koppen_geiger_dominant_class_2041_2070_ssp245",
@@ -8278,7 +8407,9 @@
    "ranking": "ranked_with_label",
    "theme": "land",
    "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "Beck et al. (2023) Köppen-Geiger",
+   "note_key": "note_dominant_by_area"
   },
   {
    "indicator_id": "ecoregion_dominant_name",
@@ -8320,7 +8451,9 @@
    "ranking": "ranked_with_label",
    "theme": "biodiversity",
    "period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name",
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_short": "RESOLVE Ecoregions 2017",
+   "note_key": "note_dominant_by_area"
   }
  ],
  "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is a repo-only integration-status record, not deployed since v0.9.0. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win."

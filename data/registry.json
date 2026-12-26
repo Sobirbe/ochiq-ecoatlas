@@ -33,6 +33,7 @@
    "quality_flag": "official",
    "polarity": "higher_better",
    "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_short": "SIAT",
    "source_urls": [
     "https://siat.stat.uz/data/1570/"
    ],
@@ -66,7 +67,8 @@
    },
    "series_file": "data/series/protected_areas.json",
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)"
   },
   {
    "id": "forest_area",
@@ -84,6 +86,7 @@
    "quality_flag": "official",
    "polarity": "higher_better",
    "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_short": "SIAT",
    "source_urls": [
     "https://siat.stat.uz/data/3502/"
    ],
@@ -113,7 +116,8 @@
    },
    "series_file": "data/series/forest_area.json",
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)"
   },
   {
    "id": "vegetation_fraction_sentinel",
@@ -131,6 +135,7 @@
    "quality_flag": "modelled",
    "polarity": "higher_better",
    "source": "Sentinel-2 vegetation fraction via Ochiq Mahalla stage 11.2b3 (20/100 m sampling); includes crops",
+   "source_short": "Sentinel-2 via Ochiq Mahalla",
    "source_urls": [
     "https://github.com/Sobirbe/ochiq-mahalla"
    ],
@@ -148,7 +153,9 @@
    },
    "series_file": "data/series/vegetation_fraction_sentinel.json",
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "note_key": "note_veg_crops"
   },
   {
    "id": "vegetation_change",
@@ -166,6 +173,7 @@
    "quality_flag": "modelled",
    "polarity": "higher_better",
    "source": "Sentinel-2 vegetation fraction change via Ochiq Mahalla stage 11.2b4; includes crops",
+   "source_short": "Sentinel-2 via Ochiq Mahalla",
    "source_urls": [
     "https://github.com/Sobirbe/ochiq-mahalla"
    ],
@@ -183,7 +191,9 @@
    },
    "series_file": "data/series/vegetation_change.json",
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "note_key": "note_veg_crops"
   },
   {
    "id": "summer_lst_population_weighted",
@@ -203,6 +213,7 @@
    "quality_flag": "modelled",
    "polarity": "higher_worse",
    "source": "Landsat summer land-surface temperature (mean of pixel temporal medians) via Ochiq Mahalla stage 11.2b3; surface, not air, temperature",
+   "source_short": "Landsat via Ochiq Mahalla",
    "source_urls": [
     "https://github.com/Sobirbe/ochiq-mahalla"
    ],
@@ -222,7 +233,8 @@
    "series_file": "data/series/summer_lst_population_weighted.json",
    "note": "Land-surface temperature, not air temperature (Sobir's ruling: LST in, air temperature out).",
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)"
   },
   {
    "id": "climatic_water_deficit",
@@ -242,6 +254,7 @@
    "quality_flag": "modelled",
    "polarity": "higher_worse",
    "source": "TerraClimate climatic water deficit via Ochiq Mahalla stage 10.7; modelled water balance, not irrigation/drinking-water availability",
+   "source_short": "TerraClimate via Ochiq Mahalla",
    "source_urls": [
     "https://github.com/Sobirbe/ochiq-mahalla"
    ],
@@ -261,7 +274,8 @@
    "note_key": "note_climatic_deficit",
    "map_eligible": true,
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)"
   },
   {
    "id": "surface_water_extent_share",
@@ -279,6 +293,7 @@
    "quality_flag": "modelled",
    "polarity": "neutral",
    "source": "EC JRC / Google Global Surface Water v1.5 (1984–2024, ~30 m); Source: EC JRC/Google",
+   "source_short": "EC JRC/Google GSW v1.5",
    "source_urls": [
     "https://global-surface-water.appspot.com/download"
    ],
@@ -300,7 +315,8 @@
    "status": "published",
    "map_eligible": true,
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016"
   },
   {
    "id": "surface_water_permanent_share",
@@ -318,6 +334,7 @@
    "quality_flag": "modelled",
    "polarity": "neutral",
    "source": "EC JRC / Google Global Surface Water v1.5 seasonality epoch 2022–2024 (~30 m); Source: EC JRC/Google",
+   "source_short": "EC JRC/Google GSW v1.5",
    "source_urls": [
     "https://global-surface-water.appspot.com/download"
    ],
@@ -339,7 +356,8 @@
    "status": "published",
    "map_eligible": true,
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016"
   },
   {
    "id": "baseline_water_stress",
@@ -357,6 +375,7 @@
    "quality_flag": "modelled",
    "polarity": "higher_worse",
    "source": "WRI Aqueduct 4.0 baseline annual, HydroBASINS level 6 (modelled 1979–2019, PCR-GLOBWB 2); Source: WRI Aqueduct",
+   "source_short": "WRI Aqueduct 4.0",
    "source_urls": [
     "https://www.wri.org/data/aqueduct-global-maps-40-data"
    ],
@@ -378,7 +397,8 @@
    "status": "published",
    "map_eligible": true,
    "rankable": false,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "CC BY 4.0 (WRI Aqueduct); attribution: Source: WRI Aqueduct, accessed 2026-12-23"
   },
   {
    "id": "aral_sea_remaining_water_area_kravtsova_2005",
@@ -396,6 +416,7 @@
    "quality_flag": "modelled",
    "polarity": "higher_better",
    "source": "Kravtsova (2005), shoreline interpretation from space images, ISPRS Table 1 — published series, not spliced with Chang et al.",
+   "source_short": "Kravtsova (2005)",
    "source_urls": [
     "https://www.isprs.org/proceedings/2005/ISRSE/html/papers/264.pdf"
    ],
@@ -432,7 +453,8 @@
    "map_eligible": false,
    "show_in_profile": false,
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Published values transcribed with citation (Kravtsova 2005, ISPRS)"
   },
   {
    "id": "aral_sea_remaining_water_area_chang_2025",
@@ -450,6 +472,7 @@
    "quality_flag": "modelled",
    "polarity": "higher_better",
    "source": "Chang et al. (2025), Landsat-7 water extraction via Google Earth Engine, Water 17, 804, Table 1 — published series, not spliced with Kravtsova",
+   "source_short": "Chang et al. (2025)",
    "source_urls": [
     "https://doi.org/10.3390/w17060804"
    ],
@@ -477,7 +500,8 @@
    "map_eligible": false,
    "show_in_profile": false,
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "CC BY 4.0 article; values transcribed with citation (Chang et al. 2025)"
   },
   {
    "id": "aral_exposed_bed_area",
@@ -495,6 +519,7 @@
    "quality_flag": "modelled",
    "polarity": "higher_worse",
    "source": "EC JRC / Google Global Surface Water v1.5 window metrics (57.0–62.5E, 43.2–47.0N); Source: EC JRC/Google",
+   "source_short": "EC JRC/Google GSW v1.5",
    "source_urls": [
     "https://global-surface-water.appspot.com/download"
    ],
@@ -517,7 +542,8 @@
    "map_eligible": false,
    "show_in_profile": false,
    "rankable": true,
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "licence": "Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016"
   },
   {
    "id": "flood_risk_score",
@@ -525,6 +551,7 @@
    "unit": "score 0-5",
    "spatial_support": "district_aggregated_modelled_basin",
    "source": "WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded",
+   "source_short": "WRI Aqueduct 4.0",
    "labels": {
     "uz-Latn": "Suv toşqini xavfi (ball)",
     "uz-Cyrl": "Сув тошқини хавфи (балл)",
@@ -546,7 +573,10 @@
     ],
     "period": "baseline 1979-2019 modelled"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (WRI Aqueduct 4.0; attribution: Source: WRI Aqueduct)",
+   "note_key": "note_flood_risk_score"
   },
   {
    "id": "tree_cover_ge30_share_2000",
@@ -554,6 +584,7 @@
    "unit": "% of district",
    "spatial_support": "district_aggregated_grid",
    "source": "Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0",
+   "source_short": "Hansen GFC 2025 v1.13",
    "labels": {
     "uz-Latn": "Daraxt qoplami ≥30% uluşi, 2000",
     "uz-Cyrl": "Дарахт қоплами ≥30% улуши, 2000",
@@ -575,7 +606,9 @@
     ],
     "period": "2000"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)"
   },
   {
    "id": "tree_cover_loss_share_2001_2025",
@@ -583,6 +616,7 @@
    "unit": "% of district",
    "spatial_support": "district_aggregated_grid",
    "source": "Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly",
+   "source_short": "Hansen GFC 2025 v1.13",
    "labels": {
     "uz-Latn": "Daraxt qoplami yöqotilişi 2001–2025",
     "uz-Cyrl": "Дарахт қоплами йўқотилиши 2001–2025",
@@ -604,7 +638,10 @@
     ],
     "period": "2001-2025 gross loss"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
+   "note_key": "note_hansen_loss"
   },
   {
    "id": "land_degradation_share_sdg1531",
@@ -612,6 +649,7 @@
    "unit": "% land degraded",
    "spatial_support": "district_aggregated_grid",
    "source": "SDG 15.3.1 land degradation, 2008-2023 window, modelled",
+   "source_short": "Trends.Earth SDG 15.3.1",
    "labels": {
     "uz-Latn": "Yer degradatsiyasi uluşi (SDG 15.3.1)",
     "uz-Cyrl": "Ер деградацияси улуши (SDG 15.3.1)",
@@ -633,7 +671,10 @@
     ],
     "period": "2008-2023 window"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (Trends.Earth SDG 15.3.1 datasets v1.2, Zenodo 10.5281/zenodo.17514520; modelled default data, not official UNCCD reporting)",
+   "note_key": "note_land_degradation"
   },
   {
    "id": "soil_salinity_share_ece_gt4",
@@ -641,6 +682,7 @@
    "unit": "% area ECe>4 dS/m",
    "spatial_support": "district_aggregated_grid",
    "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
+   "source_short": "Wang et al. soil salinity maps",
    "labels": {
     "uz-Latn": "Şörlangan tuproq uluşi (ECe>4)",
     "uz-Cyrl": "Шўрланган тупроқ улуши (ECe>4)",
@@ -662,7 +704,10 @@
     ],
     "period": "2024 modelled"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
+   "note_key": "note_salinity_modelled"
   },
   {
    "id": "soc_stock_0_30cm",
@@ -670,6 +715,7 @@
    "unit": "t/ha",
    "spatial_support": "district_aggregated_grid",
    "source": "ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%",
+   "source_short": "ISRIC SoilGrids 2.0",
    "labels": {
     "uz-Latn": "Tuproq organik uglerodi zaxirasi 0–30 sm",
     "uz-Cyrl": "Тупроқ органик углероди захираси 0–30 см",
@@ -687,7 +733,10 @@
     "observations": 191,
     "period": "SoilGrids 2.0 baseline"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0)",
+   "note_key": "note_soc_modelled"
   },
   {
    "id": "biodiversity_intactness_msa",
@@ -695,6 +744,7 @@
    "unit": "MSA 0-1",
    "spatial_support": "district_aggregated_grid",
    "source": "GLOBIO mean species abundance 2015 modelled, not observed richness",
+   "source_short": "GLOBIO4 (Schipper et al. 2020)",
    "labels": {
     "uz-Latn": "Bioxilma-xillik butunligi (MSA)",
     "uz-Cyrl": "Биохилма-хиллик бутунлиги (MSA)",
@@ -716,7 +766,10 @@
     ],
     "period": "2015 modelled"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (GLOBIO4 mean species abundance 2015, Schipper et al. 2020)",
+   "note_key": "note_msa_modelled"
   },
   {
    "id": "landslide_susceptibility_high_share",
@@ -724,6 +777,7 @@
    "unit": "% area high/very high",
    "spatial_support": "district_aggregated_grid",
    "source": "Landslide susceptibility modelled, high/very-high share",
+   "source_short": "NASA LHASA",
    "labels": {
     "uz-Latn": "Köçki xavfi yuqori hudud uluşi",
     "uz-Cyrl": "Кўчки хавфи юқори ҳудуд улуши",
@@ -741,7 +795,10 @@
     "observations": 205,
     "period": "modelled susceptibility"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
+   "note_key": "note_landslide_susceptibility"
   },
   {
    "id": "pm25_exposure_population_weighted",
@@ -749,6 +806,7 @@
    "unit": "µg/m³",
    "spatial_support": "district_aggregated_grid",
    "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
+   "source_short": "ACAG PM2.5",
    "labels": {
     "uz-Latn": "PM2.5 taʼsiri (aholi bilan tortilgan)",
     "uz-Cyrl": "PM2.5 таъсири (аҳоли билан тортилган)",
@@ -770,7 +828,10 @@
     ],
     "period": "2015-2024 modelled"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (ACAG satellite PM2.5, Washington University in St. Louis, via Ochiq Mahalla; exact citation/DOI unverified)",
+   "note_key": "note_pm25_modelled"
   },
   {
    "id": "population_context",
@@ -778,6 +839,7 @@
    "unit": "people",
    "spatial_support": "district_measured",
    "source": "SIAT population, context only — allowed non-ecological context",
+   "source_short": "SIAT",
    "labels": {
     "uz-Latn": "Aholi (kontekst)",
     "uz-Cyrl": "Аҳоли (контекст)",
@@ -799,7 +861,9 @@
     ],
     "period": "2010-2026"
    },
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_urls": [],
+   "licence": "Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)"
   },
   {
    "id": "district_area_context",
@@ -807,6 +871,7 @@
    "unit": "km²",
    "spatial_support": "district_aggregated_grid",
    "source": "Candidate boundary geometry area, context only",
+   "source_short": "OpenStreetMap + HDX (ODbL)",
    "labels": {
     "uz-Latn": "Hudud maydoni (kontekst)",
     "uz-Cyrl": "Ҳудуд майдони (контекст)",
@@ -824,7 +889,10 @@
     "observations": 205,
     "period": "candidate geometry"
    },
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_urls": [],
+   "licence": "ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
+   "note_key": "note_area_candidate"
   },
   {
    "id": "landcover_bare_share_esri",
@@ -832,6 +900,7 @@
    "unit": "% of district area (valid classified pixels)",
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
+   "source_short": "Esri/Impact Observatory/Microsoft",
    "labels": {
     "uz-Latn": "Yalang yer uluşi (Esri)",
     "uz-Cyrl": "Яланг ер улуши (Esri)",
@@ -853,7 +922,13 @@
     "value_min": 0.0,
     "value_max": 66.628
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://livingatlas.arcgis.com/landcover/",
+    "https://registry.opendata.aws/io-lulc/",
+    "https://io-10m-annual-lulc.s3.us-west-2.amazonaws.com/"
+   ],
+   "licence": "CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)"
   },
   {
    "id": "landcover_flooded_vegetation_share_esri",
@@ -861,6 +936,7 @@
    "unit": "% of district area (valid classified pixels)",
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
+   "source_short": "Esri/Impact Observatory/Microsoft",
    "labels": {
     "uz-Latn": "Suv bosgan ösimlik uluşi (Esri)",
     "uz-Cyrl": "Сув босган ўсимлик улуши (Esri)",
@@ -882,7 +958,13 @@
     "value_min": 0.0,
     "value_max": 3.254
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://livingatlas.arcgis.com/landcover/",
+    "https://registry.opendata.aws/io-lulc/",
+    "https://io-10m-annual-lulc.s3.us-west-2.amazonaws.com/"
+   ],
+   "licence": "CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)"
   },
   {
    "id": "landcover_rangeland_share_esri",
@@ -890,6 +972,7 @@
    "unit": "% of district area (valid classified pixels)",
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
+   "source_short": "Esri/Impact Observatory/Microsoft",
    "labels": {
     "uz-Latn": "Yaylov/butazor uluşi (Esri)",
     "uz-Cyrl": "Яйлов/бутазор улуши (Esri)",
@@ -911,7 +994,13 @@
     "value_min": 0.0,
     "value_max": 95.719
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://livingatlas.arcgis.com/landcover/",
+    "https://registry.opendata.aws/io-lulc/",
+    "https://io-10m-annual-lulc.s3.us-west-2.amazonaws.com/"
+   ],
+   "licence": "CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)"
   },
   {
    "id": "landcover_snow_ice_share_esri",
@@ -919,6 +1008,7 @@
    "unit": "% of district area (valid classified pixels)",
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
+   "source_short": "Esri/Impact Observatory/Microsoft",
    "labels": {
     "uz-Latn": "Qor/muz uluşi (Esri)",
     "uz-Cyrl": "Қор/муз улуши (Esri)",
@@ -940,7 +1030,13 @@
     "value_min": 0.0,
     "value_max": 3.693
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://livingatlas.arcgis.com/landcover/",
+    "https://registry.opendata.aws/io-lulc/",
+    "https://io-10m-annual-lulc.s3.us-west-2.amazonaws.com/"
+   ],
+   "licence": "CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)"
   },
   {
    "id": "landcover_trees_share_esri",
@@ -948,6 +1044,7 @@
    "unit": "% of district area (valid classified pixels)",
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
+   "source_short": "Esri/Impact Observatory/Microsoft",
    "labels": {
     "uz-Latn": "Daraxtzor uluşi (Esri)",
     "uz-Cyrl": "Дарахтзор улуши (Esri)",
@@ -969,7 +1066,13 @@
     "value_min": 0.0,
     "value_max": 2.995
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://livingatlas.arcgis.com/landcover/",
+    "https://registry.opendata.aws/io-lulc/",
+    "https://io-10m-annual-lulc.s3.us-west-2.amazonaws.com/"
+   ],
+   "licence": "CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)"
   },
   {
    "id": "landcover_water_share_esri",
@@ -977,6 +1080,7 @@
    "unit": "% of district area (valid classified pixels)",
    "spatial_support": "district_aggregated_grid",
    "source": "Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc",
+   "source_short": "Esri/Impact Observatory/Microsoft",
    "labels": {
     "uz-Latn": "Suv qoplami uluşi (Esri)",
     "uz-Cyrl": "Сув қоплами улуши (Esri)",
@@ -998,7 +1102,13 @@
     "value_min": 0.0,
     "value_max": 24.733
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://livingatlas.arcgis.com/landcover/",
+    "https://registry.opendata.aws/io-lulc/",
+    "https://io-10m-annual-lulc.s3.us-west-2.amazonaws.com/"
+   ],
+   "licence": "CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)"
   },
   {
    "id": "flood_hazard_undefended_10y_area_share",
@@ -1006,6 +1116,7 @@
    "unit": "% of district area",
    "spatial_support": "district_aggregated_grid",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
+   "source_short": "World Bank flood hazard (2022)",
    "labels": {
     "uz-Latn": "Suv toşqini xavfi: 10 yillik qaytariliş davrida suv bosadigan maydon uluşi",
     "uz-Cyrl": "Сув тошқини хавфи: 10 йиллик қайтарилиш даврида сув босадиган майдон улуши",
@@ -1026,7 +1137,13 @@
     "max": 30.5701,
     "median": 1.7105
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
+    "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
+   ],
+   "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+   "note_key": "note_flood_undefended"
   },
   {
    "id": "flood_hazard_undefended_100y_area_share",
@@ -1034,6 +1151,7 @@
    "unit": "% of district area",
    "spatial_support": "district_aggregated_grid",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
+   "source_short": "World Bank flood hazard (2022)",
    "labels": {
     "uz-Latn": "Suv toşqini xavfi: 100 yillik qaytariliş davrida suv bosadigan maydon uluşi",
     "uz-Cyrl": "Сув тошқини хавфи: 100 йиллик қайтарилиш даврида сув босадиган майдон улуши",
@@ -1054,7 +1172,13 @@
     "max": 52.9871,
     "median": 3.5032
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
+    "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
+   ],
+   "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+   "note_key": "note_flood_undefended"
   },
   {
    "id": "flood_hazard_undefended_500y_area_share",
@@ -1062,6 +1186,7 @@
    "unit": "% of district area",
    "spatial_support": "district_aggregated_grid",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
+   "source_short": "World Bank flood hazard (2022)",
    "labels": {
     "uz-Latn": "Suv toşqini xavfi: 500 yillik qaytariliş davrida suv bosadigan maydon uluşi",
     "uz-Cyrl": "Сув тошқини хавфи: 500 йиллик қайтарилиш даврида сув босадиган майдон улуши",
@@ -1082,7 +1207,13 @@
     "max": 65.4582,
     "median": 4.4792
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
+    "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
+   ],
+   "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+   "note_key": "note_flood_undefended"
   },
   {
    "id": "flood_hazard_undefended_100y_depth_ge1m_area_share",
@@ -1090,6 +1221,7 @@
    "unit": "% of district area",
    "spatial_support": "district_aggregated_grid",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
+   "source_short": "World Bank flood hazard (2022)",
    "labels": {
     "uz-Latn": "Suv toşqini xavfi: 100 yillik davrda çuqurligi kamida 1 m bölgan maydon uluşi",
     "uz-Cyrl": "Сув тошқини хавфи: 100 йиллик даврда чуқурлиги камида 1 м бўлган майдон улуши",
@@ -1110,7 +1242,13 @@
     "max": 19.0206,
     "median": 0.6784
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
+    "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
+   ],
+   "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+   "note_key": "note_flood_undefended"
   },
   {
    "id": "lake_reservoir_area_share_hydrolakes",
@@ -1118,6 +1256,7 @@
    "unit": "% of district area",
    "spatial_support": "feature_polygon",
    "source": "HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS",
+   "source_short": "HydroLAKES v1.0",
    "labels": {
     "uz-Latn": "Köl va suv omborlari maydoni uluşi (HydroLAKES)",
     "uz-Cyrl": "Кўл ва сув омборлари майдони улуши (HydroLAKES)",
@@ -1138,7 +1277,13 @@
     "max": 38.4897,
     "median": 0.0157
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://www.hydrosheds.org/products/hydrolakes",
+    "https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10.gdb.zip"
+   ],
+   "licence": "CC BY 4.0 (verified on official HydroLAKES page + technical documentation). The inventory/task non-commercial assumption is NOT borne out for HydroLAKES itself; no NC restriction found. Attribute HydroLAKES/Messager et al. 2016.",
+   "note_key": "note_hydrolakes"
   },
   {
    "id": "lake_reservoir_count_hydrolakes",
@@ -1146,6 +1291,7 @@
    "unit": "lakes/reservoirs intersecting district",
    "spatial_support": "feature_polygon",
    "source": "HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS",
+   "source_short": "HydroLAKES v1.0",
    "labels": {
     "uz-Latn": "Köl va suv omborlari soni (HydroLAKES)",
     "uz-Cyrl": "Кўл ва сув омборлари сони (HydroLAKES)",
@@ -1166,7 +1312,13 @@
     "max": 118.0,
     "median": 1.0
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://www.hydrosheds.org/products/hydrolakes",
+    "https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10.gdb.zip"
+   ],
+   "licence": "CC BY 4.0 (verified on official HydroLAKES page + technical documentation). The inventory/task non-commercial assumption is NOT borne out for HydroLAKES itself; no NC restriction found. Attribute HydroLAKES/Messager et al. 2016.",
+   "note_key": "note_hydrolakes"
   },
   {
    "id": "cams_aerosol_optical_depth_mean_annual_point",
@@ -1174,6 +1326,7 @@
    "unit": "dimensionless",
    "spatial_support": "point_station",
    "source": "Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.",
+   "source_short": "Copernicus CAMS via Open-Meteo",
    "labels": {
     "uz-Latn": "Aerozol optik qalinligi (CAMS), nuqta",
     "uz-Cyrl": "Аэрозол оптик қалинлиги (CAMS), нуқта",
@@ -1197,7 +1350,12 @@
     ],
     "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/air-quality-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+   "note_key": "note_cams_point"
   },
   {
    "id": "cams_dust_concentration_mean_annual_point",
@@ -1205,6 +1363,7 @@
    "unit": "µg/m³",
    "spatial_support": "point_station",
    "source": "Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.",
+   "source_short": "Copernicus CAMS via Open-Meteo",
    "labels": {
     "uz-Latn": "Modellaştirilgan çang konsentratsiyasi (CAMS), nuqta",
     "uz-Cyrl": "Моделлаштирилган чанг концентрацияси (CAMS), нуқта",
@@ -1228,7 +1387,12 @@
     ],
     "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/air-quality-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+   "note_key": "note_cams_point"
   },
   {
    "id": "cams_dust_days_daily_mean_gt100ug_annual_point",
@@ -1236,6 +1400,7 @@
    "unit": "days/year",
    "spatial_support": "point_station",
    "source": "Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.",
+   "source_short": "Copernicus CAMS via Open-Meteo",
    "labels": {
     "uz-Latn": "Modellaştirilgan çang >100 mkg/m³ kunlar (CAMS), nuqta",
     "uz-Cyrl": "Моделлаштирилган чанг >100 мкг/м³ кунлар (CAMS), нуқта",
@@ -1259,7 +1424,12 @@
     ],
     "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/air-quality-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+   "note_key": "note_cams_point"
   },
   {
    "id": "cams_dust_days_daily_mean_gt50ug_annual_point",
@@ -1267,6 +1437,7 @@
    "unit": "days/year",
    "spatial_support": "point_station",
    "source": "Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.",
+   "source_short": "Copernicus CAMS via Open-Meteo",
    "labels": {
     "uz-Latn": "Modellaştirilgan çang >50 mkg/m³ kunlar (CAMS), nuqta",
     "uz-Cyrl": "Моделлаштирилган чанг >50 мкг/м³ кунлар (CAMS), нуқта",
@@ -1290,7 +1461,12 @@
     ],
     "period": "2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/air-quality-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+   "note_key": "note_cams_point"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point",
@@ -1298,6 +1474,7 @@
    "unit": "days/year",
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
     "uz-Latn": ">20 mm yoğin kunlari, tarixiy",
     "uz-Cyrl": ">20 мм ёғин кунлари, тарихий",
@@ -1317,7 +1494,12 @@
     "years": [],
     "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/climate-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "note_key": "note_highresmip_point"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point",
@@ -1325,6 +1507,7 @@
    "unit": "days/year",
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
     "uz-Latn": ">20 mm yoğin kunlari, tarixiy",
     "uz-Cyrl": ">20 мм ёғин кунлари, тарихий",
@@ -1344,7 +1527,12 @@
     "years": [],
     "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/climate-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "note_key": "note_highresmip_point"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point",
@@ -1352,6 +1540,7 @@
    "unit": "days",
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
     "uz-Latn": "Eng uzun quruq davr, tarixiy",
     "uz-Cyrl": "Энг узун қуруқ давр, тарихий",
@@ -1371,7 +1560,12 @@
     "years": [],
     "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/climate-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "note_key": "note_highresmip_point"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point",
@@ -1379,6 +1573,7 @@
    "unit": "days",
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
     "uz-Latn": "Eng uzun quruq davr, tarixiy",
     "uz-Cyrl": "Энг узун қуруқ давр, тарихий",
@@ -1398,7 +1593,12 @@
     "years": [],
     "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/climate-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "note_key": "note_highresmip_point"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point",
@@ -1406,6 +1606,7 @@
    "unit": "mm/day",
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
     "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), tarixiy",
     "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), тарихий",
@@ -1425,7 +1626,12 @@
     "years": [],
     "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/climate-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "note_key": "note_highresmip_point"
   },
   {
    "id": "cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point",
@@ -1433,6 +1639,7 @@
    "unit": "mm/day",
    "spatial_support": "point_station",
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
+   "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
     "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), tarixiy",
     "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), тарихий",
@@ -1452,7 +1659,12 @@
     "years": [],
     "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/climate-api"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "note_key": "note_highresmip_point"
   },
   {
    "id": "cmip6_precipitation_annual_2041_2060_ssp245_nex",
@@ -1460,6 +1672,7 @@
    "unit": "mm/year",
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
+   "source_short": "NASA NEX-GDDP-CMIP6",
    "labels": {
     "uz-Latn": "Yillik yoğin 2041–2060, SSP2-4.5",
     "uz-Cyrl": "Йиллик ёғин 2041–2060, SSP2-4.5",
@@ -1479,7 +1692,13 @@
     "years": [],
     "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp245"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/nex-gddp-cmip6/",
+    "https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/"
+   ],
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "note_key": "note_nex_coarse"
   },
   {
    "id": "cmip6_precipitation_annual_2041_2060_ssp585_nex",
@@ -1487,6 +1706,7 @@
    "unit": "mm/year",
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
+   "source_short": "NASA NEX-GDDP-CMIP6",
    "labels": {
     "uz-Latn": "Yillik yoğin 2041–2060, SSP5-8.5",
     "uz-Cyrl": "Йиллик ёғин 2041–2060, SSP5-8.5",
@@ -1506,7 +1726,13 @@
     "years": [],
     "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/nex-gddp-cmip6/",
+    "https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/"
+   ],
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "note_key": "note_nex_coarse"
   },
   {
    "id": "cmip6_precipitation_annual_historical_1995_2014_nex",
@@ -1514,6 +1740,7 @@
    "unit": "mm/year",
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
+   "source_short": "NASA NEX-GDDP-CMIP6",
    "labels": {
     "uz-Latn": "Yillik yoğin 1995–2014, CMIP6 ansambli",
     "uz-Cyrl": "Йиллик ёғин 1995–2014, CMIP6 ансамбли",
@@ -1533,7 +1760,13 @@
     "years": [],
     "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 1995–2014 mean"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/nex-gddp-cmip6/",
+    "https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/"
+   ],
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "note_key": "note_nex_coarse"
   },
   {
    "id": "cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex",
@@ -1541,6 +1774,7 @@
    "unit": "mm/year",
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
+   "source_short": "NASA NEX-GDDP-CMIP6",
    "labels": {
     "uz-Latn": "Yoğin özgarişi 2041–2060, SSP2-4.5",
     "uz-Cyrl": "Ёғин ўзгариши 2041–2060, SSP2-4.5",
@@ -1560,7 +1794,13 @@
     "years": [],
     "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp245 minus 1995–2014"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/nex-gddp-cmip6/",
+    "https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/"
+   ],
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "note_key": "note_nex_coarse"
   },
   {
    "id": "cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex",
@@ -1568,6 +1808,7 @@
    "unit": "mm/year",
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
+   "source_short": "NASA NEX-GDDP-CMIP6",
    "labels": {
     "uz-Latn": "Yoğin özgarişi 2041–2060, SSP5-8.5",
     "uz-Cyrl": "Ёғин ўзгариши 2041–2060, SSP5-8.5",
@@ -1587,7 +1828,13 @@
     "years": [],
     "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp585 minus 1995–2014"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/nex-gddp-cmip6/",
+    "https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/"
+   ],
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "note_key": "note_nex_coarse"
   },
   {
    "id": "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex",
@@ -1595,6 +1842,7 @@
    "unit": "%",
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
+   "source_short": "NASA NEX-GDDP-CMIP6",
    "labels": {
     "uz-Latn": "Yoğin özgarişi 2041–2060, SSP2-4.5 (%)",
     "uz-Cyrl": "Ёғин ўзгариши 2041–2060, SSP2-4.5 (%)",
@@ -1614,7 +1862,13 @@
     "years": [],
     "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp245 vs 1995–2014"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/nex-gddp-cmip6/",
+    "https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/"
+   ],
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "note_key": "note_nex_coarse"
   },
   {
    "id": "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex",
@@ -1622,6 +1876,7 @@
    "unit": "%",
    "spatial_support": "district_aggregated_grid",
    "source": "NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).",
+   "source_short": "NASA NEX-GDDP-CMIP6",
    "labels": {
     "uz-Latn": "Yoğin özgarişi 2041–2060, SSP5-8.5 (%)",
     "uz-Cyrl": "Ёғин ўзгариши 2041–2060, SSP5-8.5 (%)",
@@ -1641,7 +1896,13 @@
     "years": [],
     "period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp585 vs 1995–2014"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/nex-gddp-cmip6/",
+    "https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/"
+   ],
+   "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "note_key": "note_nex_coarse"
   },
   {
    "id": "elevation_max_copernicus_dem_glo90",
@@ -1649,6 +1910,7 @@
    "unit": "m above sea level (DSM)",
    "spatial_support": "district_aggregated_grid",
    "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
+   "source_short": "Copernicus DEM GLO-90",
    "labels": {
     "uz-Latn": "Eng yuqori balandlik, 250 m kataklar (Copernicus DEM GLO-90)",
     "uz-Cyrl": "Энг юқори баландлик, 250 м катаклар (Copernicus DEM GLO-90)",
@@ -1668,7 +1930,12 @@
     "years": [],
     "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; maximum of 250 m cells, not summit elevation"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/copernicus-dem/"
+   ],
+   "licence": "Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "note_key": "note_dem_dsm"
   },
   {
    "id": "elevation_mean_copernicus_dem_glo90",
@@ -1676,6 +1943,7 @@
    "unit": "m above sea level (DSM)",
    "spatial_support": "district_aggregated_grid",
    "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
+   "source_short": "Copernicus DEM GLO-90",
    "labels": {
     "uz-Latn": "Örtaça balandlik (Copernicus DEM GLO-90)",
     "uz-Cyrl": "Ўртача баландлик (Copernicus DEM GLO-90)",
@@ -1695,7 +1963,12 @@
     "years": [],
     "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/copernicus-dem/"
+   ],
+   "licence": "Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "note_key": "note_dem_dsm"
   },
   {
    "id": "elevation_min_copernicus_dem_glo90",
@@ -1703,6 +1976,7 @@
    "unit": "m above sea level (DSM)",
    "spatial_support": "district_aggregated_grid",
    "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
+   "source_short": "Copernicus DEM GLO-90",
    "labels": {
     "uz-Latn": "Eng past balandlik (Copernicus DEM GLO-90)",
     "uz-Cyrl": "Энг паст баландлик (Copernicus DEM GLO-90)",
@@ -1722,7 +1996,12 @@
     "years": [],
     "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/copernicus-dem/"
+   ],
+   "licence": "Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "note_key": "note_dem_dsm"
   },
   {
    "id": "era5_air_temperature_mean_annual_point_context",
@@ -1730,6 +2009,7 @@
    "unit": "°C",
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
    "labels": {
     "uz-Latn": "Örtaça havo harorati, ERA5 nuqtasi (kontekst)",
     "uz-Cyrl": "Ўртача ҳаво ҳарорати, ERA5 нуқтаси (контекст)",
@@ -1784,7 +2064,13 @@
     ],
     "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
    },
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/historical-weather-api",
+    "https://doi.org/10.24381/cds.f17050d7"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "note_key": "note_era5_point"
   },
   {
    "id": "era5_precipitation_annual_point",
@@ -1792,6 +2078,7 @@
    "unit": "mm/year",
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
    "labels": {
     "uz-Latn": "Yillik yoğin, ERA5 nuqtasi",
     "uz-Cyrl": "Йиллик ёғин, ERA5 нуқтаси",
@@ -1846,7 +2133,13 @@
     ],
     "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/historical-weather-api",
+    "https://doi.org/10.24381/cds.f17050d7"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "note_key": "note_era5_point"
   },
   {
    "id": "era5_precipitation_normal_1991_2020_point",
@@ -1854,6 +2147,7 @@
    "unit": "mm/year",
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
    "labels": {
     "uz-Latn": "Yoğin normasi 1991–2020, ERA5 nuqtasi",
     "uz-Cyrl": "Ёғин нормаси 1991–2020, ERA5 нуқтаси",
@@ -1873,7 +2167,13 @@
     "years": [],
     "period": "1991–2020 mean of annual totals, ERA5 point (modelled)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/historical-weather-api",
+    "https://doi.org/10.24381/cds.f17050d7"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "note_key": "note_era5_point"
   },
   {
    "id": "era5_reference_evapotranspiration_et0_annual_point",
@@ -1881,6 +2181,7 @@
    "unit": "mm/year",
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
    "labels": {
     "uz-Latn": "Etalon evapotranspiratsiya ET₀, ERA5 nuqtasi",
     "uz-Cyrl": "Эталон эвапотранспирация ET₀, ERA5 нуқтаси",
@@ -1935,7 +2236,13 @@
     ],
     "period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/historical-weather-api",
+    "https://doi.org/10.24381/cds.f17050d7"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "note_key": "note_era5_point"
   },
   {
    "id": "era5_reference_evapotranspiration_et0_normal_1991_2020_point",
@@ -1943,6 +2250,7 @@
    "unit": "mm/year",
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
    "labels": {
     "uz-Latn": "ET₀ normasi 1991–2020, ERA5 nuqtasi",
     "uz-Cyrl": "ET₀ нормаси 1991–2020, ERA5 нуқтаси",
@@ -1962,7 +2270,13 @@
     "years": [],
     "period": "1991–2020 mean of annual totals, ERA5 point (modelled)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/historical-weather-api",
+    "https://doi.org/10.24381/cds.f17050d7"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "note_key": "note_era5_point"
   },
   {
    "id": "era5_soil_moisture_0_7cm_annual_point",
@@ -1970,6 +2284,7 @@
    "unit": "m³/m³",
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
    "labels": {
     "uz-Latn": "Tuproq namligi 0–7 sm, ERA5 nuqtasi",
     "uz-Cyrl": "Тупроқ намлиги 0–7 см, ERA5 нуқтаси",
@@ -2000,7 +2315,13 @@
     ],
     "period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/historical-weather-api",
+    "https://doi.org/10.24381/cds.f17050d7"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "note_key": "note_era5_point"
   },
   {
    "id": "era5_soil_moisture_7_28cm_annual_point",
@@ -2008,6 +2329,7 @@
    "unit": "m³/m³",
    "spatial_support": "point_station",
    "source": "ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.",
+   "source_short": "ERA5 (Copernicus/ECMWF) via Open-Meteo",
    "labels": {
     "uz-Latn": "Tuproq namligi 7–28 sm, ERA5 nuqtasi",
     "uz-Cyrl": "Тупроқ намлиги 7–28 см, ERA5 нуқтаси",
@@ -2038,7 +2360,13 @@
     ],
     "period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://open-meteo.com/en/docs/historical-weather-api",
+    "https://doi.org/10.24381/cds.f17050d7"
+   ],
+   "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "note_key": "note_era5_point"
   },
   {
    "id": "koppen_geiger_dominant_class_share_1991_2020",
@@ -2046,6 +2374,7 @@
    "unit": "% of district area",
    "spatial_support": "district_aggregated_grid",
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.",
+   "source_short": "Beck et al. (2023) Köppen-Geiger",
    "labels": {
     "uz-Latn": "Ustun Köppen-Geiger sinfi uluşi 1991–2020",
     "uz-Cyrl": "Устун Köppen-Geiger синфи улуши 1991–2020",
@@ -2065,7 +2394,13 @@
     "years": [],
     "period": "1991–2020 share of dominant class"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://doi.org/10.6084/m9.figshare.21789074",
+    "https://doi.org/10.1038/s41597-023-02549-6"
+   ],
+   "licence": "CC BY 4.0 (Beck et al. 2023).",
+   "note_key": "note_dominant_by_area"
   },
   {
    "id": "koppen_geiger_dominant_class_share_2041_2070_ssp245",
@@ -2073,6 +2408,7 @@
    "unit": "% of district area",
    "spatial_support": "district_aggregated_grid",
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.",
+   "source_short": "Beck et al. (2023) Köppen-Geiger",
    "labels": {
     "uz-Latn": "Ustun sinf uluşi 2041–2070 SSP2-4.5",
     "uz-Cyrl": "Устун синф улуши 2041–2070 SSP2-4.5",
@@ -2092,7 +2428,13 @@
     "years": [],
     "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) share of dominant class"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://doi.org/10.6084/m9.figshare.21789074",
+    "https://doi.org/10.1038/s41597-023-02549-6"
+   ],
+   "licence": "CC BY 4.0 (Beck et al. 2023).",
+   "note_key": "note_dominant_by_area"
   },
   {
    "id": "slope_mean_250m_copernicus_dem_glo90",
@@ -2100,6 +2442,7 @@
    "unit": "degrees",
    "spatial_support": "district_aggregated_grid",
    "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
+   "source_short": "Copernicus DEM GLO-90",
    "labels": {
     "uz-Latn": "Örtaça qiyalik, 250 m panjara",
     "uz-Cyrl": "Ўртача қиялик, 250 м панжара",
@@ -2119,7 +2462,12 @@
     "years": [],
     "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; slope computed on 250 m grid"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/copernicus-dem/"
+   ],
+   "licence": "Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "note_key": "note_dem_dsm"
   },
   {
    "id": "slope_share_ge15deg_250m_copernicus_dem_glo90",
@@ -2127,6 +2475,7 @@
    "unit": "% of district area",
    "spatial_support": "district_aggregated_grid",
    "source": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.",
+   "source_short": "Copernicus DEM GLO-90",
    "labels": {
     "uz-Latn": "Qiyalik ≥15° maydon uluşi, 250 m panjara",
     "uz-Cyrl": "Қиялик ≥15° майдон улуши, 250 м панжара",
@@ -2146,7 +2495,12 @@
     "years": [],
     "period": "Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; share of 250 m cells with slope >=15 degrees"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://registry.opendata.aws/copernicus-dem/"
+   ],
+   "licence": "Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "note_key": "note_dem_dsm"
   },
   {
    "id": "ecoregion_dominant_share",
@@ -2154,6 +2508,7 @@
    "unit": "% of district area in dominant ecoregion",
    "spatial_support": "district_aggregated_grid",
    "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017)",
+   "source_short": "RESOLVE Ecoregions 2017",
    "labels": {
     "uz-Latn": "Ustun ekoregion uluşi (kontekst)",
     "uz-Cyrl": "Устун экорегион улуши (контекст)",
@@ -2181,7 +2536,13 @@
      "Central Asian northern desert": 4
     }
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [
+    "https://storage.googleapis.com/teow2016/Ecoregions2017.zip",
+    "https://doi.org/10.1093/biosci/bix014"
+   ],
+   "licence": "CC BY 4.0 (LICENSE attribute = 'CC-BY 4.0' on every feature)",
+   "note_key": "note_dominant_by_area"
   },
   {
    "id": "chelsa_temperature_january_1981_2010",
@@ -2189,6 +2550,7 @@
    "unit": "°C",
    "spatial_support": "district_aggregated_grid",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+   "source_short": "CHELSA V2.1",
    "labels": {
     "uz-Latn": "Yanvar örtaça harorati 1981–2010 (CHELSA)",
     "uz-Cyrl": "Январ ўртача ҳарорати 1981–2010 (CHELSA)",
@@ -2211,7 +2573,10 @@
     "observations": 205,
     "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
    },
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_urls": [],
+   "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "note_key": "note_chelsa_baseline"
   },
   {
    "id": "chelsa_temperature_july_1981_2010",
@@ -2219,6 +2584,7 @@
    "unit": "°C",
    "spatial_support": "district_aggregated_grid",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+   "source_short": "CHELSA V2.1",
    "labels": {
     "uz-Latn": "Iyul örtaça harorati 1981–2010 (CHELSA)",
     "uz-Cyrl": "Июл ўртача ҳарорати 1981–2010 (CHELSA)",
@@ -2241,7 +2607,10 @@
     "observations": 205,
     "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
    },
-   "scope_class": "allowed_context"
+   "scope_class": "allowed_context",
+   "source_urls": [],
+   "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "note_key": "note_chelsa_baseline"
   },
   {
    "id": "chelsa_precipitation_january_1981_2010",
@@ -2249,6 +2618,7 @@
    "unit": "mm/month",
    "spatial_support": "district_aggregated_grid",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+   "source_short": "CHELSA V2.1",
    "labels": {
     "uz-Latn": "Yanvar yoğini 1981–2010 (CHELSA)",
     "uz-Cyrl": "Январ ёғини 1981–2010 (CHELSA)",
@@ -2270,7 +2640,10 @@
     "observations": 205,
     "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "note_key": "note_chelsa_baseline"
   },
   {
    "id": "chelsa_precipitation_july_1981_2010",
@@ -2278,6 +2651,7 @@
    "unit": "mm/month",
    "spatial_support": "district_aggregated_grid",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+   "source_short": "CHELSA V2.1",
    "labels": {
     "uz-Latn": "Iyul yoğini 1981–2010 (CHELSA)",
     "uz-Cyrl": "Июл ёғини 1981–2010 (CHELSA)",
@@ -2299,7 +2673,10 @@
     "observations": 205,
     "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "note_key": "note_chelsa_baseline"
   },
   {
    "id": "groundwater_storage_anomaly_g3p",
@@ -2307,6 +2684,7 @@
    "unit": "mm",
    "spatial_support": "national_context",
    "source": "Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
+   "source_short": "G3P (Güntner et al. 2024)",
    "labels": {
     "uz-Latn": "Yer osti suvi zaxirasi anomaliyasi (G3P, mamlakat)",
     "uz-Cyrl": "Ер ости суви захираси аномалияси (G3P, мамлакат)",
@@ -2325,7 +2703,10 @@
     "observations": 1,
     "period": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (GFZ Data Services).",
+   "note_key": "note_groundwater_national"
   },
   {
    "id": "koppen_geiger_dominant_class_1991_2020",
@@ -2333,6 +2714,7 @@
    "unit": "Köppen-Geiger class (categorical)",
    "spatial_support": "district_aggregated_grid",
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
+   "source_short": "Beck et al. (2023) Köppen-Geiger",
    "labels": {
     "uz-Latn": "Köppen-Geiger iqlim sinfi 1991–2020 (ustun)",
     "uz-Cyrl": "Köppen-Geiger иқлим синфи 1991–2020 (устун)",
@@ -2351,7 +2733,10 @@
     "observations": 205,
     "period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (Beck et al. 2023).",
+   "note_key": "note_dominant_by_area"
   },
   {
    "id": "koppen_geiger_dominant_class_2041_2070_ssp245",
@@ -2359,6 +2744,7 @@
    "unit": "Köppen-Geiger class (categorical)",
    "spatial_support": "district_aggregated_grid",
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
+   "source_short": "Beck et al. (2023) Köppen-Geiger",
    "labels": {
     "uz-Latn": "Köppen-Geiger sinfi 2041–2070 SSP2-4.5 (ustun, prognoz)",
     "uz-Cyrl": "Köppen-Geiger синфи 2041–2070 SSP2-4.5 (устун, прогноз)",
@@ -2380,7 +2766,10 @@
     "observations": 205,
     "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (Beck et al. 2023).",
+   "note_key": "note_dominant_by_area"
   },
   {
    "id": "ecoregion_dominant_name",
@@ -2388,6 +2777,7 @@
    "unit": "ecoregion (categorical)",
    "spatial_support": "district_aggregated_grid",
    "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
+   "source_short": "RESOLVE Ecoregions 2017",
    "labels": {
     "uz-Latn": "Ustun ekoregion (nomi)",
     "uz-Cyrl": "Устун экорегион (номи)",
@@ -2409,7 +2799,10 @@
     "observations": 205,
     "period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name"
    },
-   "scope_class": "ecological"
+   "scope_class": "ecological",
+   "source_urls": [],
+   "licence": "CC BY 4.0 (RESOLVE Ecoregions 2017).",
+   "note_key": "note_dominant_by_area"
   }
  ],
  "canonical_note": "data/indicator_registry.json is the canonical catalogue (all statuses, definitions, licences). data/registry.json is the published site view derived from it (carry_over + published only) that the front end renders. data/water_phase1_hooks.json is a repo-only integration-status record, not deployed since v0.9.0. If metadata conflict, indicator_registry.json wins; for values, the series/dataset files win.",
@@ -2469,5 +2862,6 @@
  "removed_scope_v090": {
   "date": "2026-12-26",
   "note": "Owner decision: remove all pressure/resource-context series, water withdrawal and Plate XII solar/wind; former Plate XIII (climate zones/ecoregions) renumbered Plate XII. Files retained in repo, not staged. Series ids are recorded in data/indicator_registry.json."
- }
+ },
+ "citations_note": "v0.9.1: figures show source_short + period beside the value and link to data.html#src-<id>; the full source, licence and source_urls for every series are in this registry, in data/indicator_registry.json (canonical) and rendered once in the Data page About/Sources section. Downloads retain the full attribution."
 }

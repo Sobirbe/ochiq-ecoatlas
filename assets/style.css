@@ -87,6 +87,7 @@ table.static-headlines th{text-align:left;padding:6px 8px;width:34%}
 table.static-headlines td{padding:6px 8px}
 table.static-headlines td:nth-child(2){width:18%}
 table.static-headlines td.src{font-size:.85em;overflow-wrap:break-word}
+table.static-headlines th,table.static-headlines td{overflow-wrap:anywhere}
 .static-note{font-size:.9em}
 /* District hover/focus in the enlarged locator panel: chosen
    separately, a little enlarged, larger label, rest muted. */
@@ -234,3 +235,15 @@ path.district:focus-visible,path.clickable:focus-visible{outline:none;stroke:#15
   a{color:#15344e;text-decoration:none}
   @page{margin:16mm 14mm}
 }
+
+/* v0.9.1 citations: discreet short-source links beside figures;
+   full citations once in the Data page About/Sources section. */
+.srclink{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
+.srclink:hover{color:#15344e}
+.srcitem{max-width:820px;margin:0 auto;padding:12px 4px;border-bottom:1px solid #e6ecef;text-align:left}
+.srcitem h3{text-align:left;font-size:17px;margin:0 0 2px}
+.srcitem p{margin:4px 0;color:#456;font-size:14px;overflow-wrap:anywhere}
+.srcitem .meta{color:#5a7186;font-size:13px}
+.srcitem:target{background:#f2f8fa}
+section#about,section#sources{scroll-margin-top:12px}
+@media print{.srclink{text-decoration:none}}

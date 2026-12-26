@@ -4,6 +4,10 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
+ "source_short": "CHELSA V2.1",
+ "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
+ "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
+ "source_urls": [],
  "values": {
   "1703202": 6.7,
   "1703203": 7.9,

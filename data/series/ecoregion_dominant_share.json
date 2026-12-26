@@ -4,6 +4,13 @@
  "spatial_support": "district_aggregated_grid",
  "years": [],
  "period": "2017 (static ecoregion map)",
+ "source_short": "RESOLVE Ecoregions 2017",
+ "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017)",
+ "licence": "CC BY 4.0 (LICENSE attribute = 'CC-BY 4.0' on every feature)",
+ "source_urls": [
+  "https://storage.googleapis.com/teow2016/Ecoregions2017.zip",
+  "https://doi.org/10.1093/biosci/bix014"
+ ],
  "values": {
   "1703202": [
    100.0

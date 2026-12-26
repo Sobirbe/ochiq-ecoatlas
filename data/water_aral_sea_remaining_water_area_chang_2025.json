@@ -1,1 +1,30 @@
-{"id": "aral_sea_remaining_water_area_chang_2025", "unit": "km2", "spatial_support": "national_context", "years": [2000, 2003, 2005, 2010, 2015, 2019], "period": "2000–2019", "values": {"aral": [25722.76, 20576.01, 19563.94, 14326.93, 9456.32, 7168.68]}}
+{
+ "id": "aral_sea_remaining_water_area_chang_2025",
+ "unit": "km2",
+ "spatial_support": "national_context",
+ "years": [
+  2000,
+  2003,
+  2005,
+  2010,
+  2015,
+  2019
+ ],
+ "period": "2000–2019",
+ "source_short": "Chang et al. (2025)",
+ "source": "Chang et al. (2025), Landsat-7 water extraction via Google Earth Engine, Water 17, 804, Table 1 — published series, not spliced with Kravtsova",
+ "licence": "CC BY 4.0 article; values transcribed with citation (Chang et al. 2025)",
+ "source_urls": [
+  "https://doi.org/10.3390/w17060804"
+ ],
+ "values": {
+  "aral": [
+   25722.76,
+   20576.01,
+   19563.94,
+   14326.93,
+   9456.32,
+   7168.68
+  ]
+ }
+}

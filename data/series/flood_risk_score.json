@@ -6,6 +6,10 @@
   2019
  ],
  "period": "baseline 1979-2019 modelled",
+ "source_short": "WRI Aqueduct 4.0",
+ "source": "WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded",
+ "licence": "CC BY 4.0 (WRI Aqueduct 4.0; attribution: Source: WRI Aqueduct)",
+ "source_urls": [],
  "values": {
   "1703202": [
    4.0173

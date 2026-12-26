@@ -4,6 +4,12 @@
  "spatial_support": "point_station",
  "years": [],
  "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP",
+ "source_short": "CMIP6 HighResMIP via Open-Meteo",
+ "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
+ "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+ "source_urls": [
+  "https://open-meteo.com/en/docs/climate-api"
+ ],
  "values": {
   "1703202": 27.22,
   "1703203": 29.58,

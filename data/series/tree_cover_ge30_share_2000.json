@@ -6,6 +6,10 @@
   2000
  ],
  "period": "2000",
+ "source_short": "Hansen GFC 2025 v1.13",
+ "source": "Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0",
+ "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
+ "source_urls": [],
  "values": {
   "1703202": [
    0.048

@@ -19,6 +19,11 @@ English).
   selected value and district median) throughout.
 - Print / PDF is client-side (`@media print`, A4-friendly); no server
   rendering.
+- Citations (v0.9.1): rows, chart/map captions and the evidence
+  table show the short source + period linked to
+  `data.html#src-<id>` (full citations once in Data About/Sources);
+  caveat notes stay visible beside the figures and the evidence
+  CSV download keeps the full source text.
 
 ## Scope (hard rule)
 

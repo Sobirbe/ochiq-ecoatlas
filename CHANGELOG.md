@@ -1,0 +1,48 @@
+# Changelog — Ochiq EcoAtlas
+
+## 0.9.1 — 2026-12-26 (citations)
+
+- Full citation/reference repetition removed from every district,
+  profile, plate, static district and analytical-report page. Each
+  figure now shows only its short source (`source_short`, new
+  registry field in both registries) and period, discreetly linked
+  to `data.html#src-<id>`.
+- Full citations moved to one place: the Data page About/Sources
+  section (`data.html#about`, `data.html#sources`) — per series the
+  full source, licence, source URLs and JSON download, plus the
+  site-level entries for OpenStreetMap/HDX ODbL boundaries, the
+  UNEP (2025) non-commercial educational acknowledgement, the
+  IMRS/HSE Atlas (2026) structure and Open-Meteo (Copernicus/ECMWF,
+  CC BY 4.0). The footer keeps only those short credits and a
+  discreet Sources link.
+- Denominator and caveat notes stay in place and are now visible
+  beside the figure (geography badge, unit denominator, `note_key`
+  caveats such as modelled point/basin, not-a-station, gross-loss
+  artefact, Esri residual, Aral window), in five languages with the
+  latest Uzbek Latin orthography.
+- Downloads retain full attribution: `registry.json` now also
+  carries `licence` and `source_urls` synced from the canonical
+  registry; every series JSON carries
+  `source_short`/`source`/`licence`/`source_urls`;
+  `environment.csv` gained `source_short`/`source`/`licence`
+  columns; the report evidence CSV keeps the full source; UNEP
+  tables keep `data/atlas/provenance.json`. Licence-required
+  attribution (UNEP acknowledgement, ODbL, CC BY/CC0 and the
+  per-series licence text) is preserved in full in About/Sources
+  and in the downloads — only on-page repetition was removed.
+- Scope unchanged: ecological only, 75 series (42 in district
+  profile, 33 elsewhere), plates I–XII, five languages.
+
+## 0.9.0 — 2026-12-26 (optimisation and scope)
+
+- Optimisation release: 15 series removed from the site, then all
+  pressure/resource series, water withdrawal and Plate XII
+  solar/wind removed by owner decision (111 → 96 → 75 series;
+  files retained in the repository, not deployed; former Plate
+  XIII zones renumbered XII).
+- Static district pages rebuilt with Douglas–Peucker-simplified
+  locator paths (1,030 pages, about 166 MB → 68 MB); data centre
+  loads only the registry; plates fetch in parallel; hazards and
+  Aqueduct use slim runtime JSON with the full files as downloads.
+
+Earlier history is in `version.json`, `README.md` and `docs/`.

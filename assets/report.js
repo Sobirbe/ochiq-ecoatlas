@@ -7,6 +7,10 @@
    Ochiq Tuman, crosslinked only). Latest annual ACAG PM2.5 and the
    current CAMS/Open-Meteo snapshot are shown separately, dated,
    never spliced. Deep link: ?soato=<code>&report=analytical.
+   v0.9.1 citations: rows/captions/evidence table show the short
+   source + period linked to data.html#src-<id> (full citations once
+   there); the evidence CSV download keeps the full source text.
+   Caveat notes stay visible beside the figures.
    Uzbek Latin strings use the latest orthography (Ö/Ğ/Ş/Ç, tutuq ʼ);
    Karakalpak district names fall back to Uzbek Latin, never invented.
    String rows are [uz-Latn, uz-Cyrl, kaa, ru, en]. */
@@ -411,9 +415,10 @@ function rowHtml(id) {
   if (d.range) bench.push(`${R("range_word")}: ${fmtVal(d.range[0])}–${fmtVal(d.range[1])}`);
   if (d.note) bench.push(d.note);
   return `<article class="row"><div class="rhead">` +
-    `<div class="rname">${esc(OE.indLabel(m))}<small>${OE.geoBadge(m)} · ${esc(T("source"))}: ${esc(m.source)}</small></div>` +
+    `<div class="rname">${esc(OE.indLabel(m))}<small>${OE.geoBadge(m)} · ${OE.sourceLine(m)}</small></div>` +
     `<div class="rval">${d.val == null ? "—" : fmtInd(m, d.val) + " <small>" + esc(OE.unitLabel(m)) + "</small>"}</div></div>` +
-    `<div class="rmeta">${esc(d.when || T("no_data"))}${bench.length ? " · " + esc(bench.join(" · ")) : ""}</div></article>`;
+    `<div class="rmeta">${esc(d.when || T("no_data"))}${bench.length ? " · " + esc(bench.join(" · ")) : ""}</div>` +
+    OE.noteLine(m) + `</article>`;
 }
 
 /* ---------- charts (real values, labelled) ---------- */
@@ -535,7 +540,7 @@ function drawReportMap(id) {
     `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span><br>` +
     `<small>${esc(R("map_value"))}: <b>${d.val == null ? "—" : fmtInd(d.m, d.val) + " " + esc(OE.unitLabel(d.m))}</b>` +
     (d.med != null ? ` · ${esc(R("median_word"))}: ${fmtVal(d.med)}` : "") +
-    ` · ${esc(T("source"))}: ${esc(d.m.source)}</small>`;
+    ` · ${OE.sourceLine(d.m)}</small>`;
 }
 
 /* ---------- report assembly ---------- */
@@ -587,9 +592,11 @@ function sectionExtra(id) {
        value: D.era5_reference_evapotranspiration_et0_normal_1991_2020_point.val || 0, colour: "#e07b2a"},
       {label: OE.indLabel(D.climatic_water_deficit.m),
        value: D.climatic_water_deficit.val || 0, colour: "#a8321e"}], "mm") +
+      `<p class="mapcaption"><small>${OE.sourceLine(D.era5_precipitation_normal_1991_2020_point.m)} · ${OE.sourceLine(D.climatic_water_deficit.m)}</small></p>` +
       mapBlock("baseline_water_stress");
   if (id === "land")
     return `<h3>${esc(R("chart_landcover"))}</h3>` + landcoverChart() +
+      `<p class="mapcaption"><small>${OE.sourceLine(D.landcover_rangeland_share_esri.m)}</small></p>` +
       mapBlock("land_degradation_share_sdg1531");
   if (id === "air") {
     const pm = D.pm25_exposure_population_weighted;
@@ -605,6 +612,7 @@ function sectionExtra(id) {
         .filter(v => v != null))]);
     return `<h3>${esc(R("chart_pm"))}</h3>` +
       lineChart(pts, medPts, OE.unitLabel(pm.m)) +
+      `<p class="mapcaption"><small>${OE.sourceLine(pm.m)}</small></p>` +
       `<div class="snapshot" id="pm-snapshot"><h3>${esc(R("pm_now"))}</h3>` +
       `<p class="snapshot-value" id="pm-now-value">—</p>` +
       `<p class="note" id="pm-now-note">${esc(R("loading"))}</p></div>` +
@@ -612,6 +620,7 @@ function sectionExtra(id) {
   }
   if (id === "hazards")
     return `<h3>${esc(R("chart_hazards"))}</h3>` + hazardChart() +
+      `<p class="mapcaption"><small><a class="srclink" href="${OE.sourcesUrl("imrs-hse")}">${esc(T("source"))}: IMRS/HSE Atlas (2026)</a></small></p>` +
       `<div class="rows">` + HAZARDS.map(hid =>
         `<article class="row"><div class="rhead"><div class="rname">${esc(T(HAZARD_KEYS[hid]))}` +
         `<small>${esc(R("exposure_label"))} · IMRS/HSE · ${esc(T("hazard_index"))} 0–100</small></div>` +
@@ -628,7 +637,7 @@ function sectionExtra(id) {
       `<p class="mapcaption"><b>${esc(R("gw_trend"))}</b><br><small>` +
       esc(R("gw_note", {trend: fmtVal(GW.trend_2003_2022_mm_per_year),
                         se: fmtVal(GW.trend_se_mm_per_year)})) +
-      `<br>${esc(T("source"))}: ${esc(GW.source)}</small></p>` +
+      `<br>${OE.sourceLine(OE.meta("groundwater_storage_anomaly_g3p"))}</small></p>` +
       mapBlock("cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex");
   return "";
 }
@@ -658,24 +667,28 @@ function watchlist() {
 }
 function evidenceRows() {
   const rows = [];
-  const add = (label, when, value, geo, source) =>
-    rows.push({label, when, value, geo, source});
+  const add = (label, when, value, geo, source, sourceFull) =>
+    rows.push({label, when, value, geo, source,
+               sourceFull: sourceFull || source});
   for (const [, , ids] of SECTIONS)
     for (const id of ids) {
       const d = D[id];
       add(OE.indLabel(d.m), d.when,
         d.val == null ? "—" : fmtInd(d.m, d.val) + " " + OE.unitLabel(d.m),
         T("geo_" + d.m.spatial_support) + (d.note ? "; " + d.note : ""),
-        d.m.source);
+        OE.sourceShort(d.m), d.m.source);
     }
   for (const hid of HAZARDS)
     add(T(HAZARD_KEYS[hid]), R("baseline") + " / SSP2-4.5 / SSP5-8.5",
       [hazardValue(hid, "baseline"), hazardValue(hid, "ssp245"),
        hazardValue(hid, "ssp585")].map(v => v == null ? "—" : fmtVal(v)).join(" / ") +
-      " (0–100)", R("exposure_label"), "IMRS/HSE Atlas (2026), Plate IX");
+      " (0–100)", R("exposure_label"), "IMRS/HSE Atlas (2026)",
+      "IMRS/HSE Atlas (2026), Plate IX (recomputed from open data)");
   add(R("gw_trend"), "2003–2022",
     `${fmtVal(GW.trend_2003_2022_mm_per_year)} ± ${fmtVal(GW.trend_se_mm_per_year)} mm`,
-    T("geo_national_context"), GW.source);
+    T("geo_national_context"),
+    OE.sourceShort(OE.meta("groundwater_storage_anomaly_g3p")),
+    GW.source);
   return rows;
 }
 function centroid() {
@@ -759,10 +772,10 @@ async function render(code) {
     `<p class="report-actions no-print"><button type="button" id="report-print">${esc(R("print"))}</button>` +
     `<button type="button" id="report-csv">${esc(R("csv"))}</button></p>` +
     `<div class="context">` +
-    `<div class="ctx"><div class="lab">${esc(R("context_pop"))}</div><strong>${fmtVal(ctxSum("population_context"))} <small>${esc(OE.unitLabel(D.population_context.m))}</small></strong><div class="meta">${esc(D.population_context.when)}${IS_DISTRICT ? "" : " · " + esc(R("sum_districts"))}</div></div>` +
-    `<div class="ctx"><div class="lab">${esc(R("context_area"))}</div><strong>${fmtVal(ctxSum("district_area_context"))} <small>km²</small></strong><div class="meta">${IS_DISTRICT ? "" : esc(R("sum_districts"))}</div></div>` +
+    `<div class="ctx"><div class="lab">${esc(R("context_pop"))}</div><strong>${fmtVal(ctxSum("population_context"))} <small>${esc(OE.unitLabel(D.population_context.m))}</small></strong><div class="meta">${esc(D.population_context.when)}${IS_DISTRICT ? "" : " · " + esc(R("sum_districts"))} · ${OE.sourceLine(D.population_context.m)}</div></div>` +
+    `<div class="ctx"><div class="lab">${esc(R("context_area"))}</div><strong>${fmtVal(ctxSum("district_area_context"))} <small>km²</small></strong><div class="meta">${IS_DISTRICT ? "" : esc(R("sum_districts")) + " · "}${OE.sourceLine(D.district_area_context.m)}</div></div>` +
     `<div class="ctx"><div class="lab">${esc(R("context_temp_now"))}</div><strong id="report-temp-now">—</strong><div class="meta" id="report-temp-meta">Open-Meteo</div></div>` +
-    `<div class="ctx"><div class="lab">${esc(R("context_temp_norm"))}</div><strong>${fmtVal(jan.val)} / ${fmtVal(jul.val)} <small>°C</small></strong><div class="meta">${esc(R("jan_jul"))}</div></div>` +
+    `<div class="ctx"><div class="lab">${esc(R("context_temp_norm"))}</div><strong>${fmtVal(jan.val)} / ${fmtVal(jul.val)} <small>°C</small></strong><div class="meta">${esc(R("jan_jul"))} · ${OE.sourceLine(jan.m)}</div></div>` +
     `</div>` +
     `<section class="report-section" id="report-core"><h2>${esc(R("core"))}</h2>` +
     `<p class="report-intro">${esc(R("core_note"))}</p>${coreBullets()}</section>`;
@@ -785,7 +798,7 @@ async function render(code) {
     `<tr><td>${esc(R("pm_now"))}</td><td id="evidence-snapshot">—</td>` +
     `<td>—</td><td>${esc(T("geo_point_station"))}</td>` +
     `<td>CAMS / Open-Meteo</td></tr>` +
-    `</tbody></table></div></section>`;
+    `</tbody></table></div><p class="note">${OE.sourcesLink()}</p></section>`;
   document.getElementById("app").innerHTML = html;
   OE.drawLocator(code, REGION, "report");  /* neighbours -> report */
   for (const id of ["baseline_water_stress", "land_degradation_share_sdg1531",
@@ -800,7 +813,7 @@ async function render(code) {
   document.getElementById("report-csv").addEventListener("click", () => {
     const q = v => '"' + String(v ?? "").replaceAll('"', '""') + '"';
     const csv = [["indicator", "year_or_period", "value", "geography", "source"],
-      ...ev.map(r => [r.label, r.when, r.value, r.geo, r.source])]
+      ...ev.map(r => [r.label, r.when, r.value, r.geo, r.sourceFull])]
       .map(r => r.map(q).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + csv],

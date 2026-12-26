@@ -28,10 +28,10 @@ water/heating) and drinking-water provision are socio-economic and
 live on Ochiq Tuman; their data files were deleted from this
 repository on 2026-12-25.
 
-Status: **pre-release, version 0.9.0**, live at
+Status: **pre-release, version 0.9.1**, live at
 https://sobirbe.github.io/ochiq-ecoatlas/ — 75 series (42 shown in a
 district profile; 33 in the data centre / plates / Aral / region context
-only), atlas plates I–XII. Version 0.9.0 is an optimisation release
+only), atlas plates I–XII. Version 0.9.1 (2026-12-26) is a citations release: full citation/reference repetition is removed from every district, profile, plate, static and report page — each figure shows only its short source and period, linked to the full citation, licence and URLs rendered once in the Data page About/Sources section (`data.html#sources`, per series `data.html#src-<id>`); denominator and caveat notes stay visible beside the figures, and downloads retain the full attribution (registry, series JSON, `environment.csv`, evidence CSV, UNEP provenance). Version 0.9.0 is an optimisation release
 (2026-12-26, "remove anything unnecessary"): 15 series removed from
 the site (10 data-only per-crop shares, built-volume total, hydropower
 plant count, three regional waste series), then all pressure series
@@ -143,7 +143,8 @@ not deployed), Global Solar Atlas data carries its mandatory
 dispute-resolution clause, boundary geometry is ODbL, and underlying
 sources keep their own terms — see [`LICENSE-DATA.md`](LICENSE-DATA.md) and the per-indicator `licence`
 field in the registry. Cite the project as in `CITATION.cff`, and cite the
-underlying source of each figure with its year, unit and spatial-support
-class.
+underlying source of each figure by its short source and period
+(full citation, licence and URLs once in the Data page
+About/Sources section and in the registry downloads).
 
 Corrections via GitHub issues.

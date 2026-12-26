@@ -189,3 +189,28 @@ Static district locator paths are Douglas–Peucker-simplified in
 panel units (nation 0.75, region 0.75, district 0.5) with integer
 coordinates; tiny rings that would collapse fall back to the full
 rounded ring.
+
+## Citations (v0.9.1)
+
+Full citation/reference text is not repeated on district, profile,
+plate, static or report pages. Beside every figure the site shows
+only `source_short` + period (registry field, both registries,
+checker-guarded), discreetly linked to `data.html#src-<id>`, plus the
+geography badge, the unit denominator and the visible `note_key`
+caveat where one applies. The full source, licence and `source_urls`
+for all 75 series render once in the Data page About/Sources section
+(`data.html#about`, `data.html#sources`), together with the
+site-level attributions preserved in full there: UNEP (2025)
+non-commercial educational acknowledgement, OpenStreetMap
+contributors + HDX COD-AB boundary geometry under ODbL 1.0,
+Open-Meteo (Copernicus/ECMWF, CC BY 4.0) and the IMRS/HSE Atlas
+(2026) structure note. The footer carries only those short credits
+plus a discreet Sources link. Downloads retain the full attribution:
+`registry.json` and `indicator_registry.json` carry
+`source`/`source_short`/`licence`/`source_urls`, every series JSON
+carries the same fields, `environment.csv` has
+`source_short`/`source`/`licence` columns, the report evidence CSV
+keeps the full source, and the UNEP tables keep
+`data/atlas/provenance.json`. CC BY/CC0 and other licence-required
+attribution is therefore preserved in full in About/Sources and in
+every download; only the on-page repetition was removed.
