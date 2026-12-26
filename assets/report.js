@@ -7,9 +7,10 @@
    Ochiq Tuman, crosslinked only). Latest annual ACAG PM2.5 and the
    current CAMS/Open-Meteo snapshot are shown separately, dated,
    never spliced. Deep link: ?soato=<code>&report=analytical.
-   v0.9.1 citations: rows/captions/evidence table show the short
-   source + period linked to data.html#src-<id> (full citations once
-   there); the evidence CSV download keeps the full source text.
+   v0.9.4 citations: rows/captions/evidence table show period/year
+   and unit only, no per-indicator source names; one discreet
+   Sources link (evidence section + footer) to the full citations
+   on the Data page; the evidence CSV download keeps full source.
    Caveat notes stay visible beside the figures.
    Uzbek Latin strings use the latest orthography (Ö/Ğ/Ş/Ç, tutuq ʼ);
    Karakalpak district names fall back to Uzbek Latin, never invented.
@@ -104,11 +105,11 @@ b_land_ev: ["Degradatsiyalangan yer {deg}% ({pct}; tumanlar medianasi {med}%); �
 b_air_claim: ["Havo ifloslanişi (PM2.5): {level}", "Ҳаво ифлосланиши (PM2.5): {level}",
   "Hawa pataslanıwı (PM2.5): {level}", "Загрязнение воздуха (PM2.5): {level}",
   "Air pollution (PM2.5): {level}"],
-b_air_ev: ["Yillik örtaça PM2.5 {pm} µg/m³ ({year}, ACAG; tumanlar medianasi {med}); hozirgi CAMS surat alohida körsatiladi, birlaştirilmaydi.",
-  "Йиллик ўртача PM2.5 {pm} мкг/м³ ({year}, ACAG; туманлар медианаси {med}); ҳозирги CAMS сурат алоҳида кўрсатилади, бирлаштирилмайди.",
-  "Jıllıq ortasha PM2.5 {pm} µg/m³ ({year}, ACAG; rayonlar medianası {med}); házirgi CAMS súwret bólek kórsetiledi, birlestirilmeydi.",
-  "Среднегодовой PM2.5 — {pm} мкг/м³ ({year}, ACAG; медиана районов {med}); текущий снимок CAMS показан отдельно и не сшивается с рядом.",
-  "Annual mean PM2.5 {pm} µg/m³ ({year}, ACAG; district median {med}); the current CAMS snapshot is shown separately, never spliced."],
+b_air_ev: ["Yillik örtaça PM2.5 {pm} µg/m³ ({year}; tumanlar medianasi {med}); hozirgi surat alohida körsatiladi, birlaştirilmaydi.",
+  "Йиллик ўртача PM2.5 {pm} мкг/м³ ({year}; туманлар медианаси {med}); ҳозирги сурат алоҳида кўрсатилади, бирлаштирилмайди.",
+  "Jıllıq ortasha PM2.5 {pm} µg/m³ ({year}; rayonlar medianası {med}); házirgi súwret bólek kórsetiledi, birlestirilmeydi.",
+  "Среднегодовой PM2.5 — {pm} мкг/м³ ({year}; медиана районов {med}); текущий снимок показан отдельно и не сшивается с рядом.",
+  "Annual mean PM2.5 {pm} µg/m³ ({year}; district median {med}); the current snapshot is shown separately, never spliced."],
 b_haz_claim: ["Eng kuçli xavf: {name}", "Энг кучли хавф: {name}",
   "Eń kúshli qáwip: {name}", "Самая сильная опасность: {name}",
   "Strongest hazard: {name}"],
@@ -135,28 +136,28 @@ land_intro: ["Yer qoplami va tuproq holati birga öqiladi: degradatsiya {deg}%, 
   "Jer qaplamı hám topıraq jaǵdayı birge oqıladı: degradaciya {deg}%, duzlanıw {sal}%, organikalıq uglerod {soc} t/ga.",
   "Покров и почва читаются вместе: деградация {deg}%, засоление {sal}%, органический углерод {soc} т/га.",
   "Cover and soil read together: degradation {deg}%, salinity {sal}%, soil organic carbon {soc} t/ha."],
-air_intro: ["Yillik PM2.5 (ACAG, aholi böyiça vaznlangan) va hozirgi CAMS surati turli ölçovlar: birinçisi yillik taʼsir, ikkinçisi soatlik modellaştirilgan nuqta. Ular bir qatorga birlaştirilmaydi.",
-  "Йиллик PM2.5 (ACAG, аҳоли бўйича вазнланган) ва ҳозирги CAMS сурати турли ўлчовлар: биринчиси йиллик таъсир, иккинчиси соатлик моделлаштирилган нуқта. Улар бир қаторга бирлаштирилмайди.",
-  "Jıllıq PM2.5 (ACAG, xalıq boyınsha salmaqlanǵan) hám házirgi CAMS súwreti túrli ólshewler: birinshisi jıllıq tásir, ekinshisi saatlıq modellestirilgen noqat. Olar bir qatarǵa birlestirilmeydi.",
-  "Годовой PM2.5 (ACAG, взвешенный по населению) и текущий снимок CAMS — разные измерения: первое — годовая экспозиция, второе — часовая модельная точка. В один ряд они не сшиваются.",
-  "Annual PM2.5 (ACAG, population-weighted) and the current CAMS snapshot measure different things: yearly exposure versus an hourly modelled point. They are never spliced into one series."],
-pm_annual: ["Yillik PM2.5 (ACAG)", "Йиллик PM2.5 (ACAG)", "Jıllıq PM2.5 (ACAG)",
-  "Годовой PM2.5 (ACAG)", "Annual PM2.5 (ACAG)"],
-pm_now: ["Hozirgi CAMS surati (alohida)", "Ҳозирги CAMS сурати (алоҳида)",
-  "Házirgi CAMS súwreti (bólek)", "Текущий снимок CAMS (отдельно)",
-  "Current CAMS snapshot (separate)"],
-pm_now_note: ["Soatlik modellaştirilgan nuqta qiymati (Open-Meteo / CAMS), {when} holatiga. Yillik ACAG qatori bilan taqqoslanmaydi va unga qöşilmaydi.",
-  "Соатлик моделлаштирилган нуқта қиймати (Open-Meteo / CAMS), {when} ҳолатига. Йиллик ACAG қатори билан таққосланмайди ва унга қўшилмайди.",
-  "Saatlıq modellestirilgen noqat mánisi (Open-Meteo / CAMS), {when} jaǵdayına. Jıllıq ACAG qatarı menen salıstırılmaydı hám oǵan qosılmaydı.",
-  "Часовая модельная точка (Open-Meteo / CAMS) на {when}. С годовым рядом ACAG не сравнивается и к нему не присоединяется.",
-  "Hourly modelled point value (Open-Meteo / CAMS) as of {when}. Not comparable with, and never appended to, the annual ACAG series."],
-pm_now_fail: ["Hozirgi surat hozir yuklanmadi; yillik ACAG qiymati yuqorida qoladi.",
-  "Ҳозирги сурат ҳозир юкланмади; йиллик ACAG қиймати юқорида қолади.",
-  "Házirgi súwret házir júklenbedi; jıllıq ACAG mánisi joqarıda qaladı.",
-  "Текущий снимок сейчас не загрузился; годовое значение ACAG выше остаётся.",
-  "The current snapshot did not load just now; the annual ACAG value above stands."],
-dust_now: ["çang (CAMS, hozir)", "чанг (CAMS, ҳозир)", "shań (CAMS, házir)",
-  "пыль (CAMS, сейчас)", "dust (CAMS, now)"],
+air_intro: ["Yillik PM2.5 (aholi böyiça vaznlangan) va hozirgi surati turli ölçovlar: birinçisi yillik taʼsir, ikkinçisi soatlik modellaştirilgan nuqta. Ular bir qatorga birlaştirilmaydi.",
+  "Йиллик PM2.5 (аҳоли бўйича вазнланган) ва ҳозирги сурати турли ўлчовлар: биринчиси йиллик таъсир, иккинчиси соатлик моделлаштирилган нуқта. Улар бир қаторга бирлаштирилмайди.",
+  "Jıllıq PM2.5 (xalıq boyınsha salmaqlanǵan) hám házirgi súwreti túrli ólshewler: birinshisi jıllıq tásir, ekinshisi saatlıq modellestirilgen noqat. Olar bir qatarǵa birlestirilmeydi.",
+  "Годовой PM2.5 (взвешенный по населению) и текущий снимок — разные измерения: первое — годовая экспозиция, второе — часовая модельная точка. В один ряд они не сшиваются.",
+  "Annual PM2.5 (population-weighted) and the current snapshot measure different things: yearly exposure versus an hourly modelled point. They are never spliced into one series."],
+pm_annual: ["Yillik PM2.5", "Йиллик PM2.5", "Jıllıq PM2.5",
+  "Годовой PM2.5", "Annual PM2.5"],
+pm_now: ["Hozirgi surati (alohida)", "Ҳозирги сурати (алоҳида)",
+  "Házirgi súwreti (bólek)", "Текущий снимок (отдельно)",
+  "Current snapshot (separate)"],
+pm_now_note: ["Soatlik modellaştirilgan nuqta qiymati , {when} holatiga. Yillik qator bilan taqqoslanmaydi va unga qöşilmaydi.",
+  "Соатлик моделлаштирилган нуқта қиймати , {when} ҳолатига. Йиллик қатор билан таққосланмайди ва унга қўшилмайди.",
+  "Saatlıq modellestirilgen noqat mánisi , {when} jaǵdayına. Jıllıq qatar menen salıstırılmaydı hám oǵan qosılmaydı.",
+  "Часовая модельная точка  на {when}. С годовым рядом не сравнивается и к нему не присоединяется.",
+  "Hourly modelled point value  as of {when}. Not comparable with, and never appended to, the annual series."],
+pm_now_fail: ["Hozirgi surat hozir yuklanmadi; yillik qiymat yuqorida qoladi.",
+  "Ҳозирги сурат ҳозир юкланмади; йиллик қиймат юқорида қолади.",
+  "Házirgi súwret házir júklenbedi; jıllıq mánis joqarıda qaladı.",
+  "Текущий снимок сейчас не загрузился; годовое значение выше остаётся.",
+  "The current snapshot did not load just now; the annual value above stands."],
+dust_now: ["çang (hozir)", "чанг (ҳозир)", "shań (házir)",
+  "пыль (сейчас)", "dust (now)"],
 hazards_intro: ["Beş xavf indeksi (0–100) persentil kompozitlar: tartib taxminiy, dağal setkalar qöşnilarda umumiy. SSP1-2.6 körsatilmaydi — oçiq ansambl yöq. Moslaşuv reytingi Oçiq Tumanda.",
   "Беш хавф индекси (0–100) персентил композитлар: тартиб тахминий, дағал сеткалар қўшниларда умумий. SSP1-2.6 кўрсатилмайди — очиқ ансамбль йўқ. Мослашув рейтинги Очиқ Туманда.",
   "Bes qáwip indeksi (0–100) percentil kompozitlar: tártip shamalıq, qopal setkalar qońsılarda ulıwma. SSP1-2.6 kórsetilmeydi — ashıq ansambl joq. Iyiklesiw reytingi Ashıq Rayonda.",
@@ -195,11 +196,11 @@ gap1: ["Tuman darajasidagi yer osti suvi sathi va şörlanişi yöq.",
   "Rayon dárejesindegi jer astı suwı sathı hám duzlanıwı joq.",
   "Уровня и засолённости подземных вод по районам нет.",
   "No district groundwater level or salinity."],
-gap2: ["Stansiya havo sifati ölçovlari yöq — CAMS modellaştirilgan nuqtalar işlatiladi.",
-  "Станция ҳаво сифати ўлчовлари йўқ — CAMS моделлаштирилган нуқталар ишлатилади.",
-  "Stanciya hawa sapası ólshewleri joq — CAMS modellestirilgen noqatlar isletiledi.",
-  "Станционных измерений качества воздуха нет — используются модельные точки CAMS.",
-  "No station air-quality readings — CAMS modelled points are used."],
+gap2: ["Stansiya havo sifati ölçovlari yöq — Modellaştirilgan nuqtalar işlatiladi.",
+  "Станция ҳаво сифати ўлчовлари йўқ — Моделлаштирилган нуқталар ишлатилади.",
+  "Stanciya hawa sapası ólshewleri joq — Modellestirilgen noqatlar isletiledi.",
+  "Станционных измерений качества воздуха нет — используются модельные точки.",
+  "No station air-quality readings — modelled points are used."],
 gap3: ["Qöriqlanadigan hududlar faqat hududiy; tuman qiymati yozilmagan — nol deb öqilmaydi.",
   "Қўриқланадиган ҳудудлар фақат ҳудудий; туман қиймати ёзилмаган — нол деб ўқилмайди.",
   "Qorǵalatuǵın aymaqlar tek aymaqlıq; rayon mánisi jazılmaǵan — nol dep oqılmaydı.",
@@ -225,11 +226,11 @@ m_pct: ["Persentil va mediana 205 tuman guruhi böyiça (Namangan şahri + tuman
   "Percentil hám mediana 205 rayon toparı boyınsha (Namangan qalası + rayonı birlestirilgen, ajıratılmaydı). Aymaq esabatında rayon kórsetkishleri aymaq rayonları medianası sıpatında beriledi.",
   "Перцентили и медианы — по 205 группам районов (город Наманган + район объединены и не разделяются). В отчёте региона районные показатели даны как медиана районов региона.",
   "Percentiles and medians use the 205 district groups (Namangan city + district combined, never split). In a region report, district indicators are the median of the region's districts."],
-m_pm: ["PM2.5: sönggi yillik ACAG taʼsiri va hozirgi CAMS/Open-Meteo surati alohida, sanasi bilan körsatiladi; heç qaçan birlaştirilmaydi va bitta grafik qatoriga qöşilmaydi.",
-  "PM2.5: сўнгги йиллик ACAG таъсири ва ҳозирги CAMS/Open-Meteo сурати алоҳида, санаси билан кўрсатилади; ҳеч қачон бирлаштирилмайди ва битта график қаторига қўшилмайди.",
-  "PM2.5: sońǵı jıllıq ACAG tásiri hám házirgi CAMS/Open-Meteo súwreti bólek, sánesi menen kórsetiledi; hesh qashan birlestirilmeydi hám bir grafik qatarına qosılmaydı.",
-  "PM2.5: последняя годовая экспозиция ACAG и текущий снимок CAMS/Open-Meteo показаны отдельно, с датой; никогда не сшиваются и не попадают в один ряд графика.",
-  "PM2.5: the latest annual ACAG exposure and the current CAMS/Open-Meteo snapshot are shown separately and dated; never spliced and never in the same chart series."],
+m_pm: ["PM2.5: sönggi yillik taʼsir va hozirgi surat alohida, sanasi bilan körsatiladi; heç qaçan birlaştirilmaydi va bitta grafik qatoriga qöşilmaydi.",
+  "PM2.5: сўнгги йиллик таъсир ва ҳозирги сурат алоҳида, санаси билан кўрсатилади; ҳеч қачон бирлаштирилмайди ва битта график қаторига қўшилмайди.",
+  "PM2.5: sońǵı jıllıq tásir hám házirgi súwret bólek, sánesi menen kórsetiledi; hesh qashan birlestirilmeydi hám bir grafik qatarına qosılmaydı.",
+  "PM2.5: последняя годовая экспозиция и текущий снимок показаны отдельно, с датой; никогда не сшиваются и не попадают в один ряд графика.",
+  "PM2.5: the latest annual exposure and the current snapshot are shown separately and dated; never spliced and never in the same chart series."],
 m_missing: ["Yöq qiymat yöq deb qoladi — nol bilan almaştirilmaydi. Sönggi qiymat hisobot sanasidan oldingi eng yangi qiymat, haqiqiy yili bilan.",
   "Йўқ қиймат йўқ деб қолади — нол билан алмаштирилмайди. Сўнгги қиймат ҳисобот санасидан олдинги энг янги қиймат, ҳақиқий йили билан.",
   "Joq mánis joq dep qaladı — nol menen almastırılmaydı. Sońǵı mánis esabat sánesinen aldınǵı eń jańa mánis, haqıyqıy jılı menen.",
@@ -415,7 +416,7 @@ function rowHtml(id) {
   if (d.range) bench.push(`${R("range_word")}: ${fmtVal(d.range[0])}–${fmtVal(d.range[1])}`);
   if (d.note) bench.push(d.note);
   return `<article class="row"><div class="rhead">` +
-    `<div class="rname">${esc(OE.indLabel(m))}<small>${OE.geoBadge(m)} · ${OE.sourceLine(m)}</small></div>` +
+    `<div class="rname">${esc(OE.indLabel(m))}<small>${OE.geoBadge(m)}${OE.periodOf(m) ? " · " + OE.periodLine(m) : ""}</small></div>` +
     `<div class="rval">${d.val == null ? "—" : fmtInd(m, d.val) + " <small>" + esc(OE.unitLabel(m)) + "</small>"}</div></div>` +
     `<div class="rmeta">${esc(d.when || T("no_data"))}${bench.length ? " · " + esc(bench.join(" · ")) : ""}</div>` +
     OE.noteLine(m) + `</article>`;
@@ -540,7 +541,7 @@ function drawReportMap(id) {
     `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span><br>` +
     `<small>${esc(R("map_value"))}: <b>${d.val == null ? "—" : fmtInd(d.m, d.val) + " " + esc(OE.unitLabel(d.m))}</b>` +
     (d.med != null ? ` · ${esc(R("median_word"))}: ${fmtVal(d.med)}` : "") +
-    ` · ${OE.sourceLine(d.m)}</small>`;
+    `</small>`;
 }
 
 /* ---------- report assembly ---------- */
@@ -592,11 +593,11 @@ function sectionExtra(id) {
        value: D.era5_reference_evapotranspiration_et0_normal_1991_2020_point.val || 0, colour: "#e07b2a"},
       {label: OE.indLabel(D.climatic_water_deficit.m),
        value: D.climatic_water_deficit.val || 0, colour: "#a8321e"}], "mm") +
-      `<p class="mapcaption"><small>${OE.sourceLine(D.era5_precipitation_normal_1991_2020_point.m)} · ${OE.sourceLine(D.climatic_water_deficit.m)}</small></p>` +
+      `<p class="mapcaption"><small>${OE.periodLine(D.era5_precipitation_normal_1991_2020_point.m)} · ${OE.periodLine(D.climatic_water_deficit.m)}</small></p>` +
       mapBlock("baseline_water_stress");
   if (id === "land")
     return `<h3>${esc(R("chart_landcover"))}</h3>` + landcoverChart() +
-      `<p class="mapcaption"><small>${OE.sourceLine(D.landcover_rangeland_share_esri.m)}</small></p>` +
+      `<p class="mapcaption"><small>${OE.periodLine(D.landcover_rangeland_share_esri.m)}</small></p>` +
       mapBlock("land_degradation_share_sdg1531");
   if (id === "air") {
     const pm = D.pm25_exposure_population_weighted;
@@ -612,7 +613,7 @@ function sectionExtra(id) {
         .filter(v => v != null))]);
     return `<h3>${esc(R("chart_pm"))}</h3>` +
       lineChart(pts, medPts, OE.unitLabel(pm.m)) +
-      `<p class="mapcaption"><small>${OE.sourceLine(pm.m)}</small></p>` +
+      `<p class="mapcaption"><small>${OE.periodLine(pm.m)}</small></p>` +
       `<div class="snapshot" id="pm-snapshot"><h3>${esc(R("pm_now"))}</h3>` +
       `<p class="snapshot-value" id="pm-now-value">—</p>` +
       `<p class="note" id="pm-now-note">${esc(R("loading"))}</p></div>` +
@@ -620,10 +621,10 @@ function sectionExtra(id) {
   }
   if (id === "hazards")
     return `<h3>${esc(R("chart_hazards"))}</h3>` + hazardChart() +
-      `<p class="mapcaption"><small><a class="srclink" href="${OE.sourcesUrl("imrs-hse")}">${esc(T("source"))}: IMRS/HSE Atlas (2026)</a></small></p>` +
+      `<p class="mapcaption"><small>${esc(T("hazard_index"))} 0–100</small></p>` +
       `<div class="rows">` + HAZARDS.map(hid =>
         `<article class="row"><div class="rhead"><div class="rname">${esc(T(HAZARD_KEYS[hid]))}` +
-        `<small>${esc(R("exposure_label"))} · IMRS/HSE · ${esc(T("hazard_index"))} 0–100</small></div>` +
+        `<small>${esc(R("exposure_label"))} · ${esc(T("hazard_index"))} 0–100</small></div>` +
         `<div class="rval">${fmtVal(hazardValue(hid, "baseline"))}</div></div>` +
         `<div class="rmeta">${esc(R("baseline"))}` +
         (hazardValue(hid, "ssp245") != null
@@ -637,7 +638,7 @@ function sectionExtra(id) {
       `<p class="mapcaption"><b>${esc(R("gw_trend"))}</b><br><small>` +
       esc(R("gw_note", {trend: fmtVal(GW.trend_2003_2022_mm_per_year),
                         se: fmtVal(GW.trend_se_mm_per_year)})) +
-      `<br>${OE.sourceLine(OE.meta("groundwater_storage_anomaly_g3p"))}</small></p>` +
+      `<br>${OE.periodLine(OE.meta("groundwater_storage_anomaly_g3p"))}</small></p>` +
       mapBlock("cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex");
   return "";
 }
@@ -729,7 +730,7 @@ async function liveSnapshot() {
       el.innerHTML = fmt.format(d.current.temperature_2m) + " <small>°C</small>";
     const meta = document.getElementById("report-temp-meta");
     if (meta && d.current?.time)
-      meta.textContent = String(d.current.time).replace("T", " ") + " · Open-Meteo";
+      meta.textContent = String(d.current.time).replace("T", " ");
   } catch (e) { /* context tile stays — */ }
 }
 async function render(code) {
@@ -772,10 +773,10 @@ async function render(code) {
     `<p class="report-actions no-print"><button type="button" id="report-print">${esc(R("print"))}</button>` +
     `<button type="button" id="report-csv">${esc(R("csv"))}</button></p>` +
     `<div class="context">` +
-    `<div class="ctx"><div class="lab">${esc(R("context_pop"))}</div><strong>${fmtVal(ctxSum("population_context"))} <small>${esc(OE.unitLabel(D.population_context.m))}</small></strong><div class="meta">${esc(D.population_context.when)}${IS_DISTRICT ? "" : " · " + esc(R("sum_districts"))} · ${OE.sourceLine(D.population_context.m)}</div></div>` +
-    `<div class="ctx"><div class="lab">${esc(R("context_area"))}</div><strong>${fmtVal(ctxSum("district_area_context"))} <small>km²</small></strong><div class="meta">${IS_DISTRICT ? "" : esc(R("sum_districts")) + " · "}${OE.sourceLine(D.district_area_context.m)}</div></div>` +
-    `<div class="ctx"><div class="lab">${esc(R("context_temp_now"))}</div><strong id="report-temp-now">—</strong><div class="meta" id="report-temp-meta">Open-Meteo</div></div>` +
-    `<div class="ctx"><div class="lab">${esc(R("context_temp_norm"))}</div><strong>${fmtVal(jan.val)} / ${fmtVal(jul.val)} <small>°C</small></strong><div class="meta">${esc(R("jan_jul"))} · ${OE.sourceLine(jan.m)}</div></div>` +
+    `<div class="ctx"><div class="lab">${esc(R("context_pop"))}</div><strong>${fmtVal(ctxSum("population_context"))} <small>${esc(OE.unitLabel(D.population_context.m))}</small></strong><div class="meta">${esc(D.population_context.when)}${IS_DISTRICT ? "" : " · " + esc(R("sum_districts"))}</div></div>` +
+    `<div class="ctx"><div class="lab">${esc(R("context_area"))}</div><strong>${fmtVal(ctxSum("district_area_context"))} <small>km²</small></strong><div class="meta">${IS_DISTRICT ? "" : esc(R("sum_districts")) + " · "}${OE.periodLine(D.district_area_context.m)}</div></div>` +
+    `<div class="ctx"><div class="lab">${esc(R("context_temp_now"))}</div><strong id="report-temp-now">—</strong><div class="meta" id="report-temp-meta"></div></div>` +
+    `<div class="ctx"><div class="lab">${esc(R("context_temp_norm"))}</div><strong>${fmtVal(jan.val)} / ${fmtVal(jul.val)} <small>°C</small></strong><div class="meta">${esc(R("jan_jul"))} · ${OE.periodLine(jan.m)}</div></div>` +
     `</div>` +
     `<section class="report-section" id="report-core"><h2>${esc(R("core"))}</h2>` +
     `<p class="report-intro">${esc(R("core_note"))}</p>${coreBullets()}</section>`;
@@ -792,12 +793,11 @@ async function render(code) {
     `<section class="report-section" id="report-evidence"><h2>${esc(R("evidence"))}</h2>` +
     `<div class="tablewrap"><table><thead><tr><th>${esc(R("ev_indicator"))}</th>` +
     `<th>${esc(R("ev_when"))}</th><th>${esc(R("ev_value"))}</th>` +
-    `<th>${esc(R("ev_geo"))}</th><th>${esc(R("ev_source"))}</th></tr></thead><tbody>` +
+    `<th>${esc(R("ev_geo"))}</th></tr></thead><tbody>` +
     ev.map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.when)}</td>` +
-      `<td>${esc(r.value)}</td><td>${esc(r.geo)}</td><td>${esc(r.source)}</td></tr>`).join("") +
+      `<td>${esc(r.value)}</td><td>${esc(r.geo)}</td></tr>`).join("") +
     `<tr><td>${esc(R("pm_now"))}</td><td id="evidence-snapshot">—</td>` +
-    `<td>—</td><td>${esc(T("geo_point_station"))}</td>` +
-    `<td>CAMS / Open-Meteo</td></tr>` +
+    `<td>—</td><td>${esc(T("geo_point_station"))}</td></tr>` +
     `</tbody></table></div><p class="note">${OE.sourcesLink()}</p></section>`;
   document.getElementById("app").innerHTML = html;
   OE.drawLocator(code, REGION, "report");  /* neighbours -> report */
