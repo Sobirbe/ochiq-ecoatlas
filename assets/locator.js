@@ -1,4 +1,5 @@
-/* Static district pages neighbour interactivity (v0.8.3).
+/* Static district pages neighbour interactivity (v0.8.3;
+   v0.9.0 data-open/data-tap hoisted to the district panel svg).
    Progressive enhancement: every neighbouring district in the
    enlarged locator panel is already a plain link to that district's
    static page in the same language, with a native <title> tooltip
@@ -37,11 +38,12 @@
     const open = document.createElement("a");
     open.className = "loc-tip-open";
     open.href = a.getAttribute("href");
-    open.textContent = a.dataset.open || "Open →";
+    open.textContent = svg.dataset.open || a.dataset.open || "Open →";
     tip.appendChild(open);
-    if (touchLike() && a.dataset.tap) {
+    const tapText = svg.dataset.tap || a.dataset.tap;
+    if (touchLike() && tapText) {
       const small = document.createElement("small");
-      small.textContent = a.dataset.tap;
+      small.textContent = tapText;
       tip.appendChild(small);
     }
     tip.hidden = false;

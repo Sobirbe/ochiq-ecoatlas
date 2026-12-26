@@ -25,7 +25,7 @@ staging script need no third-party packages.
 | `scripts/build_water_series_hooks.py` | water hooks manifest | registry |
 | `scripts/build_hansen_tree_cover_change.py` | Hansen tree cover | Hansen tiles in `work/replicated/` |
 | `scripts/build_climate_hazards.py` | Plate IX hazard indices | published `data/series/` + `work/nex_summer_cache.json` |
-| `scripts/build_imrs_plates_v07.py` | Plates X–XIII series + G3P | downloads in `work/imrs/`, `work/v07/` |
+| `scripts/build_imrs_plates_v07.py` | Plates X–XII series + G3P (former solar/wind plate removed 2026-12-26) | downloads in `work/imrs/`, `work/v07/` |
 | `scripts/integrate_v07_registry.py` | registry integration v0.7 | build outputs |
 | `scripts/build_manifest.py` | `data/manifest.json` sha256 manifest | staged data files |
 | `scripts/stage_site.py` | deploy allowlist staging | repo tree |
@@ -47,8 +47,9 @@ using the scripts above.
 
 Held, unpublished for licence/access (never in the registry as
 published): irrigated areas and GRIT rivers (CC BY-NC), CAWater Aral
-(no licence), glaciers (login), solar GIS bundle (404, point values
-published instead), land productivity (unverified).
+(no licence), glaciers (login), land productivity (unverified).
+Pressure/resource series removed from the site 2026-12-26 are
+retained in the repository for provenance, not staged.
 
 ## Data manifest
 

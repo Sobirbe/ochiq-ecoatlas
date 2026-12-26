@@ -1,8 +1,7 @@
 /* Ochiq EcoAtlas analytical ecological report (v0.8.0).
    Chosen district (or region) report, client-side, five languages:
    core argument bullets first, then water / land / air / hazards /
-   biodiversity / climate+groundwater / solar-wind potential
-   (labelled exposure/potential), priorities, methods, evidence.
+   biodiversity / climate+groundwater, priorities, methods, evidence.
    Ecological only: context is population, area and temperature
    only; no socio-economic indicators or sections (those live on
    Ochiq Tuman, crosslinked only). Latest annual ACAG PM2.5 and the
@@ -49,10 +48,6 @@ biodiversity: ["Bioxilma-xillik", "Биохилма-хиллик", "Biohár túr
 climate: ["Iqlim va yer osti suvlari", "Иқлим ва ер ости сувлари",
   "Klimat hám jer astı suwları", "Климат и подземные воды",
   "Climate and groundwater"],
-potential: ["Quyoş va şamol salohiyati (belgilangan)", "Қуёш ва шамол салоҳияти (белгиланган)",
-  "Quyash hám samal potencialı (belgilengen)",
-  "Солнечный и ветровой потенциал (обозначено)",
-  "Solar and wind potential (labelled)"],
 priorities: ["Ustuvorliklar va kuzatuv röyxati", "Устуворликлар ва кузатув рўйхати",
   "Prioritetler hám baqlaw dizimi", "Приоритеты и список наблюдения",
   "Priorities and watchlist"],
@@ -126,26 +121,16 @@ b_bio_ev: ["MSA {msa} (0–1, 2015, modellaştirilgan; {pct}). Ustun ekohudud: {
   "MSA {msa} (0–1, 2015, modellestirilgen; {pct}). Ústın ekoaymaq: {eco}.",
   "MSA {msa} (0–1, 2015, модельная оценка; {pct}). Доминирующий экорегион: {eco}.",
   "MSA {msa} (0–1, 2015, modelled; {pct}). Dominant ecoregion: {eco}."],
-b_pot_claim: ["Quyoş/şamol salohiyati: {level} (potensial, holat emas)",
-  "Қуёш/шамол салоҳияти: {level} (потенциал, ҳолат эмас)",
-  "Quyash/samal potencialı: {level} (potencial, jaǵday emes)",
-  "Солнечный/ветровой потенциал: {level} (потенциал, не состояние)",
-  "Solar/wind potential: {level} (potential, not state)"],
-b_pot_ev: ["Quyoş PV {pv} kVt·soat/kVt-çöqqi/yil (nuqta); şamol quvvat koeffitsienti {cf}% (100 m). Bu resurs bahosi, ekologik holat körsatkiçi emas.",
-  "Қуёш PV {pv} кВт·соат/кВт-чоққи/йил (нуқта); шамол қувват коэффициенти {cf}% (100 м). Бу ресурс баҳоси, экологик ҳолат кўрсаткичи эмас.",
-  "Quyash PV {pv} kVt·saat/kVt-shıń/jıl (noqat); samal quwat koefficienti {cf}% (100 m). Bul resurs bahası, ekologiyalıq jaǵday kórsetkishi emes.",
-  "Солнечная PV — {pv} кВт·ч/кВт-пик/год (точка); коэффициент мощности ветра {cf}% (100 м). Это оценка ресурса, не показатель экологического состояния.",
-  "Solar PV {pv} kWh/kWp/year (point); wind capacity factor {cf}% (100 m). A resource estimate, not an ecological-state indicator."],
 water_intro: ["Yoğin normasi {precip} mm/yil, buğlaniş (ET₀) {et0} mm/yil (ERA5 nuqta, 1991–2020): iqlimiy defitsit {deficit} mm/yil. Suv stressi modellaştirilgan havza qiymati — tumanda ölçanmagan.",
   "Ёғин нормаси {precip} мм/йил, буғланиш (ET₀) {et0} мм/йил (ERA5 нуқта, 1991–2020): иқлимий дефицит {deficit} мм/йил. Сув стресси моделлаштирилган ҳавза қиймати — туманда ўлчанмаган.",
   "Jawın norması {precip} mm/jıl, puwlanıw (ET₀) {et0} mm/jıl (ERA5 noqat, 1991–2020): klimatlıq deficit {deficit} mm/jıl. Suw stressi modellestirilgen basseyn mánisi — rayonda ólshenbegen.",
   "Норма осадков {precip} мм/год, испаряемость (ET₀) {et0} мм/год (точка ERA5, 1991–2020): климатический дефицит {deficit} мм/год. Водный стресс — модельный бассейн, в районе не измерялся.",
   "Precipitation normal {precip} mm/year against reference evapotranspiration (ET₀) {et0} mm/year (ERA5 point, 1991–2020): climatic deficit {deficit} mm/year. Water stress is a modelled basin value, not measured in the district."],
-land_intro: ["Yer qoplami va tuproq holati birga öqiladi: degradatsiya {deg}%, şörlaniş {sal}%, organik uglerod {soc} t/ga. Ekin va qurilgan maydon uluşlari belgilangan bosim konteksti, ekologik holat emas.",
-  "Ер қоплами ва тупроқ ҳолати бирга ўқилади: деградация {deg}%, шўрланиш {sal}%, органик углерод {soc} т/га. Экин ва қурилган майдон улушлари белгиланган босим контексти, экологик ҳолат эмас.",
-  "Jer qaplamı hám topıraq jaǵdayı birge oqıladı: degradaciya {deg}%, duzlanıw {sal}%, organikalıq uglerod {soc} t/ga. Egin hám qurılǵan maydan úlesleri belgilengen basım konteksti, ekologiyalıq jaǵday emes.",
-  "Покров и почва читаются вместе: деградация {deg}%, засоление {sal}%, органический углерод {soc} т/га. Доли пашни и застройки — обозначенный контекст давления, не экологическое состояние.",
-  "Cover and soil read together: degradation {deg}%, salinity {sal}%, soil organic carbon {soc} t/ha. Cropland and built shares are labelled pressure context, not ecological state."],
+land_intro: ["Yer qoplami va tuproq holati birga öqiladi: degradatsiya {deg}%, şörlaniş {sal}%, organik uglerod {soc} t/ga.",
+  "Ер қоплами ва тупроқ ҳолати бирга ўқилади: деградация {deg}%, шўрланиш {sal}%, органик углерод {soc} т/га.",
+  "Jer qaplamı hám topıraq jaǵdayı birge oqıladı: degradaciya {deg}%, duzlanıw {sal}%, organikalıq uglerod {soc} t/ga.",
+  "Покров и почва читаются вместе: деградация {deg}%, засоление {sal}%, органический углерод {soc} т/га.",
+  "Cover and soil read together: degradation {deg}%, salinity {sal}%, soil organic carbon {soc} t/ha."],
 air_intro: ["Yillik PM2.5 (ACAG, aholi böyiça vaznlangan) va hozirgi CAMS surati turli ölçovlar: birinçisi yillik taʼsir, ikkinçisi soatlik modellaştirilgan nuqta. Ular bir qatorga birlaştirilmaydi.",
   "Йиллик PM2.5 (ACAG, аҳоли бўйича вазнланган) ва ҳозирги CAMS сурати турли ўлчовлар: биринчиси йиллик таъсир, иккинчиси соатлик моделлаштирилган нуқта. Улар бир қаторга бирлаштирилмайди.",
   "Jıllıq PM2.5 (ACAG, xalıq boyınsha salmaqlanǵan) hám házirgi CAMS súwreti túrli ólshewler: birinshisi jıllıq tásir, ekinshisi saatlıq modellestirilgen noqat. Olar bir qatarǵa birlestirilmeydi.",
@@ -191,17 +176,9 @@ gw_note: ["G3P, Özbekiston hududi örtaçasi, 2003–2022: {trend} ± {se} mm/y
   "G3P, Ózbekstan aymaǵı ortashası, 2003–2022: {trend} ± {se} mm/jıl. Anıqlıq ~250 km — basseyn/mámleket konteksti.",
   "G3P, среднее по территории Узбекистана, 2003–2022: {trend} ± {se} мм/год. Разрешение ~250 км — контекст бассейна/страны.",
   "G3P, Uzbekistan-territory mean, 2003–2022: {trend} ± {se} mm/year. Resolution ~250 km — basin/national context."],
-potential_intro: ["Bu bölim resurs salohiyati haqida: qiymatlar ekologik holat körsatkiçi emas va yaxşi/yomon deb baholanmaydi. Quyoş nuqta qiymati (çiqarib taşlaş zonalarisiz), şamol tuman örtaçasi — eng yaxşi maydonlar yaşiringan.",
-  "Бу бўлим ресурс салоҳияти ҳақида: қийматлар экологик ҳолат кўрсаткичи эмас ва яхши/ёмон деб баҳоланмайди. Қуёш нуқта қиймати (чиқариб ташлаш зоналарисиз), шамол туман ўртачаси — энг яхши майдонлар яширинган.",
-  "Bul bólim resurs potencialı haqqında: mánisler ekologiyalıq jaǵday kórsetkishi emes hám jaqsı/jaman dep bahalanbaydı. Quyash noqat mánisi (shıǵarıp taslaw zonalarısız), samal rayon ortashası — eń jaqsı maydanlar jasırınǵan.",
-  "Этот раздел — о ресурсном потенциале: значения не являются показателями экологического состояния и не оцениваются как хорошие/плохие. Солнце — точечное значение (без зон исключения), ветер — среднее по району, лучшие площадки скрыты.",
-  "This section is resource potential: the values are not ecological-state indicators and are not scored good or bad. Solar is a point value (no exclusion zones); wind is a district mean, which hides the best sites."],
-exposure_label: ["taʼsir / salohiyat (belgilangan)", "таъсир / салоҳият (белгиланган)",
-  "tásir / potencial (belgilengen)", "подверженность / потенциал (обозначено)",
-  "exposure / potential (labelled)"],
-pressure_label: ["bosim konteksti (belgilangan)", "босим контексти (белгиланган)",
-  "basım konteksti (belgilengen)", "контекст давления (обозначено)",
-  "pressure context (labelled)"],
+exposure_label: ["taʼsir (belgilangan)", "таъсир (белгиланган)",
+  "tásir (belgilengen)", "подверженность (обозначено)",
+  "exposure (labelled)"],
 watch_intro: ["Kuzatuv röyxati eng yuqori persentilli ekologik körsatkiçlardan tuziladi; bu sababiy xulosa emas, keyingi tekşiruv tartibi.",
   "Кузатув рўйхати энг юқори персентилли экологик кўрсаткичлардан тузилади; бу сабабий хулоса эмас, кейинги текширув тартиби.",
   "Baqlaw dizimi eń joqarı percentilli ekologiyalıq kórsetkishlerden dúziledi; bul sebep juwmaǵı emes, keyingi tekseriw tártibi.",
@@ -259,11 +236,6 @@ m_bounds: ["Çegaralar nomzod tadqiqot geometriyasi, rasmiy emas. Qoraqalpoqça 
   "Shegaralar kandidat izertlew geometriyası, rásmiy emes. Qaraqalpaqsha rayon atları ele jıynalmaǵan — ózbek latın atları kórsetiledi, oylap tabılmaydı; qaraqalpaqsha tekst ana tili tekseriwın kútpekte.",
   "Границы — кандидатная исследовательская геометрия, не официальная. Каракалпакские названия районов ещё не собраны — показаны узбекские латинские, не выдуманные; каракалпакский текст ждёт проверки носителем.",
   "Boundaries are candidate research geometry, not official. Karakalpak district names are not yet sourced — Uzbek Latin names are shown, never invented; Karakalpak text awaits native review."],
-m_potential: ["Quyoş, şamol va gidroenergetika — belgilangan salohiyat/resurs konteksti; ekin va qurilgan maydon — belgilangan bosim konteksti. Ular ekologik holat sifatida baholanmaydi.",
-  "Қуёш, шамол ва гидроэнергетика — белгиланган салоҳият/ресурс контексти; экин ва қурилган майдон — белгиланган босим контексти. Улар экологик ҳолат сифатида баҳоланмайди.",
-  "Quyash, samal hám gidroenergetika — belgilengen potencial/resurs konteksti; egin hám qurılǵan maydan — belgilengen basım konteksti. Olar ekologiyalıq jaǵday sıpatında bahalanbaydı.",
-  "Солнце, ветер и гидроэнергетика — обозначенный контекст потенциала/ресурса; пашня и застройка — обозначенный контекст давления. Как экологическое состояние они не оцениваются.",
-  "Solar, wind and hydropower are labelled potential/resource context; cropland and built area are labelled pressure context. Neither is scored as ecological state."],
 ev_indicator: ["Körsatkiç", "Кўрсаткич", "Kórsetkish", "Показатель", "Indicator"],
 ev_when: ["Yil / davr", "Йил / давр", "Jıl / dáwir", "Год / период", "Year / period"],
 ev_value: ["Qiymat", "Қиймат", "Mánis", "Значение", "Value"],
@@ -274,9 +246,9 @@ map_value: ["tanlangan hudud", "танланган ҳудуд", "saylanǵan ayma
 chart_water: ["Yoğin, buğlaniş va defitsit (mm/yil)", "Ёғин, буғланиш ва дефицит (мм/йил)",
   "Jawın, puwlanıw hám deficit (mm/jıl)", "Осадки, испаряемость и дефицит (мм/год)",
   "Precipitation, evapotranspiration and deficit (mm/year)"],
-chart_landcover: ["Yer qoplami tarkibi, 2025 (%)", "Ер қоплами таркиби, 2025 (%)",
-  "Jer qaplamı quramı, 2025 (%)", "Состав покрова, 2025 (%)",
-  "Land-cover composition, 2025 (%)"],
+chart_landcover: ["Ekologik yer qoplami sinflari, 2025 (%, 100% ga yiğilmaydi)", "Экологик ер қоплами синфлари, 2025 (%, 100% га йиғилмайди)",
+  "Ekologiyalıq jer qaplamı klassları, 2025 (%, 100% ǵa jıynalmaydı)", "Экологические классы покрова, 2025 (%, не суммируются в 100%)",
+  "Ecological land-cover classes, 2025 (%, do not sum to 100%)"],
 chart_pm: ["Yillik PM2.5 va tumanlar medianasi (µg/m³)",
   "Йиллик PM2.5 ва туманлар медианаси (мкг/м³)",
   "Jıllıq PM2.5 hám rayonlar medianası (µg/m³)",
@@ -291,11 +263,6 @@ chart_gw: ["Yer osti suvi anomaliyasi, milliy (mm)", "Ер ости суви а�
   "Jer astı suwı anomaliyası, milliy (mm)",
   "Аномалия подземных вод, национальная (мм)",
   "Groundwater anomaly, national (mm)"],
-chart_potential: ["Salohiyat tumanlar medianasiga nisbatan (%)",
-  "Салоҳият туманлар медианасига нисбатан (%)",
-  "Potencial rayonlar medianasına salıstırǵanda (%)",
-  "Потенциал относительно медианы районов (%)",
-  "Potential relative to the district median (%)"],
 baseline: ["bazaviy", "базавий", "bazalıq", "базовый", "baseline"],
 selected: ["tanlangan", "танланган", "saylanǵan", "выбрано", "selected"],
 tuman_link: ["Oçiq Tumanda köriş (ijtimoiy-iqtisodiy körsatkiçlar şuyerda)",
@@ -314,9 +281,8 @@ const R = (k, vars = {}) => {
 };
 
 /* ---------- curated ecological sections (scope-guarded) ----------
-   Context only: population_context, district_area_context and
-   temperature. Cropland/built/emissions are labelled pressure
-   context; solar/wind/hydropower labelled potential. No
+   Ecological indicators only. Context only: population_context,
+   district_area_context and temperature. No pressure/resource or
    socio-economic indicator id may enter this table (checker). */
 const SECTIONS = [
   ["water", "water_intro", [
@@ -324,25 +290,20 @@ const SECTIONS = [
     "surface_water_extent_share", "climatic_water_deficit",
     "era5_precipitation_normal_1991_2020_point",
     "era5_reference_evapotranspiration_et0_normal_1991_2020_point",
-    "lake_reservoir_area_share_hydrolakes", "water_withdrawal_total"]],
+    "lake_reservoir_area_share_hydrolakes"]],
   ["land", "land_intro", [
     "land_degradation_share_sdg1531", "soil_salinity_share_ece_gt4",
     "soc_stock_0_30cm", "vegetation_fraction_sentinel",
     "vegetation_change", "tree_cover_ge30_share_2000",
     "tree_cover_loss_share_2001_2025", "landcover_rangeland_share_esri",
     "landcover_bare_share_esri", "landcover_trees_share_esri",
-    "landcover_crops_share_esri",
     "elevation_mean_copernicus_dem_glo90",
-    "slope_share_ge15deg_250m_copernicus_dem_glo90",
-    "crop_all173_harvested_area_share_cropgrids",
-    "crop_cotton_harvested_area_share_cropgrids",
-    "built_up_share_ghsl"]],
+    "slope_share_ge15deg_250m_copernicus_dem_glo90"]],
   ["air", "air_intro", [
     "pm25_exposure_population_weighted", "summer_lst_population_weighted",
     "cams_dust_concentration_mean_annual_point",
     "cams_dust_days_daily_mean_gt50ug_annual_point",
-    "cams_aerosol_optical_depth_mean_annual_point",
-    "air_pollutant_emissions"]],
+    "cams_aerosol_optical_depth_mean_annual_point"]],
   ["hazards", "hazards_intro", [
     "flood_risk_score", "flood_hazard_undefended_100y_area_share",
     "flood_hazard_undefended_100y_depth_ge1m_area_share",
@@ -359,18 +320,8 @@ const SECTIONS = [
     "koppen_geiger_dominant_class_1991_2020",
     "koppen_geiger_dominant_class_2041_2070_ssp245",
     "groundwater_storage_anomaly_g3p"]],
-  ["potential", "potential_intro", [
-    "solar_pv_potential", "solar_ghi_point",
-    "wind_capacity_factor_iec3_100m", "wind_power_density_100m",
-    "wind_yield_3mw_theoretical", "wind_speed_100m_mean",
-    "hydropower_operating_capacity_mw",
-    "hydropower_planned_capacity_mw"]],
+
 ];
-const PRESSURE = new Set(["landcover_crops_share_esri",
-  "crop_all173_harvested_area_share_cropgrids",
-  "crop_cotton_harvested_area_share_cropgrids", "built_up_share_ghsl",
-  "air_pollutant_emissions", "water_withdrawal_total"]);
-const POTENTIAL = new Set(SECTIONS.find(s => s[0] === "potential")[2]);
 const HAZARDS = ["heat_waves", "dust_storms", "flood_extreme_precip",
                  "precip_agriculture", "glacier_runoff"];
 const HAZARD_KEYS = {heat_waves: "hz_heat", dust_storms: "hz_dust",
@@ -452,8 +403,6 @@ const pctText = d => d.pct == null ? "—"
 
 function rowHtml(id) {
   const d = D[id], m = d.m;
-  const tag = PRESSURE.has(id) ? ` · ${esc(R("pressure_label"))}`
-    : POTENTIAL.has(id) ? ` · ${esc(R("exposure_label"))}` : "";
   const bench = [];
   if (d.med != null && typeof d.val === "number")
     bench.push(`${m.spatial_support === "regional_context"
@@ -462,7 +411,7 @@ function rowHtml(id) {
   if (d.range) bench.push(`${R("range_word")}: ${fmtVal(d.range[0])}–${fmtVal(d.range[1])}`);
   if (d.note) bench.push(d.note);
   return `<article class="row"><div class="rhead">` +
-    `<div class="rname">${esc(OE.indLabel(m))}<small>${OE.geoBadge(m)}${tag} · ${esc(T("source"))}: ${esc(m.source)}</small></div>` +
+    `<div class="rname">${esc(OE.indLabel(m))}<small>${OE.geoBadge(m)} · ${esc(T("source"))}: ${esc(m.source)}</small></div>` +
     `<div class="rval">${d.val == null ? "—" : fmtInd(m, d.val) + " <small>" + esc(OE.unitLabel(m)) + "</small>"}</div></div>` +
     `<div class="rmeta">${esc(d.when || T("no_data"))}${bench.length ? " · " + esc(bench.join(" · ")) : ""}</div></article>`;
 }
@@ -543,10 +492,8 @@ function landcoverChart() {
   const classes = [
     ["landcover_rangeland_share_esri", "#b5d99c"],
     ["landcover_bare_share_esri", "#e3c98f"],
-    ["landcover_crops_share_esri", "#f5c04e"],
     ["landcover_trees_share_esri", "#1e6b34"],
     ["landcover_water_share_esri", "#4a90c2"],
-    ["landcover_built_share_esri", "#9b59b6"],
     ["landcover_flooded_vegetation_share_esri", "#3d9970"],
     ["landcover_snow_ice_share_esri", "#d7dee6"]];
   const w = 860, h = 150;
@@ -557,7 +504,7 @@ function landcoverChart() {
     if (bw > 0)
       rects += `<rect x="${x.toFixed(1)}" y="34" width="${bw.toFixed(1)}" height="42" style="fill:${colour}"><title>${esc(OE.indLabel(D[id].m))}: ${fmtVal(v)}%</title></rect>`;
     x += bw;
-    const lx = 10 + (i % 4) * 215, ly = 104 + Math.floor(i / 4) * 24;
+    const lx = 10 + (i % 3) * 285, ly = 104 + Math.floor(i / 3) * 24;
     legend += `<rect x="${lx}" y="${ly - 10}" width="14" height="10" style="fill:${colour}"/><text x="${lx + 20}" y="${ly}" style="font:12px sans-serif;fill:#43525e">${esc(OE.indLabel(D[id].m))} ${fmtVal(v)}%</text>`;
   });
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(R("chart_landcover"))}" class="report-chart">${rects}${legend}</svg>`;
@@ -597,8 +544,6 @@ function coreBullets() {
         pm = D.pm25_exposure_population_weighted, msa = D.biodiversity_intactness_msa;
   const topHaz = HAZARDS.map(id => [id, hazardValue(id, "baseline")])
     .filter(([, v]) => v != null).sort((a, b) => b[1] - a[1])[0];
-  const potPct = Math.max(D.solar_pv_potential.pct ?? 0,
-                          D.wind_capacity_factor_iec3_100m.pct ?? 0);
   const item = (claim, ev, sec) =>
     `<li><b>${esc(claim)}.</b> ${esc(ev)} <a href="#report-${sec}">§</a></li>`;
   return `<ul class="core-list">` +
@@ -620,9 +565,6 @@ function coreBullets() {
     item(R("b_bio_claim", {level: levelInv(msa.pct)}),
       R("b_bio_ev", {msa: v1("biodiversity_intactness_msa", 2),
         pct: pctText(msa), eco: v1("ecoregion_dominant_name")}), "biodiversity") +
-    item(R("b_pot_claim", {level: levelOf(potPct)}),
-      R("b_pot_ev", {pv: v1("solar_pv_potential", 0),
-        cf: v1("wind_capacity_factor_iec3_100m")}), "potential") +
     `</ul>`;
 }
 function sectionIntro(id) {
@@ -688,14 +630,6 @@ function sectionExtra(id) {
                         se: fmtVal(GW.trend_se_mm_per_year)})) +
       `<br>${esc(T("source"))}: ${esc(GW.source)}</small></p>` +
       mapBlock("cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex");
-  if (id === "potential") {
-    const rel = id2 => D[id2].med ? Math.round(100 * D[id2].val / D[id2].med) : 0;
-    return `<h3>${esc(R("chart_potential"))}</h3>` + barChart([
-      {label: OE.indLabel(D.solar_pv_potential.m), value: rel("solar_pv_potential"), colour: "#fd8d3c"},
-      {label: OE.indLabel(D.wind_capacity_factor_iec3_100m.m), value: rel("wind_capacity_factor_iec3_100m"), colour: "#74a9cf"},
-      {label: OE.indLabel(D.wind_yield_3mw_theoretical.m), value: rel("wind_yield_3mw_theoretical"), colour: "#0570b0"}], "%") +
-      mapBlock("solar_pv_potential");
-  }
   return "";
 }
 function watchlist() {
@@ -731,9 +665,7 @@ function evidenceRows() {
       const d = D[id];
       add(OE.indLabel(d.m), d.when,
         d.val == null ? "—" : fmtInd(d.m, d.val) + " " + OE.unitLabel(d.m),
-        T("geo_" + d.m.spatial_support) + (d.note ? "; " + d.note : "") +
-        (PRESSURE.has(id) ? "; " + R("pressure_label") : "") +
-        (POTENTIAL.has(id) ? "; " + R("exposure_label") : ""),
+        T("geo_" + d.m.spatial_support) + (d.note ? "; " + d.note : ""),
         d.m.source);
     }
   for (const hid of HAZARDS)
@@ -799,12 +731,12 @@ async function render(code) {
     "population_context", "district_area_context",
     "chelsa_temperature_january_1981_2010",
     "chelsa_temperature_july_1981_2010",
-    "landcover_water_share_esri", "landcover_built_share_esri",
+    "landcover_water_share_esri",
     "landcover_flooded_vegetation_share_esri",
     "landcover_snow_ice_share_esri",
     ...SECTIONS.flatMap(s => s[2])])];
   await Promise.all(ids.map(loadIndicator));
-  [HZ, GW] = await Promise.all([OE.loadJSON("data/climate_hazards.json"),
+  [HZ, GW] = await Promise.all([OE.loadJSON("data/climate_hazards_runtime.json"),
                                 OE.loadJSON("data/groundwater_g3p.json")]);
   /* population/area context: sums for a region, own value for a district */
   const ctxSum = id => {
@@ -841,7 +773,7 @@ async function render(code) {
   const ev = evidenceRows();
   html += `<section class="report-section" id="report-priorities"><h2>${esc(R("priorities"))}</h2>${watchlist()}</section>` +
     `<section class="report-section" id="report-methods"><h2>${esc(R("methods"))}</h2><ul class="core-list">` +
-    ["m_scope", "m_modelled", "m_pct", "m_pm", "m_missing", "m_potential", "m_bounds"]
+    ["m_scope", "m_modelled", "m_pct", "m_pm", "m_missing", "m_bounds"]
       .map(k => `<li>${esc(R(k))}</li>`).join("") + `</ul>` +
     `<p class="note"><a href="${OE.tumanUrl(code)}">${esc(R("tuman_link"))}</a></p></section>` +
     `<section class="report-section" id="report-evidence"><h2>${esc(R("evidence"))}</h2>` +
@@ -859,8 +791,7 @@ async function render(code) {
   for (const id of ["baseline_water_stress", "land_degradation_share_sdg1531",
                     "pm25_exposure_population_weighted",
                     "biodiversity_intactness_msa",
-                    "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex",
-                    "solar_pv_potential"])
+                    "cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex"])
     drawReportMap(id);
   const gwEl = document.getElementById("report-gw");
   if (gwEl) gwEl.innerHTML = OE.gwChartSvg(GW);

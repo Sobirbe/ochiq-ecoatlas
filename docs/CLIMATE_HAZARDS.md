@@ -5,7 +5,10 @@ conditions on the economic development of Uzbekistan* (2026),
 published on EcoAtlas as hazard indices with **one labelled exposure
 component** (Esri cropland share in the precipitation-regime hazard:
 what the hazard falls on, not the hazard itself), under the
-ecological + pressure/resource + temperature/population/area scope.
+ecological-only + temperature/population/area scope. The component
+is inside the index, not a published series; recomputing the index
+without it would be a methodological change (not done 2026-12-26,
+when pressure series were removed — see `docs/GAPS.md`).
 The book's full hazard × exposure × vulnerability adaptation rating
 is socio-economic
 and lives on Ochiq Tuman; every hazard on plate IX links to it

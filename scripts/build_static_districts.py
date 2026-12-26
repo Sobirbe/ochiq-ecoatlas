@@ -68,7 +68,83 @@ def rings(geom):
         return [geom["coordinates"][0]]
     return [p[0] for p in geom["coordinates"]]
 
-def paths(feats, bbox, W, H, step_div=160):
+def _dp(pts, tol):
+    """Douglas-Peucker on an open polyline (panel units)."""
+    if len(pts) <= 2:
+        return pts
+    keep = [False] * len(pts)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        if b - a < 2:
+            continue
+        ax, ay = pts[a]; bx, by = pts[b]
+        dx, dy = bx - ax, by - ay
+        norm = (dx * dx + dy * dy) ** 0.5 or 1e-9
+        best, bi = tol, -1
+        for i in range(a + 1, b):
+            px, py = pts[i]
+            dist = abs(dy * px - dx * py + bx * ay - by * ax) / norm
+            if dist > best:
+                best, bi = dist, i
+        if bi > 0:
+            keep[bi] = True
+            stack.append((a, bi)); stack.append((bi, b))
+    return [p for p, k in zip(pts, keep) if k]
+
+def _dp_closed(core, tol):
+    """DP on a closed ring (no repeated closing point): split at the
+    point farthest from the first so the seam is not a forced corner."""
+    if len(core) <= 3:
+        return core
+    x0, y0 = core[0]
+    k = max(range(len(core)),
+            key=lambda i: (core[i][0] - x0) ** 2 + (core[i][1] - y0) ** 2)
+    if k == 0:
+        return core
+    return _dp(core[:k + 1], tol)[:-1] + _dp(core[k:] + [core[0]], tol)[:-1]
+
+def _encode(pts):
+    """Compact integer path: shorter of absolute (implicit lineto)
+    and relative (l) encodings. pts are integer (x, y), ring open."""
+    absolute = "M" + " ".join(f"{x} {y}" for x, y in pts) + "Z"
+    rel, prev = "", pts[0]
+    for x, y in pts[1:]:
+        for v in (x - prev[0], y - prev[1]):
+            t = str(v)
+            if rel and not t.startswith("-") and rel[-1].isdigit():
+                rel += " "
+            rel += t
+        prev = (x, y)
+    relative = f"M{pts[0][0]} {pts[0][1]}l{rel}Z"
+    return absolute if len(absolute) <= len(relative) else relative
+
+def _ring_path(projected, tol):
+    core = projected[:-1] if len(projected) > 1 \
+        and projected[0] == projected[-1] else projected
+    def rounded(pts):
+        out = []
+        for x, y in pts:
+            p = (round(x), round(y))
+            if not out or out[-1] != p:
+                out.append(p)
+        if len(out) > 1 and out[0] == out[-1]:
+            out.pop()
+        return out
+    pts = rounded(_dp_closed(core, tol) if len(core) > 2 else core)
+    if len(pts) < 3:
+        # Tiny ring collapsed by simplification/rounding: fall back
+        # to the full rounded source ring so it never disappears.
+        pts = rounded(core)
+    return _encode(pts) if pts else ""
+
+def paths(feats, bbox, W, H, tol=0.5):
+    """Project source rings to panel units, simplify with
+    Douglas-Peucker at tol panel units (v0.9.0: nation 0.75
+    (~0.5 rendered px on the small inset), region 0.75, district 0.5 — replaces stride decimation, which
+    kept ~1 point per 20/60/110 regardless of shape), integer
+    coordinates, compact encoding."""
     x0, x1, y0, y1 = bbox
     sc = min(W / (x1 - x0 or 1), H / (y1 - y0 or 1)) * 0.96
     ox, oy = (W - (x1 - x0) * sc) / 2, (H - (y1 - y0) * sc) / 2
@@ -76,12 +152,9 @@ def paths(feats, bbox, W, H, step_div=160):
     for f in feats:
         seg_all = []
         for r in rings(f["geometry"]):
-            step = max(1, len(r) // step_div)
-            seg = r[::step]
-            if seg[-1] != r[-1]:
-                seg = seg + [r[-1]]
-            seg_all.append("M" + "L".join(
-                f"{ox+(p[0]-x0)*sc:.1f},{H-(oy+(p[1]-y0)*sc):.1f}" for p in seg) + "Z")
+            projected = [(ox + (p[0] - x0) * sc,
+                          H - (oy + (p[1] - y0) * sc)) for p in r]
+            seg_all.append(_ring_path(projected, tol))
         out[f["properties"]["map_group"]] = "".join(seg_all)
     return out
 
@@ -92,6 +165,7 @@ def bbox_of(feats, pad=0.0):
     return (min(xs) - dx, max(xs) + dx, min(ys) - dy, max(ys) + dy)
 
 _LOC_CACHE = {}
+_PANEL_CACHE = {}  # nation paths once, region paths once per region
 def _centroid(feat):
     """Area centroid of the largest polygon ring."""
     best, ba = None, -1
@@ -145,8 +219,13 @@ def _locator(geo, code, region_code):
     feats = geo["features"]
     mine = [f for f in feats if code in f["properties"]["map_group"].split("+")]
     sibs = [f for f in feats if f["properties"]["map_group"][:4] == region_code]
-    nat = paths(feats, bbox_of(feats), 300, 190, 20)
-    reg = paths(sibs, bbox_of(sibs), 300, 190, 60)
+    if "nat" not in _PANEL_CACHE:
+        # 0.75 panel units on the 300-wide inset (~200px rendered)
+        # is ~0.5 rendered px; 0.5 panel units missed the size target.
+        _PANEL_CACHE["nat"] = paths(feats, bbox_of(feats), 300, 190, 0.75)
+    if region_code not in _PANEL_CACHE:
+        _PANEL_CACHE[region_code] = paths(sibs, bbox_of(sibs), 300, 190, 0.75)
+    nat, reg = _PANEL_CACHE["nat"], _PANEL_CACHE[region_code]
     # District frame: tight crop on the main polygons, expanded to the
     # 1000x580 panel aspect (mirrors drawLocator in assets/app.js).
     W, H = 1000, 580
@@ -177,48 +256,69 @@ def _locator(geo, code, region_code):
     sc = min(W / (fx1 - fx0), H / (fy1 - fy0)) * 0.96
     ox, oy = (W - (fx1 - fx0) * sc) / 2, (H - (fy1 - fy0) * sc) / 2
     proj = lambda p: (ox + (p[0] - fx0) * sc, H - (oy + (p[1] - fy0) * sc))
-    big = paths(near, frame, W, H, 110)
+    big = paths(near, frame, W, H, 0.5)
     feats_by_group = {f["properties"]["map_group"]: f for f in feats}
     def svg(w, h, pd, cls, label, extra=""):
         parts = []
         for g, d in pd.items():
             codes = g.split("+")
+            # Fill classes in assets/style.css (v0.9.0), not inline
+            # style=fill per path (~232 paths/page): lf0 selected,
+            # lf1 nation/own region, lf2 nation/other, lf3 region
+            # inset, lf4 district panel/same region, lf5 district
+            # panel/other region. On the <a>; the path inherits.
             if code in codes:
-                fill, stroke, sw = "#d97706", "#92400e", "2" if cls == "big" else "1.2"
+                fill_cls = "lf0"
             elif cls == "nat" and g[:4] == region_code:
-                fill, stroke, sw = "#287a86", "#15344e", "0.8"
+                fill_cls = "lf1"
             elif cls == "nat":
-                fill, stroke, sw = "#b9c9d6", "#b6c4d0", "0.4"
+                fill_cls = "lf2"
             elif cls == "reg":
-                fill, stroke, sw = "#aecadd", "#7d97ab", "0.6"
+                fill_cls = "lf3"
             elif g[:4] == region_code:
-                fill, stroke, sw = "#d7e2ea", "#9fb0bd", "0.8"
+                fill_cls = "lf4"
             else:
-                fill, stroke, sw = "#cfd6dc", "#9fb0bd", "0.8"
+                fill_cls = "lf5"
             # Neighbour link: enlarged panel + region inset carry the
             # full headline tooltip; the small nation inset is
             # name-only (picking map, keeps page weight down).
+            # data-code/data-label/data-tip only on the enlarged
+            # panel: assets/locator.js queries .loc-district only,
+            # so the insets carry none (v0.9.0); data-open/data-tap
+            # are hoisted to the district panel svg below. All 232
+            # links, titles and aria-labels are kept.
             c0 = codes[0]
             if cls == "nat":
                 title = f"{{D:{c0}}}"
                 aria = f"{{D:{c0}}}. {{OPEN}}"
                 data = ""
+            elif cls == "reg":
+                title = f"{{D:{c0}}} — {{TIPPLAIN:{c0}}}"
+                aria = f"{{D:{c0}}} — {{TIPPLAIN:{c0}}}. {{OPEN}}"
+                data = ""
             else:
                 title = f"{{D:{c0}}} — {{TIPPLAIN:{c0}}}"
                 aria = f"{{D:{c0}}} — {{TIPPLAIN:{c0}}}. {{OPEN}}"
-                data = (f' data-tip="{{TIP:{c0}}}" data-open="{{OPEN}}"'
-                        f' data-tap="{{TAP}}"')
-                if cls == "big":
-                    px, py = proj(_centroid(feats_by_group[g]))
-                    data += (f' data-cx="{px / w * 100:.1f}"'
-                             f' data-cy="{py / h * 100:.1f}"')
+                px, py = proj(_centroid(feats_by_group[g]))
+                data = (f' data-code={c0} data-label="{{D:{c0}}}"'
+                        f' data-tip="{{TIP:{c0}}}"'
+                        f' data-cx={px / w * 100:.1f}'
+                        f' data-cy={py / h * 100:.1f}')
+            # Enlarged-panel links keep loc-neighbour (locator.js);
+            # insets use the short ln class (same CSS). Unquoted
+            # href/class/data values are valid HTML and save
+            # ~30 bytes x ~232 links per page.
+            a_cls = "loc-neighbour" if cls == "big" else "ln"
             parts.append(
-                f'<a class="loc-neighbour" href="{{SLUG:{c0}}}{{SUF}}.html"'
-                f' data-code="{c0}" data-label="{{D:{c0}}}"{data}'
-                f' aria-label="{aria}">'
-                f'<path d="{d}" style="fill:{fill};stroke:{stroke};'
-                f'stroke-width:{sw}"><title>{title}</title></path></a>')
-        return (f'<svg viewBox="0 0 {w} {h}" role="group" aria-label="{label}">'
+                f'<a class="{a_cls} {fill_cls}" '
+                f'href={{SLUG:{c0}}}{{SUF}}.html'
+                f'{data} aria-label="{aria}">'
+                f'<path d="{d}">'
+                f'<title>{title}</title></path></a>')
+        panel = (' data-open="{OPEN}" data-tap="{TAP}"'
+                 if cls == "big" else "")
+        return (f'<svg viewBox="0 0 {w} {h}" role="group" '
+                f'aria-label="{label}"{panel}>'
                 + "".join(parts) + extra + "</svg>")
     # Orange district dot on the nation inset.
     dot = ""
@@ -230,9 +330,8 @@ def _locator(geo, code, region_code):
         nox = (300 - (nb[1]-nb[0]) * nsc) / 2
         noy = (190 - (nb[3]-nb[2]) * nsc) / 2
         c = _centroid(mine[0])
-        dot = (f'<circle cx="{nox+(c[0]-nb[0])*nsc:.1f}" '
-               f'cy="{190-(noy+(c[1]-nb[2])*nsc):.1f}" r="3.2" '
-               f'style="fill:#d97706;stroke:#92400e;stroke-width:1"/>')
+        dot = (f'<circle class="loc-dot" cx="{nox+(c[0]-nb[0])*nsc:.1f}" '
+               f'cy="{190-(noy+(c[1]-nb[2])*nsc):.1f}" r="3.2"/>')
     # Neighbour labels with collision dropping (same-region district
     # names; other regions once by region name).
     sel_rect = [proj((x0, y1))[0], proj((x0, y1))[1],
@@ -273,10 +372,8 @@ def _locator(geo, code, region_code):
             if sel_rect[0]+8 < x < sel_rect[2]-8 and sel_rect[1]+8 < y < sel_rect[3]-8:
                 continue
             placed.append(rect); used.add(r)
-            labels.append(f'<text class="{cls}" data-code="{c0}" '
-                          f'x="{x:.1f}" y="{y:.1f}" '
-                          f'style="font-size:14px" text-anchor="middle" '
-                          f'dominant-baseline="middle">{token}</text>')
+            labels.append(f'<text class="{cls}" data-code={c0} '
+                          f'x={x:.0f} y={y:.0f}>{token}</text>')
             break
     return (
         '<div class="locator-v5">'
@@ -381,9 +478,9 @@ def generate(out_root):
                     if yr:
                         val += f" ({yr})"
                 rows.append(
-                    f"<tr><th style='text-align:left;padding:6px 8px'>{html.escape(ind['labels'][label_key])}</th>"
-                    f"<td style='padding:6px 8px'>{val}</td>"
-                    f"<td style='padding:6px 8px;font-size:.85em'>{html.escape(ind['period'])} · "
+                    f"<tr><th>{html.escape(ind['labels'][label_key])}</th>"
+                    f"<td>{val}</td>"
+                    f"<td class='src'>{html.escape(ind['period'])} · "
                     f"{T['source'][li]}: {html.escape(ind['source'])}</td></tr>")
             lang_q = "uz" if lk == "uz" else ("uz-Cyrl" if lk == "uzc" else lk)
             desc = f"{name}, {rname}: PM2.5, temperature, vegetation, land degradation, water stress — {T['site'][li]}."
@@ -400,19 +497,19 @@ def generate(out_root):
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=0.8.3">
-</head><body><main style="max-width:940px;margin:0 auto;padding:16px">
-<p style="text-align:center"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
+<link rel="stylesheet" href="../assets/style.css?v=0.9.0">
+</head><body><main class="static-district">
+<p class="static-home"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
 {locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li], slugs, suffix, tips[li])}
-<h2 style="text-align:center">{html.escape(T['headline'][li])}</h2>
-<table style="width:100%;max-width:760px;margin:0 auto;border-collapse:collapse">{''.join(rows)}</table>
+<h2>{html.escape(T['headline'][li])}</h2>
+<table class="static-headlines">{''.join(rows)}</table>
 {('<p>' + html.escape(T['combined'][li]) + '</p>') if combined_any else ''}
 {('<p>' + html.escape(T['kaa_note'][li]) + '</p>') if T['kaa_note'][li] else ''}
 <p><a href="../index.html?soato={code}&amp;lang={lang_q}">{html.escape(T['profile'][li])}</a> ·
 <a href="../index.html?soato={code}&amp;report=analytical&amp;lang={lang_q}">{html.escape(T['report'][li])}</a></p>
-<p style="font-size:.9em">{html.escape(T['note'][li])}</p>
-<p style="font-size:.9em">{html.escape(T['cite'][li])}: {html.escape(T['site'][li])}, {html.escape(name)} ({code}), {self_url} (2026-12-25).</p>
-</main><script src="../assets/locator.js?v=0.8.3" defer></script></body></html>
+<p class="static-note">{html.escape(T['note'][li])}</p>
+<p class="static-note">{html.escape(T['cite'][li])}: {html.escape(T['site'][li])}, {html.escape(name)} ({code}), {self_url} (2026-12-26).</p>
+</main><script src="../assets/locator.js?v=0.9.0" defer></script></body></html>
 """
             with open(os.path.join(out, f"{slug}{suffix}.html"), "w", encoding="utf-8") as fh:
                 fh.write(page)
@@ -427,13 +524,13 @@ def generate(out_root):
             f'<xhtml:link rel="alternate" hreflang="{h}" href="{loc}?lang={q}"/>'
             for q, h in [("uz", "uz"), ("uz-Cyrl", "uz-Cyrl"), ("kaa", "kaa"),
                          ("ru", "ru"), ("en", "en")])
-        sm.append(f"<url><loc>{loc}</loc><lastmod>2026-12-25</lastmod>{alt}"
+        sm.append(f"<url><loc>{loc}</loc><lastmod>2026-12-26</lastmod>{alt}"
                   f'<xhtml:link rel="alternate" hreflang="x-default" href="{loc}"/></url>')
     for self_url, slug in urls:
         alt = "".join(
             f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE}/district/{slug}{suf}.html"/>'
             for _, suf, h, *_ in LANGS)
-        sm.append(f"<url><loc>{self_url}</loc><lastmod>2026-12-25</lastmod>{alt}"
+        sm.append(f"<url><loc>{self_url}</loc><lastmod>2026-12-26</lastmod>{alt}"
                   f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/district/{slug}.html"/></url>')
     sm.append("</urlset>")
     with open(os.path.join(out_root, "sitemap.xml"), "w", encoding="utf-8") as fh:

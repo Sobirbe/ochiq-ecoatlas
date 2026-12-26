@@ -13,16 +13,11 @@
   "conventions": [
    "Values preserved AS PRINTED including suspected source errors; errors flagged in qa_flag / qa_checks.json, never silently corrected.",
    "Dash in source = blank value + value_status, never zero-filled.",
-   "Region names in English match data/unep_atlas2025_built_up_area_region.csv; 'Tashkent region' distinguishes oblast from Tashkent city (atlas tables have no separate city row except built-up Table 5 combined and climate Table 2 expected-precip max).",
+   "'Tashkent region' distinguishes oblast from Tashkent city (atlas tables have no separate city row except climate Table 2 expected-precip max).",
    "Derived columns are suffixed _derived and documented; all other columns are as printed.",
    "Air-temperature values from climate Table 2 deliberately NOT transcribed (EcoAtlas scope); excluded row titles recorded in that table's provenance note."
   ],
   "page_numbering": "pdf_page = PDF page (1-based in the 221-page file); printed_page = folio printed on page (≈ pdf_page − 4)."
- },
- "built_up_table5_check": {
-  "status": "Already digitised before this task; NOT duplicated here.",
-  "existing_file": "data/unep_atlas2025_built_up_area_region.csv (14 rows: 13 regions with Tashkent city+region combined, + Uzbekistan; atlas Table 5, PDF p.44)",
-  "verification": "Transcription matches printed table exactly (checked against PDF p.44 text layer). Column sums match printed Uzbekistan totals. stable+new+expanded = 2023 area within rounding for all rows. BUT printed growth % does not recompute from printed km2 for Jizzakh (228 vs 232.9), Navoi (159 vs 161.2), Karakalpakstan (91 vs 96.0), Syrdarya (111 vs 112.5) — source inconsistency; recommend recomputing growth from km2 on site or footnoting. Existing file left unedited per task scope."
  },
  "tables": [
   {
@@ -50,19 +45,6 @@
    "notes": "Dash = country does not form runoff in that basin (blank, not zero-filled).",
    "rows": 21,
    "sha256": "7034215d2a0d441d5decd6eee8459d966338d2194ec1ab82fd6f371918b1b63f"
-  },
-  {
-   "file": "table07_aral_withdrawal_limits_by_country.csv",
-   "atlas_table": "Table 7",
-   "pdf_page": 52,
-   "printed_page": 48,
-   "title_ru": "Согласованные лимиты водозаборов из речного стока между странами Центральной Азии (без учета возвратных вод)",
-   "geography": "Country x basin",
-   "units": "km3/year and % of basin limit",
-   "period": "Agreed limits (Soviet-era allocation; year not stated in table)",
-   "notes": "Excludes return flows, excludes Afghanistan. Prose total 84.9 km3 vs table 84.19 — flagged in QA.",
-   "rows": 18,
-   "sha256": "2cfe5d3aab7b6981961afd98392ddd9bdb1e8a92f8ec80607836df16e8490ae1"
   },
   {
    "file": "table08_reservoir_inflow_sources_forecast.csv",
@@ -222,22 +204,21 @@
   }
  ],
  "qa_summary": {
-  "checks_total": 247,
-  "pass": 221,
-  "flag": 26,
+  "checks_total": 202,
+  "pass": 181,
+  "flag": 21,
   "detail_file": "qa_checks.json",
   "headline_flags": [
    "Climate Table 2: snow-cover 1990-2024 max/min columns algebraically reversed as printed.",
-   "Table 7 total 84.19 km3 vs prose 84.9 km3.",
    "Tables 13-14 pasture RS classes sum to 97.1-101.8% depending on region (denominator mixing).",
    "Table 15: Kashkadarya degraded share 23.1% (recomputed 13.2%, duplicates Jizzakh); degraded total exceeds sum of regions by exactly 100.0 thousand ha; productivity decline 23.5% vs prose 25.6%.",
    "Table 17: Samarkand closed forest 2000 = 25,815 ha duplicates Kashkadarya and contradicts its own printed 0.67% share; national total includes the suspect value (sums match).",
-   "Table 20: region grouping faulty for ~11 protected areas (printed under Jizzakh / Namangan).",
-   "Built-up Table 5 (existing file): growth % inconsistent for 4 regions."
+   "Table 20: region grouping faulty for ~11 protected areas (printed under Jizzakh / Namangan)."
   ]
  },
  "not_digitised": [
-  "Tables 1 (data-quality tiers), 2-population/3/4 (demography — Ochiq Tuman scope), 5 built-up (already done, verified above).",
+  "Tables 1 (data-quality tiers), 2-population/3/4 (demography — Ochiq Tuman scope).",
   "All map plates (digitise-from-product strategy per docs/ECOATLAS_SOURCE.md); no photographs reproduced."
- ]
+ ],
+ "removed_from_site_2026_12_26": "data/atlas/table05_built_up_area_region.csv and data/atlas/table07_aral_withdrawal_limits_by_country.csv are retained in the repository but no longer staged/deployed (2026-12-26 pressure-scope removal); their entries were removed from this public provenance file. Cropland-degradation tables 11-12 stay: land degradation is ecological state, not a cropland-share pressure series."
 }
