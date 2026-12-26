@@ -8,9 +8,10 @@
    + temperature/population/area context; pressure series removed);
    data centre loads registry.json only; plates fetch in parallel;
    hazards/Aqueduct use slim runtime JSON (full files are downloads).
-   v0.9.1 citations: figures show source_short + period only, linked
-   to data.html#src-<id>; full source/licence/URLs render once in the
-   Data page About/Sources section and stay in every download.
+   v0.9.4 citations: figures show period/year + unit only, no
+   per-indicator source names; one discreet Sources link per page
+   (footer) to the Data page About/Sources, where full
+   source/licence/URLs render once and stay in every download.
    Denominator/caveat notes (note_key) stay visible beside figures. */
 (() => {
 "use strict";
@@ -19,7 +20,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "0.9.3";  /* cache-busting, matches version.json */
+const BUILD = "0.9.4";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -159,15 +160,14 @@ const unitLabel = m => (UNITS[m.unit] || [])[
   {uz: 0, "uz-Cyrl": 1, kaa: 2, ru: 3, en: 4}[LANG]] || m.unit;
 const geoBadge = m =>
   `<span class="badge">${esc(T("geo_" + m.spatial_support))}</span>`;
-/* v0.9.1: short source + period beside every figure, discreetly
-   linked to the full citation on the Data page (About/Sources).
+/* v0.9.4: period/year beside every figure, never the source name.
+   Full citations live once on the Data page (About/Sources), reached
+   by the one discreet Sources link in the footer (sourcesLink).
+   sourceShort stays for the Data catalogue and CSV downloads only.
    periodOf is defined just below; these run after load. */
 const sourceShort = m => m.source_short || m.source;
 const sourcesUrl = id => `data.html?lang=${LANG}#src-${id}`;
-const sourceLine = m =>
-  `<a class="srclink" href="${sourcesUrl(m.id)}">` +
-  `${esc(T("source"))}: ${esc(sourceShort(m))}` +
-  `${periodOf(m) ? " · " + esc(periodOf(m)) : ""}</a>`;
+const periodLine = m => esc(periodOf(m));
 const sourcesLink = () =>
   `<a class="srclink" href="data.html?lang=${LANG}#sources">${esc(T("sources"))}</a>`;
 /* Denominator/caveat note stays in place, visible (not in Details). */
@@ -689,7 +689,7 @@ async function cardHtml(m, code, regionCode) {
   const detail = (isCategorical(m) ? ""
       : trendSvg(points(s, geoCode), unitLabel(m), null)) + extra;
   return `<article class="row"><div class="rhead">` +
-    `<div class="rname">${esc(indLabel(m))}<small>${geoBadge(m)}${combined ? " · " + esc(T("combined_namangan")) : ""} · ${sourceLine(m)}</small></div>` +
+    `<div class="rname">${esc(indLabel(m))}<small>${geoBadge(m)}${combined ? " · " + esc(T("combined_namangan")) : ""}${periodOf(m) ? " · " + periodLine(m) : ""}</small></div>` +
     `<div class="rval">${l ? fmtInd(m, l.value) + " <small>" + esc(unitLabel(m)) + "</small>" : "—"}</div></div>` +
     `<div class="rmeta">${l ? esc(whenLabel(m, l)) : esc(T("no_data"))}${bench ? " · " + esc(bench) : ""}${regionMedianNote ? " · " + esc(regionMedianNote) : ""}</div>` +
     chipsHtml(m, s, geoCode, l, all) +
@@ -771,8 +771,7 @@ async function landing() {
       pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
       ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
       `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
-      pointNote(m) +
-      `<br><small>${sourceLine(m)}</small>`;
+      pointNote(m);
     $("landing-twin").innerHTML =
       tableTwinHtml(indLabel(m), twinRows(m, s), m, "landing-" + m.id);
   }
@@ -1240,7 +1239,7 @@ async function compareAndCard(code, regionCode, title) {
     const rows = data.map(d => {
       const own = valOf(d, code);
       const pct = percentileOf(own, [...d.all.values()]);
-      return `<tr><th>${esc(indLabel(d.m))}<br><small>${sourceLine(d.m)}</small>` +
+      return `<tr><th>${esc(indLabel(d.m))}<br><small>${periodLine(d.m)}</small>` +
         (pct != null ? `<span class="pctbar" role="img" aria-label="${pct}%">` +
           `<i style="width:${pct}%"></i></span>` : "") + `</th>` +
         cols.map(c => {
@@ -1258,7 +1257,7 @@ async function compareAndCard(code, regionCode, title) {
     const cardRows = data.map(d => {
       const l = latest(d.ser, code);
       return `<div class="cardrow"><div><b>${esc(indLabel(d.m))}</b>` +
-        `<small>${sourceLine(d.m)}</small></div>` +
+        `<small>${periodLine(d.m)}</small></div>` +
         `<div class="cardval">${l ? fmtInd(d.m, l.value) + " <small>" +
           esc(unitLabel(d.m)) + "</small>" : "—"}</div>` +
         chipsHtml(d.m, d.ser, code, l, d.all) + `</div>`;
@@ -1284,7 +1283,7 @@ async function compareAndCard(code, regionCode, title) {
       `<h2>${esc(title)}</h2><p class="note">${esc(regionName(regionCode))} · ` +
       `${esc(T("card_title"))}</p>${cardRows}` +
       `<p class="note">${esc(T("card_url"))}: ${esc(stable)}<br>` +
-      `${esc(T("independent_note"))}</p>` +
+      `${esc(T("independent_note"))} · ${sourcesLink()}</p>` +
       `<p class="no-print"><button type="button" class="reportbtn" ` +
       `id="card-print">${esc(T("print_card"))}</button></p></section>`;
     const add = $("compare-add");
@@ -1354,7 +1353,7 @@ async function profile(code) {
       `<div class="meta">${l && !/see series/i.test(whenLabel(m, l)) ? esc(whenLabel(m, l)) : l ? "" : esc(T("no_data"))}` +
       (resolveKey(s, geoCode).includes("+")
         ? " · " + esc(T("combined_namangan")) : "") +
-      ` · ${sourceLine(m)}</div></div>`;
+      `${periodOf(m) ? " · " + periodLine(m) : ""}</div></div>`;
   }))).join("");
 
   /* temperature context tile (allowed context, live Open-Meteo point) */
@@ -1365,7 +1364,7 @@ async function profile(code) {
       const lat = ring.reduce((a,p)=>a+p[1],0)/ring.length;
       const lon = ring.reduce((a,p)=>a+p[0],0)/ring.length;
       $("tiles").insertAdjacentHTML("afterbegin",
-        `<div class="ctx"><div class="lab">${esc(T("context_temp"))}</div><strong id="ctemp">—</strong><div class="meta"><a href="https://open-meteo.com/">Open-Meteo</a></div></div>`);
+        `<div class="ctx"><div class="lab">${esc(T("context_temp"))}</div><strong id="ctemp">—</strong></div>`);
       fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=Asia%2FTashkent`)
         .then(r=>r.json()).then(d=>{ const el=$("ctemp");
           if (el && Number.isFinite(d.current?.temperature_2m))
@@ -1394,7 +1393,7 @@ async function profile(code) {
         data.map(mp => `<td class="num">${fmtVal(mp.get(d.soato_code))}</td>`).join("") + `</tr>`)
       .join("");
     $("regtable").innerHTML = `<table><thead><tr><th>${esc(T("district"))}</th>` +
-      cols.map(id => `<th class="num">${esc(indLabel(meta(id)))} (${esc(unitLabel(meta(id)))})<br><small>${sourceLine(meta(id))}</small></th>`).join("") +
+      cols.map(id => `<th class="num">${esc(indLabel(meta(id)))} (${esc(unitLabel(meta(id)))})<br><small>${periodLine(meta(id))}</small></th>`).join("") +
       `</tr></thead><tbody>${rows}</tbody></table>`;
   }
 }
@@ -1434,9 +1433,7 @@ async function aral() {
   ]);
   $("aralchart").innerHTML = aralChartSvg(krav, chang);
   $("aralchartcap").innerHTML =
-    `<small>${esc(T("note_aral_published"))}<br>` +
-    `${sourceLine(meta("aral_sea_remaining_water_area_kravtsova_2005"))} · ` +
-    `${sourceLine(meta("aral_sea_remaining_water_area_chang_2025"))}</small>`;
+    `<small>${esc(T("note_aral_published"))}</small>`;
   const r = win.record;
   const metric = (k, v) =>
     `<tr><td>${esc(T(k))}</td><td class="num">${fmtVal(v)} ${esc(unitLabel({unit: "km2"}))}</td></tr>`;
@@ -1450,8 +1447,7 @@ async function aral() {
     metric("gsw_permanent", r.seasonality_permanent12_km2) +
     metric("gsw_exposed_proxy", r.ever_water_minus_seasonality_any_km2) +
     metric("gsw_lost_permanent", r.transition_lost_permanent_km2) +
-    `</tbody></table></div>` +
-    `<p class="note"><small>${sourceLine(meta("aral_exposed_bed_area"))}</small></p>`;
+    `</tbody></table></div>`;
   $("aral-cards").innerHTML =
     await cardHtml(meta("aral_sea_remaining_water_area_kravtsova_2005"), "1700", "1700") +
     await cardHtml(meta("aral_sea_remaining_water_area_chang_2025"), "1700", "1700");
@@ -1602,7 +1598,7 @@ async function plates() {
         `<p class="note">${esc(T("gw_book"))}</p></section>`;
     }
   }
-  html += `<p class="note">${esc(T("unep_attribution_short"))} · ${sourcesLink()}</p>`;
+  html += `<p class="note">${sourcesLink()}</p>`;
   $("app").innerHTML = html;
   /* v0.9.0: all plate series fetch in parallel (was serial awaits);
      every section is already in the DOM, so anchors/print behave
@@ -1621,8 +1617,7 @@ async function plates() {
       pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
       ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
       `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
-      pointNote(m) + `<br>` +
-      `<small>${sourceLine(m)}</small>`;
+      pointNote(m);
     $("plate-twin-" + i).innerHTML =
       tableTwinHtml(indLabel(m), twinRows(m, ser), m, "plate-" + m.id);
   }));
@@ -1679,7 +1674,7 @@ async function plates() {
             `<span class="sw" style="background:${colour}"></span> ${esc(catLabel(m, v))}`).join(" · ") +
           (Object.values(ser.values || {}).some(v => v == null)
             ? ` · <span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}` : "") +
-          `</span><br><small>${sourceLine(m)}</small>`;
+          `</span><br><small>${periodLine(m)}</small>`;
       } else {
         const scale = drawChoropleth($("extra-map-" + id), m, ser, 980, 560);
         const pal = IND_PALETTES[m.id] || PALETTES[m.theme] || PALETTES.land || PALETTES.land;
@@ -1689,7 +1684,7 @@ async function plates() {
           ` ${fmtVal(scale.hi)} ${esc(unitLabel(m))} · ` +
           `<span class="sw" style="background:#d9d9d9"></span> ${esc(T("no_data"))}</span>` +
           pointNote(m) + `<br>` +
-          `<small>${sourceLine(m)}</small>`;
+          `<small>${periodLine(m)}</small>`;
       }
       $("extra-twin-" + id).innerHTML =
         tableTwinHtml(indLabel(m), twinRows(m, ser), m, "plate-" + m.id);
@@ -1699,7 +1694,7 @@ async function plates() {
   $("gw-cap").innerHTML =
     `<b>${esc(T("gw_trend"))}: ${fmtVal(gw.trend_2003_2022_mm_per_year)} ± ` +
     `${fmtVal(gw.trend_se_mm_per_year)} ${esc(unitLabel({unit: "mm"}))}</b><br>` +
-    `<small>${sourceLine(meta("groundwater_storage_anomaly_g3p"))}</small>`;
+    `<small>${periodLine(meta("groundwater_storage_anomaly_g3p"))}</small>`;
 }
 
 /* Categorical choropleth (Köppen class / ecoregion name): fixed
@@ -1904,7 +1899,7 @@ async function rankings() {
       `${esc(label)}${sortKey === key ? (sortDir > 0 ? " ↑" : " ↓") : ""}</button></th>`;
     $("rank-body").innerHTML =
       `<h2>${esc(indLabel(m))}</h2>` +
-      `<p class="mapcaption">${geoBadge(m)} · ${sourceLine(m)}<br>` +
+      `<p class="mapcaption">${geoBadge(m)}${periodOf(m) ? " · " + periodLine(m) : ""}<br>` +
       `${esc(T("ranked_count").replace("{n}", ranked.length)
         .replace("{total}", rows.filter(inRegion).length)
         .replace("{missing}", missing))} · ` +
@@ -2055,7 +2050,7 @@ window.OE = {
   meta, series, loadJSON, indLabel, unitLabel, periodOf, whenLabel,
   latest, latestAll, points, resolveKey, mapValue, median,
   isCategorical, catLabel, geoBadge, districtName, regionName,
-  sourceShort, sourceLine, sourcesUrl, sourcesLink, noteLine,
+  sourceShort, periodLine, sourcesUrl, sourcesLink, noteLine,
   profileUrl, locatorUrl, renderChrome, locatorHtml, drawLocator,
   drawChoropleth,
   featCentroid, gwChartSvg,

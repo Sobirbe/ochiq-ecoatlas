@@ -7,9 +7,10 @@ committed), plus the full sitemap.xml. Canonical page is Uzbek Latin
 Karakalpak district names unsourced (0/206): Uzbek Latin fallback,
 never invented. Namangan city+district grid values are combined and
 labelled. Boundaries candidate research geometry, not official.
-v0.9.1 citations: headline rows show the short source + period only,
-linked to ../data.html#src-<id> (full citations once there); the
-headline caveat stays in the row. No full reference per district page.
+v0.9.4 citations: headline rows show period/year + unit only, no
+per-indicator source names; one discreet Sources link per page to
+../data.html#sources (full citations once there); the headline
+caveat stays in the row.
 """
 import html, json, os, re, sys
 
@@ -43,11 +44,11 @@ T = {
  "combined": ["Namangan şahri va tumani birlaştirilgan (setka yiğindisi)", "Наманган шаҳри ва тумани бирлаштирилган (сетка йиғиндиси)", "Namangan qalası hám rayonu birlestirilgen (setka jıyındısı)", "Город Наманган и район объединены (агрегация по сетке)", "Namangan city and district combined (grid aggregate)"],
  "kaa_note": ["", "", "Rayon atları ózbek latınında: qaraqalpaqsha atlar ele dereklenbegen (0/206), oylap tabılmaydı.", "", ""],
  "cite": ["Iqtibos", "Иқтибос", "Sıltama", "Цитирование", "Citation"],
- "note": ["Har bir raqamda davr va qisqa manba körsatilgan; töliq iqtiboslar Maʼlumotlar sahifasida. Çegaralar tadqiqot geometriyasi, rasmiy emas. Yetişmayotgan maʼlumot nol bilan töldirilmaydi.",
-          "Ҳар бир рақамда давр ва қисқа манба кўрсатилган; тўлиқ иқтибослар Маълумотлар саҳифасида. Чегаралар тадқиқот геометрияси, расмий эмас. Етишмаётган маълумот ноль билан тўлдирилмайди.",
-          "Hár bir sanda dáwir hám qısqa derek kórsetilgen; tolıq sıltamalar Maǵlıwmatlar betinde. Shegaralar izertlew geometriyası, rásmiy emes. Jetispeytuǵın maǵlıwmat nol menen toltırılmaydı.",
-          "У каждой цифры указаны период и короткий источник; полные ссылки — на странице данных. Границы — исследовательская геометрия, не официальная. Отсутствующие данные не заменяются нулями.",
-          "Every figure shows its period and short source; full citations are on the Data page. Boundaries are candidate research geometry, not official. Missing data is never filled with zero."],
+ "note": ["Har bir raqamda davr körsatilgan; töliq iqtiboslar Maʼlumotlar sahifasida. Çegaralar tadqiqot geometriyasi, rasmiy emas. Yetişmayotgan maʼlumot nol bilan töldirilmaydi.",
+          "Ҳар бир рақамда давр кўрсатилган; тўлиқ иқтибослар Маълумотлар саҳифасида. Чегаралар тадқиқот геометрияси, расмий эмас. Етишмаётган маълумот ноль билан тўлдирилмайди.",
+          "Hár bir sanda dáwir kórsetilgen; tolıq sıltamalar Maǵlıwmatlar betinde. Shegaralar izertlew geometriyası, rásmiy emes. Jetispeytuǵın maǵlıwmat nol menen toltırılmaydı.",
+          "У каждой цифры указан период; полные ссылки — на странице данных. Границы — исследовательская геометрия, не официальная. Отсутствующие данные не заменяются нулями.",
+          "Every figure shows its period; full citations are on the Data page. Boundaries are candidate research geometry, not official. Missing data is never filled with zero."],
  "nation": ["Özbekiston", "Ўзбекистон", "Ózbekstan", "Узбекистан", "Uzbekistan"],
  "loc_july": ["Iyul örtaça harorati (1981–2010)", "Июл ўртача ҳарорати (1981–2010)", "Iyul ortasha temperaturası (1981–2010)", "Средняя температура июля (1981–2010)", "Mean July temperature (1981–2010)"],
  "loc_open": ["Oçiş →", "Очиш →", "Ashıw →", "Открыть →", "Open →"],
@@ -561,11 +562,7 @@ def generate(out_root):
                 rows.append(
                     f"<tr><th>{html.escape(ind['labels'][label_key])}</th>"
                     f"<td>{val}</td>"
-                    f"<td class='src'>{html.escape(period_short(ind, li))} · "
-                    f"<a class='srclink' href='../data.html?lang="
-                    f"{'uz' if lk == 'uz' else ('uz-Cyrl' if lk == 'uzc' else lk)}"
-                    f"#src-{hid}'>{T['source'][li]}: "
-                    f"{html.escape(ind.get('source_short') or ind['source'])}</a>"
+                    f"<td class='src'>{html.escape(period_short(ind, li))}"
                     + (f"<br>{html.escape(caveat)}" if caveat else "")
                     + "</td></tr>")
             lang_q = "uz" if lk == "uz" else ("uz-Cyrl" if lk == "uzc" else lk)
@@ -583,7 +580,7 @@ def generate(out_root):
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=0.9.3">
+<link rel="stylesheet" href="../assets/style.css?v=0.9.4">
 </head><body><main class="static-district">
 <p class="static-home"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
 {locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li], slugs, suffix, tips[li])}
@@ -595,7 +592,7 @@ def generate(out_root):
 <a href="../index.html?soato={code}&amp;report=analytical&amp;lang={lang_q}">{html.escape(T['report'][li])}</a></p>
 <p class="static-note">{html.escape(T['note'][li])} <a class="srclink" href="../data.html?lang={lang_q}#sources">{html.escape(T['sources'][li])}</a></p>
 <p class="static-note">{html.escape(T['cite'][li])}: {html.escape(T['site'][li])}, {html.escape(name)} ({code}), {self_url} (2026-12-26).</p>
-</main><script src="../assets/locator.js?v=0.9.3" defer></script></body></html>
+</main><script src="../assets/locator.js?v=0.9.4" defer></script></body></html>
 """
             with open(os.path.join(out, f"{slug}{suffix}.html"), "w", encoding="utf-8") as fh:
                 fh.write(page)

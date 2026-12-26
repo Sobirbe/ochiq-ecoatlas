@@ -1,5 +1,14 @@
 # Changelog — Ochiq EcoAtlas
 
+## 0.9.4 — 2026-12-26
+
+No per-indicator source names: profile, plates, rankings, report,
+static district pages, district card and table twins show
+period/year + unit (with caveats/chips) only. One discreet Sources
+link per page leads to the full citations once in Data
+About/Sources; downloads keep full attribution; footer keeps only
+minimal licence credits.
+
 
 ## 0.9.3 — 2026-12-26
 

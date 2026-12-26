@@ -331,7 +331,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.9.3", "version 0.9.3 rankings")
+check(ver["version"] == "0.9.4", "version 0.9.4 no per-indicator sources")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -627,7 +627,7 @@ for _page in ["index.html", "plates.html", "rankings.html", "data.html", "aral.h
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.9.3" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.9.4" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -640,7 +640,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.9.3"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.9.4"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -690,7 +690,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "0.9.3", "manifest version 0.9.3 (regenerated)")
+check(_man["version"] == "0.9.4", "manifest version 0.9.4 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -947,10 +947,11 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=0.9.3' in _uz
-          and 'assets/style.css?v=0.9.3' in _uz
-          and "#src-pm25_exposure_population_weighted" in _uz
-          and "ACAG PM2.5" in _uz
+          and 'assets/locator.js?v=0.9.4' in _uz
+          and 'assets/style.css?v=0.9.4' in _uz
+          and "#src-" not in _uz
+          and "ACAG" not in _uz and "Manba:" not in _uz
+          and "#sources" in _uz
           and "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological" not in _uz
           and "Sentinel-2 vegetation fraction via Ochiq Mahalla stage" not in _uz,
           "static neighbour link + headline tooltip + aria + script")
@@ -1180,18 +1181,21 @@ check(app.count("esc(m.source)") == 1
       and 'srcEntry("imrs-hse"' in app
       and 'srcEntry("open-meteo"' in app,
       "full source renders once: Data About/Sources anchored entries")
-check("sourceLine(m)" in app and "noteLine(m)" in app
+check("periodLine(m)" in app and "noteLine(m)" in app
       and "sourcesLink()" in app and "unep_attribution_short" in app
-      and ".srclink{" in css and ".srcitem{" in css,
-      "short source + visible caveat + discreet Sources link wired")
-check("OE.sourceLine(m)" in _report and "OE.noteLine(m)" in _report
+      and ".srclink{" in css and ".srcitem{" in css
+      and "sourceLine" not in app and "sourceLine" not in _report
+      and 'T("source"))}: ${esc(sourceShort' not in app,
+      "period only beside figures, no per-indicator source names")
+check("OE.periodLine(m)" in _report and "OE.noteLine(m)" in _report
       and "sourceFull" in _report
       and "r.sourceFull" in _report,
       "report short on page, full source in evidence CSV download")
 _bsd = text("scripts/build_static_districts.py")
-check("source_short" in _bsd and "#src-" in _bsd
-      and "caveat_" in _bsd and "?v=0.9.3" in _bsd,
-      "static pages short source + caveat + Sources anchor")
+check("source_short" not in _bsd and "#src-" not in _bsd
+      and "#sources" in _bsd
+      and "caveat_" in _bsd and "?v=0.9.4" in _bsd,
+      "static pages period + caveat, one Sources link, no source names")
 _env_head = _env.splitlines()[0]
 check(_env_head.endswith("source_short,source,licence"),
       "environment.csv attribution columns travel with rows")
@@ -1202,13 +1206,14 @@ check("UNEP" in _prov["source"]["attribution_line"]
 check("ODbL" in text("data/boundaries.geojson")[:400],
       "boundary download ODbL attribution preserved")
 check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
-      and "## 0.9.3" in text("CHANGELOG.md")
+      and "## 0.9.4" in text("CHANGELOG.md")
       and "CHANGELOG.md" in _stage_src,
-      "CHANGELOG 0.9.3 present and staged")
-check(full["version"] == "0.9.3"
-      and "0.9.3" in text("CITATION.cff")
-      and "version 0.9.3" in _lic,
-      "canonical registry/CITATION/LICENSE-DATA at 0.9.3")
+      "CHANGELOG 0.9.4 present and staged")
+check(full["version"] == "0.9.4"
+      and "0.9.4" in text("CITATION.cff")
+      and "version 0.9.4" in _lic
+      and ver.get("citations_v094"),
+      "canonical registry/CITATION/LICENSE-DATA at 0.9.4")
 
 # --- Rankings guard (v0.9.3) ---
 _rankable = [i for i in inds if i.get("rankable") is not False
