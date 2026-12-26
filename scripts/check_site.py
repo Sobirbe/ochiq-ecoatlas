@@ -44,6 +44,7 @@ WATER_IDS = ["surface_water_extent_share",
              "aral_sea_remaining_water_area_chang_2025",
              "aral_exposed_bed_area"]
 REQUIRED = ["index.html", "aral.html", "data.html", "profile.html",
+            "rankings.html",
             "assets/style.css", "assets/language.js", "assets/app.js",
             "data/district_names.json", "data/boundaries.geojson",
             "data/aral_rivers.json", "data/registry.json",
@@ -315,7 +316,7 @@ for gone in ["hookbox", "waterHookBox", "phase1_water", "air_future",
              '["index.html", "home"]', '["aral.html", "atlas"]']:
     check(gone not in app, f"redesign deletion stays gone: {gone}")
 for needle, msg in [
-        ('[["plates.html", "plates"], ["data.html", "data_short"]]', "chrome nav Plates + Data only"),
+        ('[["plates.html", "plates"], ["rankings.html", "rankings"],', "chrome nav Plates + Rankings + Data"),
         ('class="timeline"', "landing thin timeline"),
         ('class="contents"', "plates contents page"),
         ('plate-map-', "one map per plate"),
@@ -330,7 +331,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "0.9.1", "version 0.9.1 citations")
+check(ver["version"] == "0.9.2", "version 0.9.2 rankings")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -622,24 +623,24 @@ check("cropland share" in text("docs/CLIMATE_HAZARDS.md")
 check("50.1%" in text("docs/IMRS_ATLAS_PAGES.md")
       and "Internal research notes" in text("docs/IMRS_ATLAS_PAGES.md"),
       "IMRS notes internal flag + urban-share 50.1% correction")
-for _page in ["index.html", "plates.html", "data.html", "aral.html"]:
+for _page in ["index.html", "plates.html", "rankings.html", "data.html", "aral.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=0.9.1" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=0.9.2" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
 check("Sitemap:" in text("robots.txt")
-      and text("sitemap.xml").count("<url>") == 4,
-      "robots.txt + sitemap.xml (4 pages, hreflang alternates)")
+      and text("sitemap.xml").count("<url>") == 5,
+      "robots.txt + sitemap.xml (5 pages, hreflang alternates)")
 check(":focus-visible" in css and "#8899aa" not in css
       and "min-height:32px" not in css and "min-height:36px" not in css,
       "focus outline visible, AA greys, 44px targets")
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "0.9.1"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "0.9.2"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -671,7 +672,7 @@ with _tf.TemporaryDirectory() as _td:
                   "data/water_water_withdrawal_by_sector.json"]:
         check(not os.path.isfile(os.path.join(_out, _gone)),
               f"not deployed: {_gone}")
-    for _kept in ["index.html", "robots.txt", "sitemap.xml", "og.png",
+    for _kept in ["index.html", "rankings.html", "robots.txt", "sitemap.xml", "og.png",
                   "assets/report.js", "docs/REPORT.md", "CHANGELOG.md",
                   "docs/METHODS.md", "docs/REPRODUCIBILITY.md",
                   "data/registry.json", "data/manifest.json",
@@ -689,7 +690,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "0.9.1", "manifest version 0.9.1 (regenerated)")
+check(_man["version"] == "0.9.2", "manifest version 0.9.2 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -915,8 +916,8 @@ with _tf.TemporaryDirectory() as _td:
     check(_n == 1030 and len(_pages) == 1030,
           f"static district pages 206x5=1030 ({len(_pages)})")
     _sm = open(os.path.join(_td, "sitemap.xml"), encoding="utf-8").read()
-    check(_sm.count("<url>") == 1034 and "district/nukus-city.html" in _sm
-          and 'hreflang="kaa"' in _sm, "sitemap 1034 urls with hreflang")
+    check(_sm.count("<url>") == 1035 and "district/nukus-city.html" in _sm
+          and 'hreflang="kaa"' in _sm, "sitemap 1035 urls with hreflang")
     _uz = open(os.path.join(_td, "district", "kumkurgan-district.html"),
                encoding="utf-8").read()
     check("Qumqörğon" in _uz and "report=analytical" in _uz
@@ -946,8 +947,8 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=0.9.1' in _uz
-          and 'assets/style.css?v=0.9.1' in _uz
+          and 'assets/locator.js?v=0.9.2' in _uz
+          and 'assets/style.css?v=0.9.2' in _uz
           and "#src-pm25_exposure_population_weighted" in _uz
           and "ACAG PM2.5" in _uz
           and "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological" not in _uz
@@ -1189,7 +1190,7 @@ check("OE.sourceLine(m)" in _report and "OE.noteLine(m)" in _report
       "report short on page, full source in evidence CSV download")
 _bsd = text("scripts/build_static_districts.py")
 check("source_short" in _bsd and "#src-" in _bsd
-      and "caveat_" in _bsd and "?v=0.9.1" in _bsd,
+      and "caveat_" in _bsd and "?v=0.9.2" in _bsd,
       "static pages short source + caveat + Sources anchor")
 _env_head = _env.splitlines()[0]
 check(_env_head.endswith("source_short,source,licence"),
@@ -1201,13 +1202,48 @@ check("UNEP" in _prov["source"]["attribution_line"]
 check("ODbL" in text("data/boundaries.geojson")[:400],
       "boundary download ODbL attribution preserved")
 check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
-      and "## 0.9.1" in text("CHANGELOG.md")
+      and "## 0.9.2" in text("CHANGELOG.md")
       and "CHANGELOG.md" in _stage_src,
-      "CHANGELOG 0.9.1 present and staged")
-check(full["version"] == "0.9.1"
-      and "0.9.1" in text("CITATION.cff")
-      and "version 0.9.1" in _lic,
-      "canonical registry/CITATION/LICENSE-DATA at 0.9.1")
+      "CHANGELOG 0.9.2 present and staged")
+check(full["version"] == "0.9.2"
+      and "0.9.2" in text("CITATION.cff")
+      and "version 0.9.2" in _lic,
+      "canonical registry/CITATION/LICENSE-DATA at 0.9.2")
+
+# --- Rankings guard (v0.9.2) ---
+_rankable = [i for i in inds if i.get("rankable") is not False
+             and "categorical" not in i["unit"]
+             and i["spatial_support"] in ("district_aggregated_grid",
+                 "district_measured", "feature_polygon")]
+check(len(_rankable) == 40, f"rankings: 40 district-level numeric series ({len(_rankable)})")
+check(ver.get("rankings", {}).get("indicators") == 40
+      and "v0.9.2 rankings" in ver["status"],
+      "version.json rankings status")
+for needle, msg in [
+        ("RANK_DIRECTION", "normative direction overrides"),
+        ('pm25_exposure_population_weighted: "higher_worse"', "PM2.5 lower is better"),
+        ('biodiversity_intactness_msa: "higher_better"', "biodiversity higher is better"),
+        ("rankableIndicators", "rankable selector excludes context/point/basin"),
+        ('m.rankable !== false', "registry rankable:false honoured"),
+        ("best10", "best 10"), ("worst10", "worst 10"),
+        ("highest10", "neutral highest 10"), ("lowest10", "neutral lowest 10"),
+        ("full_ranking", "full sortable ranking"),
+        ("rank-top", "map top highlight"), ("rank-bottom", "map bottom highlight"),
+        ("rank-hover", "row hover map highlight"),
+        ("national_rank_note", "region filter keeps national ranks"),
+        ("ties_note", "ties + missing explained"),
+        ('m.id === "population_context"', "Namangan population summed"),
+        ("history.replaceState", "rankings deep link state")]:
+    check(needle in app or needle in lang_js, f"rankings: {msg}")
+for key in ["rankings", "rankings_intro", "best10", "worst10",
+            "highest10", "lowest10", "ranked_count", "direction_neutral"]:
+    check(f'"{key}"' in lang_js, f"rankings language key {key}")
+check(".rank-cols{" in css and ".rank-top{" in css
+      and "@media(max-width:700px)" in css,
+      "rankings CSS desktop/mobile + map highlight")
+check("rankings.html" in _stage_src and "rankings.html" in _bsd,
+      "rankings staged + in generated sitemap")
+
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)
