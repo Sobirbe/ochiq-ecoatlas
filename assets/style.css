@@ -248,7 +248,7 @@ path.district:focus-visible,path.clickable:focus-visible{outline:none;stroke:#15
 section#about,section#sources{scroll-margin-top:12px}
 @media print{.srclink{text-decoration:none}}
 
-/* Rankings (v0.9.2): best/worst by indicator, map highlight. */
+/* Rankings (v0.9.3): best/worst by indicator, map highlight. */
 .tasks{grid-template-columns:1fr 1fr 1fr 1fr;max-width:980px}
 .rank-controls{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center;max-width:900px;margin:8px auto 4px}
 .rank-controls label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#536779;text-align:left;min-width:min(340px,100%)}
@@ -276,3 +276,47 @@ section#about,section#sources{scroll-margin-top:12px}
   .rank-cols th:nth-child(3),.rank-cols td:nth-child(3),
   .rank-full th:nth-child(3),.rank-full td:nth-child(3){display:none}
 }
+
+/* Benchmark A+B (v0.9.3): trust chips, how-to-read, table twins,
+   compare tray, one-page printable district card. */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{border:1px solid #cfdce6;border-radius:16px;padding:4px 10px;font-size:12px;color:#345;background:#f7fafc;overflow-wrap:anywhere}
+.chip b{color:#15344e}
+.howread{max-width:760px;color:#345;font-size:14px;line-height:1.55}
+.howread p{margin:6px 0}
+.howread .meta{color:#5a7186;font-size:13px}
+.twin{max-width:980px;margin:10px auto;text-align:left}
+.twin summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#15344e;font-weight:600}
+.twin .meta{color:#536779;font-size:13px}
+.twinwrap{max-height:420px;overflow:auto;border:1px solid #e6ecef;border-radius:8px}
+.csvbtn{font:inherit;min-height:44px;padding:8px 18px;border:1px solid #1d5f8a;border-radius:22px;background:#fff;color:#15344e;cursor:pointer;font-weight:600}
+.compare{max-width:980px;margin:0 auto}
+.compare-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:12px auto}
+.compare-controls label{font-size:13px;color:#536779;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.chipbtn{font:inherit;min-height:44px;border:1px solid #cfdce6;border-radius:22px;background:#f7fafc;color:#15344e;padding:8px 14px;cursor:pointer}
+.comparewrap{max-width:980px}
+.comparewrap th small{font-weight:400;color:#5a7186}
+.pctbar{display:block;height:6px;background:#e6ecef;border-radius:3px;margin-top:6px;max-width:220px}
+.pctbar i{display:block;height:6px;background:#287a86;border-radius:3px}
+.district-card{max-width:820px;margin:28px auto;border:1px solid #b9c6d0;border-radius:14px;padding:10px 26px 22px;background:#fff}
+.cardrow{display:grid;grid-template-columns:1fr auto;gap:4px 20px;border-bottom:1px solid #e6ecef;padding:10px 0}
+.cardrow small{display:block;color:#5a7186;font-size:12px}
+.cardrow .chips{grid-column:1/-1}
+.cardval{font-size:20px;color:#15344e;white-space:nowrap}
+.cardval small{display:inline;font-size:13px;color:#567}
+@media(max-width:700px){
+  .comparewrap table{min-width:620px}
+  .district-card{padding:8px 16px 18px}
+  .cardval{font-size:17px}
+}
+@media print{
+  body.printing-card header.top,body.printing-card footer,
+  body.printing-card main>*:not(#compare-card){display:none!important}
+  body.printing-card #compare-card>*:not(.district-card){display:none!important}
+  body.printing-card .district-card{display:block!important;border:0;margin:0;padding:0}
+  body.printing-card .district-card .no-print{display:none!important}
+  .twin,.compare-controls{display:none!important}
+}
+.comparewrap table{table-layout:fixed;font-size:14px}
+.comparewrap th:first-child{width:30%;overflow-wrap:anywhere}
+.comparewrap td.num{white-space:normal;overflow-wrap:anywhere}

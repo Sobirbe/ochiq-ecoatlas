@@ -1,5 +1,16 @@
 # Changelog — Ochiq EcoAtlas
 
+
+## 0.9.3 — 2026-12-26
+
+Benchmark A+B: state/trend/confidence/freshness chips on district
+indicator cards; why-we-measure/how-to-read microcopy per series;
+independent-project disclaimer (not state/UNEP); compare tray
+(district vs neighbour/region/national medians, up to two added
+districts); one-page printable district ecological card; accessible
+table twin with extremes, no-data count and CSV for landing and
+plate maps. Ecological-only scope unchanged (75 series).
+
 ## 0.9.2 — 2026-12-26 (rankings)
 
 - New Rankings page (`rankings.html`, nav + landing): best/worst
