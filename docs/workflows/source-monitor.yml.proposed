@@ -114,7 +114,7 @@ jobs:
             # render the text report from it, rather than running
             # the online check twice for text + JSON.
             set +e
-            python3 scripts/check_sources.py --timeout 15 --json \
+            python3 scripts/check_sources.py --online --timeout 15 --json \
               > source-monitor-report/online.json 2>&1
             online_code=$?
             set -e

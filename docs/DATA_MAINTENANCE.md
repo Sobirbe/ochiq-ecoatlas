@@ -73,9 +73,11 @@ never on plausibility.
 
 ## Checking: `scripts/check_sources.py`
 
-Read-only in both modes; it writes nothing and downloads no data.
+Read-only in both modes; it writes no data and downloads no data.
+The only files it ever writes are report files explicitly requested
+with `--json <file>` / `--md <file>` (the weekly workflow does this).
 
-- `--offline`: manifest schema (required fields, frequency/retrieval
+- Offline (default, or `--offline`): manifest schema (required fields, frequency/retrieval
   enums, `last_checked` null-or-ISO-date, scenario/live guards),
   manifest↔registry consistency (ids, source, licence, period,
   coverage, URLs), series-file sha256 recomputation against both
@@ -84,14 +86,16 @@ Read-only in both modes; it writes nothing and downloads no data.
   reported as an **anomaly** (unrecorded revision or corruption) —
   the correct response is investigation, not regenerating the
   manifest to make it pass.
-- Online (default): offline validation first, then HEAD on each of
+- `--online`: offline validation first, then HEAD on each of
   the 25 unique source URLs, falling back to a ranged GET (first
   byte only, body never stored) when HEAD is refused (403/405/501).
   Per-URL timeout (`--timeout`, default 15 s). Redirects, ETag,
   Last-Modified and Content-Length are reported.
 - Exit codes: `0` pass (warnings allowed), `1` local validation
   failure, `2` online availability failure (unreachable, 404/410,
-  5xx), `64` usage error. `--json` gives a machine-readable report.
+  5xx), `64` usage error. `--json` prints a machine-readable report on
+  stdout; `--json <file>` and `--md <file>` write JSON/Markdown
+  report files.
 - 403/429 is a **warning**, not a failure: it may be bot or rate
   limiting rather than a vanished source. Do not retry in a loop;
   a 429 is a hard stop for that provider in that run (the Open-Meteo

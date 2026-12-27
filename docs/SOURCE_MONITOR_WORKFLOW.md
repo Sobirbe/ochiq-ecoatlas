@@ -1,14 +1,21 @@
-# Source-monitor workflow — proposed, for the owner to add
+# Source-monitor workflow — active
 
-Status: **prepared, not active.** Nothing under `.github/workflows/`
-was created or changed for this proposal, because the Muse GitHub
-App has no Workflows permission and cannot create or update workflow
-files (same reason as `pages.yml`; see `docs/REPO_SETUP.md`). The
-complete workflow text is ready in
-`docs/workflows/source-monitor.yml.proposed`. It starts running only
-after Sobir adds it as `.github/workflows/source-monitor.yml` on
-`main`, using the steps below. Until then there is no scheduled
-source monitoring — only manual runs of `scripts/check_sources.py`.
+Status: **active since 2026-12-27.** Sobir approved activation and
+`.github/workflows/source-monitor.yml` was committed to `main` in his
+signed-in browser (the Muse GitHub App has no Workflows permission
+and cannot create or update workflow files; same reason as
+`pages.yml`, see `docs/REPO_SETUP.md`). The committed workflow text
+differs from the prepared copy in
+`docs/workflows/source-monitor.yml.proposed`: it calls
+`scripts/check_sources.py --json <file> --md <file>` (offline step)
+and `--online --json <file> --md <file>` (online step), so the
+checker CLI was adapted to that interface instead of re-pasting the
+file — offline is now the default mode, `--online` probes URLs, and
+`--json <file>` / `--md <file>` write report files. Schedule:
+Mondays 03:17 UTC (08:17 Tashkent), online; manual dispatch defaults
+to offline. It cannot change any data (`contents: read`; `issues:
+write` only for the scheduled-failure tracking issue). The sections
+below are retained as the design record and paste instructions.
 
 ## One-tap decision
 
