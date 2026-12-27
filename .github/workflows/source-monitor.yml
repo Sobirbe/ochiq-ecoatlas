@@ -1,0 +1,99 @@
+# PROPOSED workflow file — not active yet.
+#
+# To activate: copy this file to `.github/workflows/source-monitor.yml` and commit it
+# (GitHub web UI: Add file -> Create new file -> name it `.github/workflows/source-monitor.yml`
+# and paste this content). Then run it once by hand from the Actions tab.
+#
+# What it does, weekly (Monday 05:17 UTC) and on manual dispatch:
+#   1. Checks out the repository.
+#   2. Runs the offline test suite and `tools/validate.py`.
+#   3. Runs `python3 tools/monitor_sources.py --online --timeout 15 --write`
+#      (manual dispatch can choose `--offline` instead).
+#   4. If the monitor wrote/updated a report under `reports/`, commits and pushes
+#      that report file only. Nothing else is ever committed by this workflow.
+#   5. Fails the run if the monitor exits non-zero, so drift and source errors are
+#      visible as a red run and (per GitHub defaults) an email to the person who
+#      last touched this file.
+#
+# The monitor itself never edits `data/`. Updating a recorded hash in
+# `data/sources.json` after reviewing a DRIFT finding stays a manual decision.
+
+name: Source monitor
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Monitor mode: online fetches the live sources; offline only checks the recorded fixture."
+        required: true
+        default: "online"
+        type: choice
+        options:
+          - online
+          - offline
+
+# Least privilege: read the code, and write only to push the report commit.
+permissions:
+  contents: write
+
+# Never run two monitors at once; let an in-flight run finish.
+concurrency:
+  group: source-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the offline tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate the data
+        run: python3 tools/validate.py
+
+      - name: Run the source monitor
+        id: monitor
+        # Do not stop the job here: the report must be committed first, and the
+        # final step re-raises the monitor's exit code so the run still fails.
+        continue-on-error: true
+        env:
+          MODE: ${{ inputs.mode || 'online' }}
+        run: |
+          set -u
+          if [ "$MODE" = "offline" ]; then
+            python3 tools/monitor_sources.py --offline --write
+          else
+            python3 tools/monitor_sources.py --online --timeout 15 --write
+          fi
+
+      - name: Commit the report, if it changed
+        if: always()
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Stage only the monitor report(s); nothing else may be committed here.
+          git add -- 'reports/source-monitor-*.md'
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+            exit 0
+          fi
+          git commit -m "Add source-monitor report $(date -u +%F)"
+          git push
+
+      - name: Fail the run if the monitor reported drift or errors
+        if: always() && steps.monitor.outcome == 'failure'
+        run: |
+          echo "::error::tools/monitor_sources.py exited non-zero: source drift, a source error, or a validation problem. Read the committed report under reports/ and the log above."
+          exit 1
