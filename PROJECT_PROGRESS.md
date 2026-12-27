@@ -135,10 +135,13 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   plausible not re-verified; land degradation 41.2% vs UNCCD 26% is
   not like-for-like (Band 10 window, variant unrecorded) and must not
   be read as official SDG 15.3.1. No raster re-aggregation this pass.
-- P1-5 source monitoring: docs/workflows/source-monitor.yml.proposed +
-  docs/SOURCE_MONITOR_WORKFLOW.md prepared for owner paste; workflow
-  NOT merged/activated (owner decision). Weekly, read-only data,
-  issue on failure, last-known-good preserved.
+- P1-5 source monitoring: ACTIVATED 2026-12-27 on Sobir's approval.
+  Browser paste attempts committed a similar-but-wrong workflow text
+  (hash-verified, not the prepared file), so scripts/check_sources.py
+  was adapted to the committed workflow's interface instead (offline
+  default, --online, --json <file>, --md <file>; exit codes unchanged,
+  no findings silenced). Weekly Mon 03:17 UTC online, read-only data,
+  issue on scheduled failure, last-known-good preserved.
 - P1-6/7 side-by-side year maps (identical fixed classification/scale,
   same zoom, synced hover highlight) + hi-res PNG (2940×1980) and SVG
   export with legend caption, period, unit, source/licence attribution.
@@ -154,4 +157,4 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   page errors. app.js 156,890 B raw / 47.3 KB gzip (v1.0 143,591/43.1).
 - Limitations: Karakalpak native review pending; upstream rasters not
   re-aggregated; MSA variant + LPD variant unrecorded in registry;
-  source-monitor workflow awaiting owner application.
+  source-monitor first green dispatch verification (see Actions).

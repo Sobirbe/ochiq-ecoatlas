@@ -3,18 +3,25 @@
 
 Modes
 -----
---offline   No network. Validate the manifest schema against
+(default)   Offline, no network. Validate the manifest schema against
             data/registry.json, recompute every series-file sha256
             (anomaly/revision detection vs the manifest and vs
             data/manifest.json), and check coverage/licence/URL
             consistency between manifest and registry.
-(default)   Offline validation first, then an availability check of
+--offline   Same as the default, stated explicitly.
+--online    Offline validation first, then an availability check of
             every unique source URL: HEAD, falling back to a ranged
             GET (first byte only) when HEAD is refused (403/405/501)
             or fails. Per-URL timeout, redirects followed, response
             body never stored.
 
-This script NEVER writes: it does not overwrite data, does not
+Report output: text on stdout by default; --json prints the JSON
+report on stdout, --json <file> writes it to that file; --md <file>
+(alias --markdown) writes a Markdown report to that file. Report
+files are the only files this script ever writes, and only when
+explicitly requested (the weekly source-monitor workflow does so).
+
+This script NEVER writes data: it does not overwrite data, does not
 update last_checked, and does not download candidate replacements.
 A changed ETag / Last-Modified / Content-Length, a vanished URL
 (404/410) or a local checksum mismatch is reported as an anomaly
@@ -43,8 +50,9 @@ Exit codes
 
 Standard library only. Examples:
     python3 scripts/check_sources.py --offline
-    python3 scripts/check_sources.py --timeout 15
+    python3 scripts/check_sources.py --online --timeout 15
     python3 scripts/check_sources.py --offline --json
+    python3 scripts/check_sources.py --json report.json --md report.md
 """
 import argparse
 import collections
@@ -304,19 +312,74 @@ def check_online(entries, timeout):
     return failures, warnings, results
 
 
+def write_report(path, text):
+    """Write a requested report file, creating parent directories."""
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def markdown_report(report):
+    """Markdown rendering of the same report dict (no new claims)."""
+    stats = report.get("stats") or {}
+    lines = [f"# Source check ({report['mode']})", "",
+             f"- Indicators: {stats.get('indicators')}",
+             f"- Unique source URLs: "
+             f"{stats.get('unique_source_urls')}",
+             f"- Without source URL: "
+             f"{stats.get('without_source_urls')}",
+             f"- Publisher unknown: {stats.get('publisher_unknown')}",
+             f"- last_checked null: {stats.get('last_checked_null')}",
+             f"- By expected frequency: "
+             f"{stats.get('by_expected_frequency')}",
+             f"- By retrieval method: "
+             f"{stats.get('by_retrieval_method')}", ""]
+    for title, key in (("Errors", "errors"),
+                       ("Unavailable sources", "online_failures"),
+                       ("Warnings", "warnings")):
+        items = report.get(key) or []
+        lines += [f"## {title} ({len(items)})", ""]
+        lines += [f"- {item}" for item in items] or ["- none"]
+        lines.append("")
+    results = report.get("url_results") or []
+    if results:
+        lines += [f"## URL results ({len(results)})", ""]
+        for r in results:
+            line = f"- {r.get('status')} {r['method']} {r['url']}"
+            if r.get("etag"):
+                line += f" etag={r['etag']}"
+            if r.get("last_modified"):
+                line += f" last-modified={r['last_modified']}"
+            lines.append(line)
+        lines.append("")
+    lines.append("No data files written; last known good retained.")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv=None):
     ap = Parser(description="Read-only EcoAtlas source check "
                             "(see module docstring for exit codes)")
-    ap.add_argument("--offline", action="store_true",
-                    help="no network: schema/checksum/coverage only")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true",
+                      help="no network: schema/checksum/coverage "
+                           "only (the default)")
+    mode.add_argument("--online", action="store_true",
+                      help="offline validation, then probe every "
+                           "unique source URL")
     ap.add_argument("--timeout", type=float, default=15.0,
                     help="per-URL timeout seconds (default 15)")
     ap.add_argument("--manifest", default=os.path.join(
         ROOT, "data/source_manifest.json"))
     ap.add_argument("--registry", default=os.path.join(
         ROOT, "data/registry.json"))
-    ap.add_argument("--json", action="store_true",
-                    help="machine-readable report on stdout")
+    ap.add_argument("--json", nargs="?", const="-", default=None,
+                    metavar="FILE",
+                    help="machine-readable report: on stdout, or "
+                         "written to FILE when a path is given")
+    ap.add_argument("--md", "--markdown", dest="md", default=None,
+                    metavar="FILE",
+                    help="write a Markdown report to FILE")
     args = ap.parse_args(argv)
     if args.timeout <= 0:
         ap.error("--timeout must be positive")
@@ -338,20 +401,24 @@ def main(argv=None):
     errors, warnings, stats = validate_offline(manifest, registry,
                                                staged)
     online_failures, online_warnings, results = [], [], []
-    if not args.offline and not errors:
+    if args.online and not errors:
         online_failures, online_warnings, results = check_online(
             manifest["indicators"], args.timeout)
-    elif not args.offline and errors:
+    elif args.online and errors:
         warnings.append("online check skipped: fix local validation "
                         "errors first")
 
-    report = {"mode": "offline" if args.offline else "online",
+    report = {"mode": "online" if args.online else "offline",
               "stats": stats, "errors": errors,
               "warnings": warnings + online_warnings,
               "online_failures": online_failures,
               "url_results": results,
               "writes_performed": False}
-    if args.json:
+    report_files = [p for p in (args.json, args.md)
+                    if p and p != "-"]
+    if report_files:
+        report["report_files"] = report_files
+    if args.json == "-":
         print(json.dumps(report, ensure_ascii=False, indent=1))
     else:
         print(f"source check ({report['mode']}): "
@@ -374,7 +441,18 @@ def main(argv=None):
                   + (f" etag={r['etag']}" if r.get("etag") else "")
                   + (f" last-modified={r['last_modified']}"
                      if r.get("last_modified") else ""))
-        print("  no files written; last known good retained")
+        print("  no data files written; last known good retained")
+    try:
+        if args.json and args.json != "-":
+            write_report(args.json,
+                         json.dumps(report, ensure_ascii=False,
+                                    indent=1) + "\n")
+        if args.md:
+            write_report(args.md, markdown_report(report))
+    except OSError as exc:
+        print(f"::error::cannot write report file: {exc}",
+              file=sys.stderr)
+        return 1
     if errors:
         return 1
     if online_failures:
