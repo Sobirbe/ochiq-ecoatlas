@@ -1,99 +1,252 @@
-# PROPOSED workflow file — not active yet.
+# Source monitor — Ochiq EcoAtlas (PROPOSED — not yet active).
 #
-# To activate: copy this file to `.github/workflows/source-monitor.yml` and commit it
-# (GitHub web UI: Add file -> Create new file -> name it `.github/workflows/source-monitor.yml`
-# and paste this content). Then run it once by hand from the Actions tab.
+# To activate, the repository owner copies this file to
+# `.github/workflows/source-monitor.yml` (see
+# docs/SOURCE_MONITOR_WORKFLOW.md for exact steps and how to
+# read the results). Until then this file is documentation and
+# has no effect.
 #
-# What it does, weekly (Monday 05:17 UTC) and on manual dispatch:
-#   1. Checks out the repository.
-#   2. Runs the offline test suite and `tools/validate.py`.
-#   3. Runs `python3 tools/monitor_sources.py --online --timeout 15 --write`
-#      (manual dispatch can choose `--offline` instead).
-#   4. If the monitor wrote/updated a report under `reports/`, commits and pushes
-#      that report file only. Nothing else is ever committed by this workflow.
-#   5. Fails the run if the monitor exits non-zero, so drift and source errors are
-#      visible as a red run and (per GitHub defaults) an email to the person who
-#      last touched this file.
+# What it does
+# ------------
+# Runs `tools/check_sources.py` (stdlib-only, read-only):
 #
-# The monitor itself never edits `data/`. Updating a recorded hash in
-# `data/sources.json` after reviewing a DRIFT finding stays a manual decision.
+#   1. Offline integrity check — every run, including the weekly
+#      schedule. Verifies the registry in data/sources.json
+#      against the schema rules (required fields, license
+#      metadata, evidence files on disk) and recomputes the
+#      SHA-256 of every source that has a local copy. No network.
+#   2. Online availability check — scheduled runs and manual
+#      `online` dispatches. Probes each registry URL (HEAD, with
+#      a GET fallback) and compares ETag / Last-Modified / status
+#      against the recorded baseline in data/sources.json.
+#
+# The checker never edits data/, never records a new baseline,
+# and never commits. Updating a baseline after a DRIFT /
+# BASELINE_CHANGED finding stays a manual, reviewed decision
+# (see docs/SOURCE_MONITORING.md).
+#
+# Exit-code contract (tools/check_sources.py)
+# -------------------------------------------
+#   0  all checked sources OK / UNCHANGED / UNVERIFIED_OFFLINE
+#   1  integrity findings need attention (DRIFT,
+#      BASELINE_CHANGED, HASH_MISMATCH, MISSING, ...)
+#   2  a source was UNREACHABLE or returned 404/410/5xx online
+#      (403/429 is a warning only — bot protection / rate limit)
+# A non-zero exit from either check fails this job AFTER the
+# report artifact and job summary have been published, so a red
+# run always comes with its evidence attached.
+#
+# Permissions: this workflow only reads the repository. It does
+# not commit, push, or open issues. If the project later wants
+# the monitor to open an issue on failure, grant `issues: write`
+# explicitly at that point — do not broaden permissions silently.
 
 name: Source monitor
 
 on:
   schedule:
-    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+    # Mondays 05:17 UTC. Off-peak minute to avoid the top-of-hour
+    # scheduling rush on GitHub's shared runners.
+    - cron: "17 5 * * 1"
   workflow_dispatch:
     inputs:
       mode:
-        description: "Monitor mode: online fetches the live sources; offline only checks the recorded fixture."
+        description: "offline = local integrity only; online = also probe live source URLs"
         required: true
-        default: "online"
+        default: offline
         type: choice
         options:
-          - online
           - offline
+          - online
 
-# Least privilege: read the code, and write only to push the report commit.
+# Least privilege: read-only. The checker never writes to the repo.
 permissions:
-  contents: write
+  contents: read
 
-# Never run two monitors at once; let an in-flight run finish.
+# One monitor run at a time; a queued manual run should not race
+# the scheduled one. Do not cancel a run already in progress.
 concurrency:
   group: source-monitor
   cancel-in-progress: false
 
 jobs:
-  monitor:
+  check-sources:
+    name: Check sources (${{ inputs.mode || 'offline' }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
+          # check_sources.py is stdlib-only; any modern 3.x works.
           python-version: "3.12"
 
-      - name: Run the offline tests
-        run: python3 -m unittest discover -s tests -v
-
-      - name: Validate the data
-        run: python3 tools/validate.py
-
-      - name: Run the source monitor
-        id: monitor
-        # Do not stop the job here: the report must be committed first, and the
-        # final step re-raises the monitor's exit code so the run still fails.
-        continue-on-error: true
+      - name: Check sources
+        id: check
         env:
-          MODE: ${{ inputs.mode || 'online' }}
+          # Scheduled runs always include the online probe; manual
+          # runs follow the dispatch input (default offline).
+          MODE: ${{ github.event_name == 'schedule' && 'online' || inputs.mode }}
         run: |
-          set -u
-          if [ "$MODE" = "offline" ]; then
-            python3 tools/monitor_sources.py --offline --write
-          else
-            python3 tools/monitor_sources.py --online --timeout 15 --write
+          mkdir -p source-monitor-report
+          set +e
+          python3 tools/check_sources.py --offline --json > source-monitor-report/offline.json
+          offline_code=$?
+          online_code=0
+          if [ "$MODE" = "online" ]; then
+            python3 tools/check_sources.py --online --timeout 15 --json > source-monitor-report/online.json
+            online_code=$?
+          fi
+          set -e
+          python3 - source-monitor-report/offline.json > source-monitor-report/offline.txt <<'PYEOF' || cp source-monitor-report/offline.json source-monitor-report/offline.txt
+          import json, sys
+          r = json.load(open(sys.argv[1], encoding='utf-8'))
+          print(f"mode={r.get('mode')} exit_code={r.get('exit_code')} "
+                f"summary={r.get('summary')}")
+          for w in r.get('warnings') or []:
+            print(f"  warning: {w}")
+          for s in r.get('sources') or []:
+            line = f"  {s.get('status'):<20} {s.get('id')} — {s.get('name')}"
+            for d in s.get('details') or []:
+              line += f"\n      - {d}"
+            print(line)
+          PYEOF
+          if [ -f source-monitor-report/online.json ]; then
+            python3 - source-monitor-report/online.json > source-monitor-report/online.txt <<'PYEOF' || cp source-monitor-report/online.json source-monitor-report/online.txt
+          import json, sys
+          r = json.load(open(sys.argv[1], encoding='utf-8'))
+          print(f"mode={r.get('mode')} exit_code={r.get('exit_code')} "
+                f"summary={r.get('summary')}")
+          for w in r.get('warnings') or []:
+            print(f"  warning: {w}")
+          for s in r.get('sources') or []:
+            line = f"  {s.get('status'):<20} {s.get('id')} — {s.get('name')}"
+            for d in s.get('details') or []:
+              line += f"\n      - {d}"
+            print(line)
+          PYEOF
+          fi
+          echo "offline_code=$offline_code" >> "$GITHUB_OUTPUT"
+          echo "online_code=$online_code" >> "$GITHUB_OUTPUT"
+          echo "----- offline -----"
+          cat source-monitor-report/offline.txt
+          if [ -f source-monitor-report/online.txt ]; then
+            echo "----- online -----"
+            cat source-monitor-report/online.txt
           fi
 
-      - name: Commit the report, if it changed
-        if: always()
+      - name: Publish report to job summary
+        if: ${{ always() }}
         run: |
-          set -eu
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Stage only the monitor report(s); nothing else may be committed here.
-          git add -- 'reports/source-monitor-*.md'
-          if git diff --cached --quiet; then
-            echo "No report changes to commit."
-            exit 0
-          fi
-          git commit -m "Add source-monitor report $(date -u +%F)"
-          git push
+          {
+            echo "## Source monitor report"
+            echo
+            echo "- Event: \`${{ github.event_name }}\`"
+            echo "- Mode: \`${{ github.event_name == 'schedule' && 'online' || inputs.mode }}\`"
+            echo "- Ref: \`${{ github.ref }}\`"
+            echo "- Commit: \`${{ github.sha }}\`"
+            echo "- Offline integrity exit code: ${{ steps.check.outputs.offline_code }}"
+            echo "- Online availability exit code: ${{ steps.check.outputs.online_code }}"
+            echo
+            echo "Exit codes: 0 = clean, 1 = integrity findings, 2 = a source was"
+            echo "unreachable or returned 404/410/5xx (403/429 is a warning only)."
+            echo
+            echo "### Offline integrity"
+            echo
+            echo '```text'
+            cat source-monitor-report/offline.txt 2>/dev/null || echo "(no offline report — see the check step log)"
+            echo '```'
+            if [ -f source-monitor-report/online.txt ]; then
+              echo
+              echo "### Online availability"
+              echo
+              echo '```text'
+              cat source-monitor-report/online.txt
+              echo '```'
+            fi
+            echo
+            echo "Full JSON reports are attached as the"
+            echo "\`source-monitor-report-${{ github.run_id }}\` artifact."
+            echo "How to read and act on findings: docs/SOURCE_MONITORING.md"
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Fail the run if the monitor reported drift or errors
-        if: always() && steps.monitor.outcome == 'failure'
+      - name: Upload report artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-monitor-report-${{ github.run_id }}
+          path: source-monitor-report/
+          if-no-files-found: warn
+          retention-days: 90
+
+      # Fail only after the summary and artifact are published, so
+      # a red run always carries its evidence. A cancelled run is
+      # not a finding: `!cancelled()` keeps this step from turning
+      # a manual cancellation into a spurious failure.
+      - name: Fail if either check reported findings
+        if: ${{ !cancelled() }}
+        env:
+          OFFLINE_CODE: ${{ steps.check.outputs.offline_code }}
+          ONLINE_CODE: ${{ steps.check.outputs.online_code }}
         run: |
-          echo "::error::tools/monitor_sources.py exited non-zero: source drift, a source error, or a validation problem. Read the committed report under reports/ and the log above."
-          exit 1
+          offline_code="${OFFLINE_CODE:-1}"
+          online_code="${ONLINE_CODE:-0}"
+          if [ "$offline_code" != "0" ] || [ "$online_code" != "0" ]; then
+            echo "::error::Source check failed (offline=$offline_code, online=$online_code). See the job summary and the source-monitor-report artifact; guidance in docs/SOURCE_MONITORING.md."
+            exit 1
+          fi
+          echo "All source checks passed."
+
+  # ------------------------------------------------------------------
+  # Optional, not enabled: open (or update) a tracking issue when the
+  # scheduled run fails, so drift is not lost if nobody watches the
+  # Actions tab. To enable, uncomment this job AND add
+  # `issues: write` to the top-level `permissions:` block above.
+  # It is left commented out so this proposed file stays read-only
+  # by default.
+  #
+  # notify-on-failure:
+  #   name: Open tracking issue on failure
+  #   needs: check-sources
+  #   if: ${{ failure() && github.event_name == 'schedule' }}
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     contents: read
+  #     issues: write
+  #   steps:
+  #     - name: Create or comment on the source-monitor issue
+  #       uses: actions/github-script@v7
+  #       with:
+  #         script: |
+  #           const title = 'Source monitor: scheduled check needs attention';
+  #           const body = [
+  #             'The scheduled source-monitor run failed or reported',
+  #             'findings that need review (DRIFT / BASELINE_CHANGED /',
+  #             'UNREACHABLE / ...).',
+  #             '',
+  #             `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+  #             '',
+  #             'Download the `source-monitor-report-*` artifact from',
+  #             'that run, review each finding against',
+  #             '`docs/SOURCE_MONITORING.md`, and only update a recorded',
+  #             'baseline in `data/sources.json` after confirming the',
+  #             'upstream change is legitimate and the license still',
+  #             'permits our use. Close this issue once every finding',
+  #             'is resolved or explicitly accepted.',
+  #           ].join('\n');
+  #           const { owner, repo } = context.repo;
+  #           const existing = await github.paginate(
+  #             github.rest.issues.listForRepo,
+  #             { owner, repo, state: 'open', labels: 'source-monitor' },
+  #           );
+  #           const issue = existing.find(i => i.title === title);
+  #           if (issue) {
+  #             await github.rest.issues.createComment({
+  #               owner, repo, issue_number: issue.number, body,
+  #             });
+  #           } else {
+  #             await github.rest.issues.create({
+  #               owner, repo, title, body, labels: ['source-monitor'],
+  #             });
+  #           }
