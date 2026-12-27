@@ -1,83 +1,97 @@
-# Source monitor — Ochiq EcoAtlas.
+# Source monitor — Ochiq EcoAtlas (PROPOSED, not yet active).
+#
+# To activate: copy this file to .github/workflows/source-monitor.yml
+# (see docs/SOURCE_MONITORING.md). It is kept under docs/ so that it
+# does not run until a maintainer deliberately enables it.
 #
 # What it does
 # ------------
-# Runs `scripts/check_sources.py` (stdlib-only, read-only):
-#   1. Offline integrity check — every run, including the weekly
-#      schedule. Verifies the registry in data/sources.json
-#      against the schema rules (required fields, license
-#      metadata, evidence files on disk) and recomputes the
-#      SHA-256 of every source that has a local copy. No network.
-#   2. Online availability check — scheduled runs and manual
-#      `online` dispatches. Probes each registry URL (HEAD, with
-#      a GET fallback) and compares ETag / Last-Modified / status
-#      against the recorded baseline in data/sources.json.
-# The checker never edits data/, never records a new baseline,
-# and never commits. Updating a baseline after a DRIFT /
-# BASELINE_CHANGED finding stays a manual, reviewed decision
-# (see docs/SOURCE_MONITORING.md).
+# Runs scripts/check_sources.py (stdlib-only, read-only) in two modes:
+#   1. Offline integrity check — every run. Verifies data/sources.json
+#      against the schema rules and the files on disk, recomputes
+#      sha256 where a local copy exists, and checks manifest<->registry
+#      consistency. No network.
+#   2. Online availability check — scheduled runs, and manual runs
+#      with mode=online. Probes each registry URL (HEAD, GET fallback)
+#      and compares status / ETag / Last-Modified against the recorded
+#      baseline in data/sources.json.
+# The checker never edits data/ and never commits. Updating a
+# baseline after a DRIFT / BASELINE_CHANGED finding stays a manual,
+# reviewed decision (docs/SOURCE_MONITORING.md).
 #
 # Exit-code contract (scripts/check_sources.py)
 # ---------------------------------------------
 #   0  all checked sources OK / UNCHANGED / UNVERIFIED_OFFLINE
-#   1  integrity findings need attention (DRIFT,
-#      BASELINE_CHANGED, HASH_MISMATCH, MISSING, ...)
+#   1  integrity findings need attention (DRIFT, BASELINE_CHANGED,
+#      HASH_MISMATCH, MISSING, ...)
 #   2  a source was UNREACHABLE or returned 404/410/5xx online
 #      (403/429 is a warning only — bot protection / rate limit)
-# A non-zero exit from either check fails this job AFTER the
-# report artifact and job summary have been published, so a red
-# run is visible in the Actions tab and the report is still
-# available. That is intentional: a silent green run would hide
-# exactly the drift this workflow exists to surface.
 #
-# Issue notification
-# ------------------
-# On a scheduled run that fails, the last step opens (or reuses)
-# a single issue labelled `source-monitor` with the run link, so
-# a failure is not lost if nobody watches the Actions tab. It
-# does not open an issue for manual dispatches (the person who
-# dispatched is already looking) and never closes the issue
-# automatically — closing it is the reviewer's signal that the
-# finding was handled. This is why `issues: write` is granted;
-# `contents` stays read-only and no other permission is given.
+# Gating
+# ------
+# Both checks run with `set +e` and capture their exit code; the
+# report artifact and job summary are always published first. A
+# final gate step then re-raises a non-zero code so the run fails
+# (offline failure takes precedence). This is intentional: a silent
+# green run would hide exactly the drift this workflow exists to
+# surface.
+#
+# Notification
+# ------------
+# On a scheduled run that fails, the last step opens (or reuses) a
+# single issue labelled `source-monitor` with the run link, so a
+# weekly failure is not lost in the Actions tab. Manual dispatches
+# never open issues. The notification step never masks the real
+# failure (continue-on-error: true).
+#
+# Reports
+# -------
+# Each check writes JSON + Markdown into source-monitor-report/
+# (uploaded as the `source-monitor-report` artifact, kept 90 days)
+# and the Markdown is appended to the job summary.
+# source-monitor-report/ is git-ignored output; never committed.
+#
+# Triggers
+# --------
+# - schedule: Mondays 03:17 UTC (weekly; off the hour to avoid the
+#   top-of-hour Actions queue). Scheduled runs always run online.
+# - workflow_dispatch: manual; mode=offline (default, integrity
+#   only, no network) or mode=online (integrity + availability).
+#
+# Permissions: contents: read; issues: write only for the scheduled
+# failure notification. No secrets; GITHUB_TOKEN is the only
+# credential.
 
 name: Source monitor
 
 on:
   schedule:
-    # Weekly, Monday 03:17 UTC. Off-peak minute to avoid the
-    # top-of-hour thundering herd on GitHub-hosted runners.
+    # Mondays 03:17 UTC.
     - cron: "17 3 * * 1"
   workflow_dispatch:
     inputs:
       mode:
-        description: "Check mode"
-        type: choice
+        description: "Check mode: offline = integrity only (no network); online = integrity + availability probes"
         required: true
-        default: online
+        default: offline
+        type: choice
         options:
           - offline
           - online
 
-# Least privilege: read the repository, write only issues (for
-# the failure notification). The checker itself needs no write
-# access at all.
 permissions:
   contents: read
   issues: write
 
-# Never run two monitors at once; a queued weekly run waiting
-# behind a manual one is fine, and cancelling a half-finished
-# check would lose its report.
 concurrency:
   group: source-monitor
   cancel-in-progress: false
 
 jobs:
   check-sources:
-    name: Check sources (${{ inputs.mode || 'online' }})
+    name: Check sources (${{ github.event_name == 'schedule' && 'scheduled, online' || inputs.mode }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -87,115 +101,171 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Offline first, always: it is fast, needs no network, and
-      # its findings (hash mismatches, missing evidence) are the
-      # most serious. `continue-on-error` here does not hide the
-      # failure — the final "Fail if any check failed" step
-      # re-raises it after the report is published.
+      - name: Show checker help (first lines)
+        run: python3 scripts/check_sources.py --help | head -n 5
+
       - name: Offline integrity check
         id: offline
-        continue-on-error: true
-        run: >-
-          python3 scripts/check_sources.py --offline
-          --json source-monitor-offline.json
-          --markdown source-monitor-offline.md
+        shell: bash
+        run: |
+          set +e
+          mkdir -p source-monitor-report
+          python3 scripts/check_sources.py \
+            --json source-monitor-report/offline.json \
+            --md source-monitor-report/offline.md
+          code=$?
+          echo "exit_code=${code}" >> "${GITHUB_OUTPUT}"
+          echo "Offline check exit code: ${code}"
+          exit 0
 
-      # Online only when asked for: scheduled runs and manual
-      # `online` dispatches. A manual `offline` dispatch skips
-      # this step entirely (no network probes at all).
+      # Online check: scheduled runs always; manual runs only with
+      # mode=online; and only if the offline check passed (a broken
+      # registry makes availability results meaningless).
       - name: Online availability check
         id: online
         if: >-
-          github.event_name == 'schedule' ||
-          inputs.mode == 'online'
-        continue-on-error: true
-        run: >-
-          python3 scripts/check_sources.py --online
-          --json source-monitor-online.json
-          --markdown source-monitor-online.md
+          steps.offline.outputs.exit_code == '0' &&
+          (github.event_name == 'schedule' || inputs.mode == 'online')
+        shell: bash
+        run: |
+          set +e
+          mkdir -p source-monitor-report
+          python3 scripts/check_sources.py --online \
+            --json source-monitor-report/online.json \
+            --md source-monitor-report/online.md
+          code=$?
+          echo "exit_code=${code}" >> "${GITHUB_OUTPUT}"
+          echo "Online check exit code: ${code}"
+          exit 0
 
-      - name: Publish job summary
+      - name: Append reports to job summary
         if: always()
+        shell: bash
         run: |
           {
-            echo "## Source monitor"
+            echo "# Source monitor report"
             echo
-            echo "- Event: \`${{ github.event_name }}\`"
-            echo "- Mode: \`${{ inputs.mode || 'online (scheduled)' }}\`"
-            echo "- Offline check: \`${{ steps.offline.outcome }}\`"
-            echo "- Online check: \`${{ steps.online.outcome }}\`"
+            echo "- Trigger: \`${{ github.event_name }}\`"
+            echo "- Mode: \`${{ github.event_name == 'schedule' && 'online (scheduled)' || inputs.mode }}\`"
+            echo "- Offline exit code: \`${{ steps.offline.outputs.exit_code }}\`"
+            echo "- Online exit code: \`${{ steps.online.outputs.exit_code || 'skipped' }}\`"
             echo
-            if [ -f source-monitor-offline.md ]; then
-              echo "### Offline integrity"
+            if [ -f source-monitor-report/offline.md ]; then
+              echo "## Offline integrity check"
               echo
-              cat source-monitor-offline.md
+              cat source-monitor-report/offline.md
+              echo
+            else
+              echo "## Offline integrity check"
+              echo
+              echo "_No offline report was produced._"
               echo
             fi
-            if [ -f source-monitor-online.md ]; then
-              echo "### Online availability"
+            if [ -f source-monitor-report/online.md ]; then
+              echo "## Online availability check"
               echo
-              cat source-monitor-online.md
+              cat source-monitor-report/online.md
+              echo
+            else
+              echo "## Online availability check"
+              echo
+              echo "_Online check was skipped (offline mode, or offline check failed)._"
               echo
             fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          } >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Upload report artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: source-monitor-report-${{ github.run_id }}
-          path: |
-            source-monitor-offline.json
-            source-monitor-offline.md
-            source-monitor-online.json
-            source-monitor-online.md
+          name: source-monitor-report
+          path: source-monitor-report/
           if-no-files-found: warn
           retention-days: 90
 
-      # Scheduled failures only. Reuses the open `source-monitor`
-      # issue if one exists instead of opening a new issue every
-      # week; creates the label first if the repository does not
-      # have it yet. Uses the preinstalled `gh` CLI and the
-      # workflow token — no third-party action.
-      - name: Open or update failure issue (scheduled runs)
-        if: >-
-          always() &&
-          github.event_name == 'schedule' &&
-          (steps.offline.outcome == 'failure' ||
-           steps.online.outcome == 'failure')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh label create source-monitor \
-            --description "Automated source-monitor findings" \
-            --color B60205 2>/dev/null || true
-          existing="$(gh issue list --label source-monitor \
-            --state open --limit 1 --json number \
-            --jq '.[0].number // empty')"
-          body="The scheduled source-monitor run failed.\n\n- Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\n- Offline check: \`${{ steps.offline.outcome }}\`\n- Online check: \`${{ steps.online.outcome }}\`\n\nSee the run's job summary and the \`source-monitor-report-${{ github.run_id }}\` artifact for details. Updating a baseline after a DRIFT / BASELINE_CHANGED finding is a manual, reviewed decision (docs/SOURCE_MONITORING.md). Close this issue once the finding has been handled."
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "$(printf '%b' "$body")"
-            echo "Commented on existing issue #$existing"
-          else
-            gh issue create \
-              --title "Source monitor: scheduled check failed" \
-              --label source-monitor \
-              --body "$(printf '%b' "$body")"
-          fi
-
-      # Re-raise any check failure now that the summary, artifact
-      # and (for scheduled runs) issue are published. Without
-      # this step `continue-on-error` above would make every run
-      # green and hide the findings.
+      # Re-raise captured exit codes after artifact + summary are
+      # published. Offline failure takes precedence.
       - name: Fail if any check failed
-        if: >-
-          always() &&
-          (steps.offline.outcome == 'failure' ||
-           steps.online.outcome == 'failure')
+        if: always()
+        shell: bash
+        env:
+          OFFLINE_CODE: ${{ steps.offline.outputs.exit_code }}
+          ONLINE_CODE: ${{ steps.online.outputs.exit_code }}
         run: |
-          echo "::error::Source monitor found problems " \
-            "(offline=${{ steps.offline.outcome }}, " \
-            "online=${{ steps.online.outcome }}). " \
-            "See the job summary and report artifact."
-          exit 1
+          offline="${OFFLINE_CODE:-1}"
+          online="${ONLINE_CODE:-0}"
+          echo "Offline exit code: ${offline}"
+          echo "Online exit code: ${online:-skipped}"
+          if [ "${offline}" != "0" ]; then
+            echo "::error title=Source monitor::Offline integrity check failed with exit code ${offline}. See the job summary and the source-monitor-report artifact."
+            exit "${offline}"
+          fi
+          if [ -n "${online}" ] && [ "${online}" != "0" ]; then
+            echo "::error title=Source monitor::Online availability check failed with exit code ${online}. See the job summary and the source-monitor-report artifact."
+            exit "${online}"
+          fi
+          echo "All source checks passed."
+
+      # Scheduled failures only: open or reuse one tracking issue.
+      # Manual dispatches never notify.
+      - name: Notify on scheduled failure
+        if: failure() && github.event_name == 'schedule'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const label = 'source-monitor';
+            const title = '[source-monitor] Weekly source check failed';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              'The scheduled source monitor run failed.',
+              '',
+              `- Run: ${runUrl}`,
+              `- Commit: ${context.sha}`,
+              '- Report: see the job summary and the `source-monitor-report` artifact on the run page.',
+              '',
+              'A red run means the checker found integrity findings (exit 1)',
+              'or unreachable / erroring sources online (exit 2). Updating a',
+              'baseline after a DRIFT / BASELINE_CHANGED finding is a manual,',
+              'reviewed decision — see docs/SOURCE_MONITORING.md.',
+              '',
+              'This issue is reused for later scheduled failures; close it',
+              'once the underlying finding is resolved.',
+            ].join('\n');
+            try {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: label,
+                color: 'd73a4a',
+                description: 'Automated source monitor notifications',
+              });
+            } catch (e) {
+              core.info(`createLabel: ${e.message}`);
+            }
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: label,
+              per_page: 10,
+            });
+            const existing = open.find(i => i.title === title && !i.pull_request);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+              core.info(`Commented on existing issue #${existing.number}`);
+            } else {
+              const { data: issue } = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: [label],
+              });
+              core.info(`Opened issue #${issue.number}`);
+            }
