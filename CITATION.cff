@@ -17,12 +17,12 @@ abstract: >-
   labelled as surface, not air, temperature. Every figure carries its
   short source, period and spatial-support class; missing values stay missing, and
   regional or national values are never presented as district values.
-  75 series (42 in district profile), atlas plates I-XII.
+  75 series (42 in district profile), atlas plates I-XII, and a UNEP companion page with 14 digitised UNEP Atlas (2025) tables (educational/non-commercial only, not CC BY).
 authors:
   - family-names: "Shukurov"
     given-names: "Sobir"
     orcid: "https://orcid.org/0000-0002-2561-3589"
-version: "1.1.1"
+version: "1.2.0"
 date-released: "2026-12-29"
 url: "https://sobirbe.github.io/ochiq-ecoatlas/"
 repository-code: "https://github.com/Sobirbe/ochiq-ecoatlas"

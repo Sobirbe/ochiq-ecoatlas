@@ -12,7 +12,8 @@ removed (ecological only), GSW v1.5 ever vs permanent, Aral series
 not spliced + GSW window labelled, Aqueduct modelled basin), spot
 values, five-language parity, names/boundaries, centred/mobile CSS,
 author credit only on the authorship/rights page and citation
-metadata (v1.1.1 narrow exception), no stale "Phase 1 pending" text.
+metadata (v1.1.1 narrow exception), UNEP companion tables
+(v1.2.0: 14 tables, scope omissions, rights), no stale text.
 """
 import json
 import os
@@ -45,8 +46,9 @@ WATER_IDS = ["surface_water_extent_share",
              "aral_sea_remaining_water_area_chang_2025",
              "aral_exposed_bed_area"]
 REQUIRED = ["index.html", "aral.html", "data.html", "profile.html",
-            "rankings.html", "analysis.html", "authorship.html",
+            "rankings.html", "analysis.html", "authorship.html", "unep.html",
             "assets/style.css", "assets/language.js", "assets/app.js",
+            "assets/unep.js", "scripts/test_unep.js",
             "data/district_names.json", "data/boundaries.geojson",
             "data/aral_rivers.json", "data/registry.json",
             "data/indicator_registry.json", "data/environment.csv",
@@ -294,7 +296,8 @@ site_text = "".join(text(p) for p in
 check(all("Sobir " not in text(p) and "Собир" not in text(p)
           for p in ["index.html", "aral.html", "data.html",
                     "plates.html", "rankings.html", "analysis.html",
-                    "assets/app.js", "assets/report.js"]),
+                    "unep.html", "assets/app.js", "assets/report.js",
+                    "assets/unep.js"]),
       "no author credit outside authorship page/citation rows")
 _auth_rows = [ln for ln in lang_js.splitlines()
               if "Sobir" in ln or "Собир" in ln]
@@ -342,7 +345,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "1.1.1", "version 1.1.1 authorship/rights")
+check(ver["version"] == "1.2.0", "version 1.2.0 UNEP companion")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -634,24 +637,25 @@ check("cropland share" in text("docs/CLIMATE_HAZARDS.md")
 check("50.1%" in text("docs/IMRS_ATLAS_PAGES.md")
       and "Internal research notes" in text("docs/IMRS_ATLAS_PAGES.md"),
       "IMRS notes internal flag + urban-share 50.1% correction")
-for _page in ["index.html", "plates.html", "rankings.html", "analysis.html", "data.html", "aral.html", "authorship.html"]:
+for _page in ["index.html", "plates.html", "rankings.html", "analysis.html", "data.html", "aral.html", "authorship.html", "unep.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=1.1.1" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=1.2.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
 check("Sitemap:" in text("robots.txt")
-      and text("sitemap.xml").count("<url>") == 7,
-      "robots.txt + sitemap.xml (7 pages, hreflang alternates)")
+      and text("sitemap.xml").count("<url>") == 8
+      and "unep.html" in text("sitemap.xml"),
+      "robots.txt + sitemap.xml (8 pages, hreflang alternates)")
 check(":focus-visible" in css and "#8899aa" not in css
       and "min-height:32px" not in css and "min-height:36px" not in css,
       "focus outline visible, AA greys, 44px targets")
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "1.1.1"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "1.2.0"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -683,7 +687,7 @@ with _tf.TemporaryDirectory() as _td:
                   "data/water_water_withdrawal_by_sector.json"]:
         check(not os.path.isfile(os.path.join(_out, _gone)),
               f"not deployed: {_gone}")
-    for _kept in ["index.html", "rankings.html", "authorship.html", "robots.txt", "sitemap.xml", "og.png",
+    for _kept in ["index.html", "rankings.html", "authorship.html", "unep.html", "assets/unep.js", "robots.txt", "sitemap.xml", "og.png",
                   "assets/report.js", "docs/REPORT.md", "CHANGELOG.md",
                   "docs/METHODS.md", "docs/REPRODUCIBILITY.md",
                   "data/registry.json", "data/manifest.json",
@@ -701,7 +705,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "1.1.1", "manifest version 1.1.1 (regenerated)")
+check(_man["version"] == "1.2.0", "manifest version 1.2.0 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -927,9 +931,9 @@ with _tf.TemporaryDirectory() as _td:
     check(_n == 1030 and len(_pages) == 1030,
           f"static district pages 206x5=1030 ({len(_pages)})")
     _sm = open(os.path.join(_td, "sitemap.xml"), encoding="utf-8").read()
-    check(_sm.count("<url>") == 1037 and "district/nukus-city.html" in _sm
-          and "authorship.html" in _sm
-          and 'hreflang="kaa"' in _sm, "sitemap 1037 urls with hreflang")
+    check(_sm.count("<url>") == 1038 and "district/nukus-city.html" in _sm
+          and "authorship.html" in _sm and "unep.html" in _sm
+          and 'hreflang="kaa"' in _sm, "sitemap 1038 urls with hreflang")
     _uz = open(os.path.join(_td, "district", "kumkurgan-district.html"),
                encoding="utf-8").read()
     check("Qumqörğon" in _uz and "report=analytical" in _uz
@@ -959,8 +963,8 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=1.1.1' in _uz
-          and 'assets/style.css?v=1.1.1' in _uz
+          and 'assets/locator.js?v=1.2.0' in _uz
+          and 'assets/style.css?v=1.2.0' in _uz
           and "#src-" not in _uz
           and "ACAG" not in _uz and "Manba:" not in _uz
           and "#sources" in _uz and "../authorship.html?lang=uz" in _uz
@@ -1206,7 +1210,7 @@ check("OE.periodLine(m)" in _report and "OE.noteLine(m)" in _report
 _bsd = text("scripts/build_static_districts.py")
 check("source_short" not in _bsd and "#src-" not in _bsd
       and "#sources" in _bsd
-      and "caveat_" in _bsd and "?v=1.1.1" in _bsd,
+      and "caveat_" in _bsd and "?v=1.2.0" in _bsd,
       "static pages period + caveat, one Sources link, no source names")
 _env_head = _env.splitlines()[0]
 check(_env_head.endswith("source_short,source,licence"),
@@ -1218,15 +1222,16 @@ check("UNEP" in _prov["source"]["attribution_line"]
 check("ODbL" in text("data/boundaries.geojson")[:400],
       "boundary download ODbL attribution preserved")
 check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
+      and "## 1.2.0" in text("CHANGELOG.md")
       and "## 1.1.1" in text("CHANGELOG.md")
       and "## 1.1.0" in text("CHANGELOG.md")
       and "CHANGELOG.md" in _stage_src,
-      "CHANGELOG 1.1.1 + 1.1.0 present and staged")
-check(full["version"] == "1.1.1"
-      and "1.1.1" in text("CITATION.cff")
-      and "version 1.1.1" in _lic
+      "CHANGELOG 1.2.0 + 1.1.1 + 1.1.0 present and staged")
+check(full["version"] == "1.2.0"
+      and "1.2.0" in text("CITATION.cff")
+      and "version 1.2.0" in _lic
       and ver.get("citations_v094"),
-      "canonical registry/CITATION/LICENSE-DATA at 1.1.1")
+      "canonical registry/CITATION/LICENSE-DATA at 1.2.0")
 
 # --- Rankings guard (v0.9.3) ---
 _rankable = [i for i in inds if i.get("rankable") is not False
@@ -1332,7 +1337,7 @@ check('name="author" content="Sobir Shukurov"' in _auth_html
       and 'rel="canonical" href="https://sobirbe.github.io/ochiq-ecoatlas/authorship.html"' in _auth_html
       and 'hreflang="uz-Cyrl"' in _auth_html
       and 'hreflang="kaa"' in _auth_html
-      and "?v=1.1.1" in _auth_html
+      and "?v=1.2.0" in _auth_html
       and 'OIApp.page("authorship")' in _auth_html
       and _auth_html.count("<h1>") == 1,
       "authorship.html shell: author meta, ORCID, canonical/hreflang, one h1")
@@ -1409,7 +1414,7 @@ for _needle, _msg in [
         ("check restricted or commercial terms before reuse",
          "check restricted/commercial terms"),
         ("Sobir Shukurov (2026)", "suggested citation author/year"),
-        ("Version 1.1.1", "suggested citation version"),
+        ("Version 1.2.0", "suggested citation version"),
         ("Send corrections via GitHub Issues", "corrections via issues")]:
     check(_needle in _auth_en, f"authorship rights text: {_msg}")
 check("authorship.html" in _stage_src
@@ -1421,7 +1426,7 @@ _cff = text("CITATION.cff")
 check('family-names: "Shukurov"' in _cff
       and 'given-names: "Sobir"' in _cff
       and "https://orcid.org/0000-0002-2561-3589" in _cff
-      and 'version: "1.1.1"' in _cff
+      and 'version: "1.2.0"' in _cff
       and 'date-released: "2026-12-29"' in _cff
       and "no personal author credit" not in _cff,
       "CITATION.cff author/ORCID/version")
@@ -1429,8 +1434,198 @@ check("Sobir Shukurov (2026)" in _lic and "authorship.html" in _lic
       and "Sobir Shukurov is the author, editor and" in text("README.md")
       and ver.get("authorship", {}).get("author") == "Sobir Shukurov"
       and ver.get("authorship", {}).get("orcid") == "0000-0002-2561-3589"
-      and ver.get("static_district_pages", {}).get("sitemap_urls") == 1037,
+      and ver.get("static_district_pages", {}).get("sitemap_urls") == 1038,
       "LICENSE-DATA/README/version authorship consistency")
+
+
+# ---- v1.2.0 UNEP companion guards ----
+# 14 deployed digitised UNEP tables in six chapters on unep.html;
+# educational/non-commercial only, not CC BY, no endorsement, no
+# photos/maps/artwork; ecological scope omissions in display
+# (table09 irrigated-share column, table10 built-up class);
+# table05/table07 repo-only and undeployed; no author name.
+_unep_js = text("assets/unep.js")
+_unep_html = text("unep.html")
+check(_unep_html.count("<h1>") == 1
+      and 'rel="canonical" href="https://sobirbe.github.io/ochiq-ecoatlas/unep.html"' in _unep_html
+      and 'hreflang="uz-Cyrl"' in _unep_html
+      and 'hreflang="kaa"' in _unep_html
+      and "og:image" in _unep_html and "twitter:card" in _unep_html
+      and "?v=1.2.0" in _unep_html
+      and 'OIApp.page("unep")' in _unep_html
+      and 'name="author"' not in _unep_html
+      and "plates.html" in _unep_html
+      and "data.html#src-unep" in _unep_html
+      and "data/atlas/provenance.json" in _unep_html,
+      "unep.html shell: canonical/hreflang/OG/Twitter, one h1, links")
+check("Sobir" not in _unep_html and "Собир" not in _unep_html
+      and "Sobir" not in _unep_js and "Собир" not in _unep_js
+      and "<img" not in _unep_html and "<img" not in _unep_js,
+      "no author name and no images on UNEP companion")
+_chrome_fn = app[app.index("function renderChrome("):]
+_chrome_fn = _chrome_fn[:_chrome_fn.index("/* ---------- multi-script search")]
+check("unep.html" not in _chrome_fn,
+      "no new top navigation for UNEP companion")
+_unep_fn = app[app.index("async function unepPage()"):]
+_unep_fn = _unep_fn[:_unep_fn.index("/* ---------- boot")]
+check('NAMES = await loadJSON("data/district_names.json")' in _unep_fn
+      and "assets/unep.js?v=" in _unep_fn
+      and "boundaries" not in _unep_fn
+      and "registry" not in _unep_fn
+      and app.index('if (kind === "unep") return unepPage();')
+          < app.index("await loadCore();"),
+      "unep dispatch before loadCore; district_names only, lazy module")
+check("function loadText(url)" in app and '"v=" + BUILD' in app
+      and "BUILD, loadText, pickName" in app
+      and "Promise.allSettled" in _unep_js
+      and "OE.loadText(d.file)" in _unep_js
+      and "OE.regionName" in _unep_js,
+      "loadText cache-bust exposed; CSVs parallel allSettled")
+check('href="unep.html?lang=${LANG}"' in app
+      and app.count("unep_companion") >= 2
+      and all("14" in v and "UNEP" in v
+              for v in _lang_rows["task_atlas_d"])
+      and all(_lang_rows["unep_companion"])
+      and len(_lang_rows["unep_companion"]) == 5,
+      "Plates contents + Data Sources companion links; task mentions 14")
+# Descriptors == provenance == staged/manifest CSVs, with hashes.
+_desc = re.findall(
+    r'\{id: "(table[0-9_]+)", label: "[^"]+", chapter: (\d), rows: (\d+),\s+file: "([^"]+)"',
+    _unep_js)
+check(len(_desc) == 14, f"UNEP descriptors 14 (got {len(_desc)})")
+_prov_tables = {t["file"]: t for t in _prov["tables"]}
+check({d[3].split("/")[-1] for d in _desc} == set(_prov_tables)
+      and len(_prov_tables) == 14,
+      "descriptors == provenance tables (14 deployed)")
+_chapters = {d[0]: int(d[1]) for d in _desc}
+check(_chapters == {"table02": 1, "table06": 2, "table08": 2,
+                    "table09": 3, "table10": 3, "table11_12": 3,
+                    "table13_14": 3, "table15": 3, "table16": 3,
+                    "table17": 4, "table18": 4, "table19": 4,
+                    "table20": 5, "table21": 6},
+      "UNEP chapters/tables mapping")
+for _id, _ch, _rows, _file in _desc:
+    _entry = _prov_tables[_file.split("/")[-1]]
+    _data = open(os.path.join(ROOT, _file), "rb").read()
+    _csv_rows = list(_csv.DictReader(_io.StringIO(_data.decode("utf-8"))))
+    check(int(_rows) == _entry["rows"] == len(_csv_rows)
+          and _hl.sha256(_data).hexdigest() == _entry["sha256"],
+          f"{_id} rows/hash match provenance ({_rows})")
+_man_atlas = sorted(e["path"] for e in _man["files"]
+                    if e["path"].startswith("data/atlas/")
+                    and e["path"].endswith(".csv"))
+check(_man_atlas == sorted(d[3] for d in _desc),
+      "manifest atlas CSVs == descriptor CSVs (staged set)")
+for _gone in ["table05", "table07"]:
+    check(_gone not in _unep_js and _gone not in _unep_html
+          and not any(_gone in e["path"] for e in _man["files"]),
+          f"{_gone} absent from companion and manifest")
+check('"unep.html"' in _stage_src
+      and "table05_built_up_area_region" in _stage_src
+      and "table07_aral_withdrawal_limits_by_country" in _stage_src
+      and "1038 urls" in _stage_src
+      and '"unep.html"' in _bsd and "2026-12-29" in _bsd,
+      "staging/sitemap include unep, exclusions unchanged")
+# Display columns: no raw QA/basin-note, scope omissions honoured.
+_cols = re.findall(r'\["([a-z0-9_]+)", "(?:col_[a-z0-9_]+)",', _unep_js)
+check("qa_flag" not in _cols and "basin_note" not in _cols
+      and '"basin_note"' not in _unep_js
+      and "irrigated_share_of_agricultural_land_pct" not in _unep_js
+      and "lc_built" not in _unep_js
+      and 'r.land_cover_class_en !== "built_up_territories"' in _unep_js,
+      "no raw qa_flag/basin_note; table09/table10 scope omissions")
+# String table: 280-320 rows, five non-empty, Uzbek orthography.
+_s_block = _unep_js[_unep_js.index("const S = {"):]
+_s_block = _s_block[:_s_block.index("\n};")]
+_s_lits = re.findall(r'"([^"\\]*)"', _s_block)
+check(len(_s_lits) % 5 == 0 and 280 <= len(_s_lits) // 5 <= 320,
+      f"unep strings five-language rows ({len(_s_lits) // 5})")
+_s_rows = [_s_lits[i:i + 5] for i in range(0, len(_s_lits), 5)]
+check(all(all(r) for r in _s_rows), "unep string rows non-empty")
+_uz_bad_unep = [r[0][:60] for r in _s_rows
+                if _uz_violations(r[0].replace("Krascheninnikovia", ""))]
+check(not _uz_bad_unep,
+      "unep Uzbek Latin orthography clean"
+      + (f" bad={_uz_bad_unep[:3]}" if _uz_bad_unep else ""))
+_s_en = " ".join(r[4] for r in _s_rows)
+for _needle, _msg in [
+        ("educational and non-commercial purposes only", "ack purpose"),
+        ("not a UNEP publication", "not UNEP publication"),
+        ("does not imply UNEP endorsement", "no endorsement"),
+        ("commercial use requires prior written UNEP permission",
+         "commercial permission"),
+        ("not under a CC BY licence", "tables not CC BY"),
+        ("underlying data also remain in force", "underlying terms"),
+        ("Photographs, maps and artwork are not reproduced",
+         "no photos/maps/artwork"),
+        ("never district values", "never district"),
+        ("not added to the registry, district profiles, rankings or report",
+         "not in registry/profiles/rankings/report"),
+        ("irrigated share of agricultural land is not shown",
+         "table09 omission stated"),
+        ("built-up territories class is not shown",
+         "table10 omission stated"),
+        ("CSV retains the printed Russian names", "CSV Russian names"),
+        ("Karakalpak region names are not yet sourced",
+         "Karakalpak fallback stated")]:
+    check(_needle in _s_en, f"unep rights/scope text: {_msg}")
+# Name maps cover every CSV value they translate.
+def _map_keys(name):
+    _blk = _unep_js[_unep_js.index(f"const {name} = {{"):]
+    _blk = _blk[:_blk.index("};")]
+    return set(re.findall(r'^\s*"((?:[^"\\]|\\.)*)":', _blk, re.M))
+def _csv_values(file, field):
+    with open(os.path.join(ROOT, file), encoding="utf-8") as _fh:
+        return {r[field] for r in _csv.DictReader(_fh)}
+check(_map_keys("VEG_KEYS") == _csv_values(
+        "data/atlas/table16_pasture_vegetation_type_evi_trend.csv",
+        "pasture_vegetation_type_ru_as_printed"),
+      "vegetation names all translated")
+check(_map_keys("FOREST_KEYS") == _csv_values(
+        "data/atlas/table19_forest_type_evi_trend_2000_2024.csv",
+        "forest_type_ru_as_printed"),
+      "forest type names all translated")
+check(_map_keys("PROT_KEYS") == _csv_values(
+        "data/atlas/table20_protected_area_evi_trend_2000_2024.csv",
+        "protected_area_name_ru_as_printed"),
+      "protected area names all translated")
+check(_csv_values("data/atlas/table10_evi_trend_landcover_by_region_2000_2014.csv",
+                  "land_cover_class_en")
+      - {"built_up_territories"}
+      == set(re.findall(r'(\w+): "lc_', _unep_js)),
+      "shown land-cover classes all translated, built-up omitted")
+# Chapter links resolve to real plates/series.
+for _sid in re.findall(r'data\.html#src-([a-z0-9_]+)', _unep_js):
+    check(_sid == "unep" or _sid in ids,
+          f"unep chapter series link exists: {_sid}")
+for _plate in re.findall(r'plates\.html#(plate-\d+)', _unep_js):
+    check(1 <= int(_plate.split("-")[1]) <= 12,
+          f"unep chapter plate link valid: {_plate}")
+check('<article class="unep-table-article" id="${d.id}">' in _unep_js
+      and _unep_js.index('class="unep-caveat"')
+          < _unep_js.index('<details class="unep-details">')
+      and _unep_js.index('class="unep-download"')
+          < _unep_js.index('<details class="unep-details">')
+      and 't("open_table")' in _unep_js,
+      "unep context/caveat/CSV visible before collapsed table")
+check(".unep-tablewrap{" in css and "position:sticky" in css
+      and ".unep-details summary{" in css
+      and "beforeprint" in _unep_js and "hashchange" in _unep_js
+      and 'tabindex="0" role="region"' in _unep_js
+      and 'scope="row"' in _unep_js and 'scope="col"' in _unep_js,
+      "unep accessible tables, sticky, hash/print behaviour")
+check(lang_js.count("1.2.0") >= 10 and "Versiya 1.1.1" not in lang_js
+      and "Версия 1.1.1" not in lang_js,
+      "authorship citation version current in all languages")
+check(ver.get("unep_tables", {}).get("tables") == 14
+      and ver.get("unep_tables", {}).get("chapters") == 6
+      and "14 deployed tables" in _lic
+      and "repository only and are not deployed" in _lic
+      and "unep.html" in text("README.md")
+      and "## 1.2.0" in text("CHANGELOG.md")
+      and "UNEP companion" in text("docs/METHODS.md")
+      and "UNEP companion" in text("CITATION.cff"),
+      "version/docs UNEP companion consistency")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-29",
- "version": "1.1.1",
+ "version": "1.2.0",
  "note": "sha256 of staged data files; regenerate with scripts/build_manifest.py after data changes",
  "files": [
   {
@@ -165,8 +165,8 @@
   },
   {
    "path": "data/indicator_registry.json",
-   "bytes": 547897,
-   "sha256": "1a88040610c8e952b990b8e827df7a773d1a0c7066d99cc30433c1e783539471"
+   "bytes": 547927,
+   "sha256": "6271e6241c5b7be785be6213c72c789f99bdd5fe6e01aaa38e9fb5d2139ea88c"
   },
   {
    "path": "data/registry.json",
