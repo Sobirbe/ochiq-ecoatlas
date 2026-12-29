@@ -20,7 +20,10 @@
    v1.3.0 benchmark Phase C: series passports in Data only,
    versioned catalogue + per-series CSVs, bookmarkable state,
    twin/ranking/compare correctness, self-contained export/print,
-   guided bundles, SDG/Rio/NDC-NAP context crosswalk. */
+   guided bundles, SDG/Rio/NDC-NAP context crosswalk.
+   v1.4.0: detailed district report (all 75 series, three evidence
+   levels, UNEP containing-system context), About page, update
+   policy in passports, rankings deterioration comparator fix. */
 (() => {
 "use strict";
 const T = k => window.OI.t(k);
@@ -28,7 +31,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "1.3.0";  /* cache-busting, matches version.json */
+const BUILD = "1.4.0";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -849,7 +852,7 @@ function renderChrome(active) {
     `<p>${esc(T("footer_note"))}</p>` +
     `<p>${esc(T("unep_attribution_short"))} ` +
     `<a href="https://open-meteo.com/">Open-Meteo</a> ` +
-    `(Copernicus/ECMWF, CC BY 4.0) · ${sourcesLink()} · ${authorshipLink()}</p></footer>` +
+    `(Copernicus/ECMWF, CC BY 4.0) · <a class="srclink" href="about.html?lang=${LANG}">${esc(T("about_link"))}</a> · ${sourcesLink()} · ${authorshipLink()}</p></footer>` +
     `<div class="print-footer" id="print-footer"></div>`;
   const fillPrintFooter = () => {
     const el = $("print-footer");
@@ -1036,6 +1039,8 @@ async function landing() {
   $("app").innerHTML =
     `<h1>${esc(T("site_name"))}</h1><div class="rule"></div>` +
     `<p class="tagline">${esc(T("tagline"))}</p>` +
+    `<p class="home-lead">${esc(T("home_lead"))} ` +
+    `<a href="about.html?lang=${LANG}">${esc(T("about_link"))}</a></p>` +
     searchHtml() +
     `<section aria-label="${esc(T("headline_indicators"))}">` +
     `<h2>${esc(T("headline_indicators"))}</h2><div id="headlines" class="headlines"></div></section>` +
@@ -2587,12 +2592,10 @@ async function rankings() {
     const changeMode = mode === "improvement" || mode === "deterioration";
     /* Improvement = movement in the preferable direction (normative
        only); descriptive indicators rank change highest/lowest. */
-    let better = mode === "extremes" ? (a, b) => b - a
-      : changeMode
-        ? (dir === "higher_worse" ? (a, b) => a - b : (a, b) => b - a)
-        : dir === "higher_worse" ? (a, b) => a - b : (a, b) => b - a;
-    if (mode === "deterioration")
-      better = (a, b) => -better(a, b);
+    const improvementBetter = mode === "extremes" ? (a, b) => b - a
+      : dir === "higher_worse" ? (a, b) => a - b : (a, b) => b - a;
+    const better = mode === "deterioration"
+      ? (a, b) => -improvementBetter(a, b) : improvementBetter;
     const sorted = [...ranked].sort((a, b) =>
       better(a.value, b.value) || a.name.localeCompare(b.name));
     /* Ties at reporting precision: minor modelled differences are
@@ -2657,8 +2660,11 @@ async function rankings() {
     const sorted = built.sorted.filter(inRegion);
     const missing = rows.filter(inRegion).length - ranked.length;
     const normative = built.dir !== "neutral";
-    const topTitle = T(normative ? "best10" : "highest10");
-    const botTitle = T(normative ? "worst10" : "lowest10");
+    const det = modeSel.value === "deterioration";
+    const topTitle = T(det ? (normative ? "worst10" : "lowest10")
+      : normative ? "best10" : "highest10");
+    const botTitle = T(det ? (normative ? "best10" : "highest10")
+      : normative ? "worst10" : "lowest10");
     /* Top/bottom 10, extended for ties at the SAME documented
        ranking precision as ranks (v1.1); lists never overlap —
        bottom extension stops before any top-list group. */
@@ -2698,7 +2704,11 @@ async function rankings() {
       `${esc(T("ranked_count").replace("{n}", ranked.length)
         .replace("{total}", rows.filter(inRegion).length)
         .replace("{missing}", missing))} · ` +
-      `${esc(T(normative && modeSel.value !== "extremes" ? "direction_normative" : "direction_neutral"))}` +
+      `${esc(T(modeSel.value === "deterioration"
+        ? (normative ? "direction_deterioration"
+                     : "direction_deterioration_neutral")
+        : normative && modeSel.value !== "extremes"
+          ? "direction_normative" : "direction_neutral"))}` +
       ` · ${esc(T("common_period"))}: ${esc(built.year || periodOf(m))}` +
       ` · ${esc(T("coverage_excluded"))}: ${ranked.length}/${rows.filter(inRegion).length}` +
       `${region ? " · " + esc(T("national_rank_note")) : ""}</p>` +
@@ -3243,6 +3253,17 @@ async function dataCentre() {
       textField(T("retrieval_date_label"), r.retrieval_date) +
       textField(T("last_checked_label"), r.last_checked) +
       textField(T("licence_label"), r.licence) +
+      textField(T("cadence_label"),
+        r.update.cadence_class
+          ? T("cadence_" + r.update.cadence_class) : null) +
+      textField(T("trigger_label"),
+        r.update.cadence_class
+          ? T("trigger_" + r.update.cadence_class) : null) +
+      textField(T("reference_period_label"),
+        r.update.reference_period) +
+      textField(T("update_status_label"),
+        r.update.status === "last known good retained"
+          ? T("status_last_known_good") : r.update.status) +
       textField(T("update_frequency_label"), r.update.frequency) +
       textField(T("update_path_label"), r.update.path) +
       field(T("downloads"),
@@ -3431,6 +3452,34 @@ function authorshipPage() {
     `</div>`;
 }
 
+
+/* ---------- About page (v1.4.0) ----------
+   Introductory page in five languages; discreet homepage/footer
+   link only, top navigation unchanged (single row). No author
+   name in the body — authorship is linked, not repeated. */
+function aboutPage() {
+  renderChrome("about.html");
+  document.title = `${T("about_link")} — ${T("site_name")}`;
+  const sec = (t, b) => `<h2>${esc(T(t))}</h2><p>${esc(T(b))}</p>`;
+  $("app").innerHTML =
+    `<div class="about-body"><h1>${esc(T("about_link"))}</h1>` +
+    `<div class="rule"></div><p class="tagline">${esc(T("about_lead"))}</p>` +
+    sec("about_what_t", "about_what_b") +
+    sec("about_why_t", "about_why_b") +
+    sec("about_who_t", "about_who_b") +
+    sec("about_levels_t", "about_levels_b") +
+    sec("about_scope_t", "about_scope_b") +
+    `<p class="note"><a href="${TUMAN}?lang=${TUMAN_LANG}">Ochiq Tuman</a></p>` +
+    sec("about_read_t", "about_read_b") +
+    sec("about_update_t", "about_update_b") +
+    sec("about_sources_t", "about_sources_b") +
+    `<p class="note"><a href="data.html?lang=${LANG}#sources">${esc(T("sources"))}</a> · ` +
+    `<a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))} (UNEP 2025)</a> · ` +
+    `${authorshipLink()}</p>` +
+    sec("about_limits_t", "about_limits_b") +
+    `</div>`;
+}
+
 /* ---------- analytical report module (assets/report.js) ---------- */
 /* Ecological-only report builder, lazy-loaded on
    ?soato=<code>&report=analytical so profiles stay light. */
@@ -3489,6 +3538,7 @@ window.OIApp = {
       /* Data centre needs only the registry (v0.9.0): skip names /
          boundaries / Aral geometry (~268k raw / ~56k gz). */
       if (kind === "authorship") return authorshipPage();
+      if (kind === "about") return aboutPage();
       if (kind === "unep") return unepPage();
       if (kind === "data") {
         [REGISTRY, CATALOGUE] = await Promise.all([

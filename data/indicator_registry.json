@@ -8,8 +8,8 @@
   "ru": "Окружающая среда и климат районов и регионов Узбекистана",
   "en": "Environment and climate of Uzbekistan's districts and regions"
  },
- "version": "1.3.0",
- "generated": "2026-12-29 v1.3.0 benchmark Phase C passports/catalogue (registry series unchanged; trend_eligible derived from series-file years in site registry; v1.2.0 UNEP companion; full source/licence unchanged)",
+ "version": "1.4.0",
+ "generated": "2026-12-29 v1.4.0 detailed district report + About + update policy (three HighResMIP future labels corrected, dead World Bank catalogue search URL removed; series values unchanged)",
  "status": "pre-release registry: 6 carry-over + 69 published = 75 series on Ochiq EcoAtlas; 15 removed_optimisation and 26 removed_scope (v0.9.0, files retained in repo, not deployed), 13 candidate_later, 2 gap; 131 registered",
  "languages": [
   "uz-Latn",
@@ -4907,7 +4907,6 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -4984,7 +4983,6 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -5061,7 +5059,6 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -5138,7 +5135,6 @@
    "translation_status": "draft five-language labels/definitions 2026-12-24; native review pending, Karakalpak especially",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -6079,18 +6075,18 @@
    "update_frequency": "on source release / re-run scripts in work/imrs/batchC/scripts",
    "update_path": "work/imrs/batchC/scripts (batch C, not yet integrated into site)",
    "labels": {
-    "uz-Latn": ">20 mm yoğin kunlari, tarixiy",
-    "uz-Cyrl": ">20 мм ёғин кунлари, тарихий",
-    "kaa": ">20 mm jawın kúnleri, tariyxıy",
-    "ru": "Дни с осадками >20 мм, исторический",
-    "en": "Days >20 mm precipitation, historical CMIP6"
+    "uz-Latn": ">20 mm yoğin kunlari, 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": ">20 мм ёғин кунлари, 2031–2050 (RCP8.5 га яқин)",
+    "kaa": ">20 mm jawın kúnleri, 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Дни с осадками >20 мм, 2031–2050 (близкий к RCP8.5)",
+    "en": "Days >20 mm precipitation, 2031–2050 RCP8.5-like CMIP6"
    },
    "definition": {
-    "uz-Latn": ">20 mm yoğin kunlari, tarixiy. Birlik: days/year. Davr: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Fazoviy asos: point_station (205 tuman guruhi; Namangan şahri+tumani birlaştirilgan). Modellaştirilgan/panjara qiymat — bevosita tuman ölçovi emas.",
-    "uz-Cyrl": ">20 мм ёғин кунлари, тарихий. Бирлик: days/year. Давр: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Фазовий асос: point_station (205 туман гуруҳи; Наманган шаҳри+тумани бирлаштирилган). Моделлаштирилган/панжара қиймат — бевосита туман ўлчови эмас.",
-    "kaa": ">20 mm jawın kúnleri, tariyxıy. Birlik: days/year. Dáwir: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Keńislik tiykarı: point_station (205 rayon toparı; Namangan qalası+rayonı birlestirilgen). Modellestirilgen/tor mánis — tikkeley rayon ólshewi emes. (Qaraqalpaqsha tekst joybar, native tekseriw kútiledi.)",
-    "ru": "Дни с осадками >20 мм, исторический. Единица: days/year. Период: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Пространственная основа: point_station (205 групп районов; город Наманган+район объединены). Модельное/сеточное значение — не прямое измерение по району.",
-    "en": "Days >20 mm precipitation, historical CMIP6. CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP. Unit: days/year. Period: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Spatial support: point_station (205 district groups; Namangan city+district combined). Modelled/gridded value — not a direct district measurement; missing stays missing."
+    "uz-Latn": ">20 mm yoğin kunlari, 2031–2050 (RCP8.5 ga yaqin). Birlik: days/year. Davr: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Fazoviy asos: point_station (205 tuman guruhi; Namangan şahri+tumani birlaştirilgan). Modellaştirilgan/panjara qiymat — bevosita tuman ölçovi emas.",
+    "uz-Cyrl": ">20 мм ёғин кунлари, 2031–2050 (RCP8.5 га яқин). Бирлик: days/year. Давр: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Фазовий асос: point_station (205 туман гуруҳи; Наманган шаҳри+тумани бирлаштирилган). Моделлаштирилган/панжара қиймат — бевосита туман ўлчови эмас.",
+    "kaa": ">20 mm jawın kúnleri, 2031–2050 (RCP8.5 ke jaqın). Birlik: days/year. Dáwir: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Keńislik tiykarı: point_station (205 rayon toparı; Namangan qalası+rayonı birlestirilgen). Modellestirilgen/tor mánis — tikkeley rayon ólshewi emes. (Qaraqalpaqsha tekst joybar, native tekseriw kútiledi.)",
+    "ru": "Дни с осадками >20 мм, 2031–2050 (близкий к RCP8.5). Единица: days/year. Период: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Пространственная основа: point_station (205 групп районов; город Наманган+район объединены). Модельное/сеточное значение — не прямое измерение по району.",
+    "en": "Days >20 mm precipitation, 2031–2050 RCP8.5-like CMIP6. CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP. Unit: days/year. Period: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Spatial support: point_station (205 district groups; Namangan city+district combined). Modelled/gridded value — not a direct district measurement; missing stays missing."
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point.json",
@@ -6175,18 +6171,18 @@
    "update_frequency": "on source release / re-run scripts in work/imrs/batchC/scripts",
    "update_path": "work/imrs/batchC/scripts (batch C, not yet integrated into site)",
    "labels": {
-    "uz-Latn": "Eng uzun quruq davr, tarixiy",
-    "uz-Cyrl": "Энг узун қуруқ давр, тарихий",
-    "kaa": "Eń uzın qurǵaq dáwir, tariyxıy",
-    "ru": "Самый долгий сухой период, исторический",
-    "en": "Longest dry spell, historical CMIP6"
+    "uz-Latn": "Eng uzun quruq davr, 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": "Энг узун қуруқ давр, 2031–2050 (RCP8.5 га яқин)",
+    "kaa": "Eń uzın qurǵaq dáwir, 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Самый долгий сухой период, 2031–2050 (близкий к RCP8.5)",
+    "en": "Longest dry spell, 2031–2050 RCP8.5-like CMIP6"
    },
    "definition": {
-    "uz-Latn": "Eng uzun quruq davr, tarixiy. Birlik: days. Davr: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Fazoviy asos: point_station (205 tuman guruhi; Namangan şahri+tumani birlaştirilgan). Modellaştirilgan/panjara qiymat — bevosita tuman ölçovi emas.",
-    "uz-Cyrl": "Энг узун қуруқ давр, тарихий. Бирлик: days. Давр: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Фазовий асос: point_station (205 туман гуруҳи; Наманган шаҳри+тумани бирлаштирилган). Моделлаштирилган/панжара қиймат — бевосита туман ўлчови эмас.",
-    "kaa": "Eń uzın qurǵaq dáwir, tariyxıy. Birlik: days. Dáwir: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Keńislik tiykarı: point_station (205 rayon toparı; Namangan qalası+rayonı birlestirilgen). Modellestirilgen/tor mánis — tikkeley rayon ólshewi emes. (Qaraqalpaqsha tekst joybar, native tekseriw kútiledi.)",
-    "ru": "Самый долгий сухой период, исторический. Единица: days. Период: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Пространственная основа: point_station (205 групп районов; город Наманган+район объединены). Модельное/сеточное значение — не прямое измерение по району.",
-    "en": "Longest dry spell, historical CMIP6. CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP. Unit: days. Period: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Spatial support: point_station (205 district groups; Namangan city+district combined). Modelled/gridded value — not a direct district measurement; missing stays missing."
+    "uz-Latn": "Eng uzun quruq davr, 2031–2050 (RCP8.5 ga yaqin). Birlik: days. Davr: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Fazoviy asos: point_station (205 tuman guruhi; Namangan şahri+tumani birlaştirilgan). Modellaştirilgan/panjara qiymat — bevosita tuman ölçovi emas.",
+    "uz-Cyrl": "Энг узун қуруқ давр, 2031–2050 (RCP8.5 га яқин). Бирлик: days. Давр: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Фазовий асос: point_station (205 туман гуруҳи; Наманган шаҳри+тумани бирлаштирилган). Моделлаштирилган/панжара қиймат — бевосита туман ўлчови эмас.",
+    "kaa": "Eń uzın qurǵaq dáwir, 2031–2050 (RCP8.5 ke jaqın). Birlik: days. Dáwir: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Keńislik tiykarı: point_station (205 rayon toparı; Namangan qalası+rayonı birlestirilgen). Modellestirilgen/tor mánis — tikkeley rayon ólshewi emes. (Qaraqalpaqsha tekst joybar, native tekseriw kútiledi.)",
+    "ru": "Самый долгий сухой период, 2031–2050 (близкий к RCP8.5). Единица: days. Период: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Пространственная основа: point_station (205 групп районов; город Наманган+район объединены). Модельное/сеточное значение — не прямое измерение по району.",
+    "en": "Longest dry spell, 2031–2050 RCP8.5-like CMIP6. CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP. Unit: days. Period: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Spatial support: point_station (205 district groups; Namangan city+district combined). Modelled/gridded value — not a direct district measurement; missing stays missing."
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point.json",
@@ -6271,18 +6267,18 @@
    "update_frequency": "on source release / re-run scripts in work/imrs/batchC/scripts",
    "update_path": "work/imrs/batchC/scripts (batch C, not yet integrated into site)",
    "labels": {
-    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), tarixiy",
-    "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), тарихий",
-    "kaa": "Jıldıń eń jawınlı kúni (Rx1day), tariyxıy",
-    "ru": "Самый влажный день года (Rx1day), исторический",
-    "en": "Wettest day of year (Rx1day), historical CMIP6"
+    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), 2031–2050 (RCP8.5 га яқин)",
+    "kaa": "Jıldıń eń jawınlı kúni (Rx1day), 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Самый влажный день года (Rx1day), 2031–2050 (близкий к RCP8.5)",
+    "en": "Wettest day of year (Rx1day), 2031–2050 RCP8.5-like CMIP6"
    },
    "definition": {
-    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), tarixiy. Birlik: mm/day. Davr: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Fazoviy asos: point_station (205 tuman guruhi; Namangan şahri+tumani birlaştirilgan). Modellaştirilgan/panjara qiymat — bevosita tuman ölçovi emas.",
-    "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), тарихий. Бирлик: mm/day. Давр: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Фазовий асос: point_station (205 туман гуруҳи; Наманган шаҳри+тумани бирлаштирилган). Моделлаштирилган/панжара қиймат — бевосита туман ўлчови эмас.",
-    "kaa": "Jıldıń eń jawınlı kúni (Rx1day), tariyxıy. Birlik: mm/day. Dáwir: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Keńislik tiykarı: point_station (205 rayon toparı; Namangan qalası+rayonı birlestirilgen). Modellestirilgen/tor mánis — tikkeley rayon ólshewi emes. (Qaraqalpaqsha tekst joybar, native tekseriw kútiledi.)",
-    "ru": "Самый влажный день года (Rx1day), исторический. Единица: mm/day. Период: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Пространственная основа: point_station (205 групп районов; город Наманган+район объединены). Модельное/сеточное значение — не прямое измерение по району.",
-    "en": "Wettest day of year (Rx1day), historical CMIP6. CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP. Unit: mm/day. Period: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Spatial support: point_station (205 district groups; Namangan city+district combined). Modelled/gridded value — not a direct district measurement; missing stays missing."
+    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), 2031–2050 (RCP8.5 ga yaqin). Birlik: mm/day. Davr: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Fazoviy asos: point_station (205 tuman guruhi; Namangan şahri+tumani birlaştirilgan). Modellaştirilgan/panjara qiymat — bevosita tuman ölçovi emas.",
+    "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), 2031–2050 (RCP8.5 га яқин). Бирлик: mm/day. Давр: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Фазовий асос: point_station (205 туман гуруҳи; Наманган шаҳри+тумани бирлаштирилган). Моделлаштирилган/панжара қиймат — бевосита туман ўлчови эмас.",
+    "kaa": "Jıldıń eń jawınlı kúni (Rx1day), 2031–2050 (RCP8.5 ke jaqın). Birlik: mm/day. Dáwir: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Keńislik tiykarı: point_station (205 rayon toparı; Namangan qalası+rayonı birlestirilgen). Modellestirilgen/tor mánis — tikkeley rayon ólshewi emes. (Qaraqalpaqsha tekst joybar, native tekseriw kútiledi.)",
+    "ru": "Самый влажный день года (Rx1day), 2031–2050 (близкий к RCP8.5). Единица: mm/day. Период: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Пространственная основа: point_station (205 групп районов; город Наманган+район объединены). Модельное/сеточное значение — не прямое измерение по району.",
+    "en": "Wettest day of year (Rx1day), 2031–2050 RCP8.5-like CMIP6. CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP. Unit: mm/day. Period: CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP. Spatial support: point_station (205 district groups; Namangan city+district combined). Modelled/gridded value — not a direct district measurement; missing stays missing."
    },
    "theme": "hazards",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point.json",

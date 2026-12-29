@@ -1,5 +1,63 @@
 # Changelog — Ochiq EcoAtlas
 
+## 1.4.0 — 2026-12-29
+
+Detailed district ecological report: all 75 series classified
+into seven report themes (water; land/soils; air/PM2.5; hazards;
+biodiversity/forest; climate/temperature; population/territory
+context) under three labelled evidence levels — 1 district's own
+value (66 series), 2 containing region/basin/ecoregion/named
+place (5), 3 national/Aral-window (4). Near the top, "What is
+district-level here?" gives per-district present/missing counts
+per level (missing never zero) and the nesting of the district
+inside region and ecoregion. Level 2/3 values are never shown as
+district measurements and never allocated; percentiles, region
+and neighbour medians and comparable-year change are shown only
+for level 1. Core argument bullets are generated from the
+strongest district signals (no composite, no causal claims),
+then chart/map-backed thematic sections, UNEP (2025)
+containing-system context rows on exact region match only
+(Tashkent city has no 13-region row and none is substituted;
+acknowledged, linked to `unep.html`, educational/non-commercial,
+not copied wholesale), cross-boundary neighbours and shared
+ecoregion, risks/assets, dynamic data gaps, methods/caveats,
+print/PDF, and an evidence table + CSV with `evidence_level`
+and `theme` columns. PM2.5 annual vs current snapshot stays
+separate; land degradation stays modelled, not official
+SDG 15.3.1; ecology-only, pressure series stay out.
+
+About page (`about.html`, five languages, discreet homepage
+lead and footer link, top navigation unchanged and single-row):
+what the atlas is, why district level (modest contribution, no
+first/only claim, not a copy of the UNEP atlas), who it serves,
+the three evidence levels, scope with Ochiq Tuman cross-link,
+how to read it, sources/licences/authorship/corrections,
+limitations, and the update policy — no weekly update claim:
+annual 20 (after source release), periodic 13, static 13,
+normal 11, scenario 11, historical 7 (corrections only); live
+temperature/current air are separate runtime fetches. The
+weekly Monday monitor is a read-only source/integrity check,
+never automatic replacement; candidate vintages are
+quarantined, validated, diffed and approved before replacing
+the last known good copy. Monitor run #6 failed on 2026-12-28
+and is not green yet; it needs a rerun after merge (workflow
+file untouched). Series passports and `data/catalogue.json`
+now carry cadence class, trigger, reference period and update
+status from the source manifest; `last_checked` stays null /
+"not recorded" until a real check is recorded.
+
+Fixes: rankings deterioration mode no longer recurses
+(comparator captured before negation; all modes bookmarkable);
+three `cmip6_highresmip_*_2031_2050_rcp85like_point` series
+relabelled 2031–2050 RCP8.5-like in five languages (registry,
+canonical registry, catalogue, passports; no duplicated series
+labels per language); dead World Bank Data Catalog search URL
+removed from the four `flood_hazard_*` series, direct file URL
+kept; `scripts/check_sources.py` treats 502/503/504 as a
+"temporarily unavailable, retry next run" warning like 403/429
+(404/410 and other 5xx remain failures). No series values
+changed. Scope unchanged: 70 ecological + 5 context.
+
 ## 1.3.0 — 2026-12-29
 
 Benchmark Phase C. Series passports in Data only under

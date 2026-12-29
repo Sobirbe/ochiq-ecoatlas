@@ -28,7 +28,7 @@ water/heating) and drinking-water provision are socio-economic and
 live on Ochiq Tuman; their data files were deleted from this
 repository on 2026-12-25.
 
-Status: **version 1.3.0**, live at
+Status: **version 1.4.0**, live at
 https://sobirbe.github.io/ochiq-ecoatlas/ — 75 series (42 shown in a
 district profile; 33 in the data centre / plates / Aral / region context
 only), atlas plates I–XII, plus a Rankings page (best/worst 10 and full sortable ranking by indicator across 205 district groups). Version 0.9.4 (2026-12-26) removes per-indicator source names (period/year + unit beside figures; full citations once in Data About/Sources). Version 0.9.3 (2026-12-26) adds benchmark A+B: state/trend/confidence/freshness chips, why/how-to-read, independent disclaimer, compare tray, one-page printable district card and table twins with CSV for maps. Version 0.9.2 (2026-12-26) adds rankings; version 0.9.1 (2026-12-26) is a citations release: full citation/reference repetition is removed from every district, profile, plate, static and report page — each figure shows only its short source and period, linked to the full citation, licence and URLs rendered once in the Data page About/Sources section (`data.html#sources`, per series `data.html#src-<id>`); denominator and caveat notes stay visible beside the figures, and downloads retain the full attribution (registry, series JSON, `environment.csv`, evidence CSV, UNEP provenance). Version 0.9.0 is an optimisation release
@@ -95,7 +95,26 @@ Table 10 built-up class are omitted from display (the faithful
 CSVs retain them); Tables 5 and 7 remain repository-only and
 undeployed. Values stay at region/country/basin/city/named-area
 level and are not added to the registry, profiles, rankings or
-report; the 75 series are unchanged.
+report except as labelled level 2/3 containing-system context in
+the v1.4.0 district report; the 75 series are unchanged.
+
+Version 1.4.0 (2026-12-29) is the detailed district ecological
+report: all 75 series in seven themes under three labelled
+evidence levels (1 district, 2 containing region/basin/
+ecoregion/named place, 3 national — levels 2/3 never a district
+measurement, never allocated), per-district evidence counts,
+UNEP (2025) context rows on exact region match only,
+cross-boundary neighbours and shared ecoregion, risks/assets,
+dynamic data gaps and an evidence CSV with `evidence_level`.
+It adds an About page (`about.html`, five languages) with the
+update policy (annual 20, periodic 13, static 13, normal 11,
+scenario 11, historical 7; the Monday monitor is read-only and
+its run #6 on 2026-12-28 failed, not green yet), passport and
+catalogue cadence/trigger/reference-period/status, and fixes
+the rankings deterioration comparator, three HighResMIP
+2031–2050 RCP8.5-like labels, a dead World Bank catalogue URL
+and transient-5xx handling in the source checker. No series
+values changed.
 
 Version 1.3.0 (2026-12-29) is benchmark Phase C: series passports
 in Data only (`data.html#src-<id>`; five-language definition and

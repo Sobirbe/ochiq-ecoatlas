@@ -2067,7 +2067,6 @@
    },
    "scope_class": "ecological",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -2134,7 +2133,6 @@
    },
    "scope_class": "ecological",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -2201,7 +2199,6 @@
    },
    "scope_class": "ecological",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -2268,7 +2265,6 @@
    },
    "scope_class": "ecological",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -2724,11 +2720,11 @@
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
    "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
-    "uz-Latn": ">20 mm yoğin kunlari, tarixiy",
-    "uz-Cyrl": ">20 мм ёғин кунлари, тарихий",
-    "kaa": ">20 mm jawın kúnleri, tariyxıy",
-    "ru": "Дни с осадками >20 мм, исторический",
-    "en": "Days >20 mm precipitation, historical CMIP6"
+    "uz-Latn": ">20 mm yoğin kunlari, 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": ">20 мм ёғин кунлари, 2031–2050 (RCP8.5 га яқин)",
+    "kaa": ">20 mm jawın kúnleri, 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Дни с осадками >20 мм, 2031–2050 (близкий к RCP8.5)",
+    "en": "Days >20 mm precipitation, 2031–2050 RCP8.5-like CMIP6"
    },
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
@@ -2854,11 +2850,11 @@
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
    "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
-    "uz-Latn": "Eng uzun quruq davr, tarixiy",
-    "uz-Cyrl": "Энг узун қуруқ давр, тарихий",
-    "kaa": "Eń uzın qurǵaq dáwir, tariyxıy",
-    "ru": "Самый долгий сухой период, исторический",
-    "en": "Longest dry spell, historical CMIP6"
+    "uz-Latn": "Eng uzun quruq davr, 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": "Энг узун қуруқ давр, 2031–2050 (RCP8.5 га яқин)",
+    "kaa": "Eń uzın qurǵaq dáwir, 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Самый долгий сухой период, 2031–2050 (близкий к RCP8.5)",
+    "en": "Longest dry spell, 2031–2050 RCP8.5-like CMIP6"
    },
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
@@ -2984,11 +2980,11 @@
    "source": "CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.",
    "source_short": "CMIP6 HighResMIP via Open-Meteo",
    "labels": {
-    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), tarixiy",
-    "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), тарихий",
-    "kaa": "Jıldıń eń jawınlı kúni (Rx1day), tariyxıy",
-    "ru": "Самый влажный день года (Rx1day), исторический",
-    "en": "Wettest day of year (Rx1day), historical CMIP6"
+    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), 2031–2050 (RCP8.5 га яқин)",
+    "kaa": "Jıldıń eń jawınlı kúni (Rx1day), 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Самый влажный день года (Rx1day), 2031–2050 (близкий к RCP8.5)",
+    "en": "Wettest day of year (Rx1day), 2031–2050 RCP8.5-like CMIP6"
    },
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point.json",
    "period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP",
