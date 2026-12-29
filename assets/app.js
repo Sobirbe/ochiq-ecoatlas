@@ -20,7 +20,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "1.1.0";  /* cache-busting, matches version.json */
+const BUILD = "1.1.1";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -196,6 +196,8 @@ const sourcesUrl = id => `data.html?lang=${LANG}#src-${id}`;
 const periodLine = m => esc(periodOf(m));
 const sourcesLink = () =>
   `<a class="srclink" href="data.html?lang=${LANG}#sources">${esc(T("sources"))}</a>`;
+const authorshipLink = () =>
+  `<a class="srclink" href="authorship.html?lang=${LANG}">${esc(T("authorship_rights"))}</a>`;
 /* Denominator/caveat note stays in place, visible (not in Details). */
 const noteLine = m => {
   const note = m.id === "summer_lst_population_weighted" ? T("lst_note")
@@ -756,7 +758,7 @@ function renderChrome(active) {
     `<p>${esc(T("footer_note"))}</p>` +
     `<p>${esc(T("unep_attribution_short"))} ` +
     `<a href="https://open-meteo.com/">Open-Meteo</a> ` +
-    `(Copernicus/ECMWF, CC BY 4.0) · ${sourcesLink()}</p></footer>`;
+    `(Copernicus/ECMWF, CC BY 4.0) · ${sourcesLink()} · ${authorshipLink()}</p></footer>`;
   /* page functions set document.title */
 }
 
@@ -2864,7 +2866,7 @@ async function dataCentre() {
     `</p><p class="note">${esc(T("downloads_attribution_note"))}</p>` +
     `<section id="about"><h2>${esc(T("about"))}</h2>` +
     `<p class="note">${esc(T("about_intro"))}</p>` +
-    `<p class="note">${esc(T("cite_this"))}</p>` +
+    `<p class="note">${esc(T("cite_this"))} ${authorshipLink()}</p>` +
     `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${TUMAN_LANG}">${esc(T("see_tuman"))}</a></p></section>` +
     `<section id="sources"><h2>${esc(T("full_citations"))}</h2>` +
     `<p class="note">${esc(T("sources_intro"))}</p>` +
@@ -2907,6 +2909,40 @@ async function dataCentre() {
   }
 }
 
+/* ---------- authorship and rights (v1.1.1) ---------- */
+function authorshipPage() {
+  renderChrome("authorship.html");
+  document.title = `${T("authorship_rights")} — ${T("site_name")}`;
+  const para = key => `<p>${esc(T(key))}</p>`;
+  $("app").innerHTML =
+    `<div class="rights"><h1>${esc(T("authorship_rights"))}</h1>` +
+    `<div class="rule"></div>` +
+    `<p class="rights-author">${esc(T("authorship_author"))}<br>` +
+    `ORCID: <a href="https://orcid.org/0000-0002-2561-3589">` +
+    `0000-0002-2561-3589</a></p>` +
+    `<h2>${esc(T("authorship_responsibility"))}</h2>` +
+    para("authorship_independent") + para("authorship_ai") +
+    `<h2>${esc(T("authorship_ecoatlas_rights"))}</h2>` +
+    para("authorship_original") + para("authorship_licences") +
+    `<h2>${esc(T("authorship_third_party_title"))}</h2>` +
+    para("authorship_third_party") + para("authorship_unep") +
+    para("authorship_imrs") +
+    `<h2>${esc(T("authorship_reuse_title"))}</h2>` +
+    para("authorship_reuse") +
+    `<p><strong>${esc(T("authorship_citation_label"))}:</strong> ` +
+    `${esc(T("authorship_citation"))} ` +
+    `<a href="https://sobirbe.github.io/ochiq-ecoatlas/">` +
+    `https://sobirbe.github.io/ochiq-ecoatlas/</a></p>` +
+    `<p>${esc(T("authorship_corrections"))} ` +
+    `<a href="https://github.com/Sobirbe/ochiq-ecoatlas/issues">` +
+    `GitHub Issues</a></p>` +
+    `<p>${esc(T("authorship_full_licences"))} ` +
+    `<a href="LICENSE">${esc(T("authorship_code_licence"))}</a> · ` +
+    `<a href="LICENSE-DATA.md">${esc(T("authorship_data_licence"))}</a> · ` +
+    `<a href="CITATION.cff">${esc(T("authorship_citation_file"))}</a></p>` +
+    `</div>`;
+}
+
 /* ---------- analytical report module (assets/report.js) ---------- */
 /* Ecological-only report builder, lazy-loaded on
    ?soato=<code>&report=analytical so profiles stay light. */
@@ -2917,7 +2953,7 @@ window.OE = {
   meta, series, loadJSON, indLabel, unitLabel, periodOf, whenLabel,
   latest, latestAll, points, resolveKey, mapValue, median,
   isCategorical, catLabel, geoBadge, districtName, regionName,
-  sourceShort, periodLine, sourcesUrl, sourcesLink, noteLine,
+  sourceShort, periodLine, sourcesUrl, sourcesLink, authorshipLink, noteLine,
   profileUrl, locatorUrl, renderChrome, locatorHtml, drawLocator,
   drawChoropleth,
   featCentroid, gwChartSvg,
@@ -2944,6 +2980,7 @@ window.OIApp = {
     try {
       /* Data centre needs only the registry (v0.9.0): skip names /
          boundaries / Aral geometry (~268k raw / ~56k gz). */
+      if (kind === "authorship") return authorshipPage();
       if (kind === "data") {
         REGISTRY = await loadJSON("data/registry.json");
         return dataCentre();

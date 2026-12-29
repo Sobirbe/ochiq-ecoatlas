@@ -22,7 +22,7 @@ if not os.path.isabs(OUT):
 
 # Root files that are public.
 ROOT_FILES = ["index.html", "aral.html", "data.html", "plates.html",
-              "rankings.html", "analysis.html",
+              "rankings.html", "analysis.html", "authorship.html",
               "profile.html", "robots.txt", "sitemap.xml", "og.png",
               "version.json", "LICENSE", "LICENSE-DATA.md", "CHANGELOG.md",
               "CITATION.cff", "README.md", "PROJECT_PROGRESS.md"]
@@ -165,7 +165,7 @@ def main():
     import build_static_districts
     n_static = build_static_districts.generate(OUT)
     staged.append(f"district/*.html ({n_static} generated)")
-    staged.append("sitemap.xml (generated, 1036 urls)")
+    staged.append("sitemap.xml (generated, 1037 urls)")
     with open(os.path.join(OUT, ".nojekyll"), "w") as fh:
         fh.write("")
     # Leak guard: nothing excluded may exist under the output.

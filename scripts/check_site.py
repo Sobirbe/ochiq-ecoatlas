@@ -11,7 +11,8 @@ warnings carried in metadata/labels/notes (drinking % of apartments +
 removed (ecological only), GSW v1.5 ever vs permanent, Aral series
 not spliced + GSW window labelled, Aqueduct modelled basin), spot
 values, five-language parity, names/boundaries, centred/mobile CSS,
-no author credit, no stale "Phase 1 pending" text.
+author credit only on the authorship/rights page and citation
+metadata (v1.1.1 narrow exception), no stale "Phase 1 pending" text.
 """
 import json
 import os
@@ -44,7 +45,7 @@ WATER_IDS = ["surface_water_extent_share",
              "aral_sea_remaining_water_area_chang_2025",
              "aral_exposed_bed_area"]
 REQUIRED = ["index.html", "aral.html", "data.html", "profile.html",
-            "rankings.html",
+            "rankings.html", "analysis.html", "authorship.html",
             "assets/style.css", "assets/language.js", "assets/app.js",
             "data/district_names.json", "data/boundaries.geojson",
             "data/aral_rivers.json", "data/registry.json",
@@ -287,7 +288,17 @@ site_text = "".join(text(p) for p in
                     ["index.html", "aral.html", "data.html",
                      "assets/app.js", "assets/language.js",
                      "assets/report.js"])
-check("Sobir" not in site_text, "no author credit on the site")
+# v1.1.1 narrow exception: Sobir is named only in authorship/citation
+# language rows and on authorship.html / citation metadata — never in
+# the homepage hero, other shells, app code or repeated footers.
+check(all("Sobir " not in text(p) and "Собир" not in text(p)
+          for p in ["index.html", "aral.html", "data.html",
+                    "plates.html", "rankings.html", "analysis.html",
+                    "assets/app.js", "assets/report.js"]),
+      "no author credit outside authorship page/citation rows")
+_auth_rows = [ln for ln in lang_js.splitlines()
+              if "Sobir" in ln or "Собир" in ln]
+check(bool(_auth_rows), "authorship language rows name the author")
 for stale in ["lands in Phase 1", "pending_phase1", "No numbers here yet",
               "16 published series", "Catalogue of 16"]:
     check(stale not in site_text, f"no stale text: {stale!r}")
@@ -331,7 +342,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "1.1.0", "version 1.1.0 no per-indicator sources")
+check(ver["version"] == "1.1.1", "version 1.1.1 authorship/rights")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -623,24 +634,24 @@ check("cropland share" in text("docs/CLIMATE_HAZARDS.md")
 check("50.1%" in text("docs/IMRS_ATLAS_PAGES.md")
       and "Internal research notes" in text("docs/IMRS_ATLAS_PAGES.md"),
       "IMRS notes internal flag + urban-share 50.1% correction")
-for _page in ["index.html", "plates.html", "rankings.html", "data.html", "aral.html"]:
+for _page in ["index.html", "plates.html", "rankings.html", "analysis.html", "data.html", "aral.html", "authorship.html"]:
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=1.1.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=1.1.1" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
 check("Sitemap:" in text("robots.txt")
-      and text("sitemap.xml").count("<url>") == 5,
-      "robots.txt + sitemap.xml (5 pages, hreflang alternates)")
+      and text("sitemap.xml").count("<url>") == 7,
+      "robots.txt + sitemap.xml (7 pages, hreflang alternates)")
 check(":focus-visible" in css and "#8899aa" not in css
       and "min-height:32px" not in css and "min-height:36px" not in css,
       "focus outline visible, AA greys, 44px targets")
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "1.1.0"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "1.1.1"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -672,7 +683,7 @@ with _tf.TemporaryDirectory() as _td:
                   "data/water_water_withdrawal_by_sector.json"]:
         check(not os.path.isfile(os.path.join(_out, _gone)),
               f"not deployed: {_gone}")
-    for _kept in ["index.html", "rankings.html", "robots.txt", "sitemap.xml", "og.png",
+    for _kept in ["index.html", "rankings.html", "authorship.html", "robots.txt", "sitemap.xml", "og.png",
                   "assets/report.js", "docs/REPORT.md", "CHANGELOG.md",
                   "docs/METHODS.md", "docs/REPRODUCIBILITY.md",
                   "data/registry.json", "data/manifest.json",
@@ -690,7 +701,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "1.1.0", "manifest version 1.1.0 (regenerated)")
+check(_man["version"] == "1.1.1", "manifest version 1.1.1 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -916,8 +927,9 @@ with _tf.TemporaryDirectory() as _td:
     check(_n == 1030 and len(_pages) == 1030,
           f"static district pages 206x5=1030 ({len(_pages)})")
     _sm = open(os.path.join(_td, "sitemap.xml"), encoding="utf-8").read()
-    check(_sm.count("<url>") == 1036 and "district/nukus-city.html" in _sm
-          and 'hreflang="kaa"' in _sm, "sitemap 1036 urls with hreflang")
+    check(_sm.count("<url>") == 1037 and "district/nukus-city.html" in _sm
+          and "authorship.html" in _sm
+          and 'hreflang="kaa"' in _sm, "sitemap 1037 urls with hreflang")
     _uz = open(os.path.join(_td, "district", "kumkurgan-district.html"),
                encoding="utf-8").read()
     check("Qumqörğon" in _uz and "report=analytical" in _uz
@@ -947,11 +959,11 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=1.1.0' in _uz
-          and 'assets/style.css?v=1.1.0' in _uz
+          and 'assets/locator.js?v=1.1.1' in _uz
+          and 'assets/style.css?v=1.1.1' in _uz
           and "#src-" not in _uz
           and "ACAG" not in _uz and "Manba:" not in _uz
-          and "#sources" in _uz
+          and "#sources" in _uz and "../authorship.html?lang=uz" in _uz
           and "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological" not in _uz
           and "Sentinel-2 vegetation fraction via Ochiq Mahalla stage" not in _uz,
           "static neighbour link + headline tooltip + aria + script")
@@ -1194,7 +1206,7 @@ check("OE.periodLine(m)" in _report and "OE.noteLine(m)" in _report
 _bsd = text("scripts/build_static_districts.py")
 check("source_short" not in _bsd and "#src-" not in _bsd
       and "#sources" in _bsd
-      and "caveat_" in _bsd and "?v=1.1.0" in _bsd,
+      and "caveat_" in _bsd and "?v=1.1.1" in _bsd,
       "static pages period + caveat, one Sources link, no source names")
 _env_head = _env.splitlines()[0]
 check(_env_head.endswith("source_short,source,licence"),
@@ -1206,14 +1218,15 @@ check("UNEP" in _prov["source"]["attribution_line"]
 check("ODbL" in text("data/boundaries.geojson")[:400],
       "boundary download ODbL attribution preserved")
 check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
+      and "## 1.1.1" in text("CHANGELOG.md")
       and "## 1.1.0" in text("CHANGELOG.md")
       and "CHANGELOG.md" in _stage_src,
-      "CHANGELOG 1.1.0 present and staged")
-check(full["version"] == "1.1.0"
-      and "1.1.0" in text("CITATION.cff")
-      and "version 1.1.0" in _lic
+      "CHANGELOG 1.1.1 + 1.1.0 present and staged")
+check(full["version"] == "1.1.1"
+      and "1.1.1" in text("CITATION.cff")
+      and "version 1.1.1" in _lic
       and ver.get("citations_v094"),
-      "canonical registry/CITATION/LICENSE-DATA at 1.1.0")
+      "canonical registry/CITATION/LICENSE-DATA at 1.1.1")
 
 # --- Rankings guard (v0.9.3) ---
 _rankable = [i for i in inds if i.get("rankable") is not False
@@ -1310,6 +1323,114 @@ check(os.path.exists(os.path.join(ROOT, "analysis.html")), "v1.0: analysis page"
 check(os.path.exists(os.path.join(ROOT, "PROJECT_PROGRESS.md")),
       "v1.0: PROJECT_PROGRESS.md")
 
+
+
+# ---- v1.1.1 authorship and rights guards ----
+_auth_html = text("authorship.html")
+check('name="author" content="Sobir Shukurov"' in _auth_html
+      and "0000-0002-2561-3589" in _auth_html
+      and 'rel="canonical" href="https://sobirbe.github.io/ochiq-ecoatlas/authorship.html"' in _auth_html
+      and 'hreflang="uz-Cyrl"' in _auth_html
+      and 'hreflang="kaa"' in _auth_html
+      and "?v=1.1.1" in _auth_html
+      and 'OIApp.page("authorship")' in _auth_html
+      and _auth_html.count("<h1>") == 1,
+      "authorship.html shell: author meta, ORCID, canonical/hreflang, one h1")
+_auth_fn = app[app.index("function authorshipPage()"):]
+_auth_fn = _auth_fn[:_auth_fn.index("/* ---------- analytical report module")]
+check(_auth_fn.count("<h1>") == 1
+      and 'renderChrome("authorship.html")' in _auth_fn
+      and "https://orcid.org/0000-0002-2561-3589" in _auth_fn
+      and "https://github.com/Sobirbe/ochiq-ecoatlas/issues" in _auth_fn
+      and 'href="LICENSE"' in _auth_fn
+      and 'href="LICENSE-DATA.md"' in _auth_fn
+      and 'href="CITATION.cff"' in _auth_fn
+      and 'if (kind === "authorship") return authorshipPage();' in app,
+      "authorship page renders once: ORCID, issues, licence links, dispatch")
+check("authorshipLink()" in app
+      and 'href="authorship.html?lang=${LANG}"' in app
+      and app.count("authorshipLink()") >= 2
+      and "Sobir " not in app,
+      "discreet footer/Data authorship links, no repeated footer credit")
+_lang_rows = {_lits[_i]: _lits[_i + 1:_i + 6]
+              for _i in range(0, len(_lits), 6)}
+_auth_keys = ["authorship_rights", "authorship_author",
+              "authorship_responsibility", "authorship_independent",
+              "authorship_ai", "authorship_ecoatlas_rights",
+              "authorship_original", "authorship_licences",
+              "authorship_third_party_title", "authorship_third_party",
+              "authorship_unep", "authorship_imrs",
+              "authorship_reuse_title", "authorship_reuse",
+              "authorship_citation_label", "authorship_citation",
+              "authorship_corrections", "authorship_full_licences",
+              "authorship_code_licence", "authorship_data_licence",
+              "authorship_citation_file"]
+for _key in _auth_keys:
+    _vals = _lang_rows.get(_key, [])
+    check(len(_vals) == 5 and all(_vals)
+          and len(set(_vals)) == 5,
+          f"authorship language row complete/distinct: {_key}")
+    check(f'T("{_key}")' in _auth_fn or f'para("{_key}")' in _auth_fn
+          or _key == "authorship_rights",
+          f"authorship page renders key: {_key}")
+check(_lang_rows["authorship_author"][0].endswith("Sobir Şukurov.")
+      and _lang_rows["authorship_author"][1].endswith("Собир Шукуров.")
+      and _lang_rows["authorship_author"][2].endswith("Sobir Shukurov.")
+      and _lang_rows["authorship_author"][3].endswith("Собир Шукуров.")
+      and _lang_rows["authorship_author"][4].startswith("Sobir Shukurov"),
+      "author name transliterated per language/alphabet")
+_auth_en = " ".join(_lang_rows[_k][4] for _k in _auth_keys)
+for _needle, _msg in [
+        ("author, editor and project owner", "author/editor/owner"),
+        ("IMRS", "IMRS no endorsement"), ("UWED", "UWED no endorsement"),
+        ("government bodies", "government no endorsement"),
+        ("UNEP or data providers", "UNEP/providers no endorsement"),
+        ("They are not authors", "AI tools not authors"),
+        ("editorial responsibility rests with Sobir Shukurov",
+         "editorial responsibility"),
+        ("selection, arrangement and compilation",
+         "original compilation attribution"),
+        ("MIT licence", "code MIT"), ("CC BY 4.0, with carve-outs",
+         "data CC BY carve-outs"), ("ODbL derivative database",
+         "boundary ODbL"), ("licence in the registry", "per-indicator wins"),
+        ("claims no ownership of the underlying facts or official data",
+         "no ownership of facts/official data"),
+        ("non-commercial educational purposes, with acknowledgement",
+         "UNEP non-commercial educational"),
+        ("Commercial use requires UNEP permission", "UNEP commercial permission"),
+        ("stock photographs are excluded and are not reproduced",
+         "UNEP stock photos excluded"),
+        ("not licensed for reuse", "IMRS/HSE/CAREC not licensed"),
+        ("no rights are granted in the underlying material",
+         "IMRS/HSE/CAREC no rights granted"),
+        ("cite both Ochiq EcoAtlas and the underlying source",
+         "cite EcoAtlas + underlying source"),
+        ("indicate changes", "indicate changes"),
+        ("check restricted or commercial terms before reuse",
+         "check restricted/commercial terms"),
+        ("Sobir Shukurov (2026)", "suggested citation author/year"),
+        ("Version 1.1.1", "suggested citation version"),
+        ("Send corrections via GitHub Issues", "corrections via issues")]:
+    check(_needle in _auth_en, f"authorship rights text: {_msg}")
+check("authorship.html" in _stage_src
+      and "authorship.html" in text("sitemap.xml")
+      and "analysis.html" in text("sitemap.xml")
+      and ".rights{" in css and ".rights-author{" in css,
+      "authorship staged, sitemap-listed and styled")
+_cff = text("CITATION.cff")
+check('family-names: "Shukurov"' in _cff
+      and 'given-names: "Sobir"' in _cff
+      and "https://orcid.org/0000-0002-2561-3589" in _cff
+      and 'version: "1.1.1"' in _cff
+      and 'date-released: "2026-12-29"' in _cff
+      and "no personal author credit" not in _cff,
+      "CITATION.cff author/ORCID/version")
+check("Sobir Shukurov (2026)" in _lic and "authorship.html" in _lic
+      and "Sobir Shukurov is the author, editor and" in text("README.md")
+      and ver.get("authorship", {}).get("author") == "Sobir Shukurov"
+      and ver.get("authorship", {}).get("orcid") == "0000-0002-2561-3589"
+      and ver.get("static_district_pages", {}).get("sitemap_urls") == 1037,
+      "LICENSE-DATA/README/version authorship consistency")
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

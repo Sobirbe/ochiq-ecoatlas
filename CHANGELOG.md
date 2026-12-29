@@ -1,5 +1,19 @@
 # Changelog — Ochiq EcoAtlas
 
+## 1.1.1 — 2026-12-29
+
+Authorship and rights page (`authorship.html`) in five languages:
+Sobir Shukurov named as author, editor and project owner with ORCID;
+independent-project/no-endorsement statement; digital/AI assistance
+disclosed with editorial responsibility retained by the author;
+original-work, code (MIT), data-compilation (CC BY 4.0 with
+carve-outs), boundary-geometry (ODbL) and per-indicator licence
+split stated without changing any licence grant; third-party,
+UNEP non-commercial educational and IMRS/HSE/CAREC no-reuse
+carve-outs restated; reuse, suggested citation and GitHub-issues
+corrections route. Discreet footer, Data About and static-page
+links; staged and in the sitemap. No data change.
+
 ## 1.1.0 — 2026-12-26
 
 Scientific validation and production completion: hotspot
