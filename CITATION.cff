@@ -1,9 +1,10 @@
-cff-version: 1.2.0
+cff-version: 1.3.0
 message: >-
   If you use Ochiq EcoAtlas data, please cite Sobir Shukurov as below
-  and also cite the underlying source of each figure by its short
-  source and period (full citation, licence and URLs once in the Data
-  page About/Sources section and in the registry downloads;
+  and also cite the underlying source of each figure (full citation,
+  licence and URLs once in the Data page series passports,
+  data.html#src-<id>, and in the versioned catalogue
+  data/catalogue.json;
   authorship and rights: authorship.html).
 title: "Ochiq EcoAtlas — Environment and climate of Uzbekistan's districts and regions"
 abstract: >-
@@ -15,14 +16,14 @@ abstract: >-
   and allowed context only
   (temperature, population, territory area); land-surface temperature is
   labelled as surface, not air, temperature. Every figure carries its
-  short source, period and spatial-support class; missing values stay missing, and
+  period/year and unit (full citations once in Data passports); missing values stay missing, and
   regional or national values are never presented as district values.
-  75 series (42 in district profile), atlas plates I-XII, and a UNEP companion page with 14 digitised UNEP Atlas (2025) tables (educational/non-commercial only, not CC BY).
+  75 series (42 in district profile), atlas plates I-XII, a UNEP companion page with 14 digitised UNEP Atlas (2025) tables (educational/non-commercial only, not CC BY), series passports and a versioned static catalogue with per-series tidy CSVs.
 authors:
   - family-names: "Shukurov"
     given-names: "Sobir"
     orcid: "https://orcid.org/0000-0002-2561-3589"
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-29"
 url: "https://sobirbe.github.io/ochiq-ecoatlas/"
 repository-code: "https://github.com/Sobirbe/ochiq-ecoatlas"

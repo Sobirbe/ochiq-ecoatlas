@@ -273,3 +273,28 @@ transliterated for reading (region names reuse
 `data/district_names.json`, Karakalpak falling back to Uzbek Latin
 and never invented); CSVs retain the printed Russian names and
 full quality-flag text.
+
+## Series passports and catalogue (v1.3.0)
+
+Full citations live once in Data, as a passport under
+`data.html#src-<id>` per series: five-language definition, unit /
+direction / scope, spatial support, period and dataset type,
+normalised coverage in the series' own geography (a regional
+series is 13/14 regions, never 0/206 districts), public-safe
+method (internal document references excluded), caveat, evidence
+quality and dimensions, precision, limitations, source and
+licence verbatim, source version / publication / retrieval /
+last-checked shown "not recorded" when null (never invented),
+update frequency/path, and JSON+CSV downloads with bytes and
+SHA-256. `scripts/build_catalogue.py` generates the versioned
+static catalogue `data/catalogue.json` (schema 1) and tidy
+per-series CSVs `data/series/<id>.csv` for all 75 series
+(missing = blank value with `value_status=missing`, never zero;
+true zeros kept; categorical text in `value_text`; the combined
+Namangan group never split). The catalogue records the candidate
+boundary geometry SHA-256 snapshot (vintage date not recorded)
+and licence carve-outs, including the UNEP tables as
+educational/non-commercial only, not CC BY. `trend_eligible` is
+derived from actual series-file years (at least three comparable
+numeric years, not scenario/normal/static/categorical;
+groundwater held for sparse annual means).

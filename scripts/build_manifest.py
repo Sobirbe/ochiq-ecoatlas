@@ -26,6 +26,9 @@ def staged_data_files():
     for ind in registry["indicators"]:
         if ind["series_file"] not in files:
             files.append(ind["series_file"])
+    # v1.3.0: catalogue + release history are in DATA_FILES; the
+    # per-series CSVs join via the validated catalogue paths.
+    files += stage_site.catalogue_csv_paths()
     return sorted(set(files) - {"data/manifest.json"})
 
 
@@ -36,7 +39,11 @@ def main():
         data = open(path, "rb").read()
         entries.append({"path": rel, "bytes": len(data),
                         "sha256": hashlib.sha256(data).hexdigest()})
-    manifest = {"generated": "2026-12-29", "version": "1.2.0",
+    with open(os.path.join(ROOT, "version.json"),
+              encoding="utf-8") as fh:
+        version = json.load(fh)
+    manifest = {"generated": version["date"],
+                "version": version["version"],
                 "note": "sha256 of staged data files; regenerate with "
                         "scripts/build_manifest.py after data changes",
                 "files": entries}

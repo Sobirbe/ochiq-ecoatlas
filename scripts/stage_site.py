@@ -12,6 +12,7 @@ Exit 1 if a required file is missing or an excluded file would stage.
 """
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -60,7 +61,11 @@ DATA_FILES = ["data/registry.json", "data/indicator_registry.json",
               "data/aqueduct_district_water_stress.csv",
               "data/aqueduct_district_water_stress.json",
               "data/aral_area_published.csv",
-              "data/aral_gsw_window.csv", "data/aral_gsw_window.json"]
+              "data/aral_gsw_window.csv", "data/aral_gsw_window.json",
+              # v1.3.0: versioned catalogue + release history;
+              # per-series CSVs staged only via catalogue paths
+              # validated by catalogue_csv_paths() below.
+              "data/catalogue.json", "data/release_history.json"]
 # UNEP digitised tables: kept public ONLY under the non-commercial
 # educational carve-out in LICENSE-DATA.md (not CC BY).
 ATLAS_DIR = "data/atlas"
@@ -123,6 +128,31 @@ EXCLUDED_SUBSTRINGS = ["sewage_share", "gas_share", "hot_water_share",
                        "SITE_SKELETON", "DEPLOY_ALLOWLIST"]
 
 
+def catalogue_csv_paths():
+    """Per-series CSV paths from data/catalogue.json, strictly
+    validated (data/series/<id>.csv, id matches the record, file
+    exists, no excluded substring). Raises ValueError otherwise —
+    nothing outside the catalogue can stage through this path."""
+    with open(os.path.join(ROOT, "data/catalogue.json"),
+              encoding="utf-8") as fh:
+        catalogue = json.load(fh)
+    paths = []
+    for rec in catalogue["series"]:
+        rel = rec["downloads"]["csv"]["path"]
+        if not re.fullmatch(r"data/series/[a-z0-9_]+\.csv", rel):
+            raise ValueError(f"catalogue CSV path invalid: {rel}")
+        if rel != f"data/series/{rec['id']}.csv":
+            raise ValueError(f"catalogue CSV id mismatch: {rel}")
+        if any(x in rel for x in EXCLUDED_SUBSTRINGS):
+            raise ValueError(f"catalogue CSV excluded: {rel}")
+        if not os.path.isfile(os.path.join(ROOT, rel)):
+            raise ValueError(f"catalogue CSV missing: {rel}")
+        paths.append(rel)
+    if len(paths) != 75 or len(set(paths)) != 75:
+        raise ValueError(f"catalogue CSV count {len(paths)} != 75")
+    return paths
+
+
 def stage(rel, staged):
     src = os.path.join(ROOT, rel)
     if not os.path.isfile(src):
@@ -160,6 +190,13 @@ def main():
     for ind in registry["indicators"]:
         if ind["series_file"] not in staged:
             ok = stage(ind["series_file"], staged) and ok
+    try:
+        for rel in catalogue_csv_paths():
+            if rel not in staged:
+                ok = stage(rel, staged) and ok
+    except ValueError as exc:
+        print(f"::error::{exc}")
+        ok = False
     # Static district pages (206 x 5) + full sitemap, generated in CI.
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import build_static_districts
