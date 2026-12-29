@@ -128,7 +128,7 @@ records the terms per indicator. Summary:
 | ESA WorldCover | CC BY 4.0 | 2020/2021 only, discontinued; CLMS successor watch (Phase 2). |
 | CAMS/ERA5 via Open-Meteo | CC BY 4.0 data licence; Copernicus/ECMWF attribution; free API non-commercial terms | Credit link to open-meteo.com on the site (footer + temperature tile). The site is non-commercial; revisit if that changes. |
 | ERA5 / ERA5-Land | CC BY 4.0 (since July 2025) | Temperature/precipitation/ET0/soil-moisture representative-point series published, labelled point values. |
-| UNEP Atlas of Environmental Change — Uzbekistan (2025), digitised tables in `data/atlas/` | Non-commercial educational reuse with acknowledgement; commercial use needs UNEP permission; stock photos excluded | **Carve-out from the CC BY compilation** (see LICENSE-DATA.md). Attribution on the plates page and data centre. |
+| UNEP Atlas of Environmental Change — Uzbekistan (2025), digitised tables in `data/atlas/` | Non-commercial educational reuse with acknowledgement; commercial use needs UNEP permission; stock photos excluded | **Carve-out from the CC BY compilation** (see LICENSE-DATA.md). Attribution on the companion page (`unep.html`), plates page and data centre. |
 | IMRS/HSE Atlas (2026) and CAREC material | No reuse licence stated in the book; transcription with attribution is not a licence | Book structure/components cited; only licence-clear recomputed data published. Transcribed notes (`docs/IMRS_*.md`) are internal, not deployed, not licensed for reuse. |
 | Global Solar Atlas 2.2 (Solargis / World Bank ESMAP) | CC BY 4.0 **with mandatory addition** (WIPO mediation, then UNCITRAL arbitration at licensor seat) | Solar series removed from the site 2026-12-26; terms retained here for the repo-only files. No endorsement implied. |
 | SPEIbase | ODbL (share-alike) | Phase 4 drought index: isolate this layer so share-alike does not contaminate the CC BY compilation; attribute and keep it separable in downloads. |
@@ -243,3 +243,33 @@ and modelled futures labelled. Compare tray medians use neighbour
 districts sharing boundary vertices, region districts and all
 districts; added districts are URL state (`?compare=`). Table twins
 repeat the exact map values with extremes, no-data count and CSV.
+
+
+## UNEP companion tables (v1.2.0)
+
+`unep.html` (lazy `assets/unep.js`) presents the 14 deployed
+digitised tables from UNEP *Atlas of Environmental Change —
+Republic of Uzbekistan* (2025) in six ecological chapters and five
+languages, with original synthesis written for the page (no
+wholesale prose, photographs, maps or artwork reproduced). The
+full UNEP acknowledgement appears once on the page; each table
+carries a short "UNEP (2025), Table N" credit, and the full
+citation stays in Data Sources and `data/atlas/provenance.json`.
+Reproduction is educational/non-commercial with acknowledgement
+only: the tables are not CC BY, Ochiq EcoAtlas is not a UNEP
+publication and no endorsement is implied, commercial use requires
+prior written UNEP permission, and underlying-data terms remain.
+Method: values are shown as printed at region/country/basin/city/
+named-area level (never district, never added to the registry,
+profiles, rankings or report); missing/dash stays missing, printed
+zero stays zero, modelled/forecast/historical values are labelled,
+and source errors are preserved with translated caveats and row
+markers rather than corrected or renormalised. For ecological
+scope, the Table 9 irrigated-share column and the Table 10
+built-up class are omitted from display while the faithful CSV
+downloads retain them; Tables 5 (built-up) and 7 (withdrawal)
+remain repository-only and undeployed. Names are translated or
+transliterated for reading (region names reuse
+`data/district_names.json`, Karakalpak falling back to Uzbek Latin
+and never invented); CSVs retain the printed Russian names and
+full quality-flag text.

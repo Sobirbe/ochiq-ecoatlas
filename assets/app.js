@@ -12,7 +12,11 @@
    per-indicator source names; one discreet Sources link per page
    (footer) to the Data page About/Sources, where full
    source/licence/URLs render once and stay in every download.
-   Denominator/caveat notes (note_key) stay visible beside figures. */
+   Denominator/caveat notes (note_key) stay visible beside figures.
+   v1.2.0: discreet UNEP companion page (unep.html, assets/unep.js
+   lazy-loaded, 14 digitised UNEP tables in six chapters,
+   educational/non-commercial only; no new top navigation, linked
+   from Plates contents, homepage Plates task and Data Sources). */
 (() => {
 "use strict";
 const T = k => window.OI.t(k);
@@ -20,7 +24,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "1.1.1";  /* cache-busting, matches version.json */
+const BUILD = "1.2.0";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -113,6 +117,16 @@ function loadJSON(url) {
       return r.json();
     }));
   return cache.get(url);
+}
+const textCache = new Map();
+function loadText(url) {
+  if (!textCache.has(url))
+    textCache.set(url, fetch(url + (url.includes("?") ? "&" : "?") +
+      "v=" + BUILD).then(r => {
+      if (!r.ok) throw new Error(url + " " + r.status);
+      return r.text();
+    }));
+  return textCache.get(url);
 }
 let NAMES, REGISTRY, GEO, ARAL;
 async function loadCore() {
@@ -1919,7 +1933,8 @@ async function plates() {
     `<a href="#plate-10">${esc(T("plate_climate_normals"))}<span>X</span></a>` +
     `<a href="#plate-11">${esc(T("plate_groundwater"))}<span>XI</span></a>` +
     `<a href="#plate-12">${esc(T("plate_zones"))}<span>XII</span></a>` +
-    `</nav>`;
+    `<a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))}` +
+    `<span>UNEP (2025)</span></a></nav>`;
   chapters.forEach(([key, id, link], i) => {
     const m = meta(id);
     html += `<section class="plate" id="plate-${i + 1}"><h2>${numerals[i]}. ${esc(T(key))}</h2>` +
@@ -2874,8 +2889,9 @@ async function dataCentre() {
       `<p>${esc(T("footer_note"))}</p>` +
       `<p><a href="data/boundaries.geojson" download>boundaries.geojson</a> · ` +
       `<a href="LICENSE-DATA.md">LICENSE-DATA.md</a></p>`) +
-    srcEntry("unep", "UNEP (2025)", T("unep_attribution_short"),
+    srcEntry("unep", "UNEP (2025)", "",
       `<p>${esc(T("unep_attribution"))}</p>` +
+      `<p><a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))}</a></p>` +
       `<p><a href="data/atlas/provenance.json" download>provenance.json</a> · ` +
       `<a href="LICENSE-DATA.md">LICENSE-DATA.md</a></p>`) +
     srcEntry("imrs-hse", "IMRS/HSE Atlas (2026)", "",
@@ -2947,7 +2963,7 @@ function authorshipPage() {
 /* Ecological-only report builder, lazy-loaded on
    ?soato=<code>&report=analytical so profiles stay light. */
 window.OE = {
-  T, LANG, esc, fmt, fmtVal, fmtInd,
+  T, LANG, esc, fmt, fmtVal, fmtInd, BUILD, loadText, pickName,
   locale: () => LOCALES[LANG] || "en-GB",
   names: () => NAMES, geo: () => GEO,
   meta, series, loadJSON, indLabel, unitLabel, periodOf, whenLabel,
@@ -2973,6 +2989,26 @@ async function analyticalReport(code) {
   return window.OEReport.render(code);
 }
 
+/* ---------- UNEP companion module (assets/unep.js) ---------- */
+/* Lazy-loaded only on unep.html. Region labels reuse
+   district_names.json (assigned to NAMES); no boundaries or
+   registry are fetched for this page. */
+async function unepPage() {
+  if (!NAMES) {
+    try { NAMES = await loadJSON("data/district_names.json"); }
+    catch (e) { NAMES = {regions: [], districts: []}; }
+  }
+  if (!window.OEUnep) {
+    await new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = "assets/unep.js?v=" + BUILD;
+      el.onload = resolve; el.onerror = reject;
+      document.head.appendChild(el);
+    });
+  }
+  return window.OEUnep.render();
+}
+
 /* ---------- boot ---------- */
 window.OIApp = {
   norm,  /* exposed for search-normalisation QA */
@@ -2981,6 +3017,7 @@ window.OIApp = {
       /* Data centre needs only the registry (v0.9.0): skip names /
          boundaries / Aral geometry (~268k raw / ~56k gz). */
       if (kind === "authorship") return authorshipPage();
+      if (kind === "unep") return unepPage();
       if (kind === "data") {
         REGISTRY = await loadJSON("data/registry.json");
         return dataCentre();

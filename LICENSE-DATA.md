@@ -7,7 +7,7 @@ International (CC BY 4.0)** licence:
 https://creativecommons.org/licenses/by/4.0/
 
 Attribution: cite **"Sobir Shukurov (2026), Ochiq EcoAtlas — Environment
-and climate of Uzbekistan's districts and regions, version 1.1.1"** with
+and climate of Uzbekistan's districts and regions, version 1.2.0"** with
 the site/repository URL, and cite the underlying source of each figure
 by its short source and period as shown beside the figure. The full
 citation, licence and source URLs for every series are given once in
@@ -44,13 +44,19 @@ between them matters:
 
 ## Carve-outs — NOT covered by the CC BY compilation licence
 
-- **UNEP digitised tables** (`data/atlas/*.csv`, 15 tables from UNEP
-  *Atlas of Environmental Change — Republic of Uzbekistan*, 2025):
+- **UNEP digitised tables** (`data/atlas/*.csv`, 14 deployed tables
+  from UNEP *Atlas of Environmental Change — Republic of
+  Uzbekistan*, 2025, shown on the companion page `unep.html`):
   reproduced for **non-commercial educational purposes with
   acknowledgement** under the UNEP licence terms. Commercial use
-  requires UNEP permission; stock photographs are excluded and none
-  are reproduced. These tables are **not** CC BY 4.0 and must not be
-  relicensed as such. Attribution: "Source: UNEP (2025) Atlas of
+  requires prior written UNEP permission; stock photographs, maps
+  and artwork are excluded and none are reproduced. Ochiq EcoAtlas
+  is not a UNEP publication and no UNEP endorsement is implied;
+  underlying-data terms remain in force. These tables are **not**
+  CC BY 4.0 and must not be relicensed as such. Two further
+  digitised tables (Table 5 built-up area and Table 7 withdrawal
+  limits) are retained in the repository only and are not deployed.
+  Attribution: "Source: UNEP (2025) Atlas of
   Environmental Change — Republic of Uzbekistan."
 - **IMRS/HSE Atlas (2026) and CAREC material**: the book states no
   reuse licence, and transcription with attribution is not a licence.

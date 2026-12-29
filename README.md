@@ -28,7 +28,7 @@ water/heating) and drinking-water provision are socio-economic and
 live on Ochiq Tuman; their data files were deleted from this
 repository on 2026-12-25.
 
-Status: **version 1.1.1**, live at
+Status: **version 1.2.0**, live at
 https://sobirbe.github.io/ochiq-ecoatlas/ — 75 series (42 shown in a
 district profile; 33 in the data centre / plates / Aral / region context
 only), atlas plates I–XII, plus a Rankings page (best/worst 10 and full sortable ranking by indicator across 205 district groups). Version 0.9.4 (2026-12-26) removes per-indicator source names (period/year + unit beside figures; full citations once in Data About/Sources). Version 0.9.3 (2026-12-26) adds benchmark A+B: state/trend/confidence/freshness chips, why/how-to-read, independent disclaimer, compare tray, one-page printable district card and table twins with CSV for maps. Version 0.9.2 (2026-12-26) adds rankings; version 0.9.1 (2026-12-26) is a citations release: full citation/reference repetition is removed from every district, profile, plate, static and report page — each figure shows only its short source and period, linked to the full citation, licence and URLs rendered once in the Data page About/Sources section (`data.html#sources`, per series `data.html#src-<id>`); denominator and caveat notes stay visible beside the figures, and downloads retain the full attribution (registry, series JSON, `environment.csv`, evidence CSV, UNEP provenance). Version 0.9.0 is an optimisation release
@@ -78,6 +78,24 @@ page states editorial responsibility, the independent-project
 position, the licence split and third-party carve-outs. Version
 1.1.1 (2026-12-29) adds that page in five languages; data and
 licence grants are unchanged.
+
+Version 1.2.0 (2026-12-29) adds a discreet UNEP companion page
+(`unep.html`, linked from the Plates contents, the homepage Plates
+task and Data Sources; no new top navigation): the 14 deployed
+digitised tables from UNEP *Atlas of Environmental Change —
+Republic of Uzbekistan* (2025) in six ecological chapters and five
+languages, with original synthesis, per-table geography, period,
+unit, caveats/quality markers and CSV downloads. The tables are
+reproduced for educational/non-commercial purposes with
+acknowledgement only — not CC BY, not a UNEP publication, no
+endorsement, commercial use requires UNEP permission, underlying
+terms remain, and no photographs, maps or artwork are reproduced.
+For ecological scope the Table 9 irrigated-share column and the
+Table 10 built-up class are omitted from display (the faithful
+CSVs retain them); Tables 5 and 7 remain repository-only and
+undeployed. Values stay at region/country/basin/city/named-area
+level and are not added to the registry, profiles, rankings or
+report; the 75 series are unchanged.
 
 ## What is registered
 

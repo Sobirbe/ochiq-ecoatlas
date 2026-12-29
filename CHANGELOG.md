@@ -1,5 +1,28 @@
 # Changelog — Ochiq EcoAtlas
 
+## 1.2.0 — 2026-12-29
+
+UNEP companion page (`unep.html`, lazy `assets/unep.js`, no new top
+navigation; linked from Plates contents, homepage Plates task and
+Data Sources): the 14 deployed digitised tables from UNEP *Atlas
+of Environmental Change — Republic of Uzbekistan* (2025) integrated
+in six ecological chapters (climate/precipitation/snow; Aral basin
+water; land, soils and vegetation productivity; forest and
+shrubland; protected areas; seismic hazard) and five languages,
+with original synthesis, native details per table (title, context,
+geography, period, unit, caveats/quality markers, CSV download),
+descriptor-driven rendering with pivots for Tables 6, 10 and 21,
+printed-precision formatting (missing never zero, printed zero
+kept, source errors preserved and marked). Educational/
+non-commercial reproduction with acknowledgement only: not CC BY,
+not a UNEP publication, no endorsement, commercial use requires
+UNEP permission, underlying terms remain, no photographs, maps or
+artwork. Ecological scope omissions in display: Table 9
+irrigated-share column and Table 10 built-up class (faithful CSVs
+retain them); Tables 5 and 7 stay repository-only and undeployed.
+No registry, profile, ranking or report change; 75 series
+unchanged. Sitemap 1,038 URLs.
+
 ## 1.1.1 — 2026-12-29
 
 Authorship and rights page (`authorship.html`) in five languages:

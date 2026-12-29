@@ -346,3 +346,46 @@ path.district.incomplete{stroke:#7c2d12;stroke-width:1.6;stroke-dasharray:5 2}
 .rights-author{text-align:center;font-size:18px;color:#15344e}
 .rights a{overflow-wrap:anywhere}
 @media(max-width:700px){.rights p{font-size:15px}.rights-author{font-size:17px}}
+
+/* UNEP companion (v1.2.0): plain atlas text, native details,
+   accessible tables with sticky header/first column; no cards. */
+.unep{max-width:900px;margin:0 auto}
+.unep p{max-width:760px;margin:12px auto;color:#345;line-height:1.65;overflow-wrap:break-word}
+.unep .tagline{max-width:680px}
+.unep-ack{font-size:14px;color:#456}
+.unep-contents{max-width:760px;margin:24px auto 0;font-family:Georgia,"Times New Roman",serif;font-size:18px}
+.unep-contents a{display:flex;min-height:44px;align-items:center;padding:8px 2px;border-bottom:1px solid #e6ecef;color:#15344e;text-decoration:none}
+.unep-contents a:hover{text-decoration:underline;text-underline-offset:4px}
+.unep-chapter{margin:0 auto;scroll-margin-top:12px}
+.unep-links{text-align:center;font-size:14px}
+.unep-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.unep-table-article{max-width:900px;margin:0 auto;border-bottom:1px solid #e6ecef;padding:10px 0 16px;scroll-margin-top:12px}
+.unep-table-article h3{margin:22px auto 8px}
+.unep-details{max-width:900px;margin:0 auto}
+.unep-details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:600;color:#1d5f8a;padding:6px 2px;overflow-wrap:break-word}
+.unep-table-article p{margin:8px auto}
+.unep-meta,.unep-caveat,.unep-download{font-size:14px;color:#456}
+.unep-marker{font-size:13px;color:#5a7186}
+.unep-tablewrap{overflow-x:auto;max-width:900px;margin:12px auto;-webkit-overflow-scrolling:touch}
+.unep-tablewrap:focus-visible{outline:3px solid #1d5f8a;outline-offset:2px}
+table.unep-table{border-collapse:separate;border-spacing:0;min-width:560px;font-size:14px}
+table.unep-table caption{caption-side:top;text-align:left;color:#5a7186;font-size:13px;padding:6px 10px}
+table.unep-table th,table.unep-table td{border-bottom:1px solid #e6ecef;padding:8px 10px;background:#fff}
+table.unep-table thead th{position:sticky;top:0;z-index:2}
+table.unep-table th:first-child{position:sticky;left:0;z-index:1;min-width:150px;max-width:300px;overflow-wrap:break-word}
+table.unep-table thead th:first-child{z-index:3}
+table.unep-table td.num,table.unep-table th.num{text-align:right;white-space:nowrap}
+table.unep-table tr.unep-total th,table.unep-table tr.unep-total td{font-weight:700;color:#15344e}
+@media(max-width:700px){
+  .unep-contents{font-size:16px}
+  .unep-details summary{font-size:15px}
+  table.unep-table{min-width:520px;font-size:13px}
+  table.unep-table th:first-child{min-width:120px}
+}
+@media print{
+  .unep-contents{display:none!important}
+  .unep-tablewrap{overflow:visible}
+  table.unep-table{min-width:0;font-size:10pt}
+  table.unep-table thead th,table.unep-table th:first-child{position:static}
+  .unep-table-article{break-inside:auto}
+}
