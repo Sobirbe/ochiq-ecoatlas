@@ -101,12 +101,36 @@ with `--json <file>` / `--md <file>` (the weekly workflow does this).
   a 429 is a hard stop for that provider in that run (the Open-Meteo
   free-API daily limit was exhausted on 2026-12-25 — see
   `docs/GAPS.md`).
+- 502/503/504 is a **warning** ("temporarily unavailable, retry
+  next run"), like 403/429: a transient gateway/service error is
+  not proof the source is gone (v1.4.0, after a Nature DOI HEAD
+  returned 503). 404/410 and other 5xx remain **failures** — a
+  dead URL is never silenced (the World Bank Data Catalog search
+  page for flood hazard returned 404 and was replaced by the
+  direct file URL in v1.4.0, catalogue reference kept in the
+  source text).
 - Revision detection online is limited and stated as such: the
   manifest records no ETag/Last-Modified/Content-Length baseline yet
   (`last_checked` is null; no check has been recorded), so the first
   online run reports current validators as a *proposed* baseline for
   a human to record after review. It cannot prove a source changed.
   Local series checksums are a real baseline and are enforced now.
+
+The weekly Monday monitor is this checker run read-only: a
+source/integrity check, never automatic replacement of published
+data. Candidate vintages are quarantined, validated, diffed and
+approved before replacing the last known good copy (below).
+Monitor run #6 on 2026-12-28 **failed and is not green**; after
+the v1.4.0 repair it needs a rerun to go green (the workflow file
+is untouched by v1.4.0 and cannot be dispatched via the GitHub
+connector). No frequent/weekly data update is claimed anywhere:
+the cadence mix is annual 20, periodic 13, static 13, normal 11,
+scenario 11, historical 7, with live temperature/current air as
+separate unregistered runtime fetches. Per-series cadence class,
+trigger, reference period and update status are published in the
+Data passports and `data/catalogue.json` (from the source
+manifest); `last_checked` stays null / "not recorded" until a
+real check is recorded.
 
 Suggested cadence: `--offline` on every data change and in CI;
 online check before a planned refresh and roughly quarterly for

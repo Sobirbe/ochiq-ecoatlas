@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-29",
- "version": "1.3.0",
+ "version": "1.4.0",
  "note": "sha256 of staged data files; regenerate with scripts/build_manifest.py after data changes",
  "files": [
   {
@@ -125,8 +125,8 @@
   },
   {
    "path": "data/catalogue.json",
-   "bytes": 520818,
-   "sha256": "4dc1e0e219388f1e41a5ca7672fc6c63b0ce10caa9cfd81b04e9995f511903c8"
+   "bytes": 560180,
+   "sha256": "5e20e12a34b27ca7bdd90aba7e109522b8e5abb1e19bfc5ef142d91041b7b179"
   },
   {
    "path": "data/climate_hazards.json",
@@ -170,18 +170,18 @@
   },
   {
    "path": "data/indicator_registry.json",
-   "bytes": 547939,
-   "sha256": "0ab7d3aa92add70acb514149269ee5dfc949359cfa5248993949ab8317eacce4"
+   "bytes": 547950,
+   "sha256": "41acf86e4b776c40598d60fb2a0260377a275892afa3956975240b7af2b7cf36"
   },
   {
    "path": "data/registry.json",
-   "bytes": 241260,
-   "sha256": "2edfb638443cc7ffe4d3540d7f302390d3540d48bf780cfb0ae089ed32224419"
+   "bytes": 241022,
+   "sha256": "1f3cf59028019f2bc623c69099a2ca02c0542e8660fdf90caa6b41c579544c51"
   },
   {
    "path": "data/release_history.json",
-   "bytes": 2743,
-   "sha256": "8cb928066223872dd31a8dd800cdcf0fd50ebc135bb43ee33024edde7b9e4b45"
+   "bytes": 3413,
+   "sha256": "19e450bcac0b3f8ab4e701ee264649cd9c0d912df96df9a01b8959598744df80"
   },
   {
    "path": "data/series/aral_exposed_bed_area.csv",
@@ -905,8 +905,8 @@
   },
   {
    "path": "data/source_manifest.json",
-   "bytes": 234768,
-   "sha256": "07bf9f3a9db879dc4e3e48a1ba55127307f08134cc1d7394e38525068fcdebf8"
+   "bytes": 234260,
+   "sha256": "926830e56658b31cc11a765de5d6d5eb2200b534bedcce02d16235d8a21b4775"
   },
   {
    "path": "data/spatial_adjacency.json",

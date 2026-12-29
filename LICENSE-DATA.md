@@ -7,7 +7,7 @@ International (CC BY 4.0)** licence:
 https://creativecommons.org/licenses/by/4.0/
 
 Attribution: cite **"Sobir Shukurov (2026), Ochiq EcoAtlas — Environment
-and climate of Uzbekistan's districts and regions, version 1.3.0"** with
+and climate of Uzbekistan's districts and regions, version 1.4.0"** with
 the site/repository URL, and cite the underlying source of each
 figure. The full citation, licence and source URLs for every series
 are given once in the Data page series passports

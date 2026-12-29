@@ -43,6 +43,7 @@ Exit codes
 ----------
 0  pass (warnings allowed: e.g. indicators with no source URL,
    publisher "unknown", 403/429 responses that may be bot/rate
+limiting, 502/503/504 temporarily unavailable (retry next run),
    limiting rather than a vanished source)
 1  local validation failure (schema, checksum, coverage mismatch)
 2  online availability failure (URL unreachable, 404/410, 5xx)
@@ -300,6 +301,10 @@ def check_online(entries, timeout):
                             "rate limiting, not proof the source is "
                             "gone; manual review, do not retry in a "
                             "loop")
+        elif status in (502, 503, 504):
+            warnings.append(f"{label}: HTTP {status} -- temporarily "
+                            "unavailable, retry next run; not proof "
+                            "the source is gone")
         elif status in (404, 410):
             failures.append(f"{label}: HTTP {status} -- source URL "
                             "gone; last known good retained, find the "

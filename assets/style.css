@@ -230,7 +230,8 @@ path.district:focus-visible,path.clickable:focus-visible{outline:none;stroke:#15
   main{max-width:none;padding:0}
   body{font-size:12pt}
   h1{font-size:26pt}h2{font-size:18pt;margin-top:26px}
-  .report-section{break-inside:avoid-page}
+  .report-section{break-inside:auto}
+  .report-section h2,.report-section h3{break-after:avoid}
   .row,.snapshot,.mapframe{break-inside:avoid}
   a{color:#15344e;text-decoration:none}
   @page{margin:16mm 14mm}
@@ -413,3 +414,18 @@ details.bundles h3{margin:.7rem 0 .25rem}
   header.top,footer,.searchbox,.themes,.mapctl,.rankctl,.comparebar,.tasks,.mapind,.data-controls,.copybtn,.csvbtn,.reportbtn,.srclink,nav.plate-contents,.loc-tooltip{display:none!important}
   body{padding-bottom:42pt}
 }
+
+/* v1.4.0 detailed district report + About page */
+.home-lead{max-width:760px;margin:10px auto;text-align:center;color:#345;line-height:1.55}
+.about-body{max-width:820px;margin:0 auto;line-height:1.65;color:#24384c}
+.about-body p{margin:10px 0}
+.ev-level{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+.ev1{background:#dcefe2;color:#14532d}
+.ev2{background:#fdeeda;color:#7c3f00}
+.ev3{background:#e2e8f5;color:#27356e}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:16px auto}
+.level-card{border:1px solid #d7e0ea;border-radius:12px;padding:6px 16px 12px;text-align:center}
+.level-card p{color:#345;line-height:1.5;font-size:14px}
+.level-count{font-weight:700;color:#15344e!important}
+@media(max-width:700px){.levels{grid-template-columns:1fr}}
+@media print{.levels{grid-template-columns:repeat(3,1fr)}.level-card,.ev-level{break-inside:avoid}}

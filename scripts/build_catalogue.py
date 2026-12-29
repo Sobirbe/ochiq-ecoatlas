@@ -495,7 +495,18 @@ def main():
             "update": {"frequency": update_frequency,
                        "frequency_registry":
                            m.get("expected_update_frequency"),
-                       "path": update_path},
+                       "path": update_path,
+                       # v1.4.0 update policy from the source
+                       # manifest: cadence class + trigger basis,
+                       # reference period/vintage, honest status.
+                       # last_checked stays null until a real
+                       # check is recorded (never invented).
+                       "cadence_class": sm.get("expected_frequency"),
+                       "cadence_basis": sm.get("frequency_basis"),
+                       "reference_period": sm.get("reference_period"),
+                       "latest_observation_period":
+                           sm.get("latest_observation_period"),
+                       "status": sm.get("update_status")},
             "trend_eligible": trend["eligible"],
             "trend_derivation": trend,
             "downloads": {

@@ -3,13 +3,13 @@
  "generated_on": "2026-12-29",
  "generated_by": "scripts/build_source_manifest.py",
  "generated_from": "data/registry.json",
- "registry_sha256": "2edfb638443cc7ffe4d3540d7f302390d3540d48bf780cfb0ae089ed32224419",
+ "registry_sha256": "1f3cf59028019f2bc623c69099a2ca02c0542e8660fdf90caa6b41c579544c51",
  "note": "Per-indicator source/maintenance manifest. last_checked is null for every entry: building this file checked no source. Frequencies are inferences, publishers are derivations (unknown where only authors/a repository are named), and every published series is 'last known good retained' until a validated replacement is approved. See docs/DATA_MAINTENANCE.md.",
  "counts": {
   "indicators": 75,
   "with_source_urls": 56,
   "without_source_urls": 19,
-  "unique_source_urls": 25,
+  "unique_source_urls": 24,
   "publisher_unknown": 13,
   "by_expected_frequency": {
    "annual": 20,
@@ -1509,7 +1509,6 @@
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_short": "World Bank flood hazard (2022)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "publisher": "World Bank (GFDRR/SFRARR programme; RED)",
@@ -1558,7 +1557,6 @@
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_short": "World Bank flood hazard (2022)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "publisher": "World Bank (GFDRR/SFRARR programme; RED)",
@@ -1607,7 +1605,6 @@
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_short": "World Bank flood hazard (2022)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "publisher": "World Bank (GFDRR/SFRARR programme; RED)",
@@ -1656,7 +1653,6 @@
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_short": "World Bank flood hazard (2022)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "publisher": "World Bank (GFDRR/SFRARR programme; RED)",
