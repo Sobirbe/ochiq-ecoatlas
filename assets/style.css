@@ -389,3 +389,27 @@ table.unep-table tr.unep-total th,table.unep-table tr.unep-total td{font-weight:
   table.unep-table thead th,table.unep-table th:first-child{position:static}
   .unep-table-article{break-inside:auto}
 }
+
+/* v1.3.0 benchmark Phase C: passports, Data filters, guided
+   bundles, copy citations, print footer/controls. */
+.data-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;justify-content:center;margin:.8rem 0}
+.data-controls label{display:flex;flex-direction:column;gap:.25rem;font-size:.9rem;color:#5a7186}
+.data-controls input,.data-controls select{font:inherit;padding:.35rem .5rem;border:1px solid #b9c9d6;border-radius:8px;background:#fff;color:#24384c}
+details.passport{margin:.5rem 0}
+.passport-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.55rem 1.2rem;margin:.6rem 0}
+.passport-fields dt{font-size:.82rem;color:#5a7186;text-transform:uppercase;letter-spacing:.02em}
+.passport-fields dd{margin:.12rem 0 0;overflow-wrap:anywhere}
+.passport-fields code{font-size:.78rem;overflow-wrap:anywhere}
+.copybtn{font:inherit;font-size:.88rem;padding:.3rem .7rem;border:1px solid #b9c9d6;border-radius:999px;background:#fff;color:#1d5f6b;cursor:pointer}
+.copybtn:hover{background:#f2f8fa}
+.copy-status{font-size:.88rem;color:#5a7186;overflow-wrap:anywhere}
+details.bundles{margin:1rem 0;padding:.6rem .9rem;border:1px solid #d7e2ec;border-radius:12px;background:#fbfdff}
+details.bundles h3{margin:.7rem 0 .25rem}
+.bundle-links{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.crosswalk{max-width:860px;margin:.5rem auto;text-align:left}
+.print-footer{display:none}
+@media print{
+  .print-footer{display:block;position:fixed;bottom:0;left:0;right:0;font-size:9pt;color:#345;border-top:1px solid #b9c9d6;padding:4pt 0;background:#fff}
+  header.top,footer,.searchbox,.themes,.mapctl,.rankctl,.comparebar,.tasks,.mapind,.data-controls,.copybtn,.csvbtn,.reportbtn,.srclink,nav.plate-contents,.loc-tooltip{display:none!important}
+  body{padding-bottom:42pt}
+}

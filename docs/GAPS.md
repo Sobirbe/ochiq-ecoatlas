@@ -150,3 +150,27 @@ spatial-support class, identifiable source and licence, definition and
 unit, stated coverage, an update path, five-language labels or a marked
 translation gap — and no scope conflict with the ecological-only +
 temperature/population/area rule. See `docs/METHODS.md`.
+
+## Benchmark Phase D held items (v1.3.0, 2026-12-29)
+
+Published in v1.3.0 (defensible from held data): comparable-year
+change (landing side-by-side, rankings improvement/deterioration)
+and Plate IX component coverage with leave-one-component-out
+sensitivity, recomputed from the published components and
+labelled descriptive — not an uncertainty interval.
+
+Held, not published and never interpolated or invented:
+
+- **SSP1-2.6 hazard view** — no open ensemble held.
+- **Ensemble spread / significance** for Plate IX — ensemble
+  members are not held (ensemble-median products only).
+- **Land-cover transition matrices** — only three Esri snapshots
+  are held; transitions would overstate class stability.
+- **Composite ecological grade / A–E bands** — no policy
+  thresholds exist; percentile state chips remain descriptive.
+- **Groundwater trend chip** — published annual means are sparse
+  (2004–2010, 2019–2022); the Plate XI monthly-fit trend is the
+  published statement.
+- **Plate IX cropland-share exposure component** stays inside the
+  precipitation hazard, labelled; recomputing without it is an
+  owner methodology decision.

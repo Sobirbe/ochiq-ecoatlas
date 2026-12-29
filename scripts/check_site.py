@@ -13,7 +13,8 @@ not spliced + GSW window labelled, Aqueduct modelled basin), spot
 values, five-language parity, names/boundaries, centred/mobile CSS,
 author credit only on the authorship/rights page and citation
 metadata (v1.1.1 narrow exception), UNEP companion tables
-(v1.2.0: 14 tables, scope omissions, rights), no stale text.
+(v1.2.0: 14 tables, scope omissions, rights; v1.3.0 benchmark
+Phase C passports/catalogue/CSVs/state/export), no stale text.
 """
 import json
 import os
@@ -293,11 +294,15 @@ site_text = "".join(text(p) for p in
 # v1.1.1 narrow exception: Sobir is named only in authorship/citation
 # language rows and on authorship.html / citation metadata — never in
 # the homepage hero, other shells, app code or repeated footers.
+# v1.3.0: the one app.js occurrence is the copy-ready place
+# citation template (citation surface, like cite_this rows).
 check(all("Sobir " not in text(p) and "Собир" not in text(p)
           for p in ["index.html", "aral.html", "data.html",
                     "plates.html", "rankings.html", "analysis.html",
-                    "unep.html", "assets/app.js", "assets/report.js",
-                    "assets/unep.js"]),
+                    "unep.html", "assets/report.js",
+                    "assets/unep.js"])
+      and app.count("Sobir Shukurov (2026). Ochiq EcoAtlas") == 1
+      and app.count("Sobir ") == 1,
       "no author credit outside authorship page/citation rows")
 _auth_rows = [ln for ln in lang_js.splitlines()
               if "Sobir" in ln or "Собир" in ln]
@@ -345,7 +350,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "1.2.0", "version 1.2.0 UNEP companion")
+check(ver["version"] == "1.3.0", "version 1.3.0 benchmark Phase C")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -641,7 +646,7 @@ for _page in ["index.html", "plates.html", "rankings.html", "analysis.html", "da
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=1.2.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=1.3.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -655,7 +660,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "1.2.0"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "1.3.0"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -705,7 +710,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "1.2.0", "manifest version 1.2.0 (regenerated)")
+check(_man["version"] == "1.3.0", "manifest version 1.3.0 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -963,8 +968,8 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=1.2.0' in _uz
-          and 'assets/style.css?v=1.2.0' in _uz
+          and 'assets/locator.js?v=1.3.0' in _uz
+          and 'assets/style.css?v=1.3.0' in _uz
           and "#src-" not in _uz
           and "ACAG" not in _uz and "Manba:" not in _uz
           and "#sources" in _uz and "../authorship.html?lang=uz" in _uz
@@ -1052,9 +1057,10 @@ check('"data/climate_hazards.json"' in app
       and '"data/aqueduct_district_water_stress.json"' in app,
       "full hazards/aqueduct JSON stay in data-centre downloads")
 check('if (kind === "data")' in app
-      and 'REGISTRY = await loadJSON("data/registry.json")' in app
+      and 'loadJSON("data/registry.json")' in app
+      and 'loadJSON("data/catalogue.json")' in app
       and app.index('if (kind === "data")') < app.index("await loadCore()"),
-      "data centre loads registry only, no loadCore")
+      "data centre loads registry + catalogue only, no loadCore")
 check("await Promise.all(chapters.map" in app
       and "extraPlates.flatMap" in app
       and "hzPromise" in app and "gwPromise" in app,
@@ -1189,14 +1195,14 @@ for _key in ["sources", "about", "full_citations", "sources_intro",
              "note_era5_point", "note_nex_coarse", "note_chelsa_baseline",
              "note_hansen_loss", "note_flood_risk_score"]:
     check(f'["{_key}",' in lang_js, f"citations language key {_key}")
-check(app.count("esc(m.source)") == 1
+check(app.count("esc(nr(r.source))") == 0 and "textField(T(\"source\"), r.source)" in app
       and 'id="about"' in app and 'id="sources"' in app
       and 'id="src-${id}"' in app
       and 'srcEntry("boundaries"' in app
       and 'srcEntry("unep"' in app
       and 'srcEntry("imrs-hse"' in app
       and 'srcEntry("open-meteo"' in app,
-      "full source renders once: Data About/Sources anchored entries")
+      "full source renders once: Data passport anchored entries")
 check("periodLine(m)" in app and "noteLine(m)" in app
       and "sourcesLink()" in app and "unep_attribution_short" in app
       and ".srclink{" in css and ".srcitem{" in css
@@ -1210,7 +1216,7 @@ check("OE.periodLine(m)" in _report and "OE.noteLine(m)" in _report
 _bsd = text("scripts/build_static_districts.py")
 check("source_short" not in _bsd and "#src-" not in _bsd
       and "#sources" in _bsd
-      and "caveat_" in _bsd and "?v=1.2.0" in _bsd,
+      and "caveat_" in _bsd and "?v=1.3.0" in _bsd,
       "static pages period + caveat, one Sources link, no source names")
 _env_head = _env.splitlines()[0]
 check(_env_head.endswith("source_short,source,licence"),
@@ -1227,11 +1233,11 @@ check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
       and "## 1.1.0" in text("CHANGELOG.md")
       and "CHANGELOG.md" in _stage_src,
       "CHANGELOG 1.2.0 + 1.1.1 + 1.1.0 present and staged")
-check(full["version"] == "1.2.0"
-      and "1.2.0" in text("CITATION.cff")
-      and "version 1.2.0" in _lic
+check(full["version"] == "1.3.0"
+      and "1.3.0" in text("CITATION.cff")
+      and "version 1.3.0" in _lic
       and ver.get("citations_v094"),
-      "canonical registry/CITATION/LICENSE-DATA at 1.2.0")
+      "canonical registry/CITATION/LICENSE-DATA at 1.3.0")
 
 # --- Rankings guard (v0.9.3) ---
 _rankable = [i for i in inds if i.get("rankable") is not False
@@ -1337,7 +1343,7 @@ check('name="author" content="Sobir Shukurov"' in _auth_html
       and 'rel="canonical" href="https://sobirbe.github.io/ochiq-ecoatlas/authorship.html"' in _auth_html
       and 'hreflang="uz-Cyrl"' in _auth_html
       and 'hreflang="kaa"' in _auth_html
-      and "?v=1.2.0" in _auth_html
+      and "?v=1.3.0" in _auth_html
       and 'OIApp.page("authorship")' in _auth_html
       and _auth_html.count("<h1>") == 1,
       "authorship.html shell: author meta, ORCID, canonical/hreflang, one h1")
@@ -1355,7 +1361,7 @@ check(_auth_fn.count("<h1>") == 1
 check("authorshipLink()" in app
       and 'href="authorship.html?lang=${LANG}"' in app
       and app.count("authorshipLink()") >= 2
-      and "Sobir " not in app,
+      and app.count("Sobir ") == 1,
       "discreet footer/Data authorship links, no repeated footer credit")
 _lang_rows = {_lits[_i]: _lits[_i + 1:_i + 6]
               for _i in range(0, len(_lits), 6)}
@@ -1414,7 +1420,7 @@ for _needle, _msg in [
         ("check restricted or commercial terms before reuse",
          "check restricted/commercial terms"),
         ("Sobir Shukurov (2026)", "suggested citation author/year"),
-        ("Version 1.2.0", "suggested citation version"),
+        ("Version 1.3.0", "suggested citation version"),
         ("Send corrections via GitHub Issues", "corrections via issues")]:
     check(_needle in _auth_en, f"authorship rights text: {_msg}")
 check("authorship.html" in _stage_src
@@ -1426,7 +1432,7 @@ _cff = text("CITATION.cff")
 check('family-names: "Shukurov"' in _cff
       and 'given-names: "Sobir"' in _cff
       and "https://orcid.org/0000-0002-2561-3589" in _cff
-      and 'version: "1.2.0"' in _cff
+      and 'version: "1.3.0"' in _cff
       and 'date-released: "2026-12-29"' in _cff
       and "no personal author credit" not in _cff,
       "CITATION.cff author/ORCID/version")
@@ -1451,7 +1457,7 @@ check(_unep_html.count("<h1>") == 1
       and 'hreflang="uz-Cyrl"' in _unep_html
       and 'hreflang="kaa"' in _unep_html
       and "og:image" in _unep_html and "twitter:card" in _unep_html
-      and "?v=1.2.0" in _unep_html
+      and "?v=1.3.0" in _unep_html
       and 'OIApp.page("unep")' in _unep_html
       and 'name="author"' not in _unep_html
       and "plates.html" in _unep_html
@@ -1614,8 +1620,8 @@ check(".unep-tablewrap{" in css and "position:sticky" in css
       and 'tabindex="0" role="region"' in _unep_js
       and 'scope="row"' in _unep_js and 'scope="col"' in _unep_js,
       "unep accessible tables, sticky, hash/print behaviour")
-check(lang_js.count("1.2.0") >= 10 and "Versiya 1.1.1" not in lang_js
-      and "Версия 1.1.1" not in lang_js,
+check(lang_js.count("1.3.0") >= 10 and "Versiya 1.2.0" not in lang_js
+      and "Версия 1.2.0" not in lang_js,
       "authorship citation version current in all languages")
 check(ver.get("unep_tables", {}).get("tables") == 14
       and ver.get("unep_tables", {}).get("chapters") == 6
@@ -1626,6 +1632,191 @@ check(ver.get("unep_tables", {}).get("tables") == 14
       and "UNEP companion" in text("docs/METHODS.md")
       and "UNEP companion" in text("CITATION.cff"),
       "version/docs UNEP companion consistency")
+
+
+# ---- v1.3.0 benchmark Phase C guards ----
+import csv as _csv, io as _io
+_cat = load("data/catalogue.json")
+_rel = load("data/release_history.json")
+check(_cat["schema_version"] == 1
+      and _cat["catalogue_version"] == "1.3.0"
+      and _cat["release_date"] == ver["date"]
+      and _cat["scope"] == {"ecological": 70, "allowed_context": 5,
+                             "total": 75, "rule": _cat["scope"]["rule"]}
+      and len(_cat["languages"]) == 5
+      and "native review pending" in _cat["languages"][2]["status"]
+      and _cat["changelog"] == _rel["releases"]
+      and _rel["releases"][0]["version"] == "1.3.0",
+      "catalogue schema/version/date/scope/languages/changelog")
+check(_cat["boundary"]["status"] == "candidate_not_official"
+      and _cat["boundary"]["vintage_date"] is None
+      and _cat["boundary"]["vintage_status"] == "not_recorded"
+      and _cat["boundary"]["snapshot_id"]
+          == "sha256:" + _cat["boundary"]["geometry"]["sha256"],
+      "catalogue boundary candidate snapshot, vintage not recorded")
+_carve = {c["id"]: c["terms"] for c in _cat["licence"]["carve_outs"]}
+check(set(_carve) == {"unep_tables", "boundaries_odbl",
+                      "imrs_hse_carec_notes", "open_meteo"}
+      and "not CC BY" in _carve["unep_tables"]
+      and "educational/non-commercial" in _carve["unep_tables"]
+      and "ODbL" in _carve["boundaries_odbl"]
+      and "not licensed for reuse" in _carve["imrs_hse_carec_notes"]
+      and "Open-Meteo" in _carve["open_meteo"],
+      "catalogue licence carve-outs (UNEP not CC BY, ODbL, IMRS, Open-Meteo)")
+_reg_by_id = {i["id"]: i for i in inds}
+_cat_ids = [r["id"] for r in _cat["series"]]
+check(len(_cat_ids) == 75 and set(_cat_ids) == set(_reg_by_id)
+      and _cat["series_count"] == 75,
+      "catalogue exactly 75 series matching registry")
+_internal = ("docs/", "work/", "scripts/", ".md", ".py", "pipeline")
+_passport_bad = []
+for _r in _cat["series"]:
+    _m = _reg_by_id[_r["id"]]
+    if not (set(_r["definition"]) ==
+            {"uz-Latn", "uz-Cyrl", "kaa", "ru", "en"}
+            and _r["source"] == _m["source"]
+            and _r["licence"] == _m["licence"]
+            and _r["source_version"] is None
+            and _r["publication_date"] is None
+            and _r["retrieval_date"] is None
+            and _r["last_checked"] is None
+            and _r["coverage"]["geographies_total"] > 0
+            and _r["citation"].startswith("Sobir Shukurov (2026)")
+            and "#src-" + _r["id"] in _r["citation"]
+            and "Version 1.3.0" in _r["citation"]):
+        _passport_bad.append(_r["id"] + ":fields")
+    for _f in (_r["method"]["calculation"], _r["update"]["frequency"],
+               _r["update"]["path"]):
+        if _f and any(x in _f.lower() for x in _internal):
+            _passport_bad.append(_r["id"] + ":internal")
+    for _kind in ("json", "csv"):
+        _info = _r["downloads"][_kind]
+        _data = open(os.path.join(ROOT, _info["path"]), "rb").read()
+        if (len(_data) != _info["bytes"]
+                or _hl.sha256(_data).hexdigest() != _info["sha256"]):
+            _passport_bad.append(_r["id"] + ":" + _kind)
+check(not _passport_bad,
+      f"passport records verbatim/nulls/no-internal/downloads verify "
+      f"bad={_passport_bad[:5]}")
+_regional = [r for r in _cat["series"]
+             if r["spatial_support"] == "regional_context"]
+check(all(r["coverage"]["geographies_total"] == 14
+          and r["coverage"]["geography_type"] == "region"
+          for r in _regional),
+      "regional coverage normalised 14 regions, never 0/206")
+# CSV semantics: tidy header, missing blank, true zero, categorical,
+# Namangan combined, Aral metric rows.
+_csv_bad = []
+for _r in _cat["series"]:
+    _rows = list(_csv.DictReader(_io.StringIO(
+        text(_r["downloads"]["csv"]["path"]))))
+    if len(_rows) != _r["downloads"]["csv"]["rows"]:
+        _csv_bad.append(_r["id"] + ":rows")
+    for _row in _rows:
+        if _row["value_status"] == "missing" and (
+                _row["value"] != "" or _row["value_text"] != ""):
+            _csv_bad.append(_r["id"] + ":missing-not-blank"); break
+        if _row["value_status"] not in ("present", "missing"):
+            _csv_bad.append(_r["id"] + ":status"); break
+check(not _csv_bad, f"series CSVs tidy/missing-blank bad={_csv_bad[:5]}")
+_forest = list(_csv.DictReader(_io.StringIO(
+    text("data/series/forest_area.csv"))))
+_protected = list(_csv.DictReader(_io.StringIO(
+    text("data/series/protected_areas.csv"))))
+check(any(r["value"] != "" and float(r["value"]) == 0
+          and r["value_status"] == "present"
+          for r in _protected)
+      and any(r["geography_code"] == "1726"
+              and r["value_status"] == "missing" for r in _forest),
+      "CSV true zero kept, missing region blank")
+_koppen = list(_csv.DictReader(_io.StringIO(
+    text("data/series/koppen_geiger_dominant_class_1991_2020.csv"))))
+check(all(r["value_text"] and r["value"] == "" for r in _koppen),
+      "categorical CSV text in value_text")
+_pm_csv = text("data/series/pm25_exposure_population_weighted.csv")
+check("1714401+1714212" in _pm_csv,
+      "Namangan combined group not split in CSV")
+_aral_csv = list(_csv.DictReader(_io.StringIO(
+    text("data/series/aral_exposed_bed_area.csv"))))
+check(any(r["metric"] == "ever_water_minus_seasonality_any_km2"
+          and float(r["value"]) > 40000 for r in _aral_csv),
+      "Aral exposed-bed metric CSV")
+_unep_cat = _cat["unep_collection"]["tables"]
+check(len(_unep_cat) == 14
+      and all("table05" not in t["file"] and "table07" not in t["file"]
+              and "not CC BY" in t["licence"]
+              and t["geography"] and t["period"] and t["unit"]
+              for t in _unep_cat),
+      "catalogue UNEP collection exactly 14 tables, no table05/07")
+_man_paths = {e["path"] for e in _man["files"]}
+check("data/catalogue.json" in _man_paths
+      and "data/release_history.json" in _man_paths
+      and all(r["downloads"]["csv"]["path"] in _man_paths
+              for r in _cat["series"])
+      and not any("table05" in p or "table07" in p for p in _man_paths),
+      "manifest includes catalogue/release history/CSVs, no table05/07")
+check("catalogue_csv_paths" in _stage_src
+      and '"data/catalogue.json"' in _stage_src
+      and '"data/release_history.json"' in _stage_src
+      and "data/series/" in _stage_src,
+      "stage allowlist catalogue + validated CSV paths only")
+# Trend derivation from series-file years.
+_trend = {r["id"]: r["trend_eligible"] for r in _cat["series"]}
+check(_trend["pm25_exposure_population_weighted"]
+      and _trend["population_context"]
+      and _trend["era5_air_temperature_mean_annual_point_context"]
+      and not _trend["groundwater_storage_anomaly_g3p"]
+      and all(_reg_by_id[i]["trend_eligible"] == v
+              for i, v in _trend.items()),
+      "trend_eligible derived from series years, groundwater held")
+# App: passports, filters, URL state, correctness, export/print.
+for _needle, _msg in [
+        ('details class="passport"', "passport details in Data"),
+        ('id="data-q"', "Data search input"),
+        ('id="geofilter"', "Data geography filter"),
+        ("hashId && !shown.some", "src anchor resolves under filters"),
+        ("function syncUrl(params, hash)", "bookmarkable URL helper"),
+        ("state.year2", "landing year2 state"),
+        ("effectiveClass", "side-by-side effective fixed class"),
+        ("compare_primary_note", "twin primary-year label"),
+        ("twinRows(m, s, state.year)", "twin follows selected year"),
+        ("rows[0].regional", "regional twin rows"),
+        ("values: mapVals", "rankings map selected values"),
+        ("syncRankUrl", "rankings URL state"),
+        ("hzview: view ===", "plates hzview URL"),
+        ("tab: theme ===", "profile tab URL"),
+        ("groupValues(m, s)", "compare/card medians 205 groups"),
+        ("exportFilename", "export filename never null"),
+        ("nodata-hatch", "export no-data legend"),
+        ("print-footer", "print footer"),
+        ("bundles_title", "guided bundles"),
+        ("crosswalk_title", "SDG/Rio/NDC-NAP crosswalk"),
+        ("plate_ix_sensitivity", "Plate IX sensitivity"),
+        ("copyCitationHtml", "copy citations"),
+        ('unep.html?lang=${LANG}">${esc(T("unep_companion"))} (UNEP 2025)',
+         "homepage discreet UNEP link")]:
+    check(_needle in app, f"Phase C app: {_msg}")
+for _key in ["passport", "definition_label", "not_recorded",
+             "copy_citation", "data_search_ph", "bundles_title",
+             "crosswalk_intro", "plate_ix_sensitivity_intro",
+             "print_licence_label"]:
+    check(f'["{_key}",' in lang_js, f"Phase C language key {_key}")
+check(".passport-fields{" in css and ".print-footer{" in css
+      and "@media print" in css and ".data-controls{" in css,
+      "Phase C CSS passport/print/filters")
+_sens = _cat["plate_ix_component_coverage_sensitivity"]
+check("not an uncertainty" in _sens["method"]
+      and set(_sens["hazards"]) == {
+          "precip_agriculture", "heat_waves", "flood_extreme_precip",
+          "dust_storms", "glacier_runoff"}
+      and _sens["hazards"]["heat_waves"]["views"]["baseline"]
+          ["components"]["summer_lst_2025_c"]["groups_with_data"] == 177,
+      "Plate IX component coverage/sensitivity labelled descriptive")
+check("## 1.3.0" in text("CHANGELOG.md")
+      and ver.get("benchmark_c", {}).get("catalogue")
+      and "Version 1.3.0" in text("README.md"),
+      "version/docs benchmark Phase C consistency")
+
 
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

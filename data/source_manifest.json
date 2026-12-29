@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "generated_on": "2026-12-26",
+ "generated_on": "2026-12-29",
  "generated_by": "scripts/build_source_manifest.py",
  "generated_from": "data/registry.json",
- "registry_sha256": "8053eb1c3f402a6e92705688eaf329ae7bde0613f0c7acc528d6d06a31262364",
+ "registry_sha256": "2edfb638443cc7ffe4d3540d7f302390d3540d48bf780cfb0ae089ed32224419",
  "note": "Per-indicator source/maintenance manifest. last_checked is null for every entry: building this file checked no source. Frequencies are inferences, publishers are derivations (unknown where only authors/a repository are named), and every published series is 'last known good retained' until a validated replacement is approved. See docs/DATA_MAINTENANCE.md.",
  "counts": {
   "indicators": 75,

@@ -84,6 +84,22 @@ def quality(m):
     summary = "high" if score >= 12 else "medium" if score >= 6 else "low"
     return dims, summary
 
+def _trend_eligible(m, unit):
+    try:
+        with open(os.path.join(ROOT, m["series_file"]),
+                  encoding="utf-8") as fh:
+            series = json.load(fh)
+    except Exception:
+        return False
+    years = {int(y) for y in (series.get("years") or [])
+             if str(y).isdigit()}
+    return ("categorical" not in unit and len(years) >= 3
+            and dataset_type(m) not in ("future_scenario",
+                                        "climate_normal",
+                                        "static_geography")
+            and m["id"] != "groundwater_storage_anomaly_g3p")
+
+
 def main():
     reg = json.load(open(PATH, encoding="utf-8"))
     for m in reg["indicators"]:
@@ -138,8 +154,10 @@ def main():
             "reporting_precision": precision(unit),
             "ranking_precision": precision(unit),
             "direction": direction,
-            "trend_eligible": len(yrs) >= 2 and "categorical" not in unit
-                and dataset_type(m) not in ("future_scenario", "climate_normal"),
+            # v1.3.0: derive from actual series-file years (the
+            # registry "years" field is sparse); groundwater held
+            # for sparse annual means. See build_catalogue.py.
+            "trend_eligible": _trend_eligible(m, unit),
             "comparability_group": f"{m['theme']}:{m['spatial_support']}:{unit}",
             "quality_dimensions": dims,
             "evidence_quality": summary,

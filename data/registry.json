@@ -1488,7 +1488,7 @@
    "reporting_precision": 1,
    "ranking_precision": 1,
    "direction": "higher_worse",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "air:district_aggregated_grid:µg/m³",
    "quality_dimensions": {
     "provenance": "medium",
@@ -1552,7 +1552,7 @@
    "reporting_precision": 0,
    "ranking_precision": 0,
    "direction": "descriptive",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "context:district_measured:people",
    "quality_dimensions": {
     "provenance": "medium",
@@ -1681,7 +1681,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "context_dependent",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "land:district_aggregated_grid:% of district area (valid classified pixels)",
    "quality_dimensions": {
     "provenance": "high",
@@ -1749,7 +1749,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "context_dependent",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "land:district_aggregated_grid:% of district area (valid classified pixels)",
    "quality_dimensions": {
     "provenance": "high",
@@ -1817,7 +1817,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "context_dependent",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "land:district_aggregated_grid:% of district area (valid classified pixels)",
    "quality_dimensions": {
     "provenance": "high",
@@ -1885,7 +1885,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "context_dependent",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "land:district_aggregated_grid:% of district area (valid classified pixels)",
    "quality_dimensions": {
     "provenance": "high",
@@ -1953,7 +1953,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "higher_better",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "land:district_aggregated_grid:% of district area (valid classified pixels)",
    "quality_dimensions": {
     "provenance": "high",
@@ -2021,7 +2021,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "context_dependent",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "land:district_aggregated_grid:% of district area (valid classified pixels)",
    "quality_dimensions": {
     "provenance": "high",
@@ -2492,7 +2492,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "air:point_station:dimensionless",
    "quality_dimensions": {
     "provenance": "high",
@@ -2561,7 +2561,7 @@
    "reporting_precision": 1,
    "ranking_precision": 1,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "air:point_station:µg/m³",
    "quality_dimensions": {
     "provenance": "high",
@@ -2630,7 +2630,7 @@
    "reporting_precision": 0,
    "ranking_precision": 0,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "air:point_station:days/year",
    "quality_dimensions": {
     "provenance": "high",
@@ -2699,7 +2699,7 @@
    "reporting_precision": 0,
    "ranking_precision": 0,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "air:point_station:days/year",
    "quality_dimensions": {
     "provenance": "high",
@@ -3847,7 +3847,7 @@
    "reporting_precision": 1,
    "ranking_precision": 1,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "context:point_station:°C",
    "quality_dimensions": {
     "provenance": "high",
@@ -3948,7 +3948,7 @@
    "reporting_precision": 1,
    "ranking_precision": 1,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "water:point_station:mm/year",
    "quality_dimensions": {
     "provenance": "high",
@@ -4115,7 +4115,7 @@
    "reporting_precision": 1,
    "ranking_precision": 1,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "water:point_station:mm/year",
    "quality_dimensions": {
     "provenance": "high",
@@ -4258,7 +4258,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "water:point_station:m³/m³",
    "quality_dimensions": {
     "provenance": "high",
@@ -4335,7 +4335,7 @@
    "reporting_precision": 2,
    "ranking_precision": 2,
    "direction": "not_rankable",
-   "trend_eligible": false,
+   "trend_eligible": true,
    "comparability_group": "water:point_station:m³/m³",
    "quality_dimensions": {
     "provenance": "high",
@@ -5267,5 +5267,10 @@
  "v1_metadata": {
   "enriched_by": "scripts/enrich_registry.py",
   "note": "Direction/precision/trend/quality/freshness rules live in the registry; evidence quality is separate from ranking eligibility; unknown dates/versions are null."
+ },
+ "benchmark_c": {
+  "date": "2026-12-29",
+  "trend_eligible": "derived from actual series-file years (>=3 comparable numeric years, not scenario/normal/static/categorical; groundwater held for sparse annual means) — scripts/build_catalogue.py trend_derivation",
+  "catalogue": "data/catalogue.json"
  }
 }
