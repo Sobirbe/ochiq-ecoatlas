@@ -7,9 +7,9 @@ committed), plus the full sitemap.xml. Canonical page is Uzbek Latin
 Karakalpak district names unsourced (0/206): Uzbek Latin fallback,
 never invented. Namangan city+district grid values are combined and
 labelled. Boundaries candidate research geometry, not official.
-v1.1.0 citations: headline rows show period/year + unit only, no
-per-indicator source names; one discreet Sources link per page to
-../data.html#sources (full citations once there); the headline
+v1.1.1 citations: headline rows show period/year + unit only, no
+per-indicator source names; discreet Sources and Authorship & rights
+links per page (full citations once on the Data page); the headline
 caveat stays in the row.
 """
 import html, json, os, re, sys
@@ -55,6 +55,7 @@ T = {
  "loc_tap": ["Oçiş uçun yana bosing", "Очиш учун яна босинг", "Ashıw ushın qayta basıń", "Нажмите ещё раз, чтобы открыть", "Tap again to open"],
  "people": ["kişi", "киши", "adam", "человек", "people"],
  "sources": ["Manbalar", "Манбалар", "Derekler", "Источники", "Sources"],
+ "authorship": ["Mualliflik va huquqlar", "Муаллифлик ва ҳуқуқлар", "Avtorlıq hám huqıqlar", "Авторство и права", "Authorship & rights"],
  "candidate_geometry": ["nomzod geometriya", "номзод геометрия",
    "kandidat geometriya", "кандидатная геометрия", "candidate geometry"],
  # Headline caveats stay beside the figure (v0.9.1); full citations
@@ -580,7 +581,7 @@ def generate(out_root):
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=1.1.0">
+<link rel="stylesheet" href="../assets/style.css?v=1.1.1">
 </head><body><main class="static-district">
 <p class="static-home"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
 {locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li], slugs, suffix, tips[li])}
@@ -590,9 +591,9 @@ def generate(out_root):
 {('<p>' + html.escape(T['kaa_note'][li]) + '</p>') if T['kaa_note'][li] else ''}
 <p><a href="../index.html?soato={code}&amp;lang={lang_q}">{html.escape(T['profile'][li])}</a> ·
 <a href="../index.html?soato={code}&amp;report=analytical&amp;lang={lang_q}">{html.escape(T['report'][li])}</a></p>
-<p class="static-note">{html.escape(T['note'][li])} <a class="srclink" href="../data.html?lang={lang_q}#sources">{html.escape(T['sources'][li])}</a></p>
+<p class="static-note">{html.escape(T['note'][li])} <a class="srclink" href="../data.html?lang={lang_q}#sources">{html.escape(T['sources'][li])}</a> · <a class="srclink" href="../authorship.html?lang={lang_q}">{html.escape(T['authorship'][li])}</a></p>
 <p class="static-note">{html.escape(T['cite'][li])}: {html.escape(T['site'][li])}, {html.escape(name)} ({code}), {self_url} (2026-12-26).</p>
-</main><script src="../assets/locator.js?v=1.1.0" defer></script></body></html>
+</main><script src="../assets/locator.js?v=1.1.1" defer></script></body></html>
 """
             with open(os.path.join(out, f"{slug}{suffix}.html"), "w", encoding="utf-8") as fh:
                 fh.write(page)
@@ -601,7 +602,7 @@ def generate(out_root):
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for path in ["", "plates.html", "rankings.html", "analysis.html", "data.html", "aral.html"]:
+    for path in ["", "plates.html", "rankings.html", "analysis.html", "data.html", "aral.html", "authorship.html"]:
         loc = f"{BASE}/{path}"
         alt = "".join(
             f'<xhtml:link rel="alternate" hreflang="{h}" href="{loc}?lang={q}"/>'
