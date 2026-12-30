@@ -202,3 +202,19 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   checks covered all five languages at 320 px and samples up to 1366 px.
   Verified PM2.5 at 20 (178/205 groups, 34,784,300 residents). External
   requests intercepted in fixture tests. Native Karakalpak review pending.
+
+## Defect fixes and data baseline (2026-12-30, branch fix/verified-defects, not merged or deployed)
+- Baseline of 239 files in data/ (`scripts/data_baseline.py`,
+  `docs/baseline/`). After the changes: none missing; only
+  `data/manifest.json` changed (two entries added); two files added.
+- Region profiles now summarise districts for every district-level
+  series (median, or most common class), matching the report.
+- `data/all_series.csv` (47,805 rows, 75 series) and codebook added;
+  `data/environment.csv` kept.
+- Browser CSV downloads and UNEP atlas downloads carry a byte-order
+  mark. Repository CSVs in data/series and data/atlas are unchanged.
+- Open: report path for territory 1700; protected-area zeros
+  (match SIAT 1570, meaning to confirm with the source);
+  `historical_snapshot` labels on 18 multi-year series; Karakalpak
+  text of `most_common_district` needs native review; version number
+  not bumped.
