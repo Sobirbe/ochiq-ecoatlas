@@ -4,6 +4,16 @@
  "note": "sha256 of staged data files; regenerate with scripts/build_manifest.py after data changes",
  "files": [
   {
+   "path": "data/all_series.csv",
+   "bytes": 19187521,
+   "sha256": "d5b2de35fe8beca9ffd66e27be3fdfb89c275b6a5af1fc897c71f1ec4e07e9e0"
+  },
+  {
+   "path": "data/all_series_codebook.csv",
+   "bytes": 48072,
+   "sha256": "c43eea9b67b2f702f76598a8ba876619350a4d82dc1af774bfe4e8b6ea8ce9d5"
+  },
+  {
    "path": "data/aqueduct_district_water_stress.csv",
    "bytes": 42909,
    "sha256": "d524d483043a3929afcbdd4716c0bd4bc6aa0905c3fdcf29572f47d099549d8a"

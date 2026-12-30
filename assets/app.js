@@ -3574,6 +3574,7 @@ async function dataCentre() {
     `<tbody id="catalogue"></tbody></table></div>` +
     `<section id="downloads"><h2>${esc(T("downloads"))}</h2><p class="downloads">` +
     ["data/catalogue.json", "data/release_history.json",
+     "data/all_series.csv", "data/all_series_codebook.csv",
      "data/environment.csv", "data/registry.json", "data/indicator_registry.json",
      "data/district_names.json", "data/boundaries.geojson", "data/aral_rivers.json",
      "data/gsw_district_surface_water.csv", "data/aqueduct_district_water_stress.csv",

@@ -1970,5 +1970,11 @@ check('"about.html",' in _stage_src,
       "about.html staged")
 
 
+import subprocess  # noqa: E402
+check(subprocess.run([sys.executable, "-B",
+                      os.path.join(ROOT, "scripts/build_full_export.py"),
+                      "--check"], capture_output=True).returncode == 0,
+      "data/all_series.csv and codebook match the series CSVs")
+
 print(f"\n{'ALL OK' if not FAIL else str(len(FAIL)) + ' FAILURES'}")
 sys.exit(1 if FAIL else 0)

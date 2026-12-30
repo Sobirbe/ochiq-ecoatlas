@@ -27,6 +27,7 @@ staging script need no third-party packages.
 | `scripts/build_climate_hazards.py` | Plate IX hazard indices | published `data/series/` + `work/nex_summer_cache.json` |
 | `scripts/build_imrs_plates_v07.py` | Plates X–XII series + G3P (former solar/wind plate removed 2026-12-26) | downloads in `work/imrs/`, `work/v07/` |
 | `scripts/integrate_v07_registry.py` | registry integration v0.7 | build outputs |
+| `scripts/build_full_export.py` | `data/all_series.csv`, `data/all_series_codebook.csv` | series CSVs, registry |
 | `scripts/build_manifest.py` | `data/manifest.json` sha256 manifest | staged data files |
 | `scripts/stage_site.py` | deploy allowlist staging | repo tree |
 | `scripts/check_site.py` | site checker (guards) | repo tree |
