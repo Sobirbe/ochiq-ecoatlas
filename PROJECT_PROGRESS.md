@@ -203,7 +203,7 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   Verified PM2.5 at 20 (178/205 groups, 34,784,300 residents). External
   requests intercepted in fixture tests. Native Karakalpak review pending.
 
-## Defect fixes and data baseline (2026-12-30, branch fix/verified-defects, not merged or deployed)
+## Defect fixes and data baseline (2026-12-30, merged and deployed at 2af0047)
 - Baseline of 239 files in data/ (`scripts/data_baseline.py`,
   `docs/baseline/`). After the changes: none missing; only
   `data/manifest.json` changed (two entries added); two files added.
