@@ -1,5 +1,26 @@
 # Changelog — Ochiq EcoAtlas
 
+## 2.0.0 — 2026-12-30
+
+New interface. No observation values changed.
+
+- Five destinations: Overview, Atlas, Territories, Data, About, at full
+  width on desktop and one theme at a time on phones.
+- Atlas: 71 mapped series, years, districts or regions, and a legend
+  that shows every district in order of value.
+- Territories: a profile for every region, district and city, and a
+  comparison of up to four territories of the same level.
+- Data: choose indicators, territory, years and table shape; export to
+  CSV, Excel, JSON or GeoJSON with a codebook. Source records for all
+  75 series are on the same page.
+- `data/all_series.csv` holds all 75 series with a codebook.
+- Region profiles show the median of the region's districts, or the
+  most common class, where no official regional value exists.
+- `measurement_type` corrected for 50 series.
+- Overview shows six national figures, each with its calculation rule.
+- Links from version 1.x redirect. The report is now `report.html`.
+- New Karakalpak interface text awaits native review.
+
 ## 1.5.0 — 2026-12-29
 
 Corrected map scales, PM2.5 exposure and population weights, Namangan aggregation, ranking labels and CSV filters, hotspot methods and spatial exclusions. No observation values changed.

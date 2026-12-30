@@ -2,6 +2,11 @@
  "note": "Release history for the versioned static catalogue (data/catalogue.json). Summaries only; full notes in CHANGELOG.md. Past values are never revised silently: any change to a published value is recorded here and in the changelog.",
  "releases": [
   {
+   "date": "2026-12-30",
+   "version": "2.0.0",
+   "summary": "New interface with five destinations (Overview, Atlas, Territories, Data, About), comparison of up to four territories, selection and export to CSV, Excel, JSON and GeoJSON, one complete data file with codebook, and region values summarised from districts. 50 data-type labels corrected. No observation values changed."
+  },
+  {
    "date": "2026-12-29",
    "version": "1.5.0",
    "summary": "Corrected map scales, PM2.5 exposure and population weights, Namangan aggregation, ranking labels and CSV filters, hotspot methods and spatial exclusions. No observation values changed."
