@@ -22,7 +22,7 @@ if not os.path.isabs(OUT):
     OUT = os.path.join(ROOT, OUT)
 
 # Root files that are public.
-ROOT_FILES = ["index.html", "aral.html", "data.html", "plates.html",
+ROOT_FILES = ["index.html", "atlas.html", "territory.html", "report.html", "aral.html", "data.html", "plates.html",
               "rankings.html", "analysis.html", "authorship.html", "unep.html",
               "about.html",
               "profile.html", "robots.txt", "sitemap.xml", "og.png",
@@ -177,7 +177,7 @@ def main():
     staged, ok = [], True
     for rel in ROOT_FILES + DOC_FILES + DATA_FILES:
         ok = stage(rel, staged) and ok
-    for d in (ASSET_DIR, ATLAS_DIR):
+    for d in (ASSET_DIR, ASSET_DIR + "/v2", ASSET_DIR + "/v2/fonts", ATLAS_DIR):
         for name in sorted(os.listdir(os.path.join(ROOT, d))):
             rel = f"{d}/{name}"
             if os.path.isfile(os.path.join(ROOT, rel)):
@@ -204,7 +204,7 @@ def main():
     import build_static_districts
     n_static = build_static_districts.generate(OUT)
     staged.append(f"district/*.html ({n_static} generated)")
-    staged.append("sitemap.xml (generated, 1039 urls)")
+    staged.append("sitemap.xml (generated, 1041 urls)")
     with open(os.path.join(OUT, ".nojekyll"), "w") as fh:
         fh.write("")
     # Leak guard: nothing excluded may exist under the output.

@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Links from version 1.x: profiles, reports and map state used index.html. */
+(function(){var q=new URLSearchParams(location.search),h=location.hash,s=q.get("soato"),l=q.get("lang"),to="",p=new URLSearchParams(),
+ind=q.get("indicator"),th={water:"baseline_water_stress",land:"vegetation_fraction_sentinel",air:"pm25_exposure_population_weighted",hazards:"flood_hazard_undefended_100y_area_share",biodiversity:"biodiversity_intactness_msa"}[q.get("theme")];
+if(!s&&!ind&&!th&&!q.has("class"))s=q.get("region");
+if(s==="1700")s="";
+if(/^17\d{2}(\d{3})?$/.test(s||"")){to=q.get("report")==="analytical"?"report.html":"territory.html";p.set("soato",s);
+ if(to==="report.html")p.set("report","analytical");else{if(q.get("compare"))p.set("cmp",q.get("compare"));
+ h={water:"#g-water",land:"#g-land",air:"#g-air",hazards:"#g-risk",biodiversity:"#g-bio"}[q.get("tab")]||(h==="#compare-card"?"#compare":"");}}
+else if(ind||th||h==="#map"){to="atlas.html";if(ind||th)p.set("ind",ind||th);if(q.get("year"))p.set("year",q.get("year"));if(/^17\d{2}$/.test(q.get("region")||""))p.set("t",q.get("region"));h="";}
+else if(/^#(districts|regions|reports|compare)$/.test(h))to="territory.html",h=h==="#compare"?h:"";
+if(to){if(l)p.set("lang",l);location.replace(to+(String(p)?"?"+p:"")+h);}})();
+</script>
 <title>Ochiq EcoAtlas</title>
 <meta name="description" content="The environment of Uzbekistan's 206 districts, in comparable numbers — water, land, air, hazards and biodiversity, in five languages.">
 <meta property="og:type" content="website">
@@ -9,9 +22,6 @@
 <meta property="og:url" content="https://sobirbe.github.io/ochiq-ecoatlas/">
 <meta property="og:image" content="https://sobirbe.github.io/ochiq-ecoatlas/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ochiq EcoAtlas">
-<meta name="twitter:description" content="The environment of Uzbekistan's 206 districts, in comparable numbers — water, land, air, hazards and biodiversity, in five languages.">
-<meta name="twitter:image" content="https://sobirbe.github.io/ochiq-ecoatlas/og.png">
 <link rel="canonical" href="https://sobirbe.github.io/ochiq-ecoatlas/">
 <link rel="alternate" hreflang="uz" href="https://sobirbe.github.io/ochiq-ecoatlas/?lang=uz">
 <link rel="alternate" hreflang="uz-Cyrl" href="https://sobirbe.github.io/ochiq-ecoatlas/?lang=uz-Cyrl">
@@ -19,14 +29,13 @@
 <link rel="alternate" hreflang="ru" href="https://sobirbe.github.io/ochiq-ecoatlas/?lang=ru">
 <link rel="alternate" hreflang="en" href="https://sobirbe.github.io/ochiq-ecoatlas/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://sobirbe.github.io/ochiq-ecoatlas/">
-<meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="assets/style.css?v=1.5.0&amp;nav=3">
-</head><body>
-<div id="chrome"></div>
-<main id="app"><h1>Ochiq EcoAtlas</h1><p>The environment of Uzbekistan’s 206 districts, in comparable numbers: water, land, air (including PM2.5), hazards and biodiversity, in five languages (Uzbek Latin, Uzbek Cyrillic, Karakalpak, Russian, English). 75 series, 42 in a district profile. <a href="plates.html">Atlas plates</a> · <a href="data.html">Data centre</a> · <a href="aral.html">Aral Sea plate</a></p></main>
-<div id="foot"></div>
-<noscript><p style="text-align:center">Ochiq EcoAtlas needs JavaScript for maps and profiles; data: <a href="data/registry.json">registry.json</a> · <a href="LICENSE-DATA.md">licences</a></p></noscript>
-<script src="assets/language.js?v=1.5.0&amp;nav=3"></script>
-<script src="assets/app.js?v=1.5.0&amp;nav=3"></script>
-<script>OIApp.page("index")</script>
+<meta name="theme-color" content="#1f4d3a">
+<link rel="stylesheet" href="assets/v2/fonts.css?v=2.0.0"><link rel="stylesheet" href="assets/v2/chrome.css?v=2.0.0"><link rel="stylesheet" href="assets/v2/v2.css">
+</head><body class="overview">
+<header id="chrome"></header>
+<main id="app"><h1>Ochiq EcoAtlas</h1><p>The environment of Uzbekistan's 206 districts, in comparable numbers — water, land, air, hazards and biodiversity, in five languages.</p></main>
+<footer id="foot"></footer>
+<noscript><p>Maps and profiles need JavaScript. Data: <a href="data/all_series.csv">all_series.csv</a>, <a href="data/all_series_codebook.csv">codebook</a>, <a href="LICENSE-DATA.md">licences</a>.</p></noscript>
+<script src="assets/language.js?v=2.0.0"></script><script src="assets/app.js?v=2.0.0"></script>
+<script src="assets/v2/core.js?v=2.0.0"></script><script src="assets/v2/overview.js?v=2.0.0"></script>
 </body></html>

@@ -938,7 +938,7 @@ function crossSection() {
     `<p class="report-intro">${esc(R("cross_intro"))}</p>` +
     (nb.length ? `<h3>${esc(R("neighbours_label"))}</h3>` +
       `<p class="report-intro">` + nb.map(g => g.split("+").map(c =>
-        `<a href="index.html?soato=${c}&report=analytical&lang=${LANG}">` +
+        `<a href="report.html?soato=${c}&report=analytical&lang=${LANG}">` +
         `${esc(OE.districtName(c))}</a>`).join(" + ")).join(" · ") + `</p>` +
       `<p class="report-intro">${esc(R("shared_eco", {n: nb.length,
         k: shared, eco: v1(ecoId)}))}</p>` +

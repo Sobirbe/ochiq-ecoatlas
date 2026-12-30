@@ -31,7 +31,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "1.5.0";  /* cache-busting, matches version.json */
+const BUILD = "2.0.0";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -795,7 +795,7 @@ function wireMapPaths(svg, selector = "path.district") {
     });
   });
 }
-const profileUrl = code => `index.html?soato=${code}&lang=${LANG}`;
+const profileUrl = code => `territory.html?soato=${code}&lang=${LANG}`;
 const pointNote = m => m.spatial_support === "point_station"
   ? `<br><small>${esc(T("point_map_note"))}</small>` : "";
 
@@ -872,6 +872,7 @@ const routes = [
     ["about_limits_t","#about_limits_t"],["about_update_t","#about_update_t"]]]
 ];
 function renderChrome(active) {
+  if (window.V2chrome) return window.V2chrome(active);
   const nav = routes.map(([title,page,items]) => {
     const current = items.some(([, ,target=page]) => active === target+".html");
     const links = items.map(([key, suffix, target=page]) => {
@@ -1585,7 +1586,7 @@ const LOC_TIP_IDS = ["pm25_exposure_population_weighted",
                      "population_context"];
 let locTipData = null, locTipPromise = null, locatorContext = "profile";
 const locatorUrl = code => locatorContext === "report"
-  ? `index.html?soato=${code}&report=analytical&lang=${LANG}`
+  ? `report.html?soato=${code}&report=analytical&lang=${LANG}`
   : profileUrl(code);
 function neighbourTip(code) {
   const d = locTipData && locTipData[code];
@@ -2092,7 +2093,7 @@ async function profile(code) {
     `<p class="backline"><a href="index.html?lang=${LANG}">${esc(T("back"))}</a></p>` +
     locatorHtml(title, regionCode, isDistrict) +
     (LANG === "kaa" ? `<p class="note">${esc(T("kaa_names_note"))}</p>` : "") +
-    `<p class="reportline"><a class="reportbtn" href="index.html?soato=${code}&report=analytical&lang=${LANG}">${esc(T("report_btn"))}</a> ` +
+    `<p class="reportline"><a class="reportbtn" href="report.html?soato=${code}&report=analytical&lang=${LANG}">${esc(T("report_btn"))}</a> ` +
     copyCitationHtml(`Sobir Shukurov (2026). Ochiq EcoAtlas — ${title} ` +
       `(${code}). Version ${BUILD}. ${SITE_URL}index.html?soato=${code}` +
       `&lang=${LANG}`) + `</p>` +
@@ -2773,7 +2774,7 @@ async function rankings() {
     yearSel.disabled = years.length < 2;
     for (const option of modeSel.options)
       if (["improvement", "deterioration"].includes(option.value)) option.disabled = years.length < 2;
-    $("main-menu").querySelectorAll('[data-page="rankings"] a').forEach(a => {
+    document.querySelectorAll('#main-menu [data-page="rankings"] a').forEach(a => {
       const mode = new URL(a.href).searchParams.get("mode");
       a.setAttribute("aria-disabled", String(years.length < 2 && ["improvement","deterioration"].includes(mode)));
     });
@@ -2920,7 +2921,7 @@ async function rankings() {
   indSel.addEventListener("change", () => { sortKey = "rank"; sortDir = 1; yearSel.value = ""; render(); });
   regSel.addEventListener("change", render);
   modeSel.addEventListener("change", render);
-  $("main-menu").querySelectorAll('[data-page="rankings"] a').forEach(a => {
+  document.querySelectorAll('#main-menu [data-page="rankings"] a').forEach(a => {
     a.addEventListener("click", e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       const mode = new URL(a.href).searchParams.get("mode");
@@ -3758,13 +3759,14 @@ function aboutPage() {
 /* Ecological-only report builder, lazy-loaded on
    ?soato=<code>&report=analytical so profiles stay light. */
 window.OE = {
+  loadCore, registry: () => REGISTRY, aral: () => ARAL, sourceShort, experimental,
   T, LANG, esc, fmt, fmtVal, fmtInd, BUILD, loadText, pickName,
   locale: () => LOCALES[LANG] || "en-GB",
   names: () => NAMES, geo: () => GEO,
   meta, series, loadJSON, indLabel, unitLabel, periodOf, whenLabel,
-  latest, latestAll, points, resolveKey, mapValue, median, groupValues, experimental,
+  latest, latestAll, points, resolveKey, mapValue, median, groupValues,
   isCategorical, catLabel, geoBadge, districtName, regionName,
-  sourceShort, periodLine, sourcesUrl, sourcesLink, authorshipLink, noteLine,
+  periodLine, sourcesUrl, sourcesLink, authorshipLink, noteLine,
   profileUrl, locatorUrl, renderChrome, locatorHtml, drawLocator,
   drawChoropleth,
   featCentroid, gwChartSvg,

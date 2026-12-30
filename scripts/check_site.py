@@ -362,7 +362,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "1.5.0", "version 1.5.0 district report")
+check(ver["version"] == "2.0.0", "version 2.0.0 district report")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -658,22 +658,22 @@ for _page in ["index.html", "plates.html", "rankings.html", "analysis.html", "da
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=1.5.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=2.0.0" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
 check("Sitemap:" in text("robots.txt")
-      and text("sitemap.xml").count("<url>") == 9
+      and text("sitemap.xml").count("<url>") == 11
       and "unep.html" in text("sitemap.xml")
       and "about.html" in text("sitemap.xml"),
-      "robots.txt + sitemap.xml (9 pages, hreflang alternates)")
+      "robots.txt + sitemap.xml (11 pages, hreflang alternates)")
 check(":focus-visible" in css and "#8899aa" not in css
       and "min-height:32px" not in css and "min-height:36px" not in css,
       "focus outline visible, AA greys, 44px targets")
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "1.5.0"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "2.0.0"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -723,7 +723,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "1.5.0", "manifest version 1.5.0 (regenerated)")
+check(_man["version"] == "2.0.0", "manifest version 2.0.0 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -952,10 +952,10 @@ with _tf.TemporaryDirectory() as _td:
     check(_n == 1030 and len(_pages) == 1030,
           f"static district pages 206x5=1030 ({len(_pages)})")
     _sm = open(os.path.join(_td, "sitemap.xml"), encoding="utf-8").read()
-    check(_sm.count("<url>") == 1039 and "district/nukus-city.html" in _sm
+    check(_sm.count("<url>") == 1041 and "district/nukus-city.html" in _sm
           and "authorship.html" in _sm and "unep.html" in _sm
           and 'hreflang="kaa"' in _sm and "about.html" in _sm,
-          "sitemap 1039 urls with hreflang + about")
+          "sitemap 1041 urls with hreflang + about")
     _uz = open(os.path.join(_td, "district", "kumkurgan-district.html"),
                encoding="utf-8").read()
     check("Qumqörğon" in _uz and "report=analytical" in _uz
@@ -990,8 +990,8 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=1.5.0' in _uz
-          and 'assets/style.css?v=1.5.0' in _uz
+          and 'assets/locator.js?v=2.0.0' in _uz
+          and 'assets/style.css?v=2.0.0' in _uz
           and "#src-" not in _uz
           and "ACAG" not in _uz and "Manba:" not in _uz
           and "#sources" in _uz and "../authorship.html?lang=uz" in _uz
@@ -1238,7 +1238,7 @@ check("OE.periodLine(m)" in _report and "OE.noteLine(m)" in _report
 _bsd = text("scripts/build_static_districts.py")
 check("source_short" not in _bsd and "#src-" not in _bsd
       and "#sources" in _bsd
-      and "caveat_" in _bsd and "?v=1.5.0" in _bsd,
+      and "caveat_" in _bsd and "?v=2.0.0" in _bsd,
       "static pages period + caveat, one Sources link, no source names")
 _env_head = _env.splitlines()[0]
 check(_env_head.endswith("source_short,source,licence"),
@@ -1255,11 +1255,11 @@ check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
       and "## 1.1.0" in text("CHANGELOG.md")
       and "CHANGELOG.md" in _stage_src,
       "CHANGELOG 1.2.0 + 1.1.1 + 1.1.0 present and staged")
-check(full["version"] == "1.5.0"
-      and "1.5.0" in text("CITATION.cff")
-      and "version 1.5.0" in _lic
+check(full["version"] == "2.0.0"
+      and "2.0.0" in text("CITATION.cff")
+      and "version 2.0.0" in _lic
       and ver.get("citations_v094"),
-      "canonical registry/CITATION/LICENSE-DATA at 1.5.0")
+      "canonical registry/CITATION/LICENSE-DATA at 2.0.0")
 
 # --- Rankings guard (v0.9.3) ---
 _rankable = [i for i in inds if i.get("rankable") is not False
@@ -1365,7 +1365,7 @@ check('name="author" content="Sobir Shukurov"' in _auth_html
       and 'rel="canonical" href="https://sobirbe.github.io/ochiq-ecoatlas/authorship.html"' in _auth_html
       and 'hreflang="uz-Cyrl"' in _auth_html
       and 'hreflang="kaa"' in _auth_html
-      and "?v=1.5.0" in _auth_html
+      and "?v=2.0.0" in _auth_html
       and 'OIApp.page("authorship")' in _auth_html
       and _auth_html.count("<h1>") == 1,
       "authorship.html shell: author meta, ORCID, canonical/hreflang, one h1")
@@ -1442,7 +1442,7 @@ for _needle, _msg in [
         ("check restricted or commercial terms before reuse",
          "check restricted/commercial terms"),
         ("Sobir Shukurov (2026)", "suggested citation author/year"),
-        ("Version 1.5.0", "suggested citation version"),
+        ("Version 2.0.0", "suggested citation version"),
         ("Send corrections via GitHub Issues", "corrections via issues")]:
     check(_needle in _auth_en, f"authorship rights text: {_msg}")
 check("authorship.html" in _stage_src
@@ -1454,15 +1454,15 @@ _cff = text("CITATION.cff")
 check('family-names: "Shukurov"' in _cff
       and 'given-names: "Sobir"' in _cff
       and "https://orcid.org/0000-0002-2561-3589" in _cff
-      and 'version: "1.5.0"' in _cff
-      and 'date-released: "2026-12-29"' in _cff
+      and 'version: "2.0.0"' in _cff
+      and 'date-released: "2026-12-30"' in _cff
       and "no personal author credit" not in _cff,
       "CITATION.cff author/ORCID/version")
 check("Sobir Shukurov (2026)" in _lic and "authorship.html" in _lic
       and "Sobir Shukurov is the author, editor and" in text("README.md")
       and ver.get("authorship", {}).get("author") == "Sobir Shukurov"
       and ver.get("authorship", {}).get("orcid") == "0000-0002-2561-3589"
-      and ver.get("static_district_pages", {}).get("sitemap_urls") == 1039,
+      and ver.get("static_district_pages", {}).get("sitemap_urls") == 1041,
       "LICENSE-DATA/README/version authorship consistency")
 
 
@@ -1479,7 +1479,7 @@ check(_unep_html.count("<h1>") == 1
       and 'hreflang="uz-Cyrl"' in _unep_html
       and 'hreflang="kaa"' in _unep_html
       and "og:image" in _unep_html and "twitter:card" in _unep_html
-      and "?v=1.5.0" in _unep_html
+      and "?v=2.0.0" in _unep_html
       and 'OIApp.page("unep")' in _unep_html
       and 'name="author"' not in _unep_html
       and "plates.html" in _unep_html
@@ -1550,8 +1550,8 @@ for _gone in ["table05", "table07"]:
 check('"unep.html"' in _stage_src
       and "table05_built_up_area_region" in _stage_src
       and "table07_aral_withdrawal_limits_by_country" in _stage_src
-      and "1039 urls" in _stage_src
-      and '"unep.html"' in _bsd and "2026-12-29" in _bsd,
+      and "1041 urls" in _stage_src
+      and '"unep.html"' in _bsd and "2026-12-30" in _bsd,
       "staging/sitemap include unep, exclusions unchanged")
 # Display columns: no raw QA/basin-note, scope omissions honoured.
 _cols = re.findall(r'\["([a-z0-9_]+)", "(?:col_[a-z0-9_]+)",', _unep_js)
@@ -1642,7 +1642,7 @@ check(".unep-tablewrap{" in css and "position:sticky" in css
       and 'tabindex="0" role="region"' in _unep_js
       and 'scope="row"' in _unep_js and 'scope="col"' in _unep_js,
       "unep accessible tables, sticky, hash/print behaviour")
-check(lang_js.count("1.5.0") >= 10 and "Versiya 1.2.0" not in lang_js
+check(lang_js.count("2.0.0") >= 10 and "Versiya 1.2.0" not in lang_js
       and "Версия 1.2.0" not in lang_js,
       "authorship citation version current in all languages")
 check(ver.get("unep_tables", {}).get("tables") == 14
@@ -1661,14 +1661,14 @@ import csv as _csv, io as _io
 _cat = load("data/catalogue.json")
 _rel = load("data/release_history.json")
 check(_cat["schema_version"] == 1
-      and _cat["catalogue_version"] == "1.5.0"
+      and _cat["catalogue_version"] == "2.0.0"
       and _cat["release_date"] == ver["date"]
       and _cat["scope"] == {"ecological": 70, "allowed_context": 5,
                              "total": 75, "rule": _cat["scope"]["rule"]}
       and len(_cat["languages"]) == 5
       and "native review pending" in _cat["languages"][2]["status"]
       and _cat["changelog"] == _rel["releases"]
-      and _rel["releases"][0]["version"] == "1.5.0",
+      and _rel["releases"][0]["version"] == "2.0.0",
       "catalogue schema/version/date/scope/languages/changelog")
 check(_cat["boundary"]["status"] == "candidate_not_official"
       and _cat["boundary"]["vintage_date"] is None
@@ -1708,7 +1708,7 @@ for _r in _cat["series"]:
             and _r["coverage"]["geographies_total"] > 0
             and _r["citation"].startswith("Sobir Shukurov (2026)")
             and "#src-" + _r["id"] in _r["citation"]
-            and "Version 1.5.0" in _r["citation"]):
+            and "Version 2.0.0" in _r["citation"]):
         _passport_bad.append(_r["id"] + ":fields")
     for _f in (_r["method"]["calculation"], _r["update"]["frequency"],
                _r["update"]["path"]):
@@ -1837,10 +1837,10 @@ check("not an uncertainty" in _sens["method"]
       and _sens["hazards"]["heat_waves"]["views"]["baseline"]
           ["components"]["summer_lst_2025_c"]["groups_with_data"] == 177,
       "Plate IX component coverage/sensitivity labelled descriptive")
-check("## 1.5.0" in text("CHANGELOG.md")
+check("## 2.0.0" in text("CHANGELOG.md")
       and "## 1.3.0" in text("CHANGELOG.md")
       and ver.get("benchmark_c", {}).get("catalogue")
-      and "Version 1.5.0" in text("README.md"),
+      and "Version 2.0.0" in text("README.md"),
       "version/docs v1.5.0 + Phase C history consistency")
 
 
@@ -1895,8 +1895,8 @@ check(_report.index("levelsSection()") <
       "evidence summary before core argument")
 # About page and homepage navigation
 _about_html = text("about.html")
-check('OIApp.page("about")' in _about_html
-      and "?v=1.5.0" in _about_html
+check('assets/v2/about.js' in _about_html
+      and "?v=2.0.0" in _about_html
       and "Sobir" not in _about_html,
       "about.html shell, no author name")
 for _needle, _msg in [
@@ -1970,6 +1970,18 @@ check('"about.html",' in _stage_src,
       "about.html staged")
 
 
+# 2.0: five destinations, shared core, 1.x addresses redirected.
+for _p, _j in [("index.html", "overview"), ("atlas.html", "atlas"),
+               ("territory.html", "territory"), ("data.html", "data"),
+               ("about.html", "about")]:
+    check(f"assets/v2/{_j}.js" in text(_p) and "assets/v2/core.js" in text(_p),
+          f"2.0 page {_p} wired")
+_core = text("assets/v2/core.js")
+check(all(_i["id"] in _core or _i["id"].startswith("cmip6_")
+          for _i in load("data/registry.json")["indicators"]),
+      "2.0 theme map names every published series")
+check('"report.html"' in text("index.html") and "p.set(\"soato\",s)" in text("index.html"),
+      "1.x profile, report and map links redirected")
 import subprocess  # noqa: E402
 check(subprocess.run([sys.executable, "-B",
                       os.path.join(ROOT, "scripts/build_full_export.py"),

@@ -14,8 +14,8 @@ const check = (cond, msg) => {
 
 const ver = json("version.json"), cat = json("data/catalogue.json"),
       reg = json("data/registry.json");
-check(ver.version === "1.5.0" && cat.catalogue_version === "1.5.0"
-  && cat.changelog[0].version === "1.5.0", "version 1.5.0");
+check(ver.version === "2.0.0" && cat.catalogue_version === "2.0.0"
+  && cat.changelog[0].version === "2.0.0", "version 2.0.0");
 
 /* Report themes cover all 75 series exactly once. */
 const report = read("assets/report.js");
@@ -56,7 +56,7 @@ check(!report.includes("irrigated_share_of_agricultural_land_pct"),
 
 /* About page + update policy. */
 const app = read("assets/app.js"), lang = read("assets/language.js");
-check(read("about.html").includes('OIApp.page("about")')
+check(read("about.html").includes('assets/v2/about.js')
   && !read("about.html").includes("Sobir"), "about.html shell");
 for (const needle of ["function aboutPage()", 'kind === "about"',
                       "home_lead", "about.html?lang=${LANG}",

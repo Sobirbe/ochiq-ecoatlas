@@ -8,8 +8,8 @@
   "ru": "Окружающая среда и климат районов и регионов Узбекистана",
   "en": "Environment and climate of Uzbekistan's districts and regions"
  },
- "version": "1.5.0",
- "generated": "2026-12-29 v1.5.0 Corrected map scales, PM2.5 exposure and population weights, Namangan aggregation, ranking labels and CSV filters, hotspot methods and spatial exclusions. No observation values changed.",
+ "version": "2.0.0",
+ "generated": "2026-12-30 v2.0.0 New interface with five destinations (Overview, Atlas, Territories, Data, About), comparison of up to four territories, selection and export to CSV, Excel, JSON and GeoJSON, one complete data file with codebook, and region values summarised from districts. 50 data-type labels corrected. No observation values changed.",
  "status": "pre-release registry: 6 carry-over + 69 published = 75 series on Ochiq EcoAtlas; 15 removed_optimisation and 26 removed_scope (v0.9.0, files retained in repo, not deployed), 13 candidate_later, 2 gap; 131 registered",
  "languages": [
   "uz-Latn",

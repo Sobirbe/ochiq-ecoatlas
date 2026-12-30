@@ -1,0 +1,25 @@
+/* Column names for the wide tables: at most 24 characters, so Stata
+   (32) and EViews (24) keep them. Listed in the codebook. */
+window.V2VARS = {
+protected_areas: "protected_kha", forest_area: "forest_kha", vegetation_fraction_sentinel: "veg_cover", vegetation_change: "veg_change",
+summer_lst_population_weighted: "lst_summer", climatic_water_deficit: "water_deficit", surface_water_extent_share: "water_ever", surface_water_permanent_share: "water_perm",
+baseline_water_stress: "water_stress", aral_sea_remaining_water_area_kravtsova_2005: "aral_kravtsova", aral_sea_remaining_water_area_chang_2025: "aral_chang", aral_exposed_bed_area: "aral_exposed",
+flood_risk_score: "flood_score", tree_cover_ge30_share_2000: "tree_2000", tree_cover_loss_share_2001_2025: "tree_loss", land_degradation_share_sdg1531: "land_degr",
+soil_salinity_share_ece_gt4: "salinity", soc_stock_0_30cm: "soc_stock", biodiversity_intactness_msa: "msa", landslide_susceptibility_high_share: "landslide",
+pm25_exposure_population_weighted: "pm25", population_context: "population", district_area_context: "area_km2",
+landcover_bare_share_esri: "lc_bare", landcover_flooded_vegetation_share_esri: "lc_floodveg", landcover_rangeland_share_esri: "lc_rangeland", landcover_snow_ice_share_esri: "lc_snow", landcover_trees_share_esri: "lc_trees", landcover_water_share_esri: "lc_water",
+flood_hazard_undefended_10y_area_share: "flood_10y", flood_hazard_undefended_100y_area_share: "flood_100y", flood_hazard_undefended_500y_area_share: "flood_500y", flood_hazard_undefended_100y_depth_ge1m_area_share: "flood_100y_1m",
+lake_reservoir_area_share_hydrolakes: "lake_share", lake_reservoir_count_hydrolakes: "lake_count",
+cams_aerosol_optical_depth_mean_annual_point: "aod", cams_dust_concentration_mean_annual_point: "dust_conc", cams_dust_days_daily_mean_gt100ug_annual_point: "dust_days_100", cams_dust_days_daily_mean_gt50ug_annual_point: "dust_days_50",
+cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point: "days20mm_2031_50", cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point: "days20mm_1995_2014",
+cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point: "dryspell_2031_50", cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point: "dryspell_1995_2014",
+cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point: "rx1day_2031_50", cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point: "rx1day_1995_2014",
+cmip6_precipitation_annual_2041_2060_ssp245_nex: "pr_2041_60_ssp245", cmip6_precipitation_annual_2041_2060_ssp585_nex: "pr_2041_60_ssp585", cmip6_precipitation_annual_historical_1995_2014_nex: "pr_1995_2014",
+cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex: "pr_chg_mm_ssp245", cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex: "pr_chg_mm_ssp585",
+cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex: "pr_chg_pct_ssp245", cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex: "pr_chg_pct_ssp585",
+elevation_max_copernicus_dem_glo90: "elev_max", elevation_mean_copernicus_dem_glo90: "elev_mean", elevation_min_copernicus_dem_glo90: "elev_min",
+era5_air_temperature_mean_annual_point_context: "era5_tmean", era5_precipitation_annual_point: "era5_precip", era5_precipitation_normal_1991_2020_point: "era5_precip_normal",
+era5_reference_evapotranspiration_et0_annual_point: "era5_et0", era5_reference_evapotranspiration_et0_normal_1991_2020_point: "era5_et0_normal", era5_soil_moisture_0_7cm_annual_point: "soilm_0_7", era5_soil_moisture_7_28cm_annual_point: "soilm_7_28",
+koppen_geiger_dominant_class_share_1991_2020: "koppen_sh_1991_2020", koppen_geiger_dominant_class_share_2041_2070_ssp245: "koppen_sh_2041_70", koppen_geiger_dominant_class_1991_2020: "koppen_1991_2020", koppen_geiger_dominant_class_2041_2070_ssp245: "koppen_2041_70",
+slope_mean_250m_copernicus_dem_glo90: "slope_mean", slope_share_ge15deg_250m_copernicus_dem_glo90: "slope_ge15", ecoregion_dominant_share: "ecoregion_share", ecoregion_dominant_name: "ecoregion",
+chelsa_temperature_january_1981_2010: "chelsa_t_jan", chelsa_temperature_july_1981_2010: "chelsa_t_jul", chelsa_precipitation_january_1981_2010: "chelsa_p_jan", chelsa_precipitation_july_1981_2010: "chelsa_p_jul", groundwater_storage_anomaly_g3p: "groundwater"};

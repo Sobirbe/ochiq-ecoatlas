@@ -71,7 +71,7 @@
   "full_once": "data.html #about + #sources per-series full source/licence/URLs",
   "instruction": "owner: do not show source below every indicator (e.g. PM2.5, water deficit, biodiversity); show in About/Data"
  },
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "district_groups_grid_aggregated": 205,
  "district_report_v140": {
   "about_page": "about.html (five languages, discreet homepage/footer link, nav unchanged)",
@@ -205,9 +205,9 @@
   "languages": 5,
   "optimisation": "v0.9.0 Douglas-Peucker locator paths (nation 0.75, region 0.75, district 0.5 panel units), integer coordinates, fill classes, inset data attributes dropped, data-open/data-tap hoisted to district panel; all locator links/titles/aria-labels kept",
   "pages": 1030,
-  "sitemap_urls": 1039
+  "sitemap_urls": 1041
  },
- "status": "v1.5.0 (2026-12-29) Corrected map scales, PM2.5 exposure and population weights, Namangan aggregation, ranking labels and CSV filters, hotspot methods and spatial exclusions. No observation values changed. Previous release: v1.4.0 (2026-12-29): detailed district ecological report — all 75 series in seven themes under three labelled evidence levels (1 district, 2 containing region/basin/ecoregion/named place, 3 national; levels 2/3 never a district measurement, never allocated), per-district evidence counts, UNEP (2025) region/basin/national context rows on exact region match only (acknowledged, linked, not copied wholesale), cross-boundary neighbours/shared ecoregion, risks/assets, dynamic data gaps, evidence table + CSV with evidence_level; About page (about.html) in five languages with homepage lead and update policy (annual 20, periodic 13, static 13, normal 11, scenario 11, historical 7; Monday monitor read-only, run #6 failed 2026-12-28 not green, rerun needed); passport/catalogue cadence/trigger/reference-period/status; rankings deterioration comparator fix; HighResMIP 2031-2050 RCP8.5-like labels corrected; dead World Bank catalogue search URL replaced by direct file URL; check_sources 502/503/504 warning. Scope unchanged: 70 ecological + 5 context. Analytical report deep link report=analytical. Includes v0.9.2 rankings and v0.9.1 citations foundations.",
+ "status": "v2.0.0 (2026-12-30) New interface with five destinations (Overview, Atlas, Territories, Data, About), comparison of up to four territories, selection and export to CSV, Excel, JSON and GeoJSON, one complete data file with codebook, and region values summarised from districts. 50 data-type labels corrected. No observation values changed. Previous release: v1.5.0 (2026-12-29) Corrected map scales, PM2.5 exposure and population weights, Namangan aggregation, ranking labels and CSV filters, hotspot methods and spatial exclusions. No observation values changed. Previous release: v1.4.0 (2026-12-29): detailed district ecological report — all 75 series in seven themes under three labelled evidence levels (1 district, 2 containing region/basin/ecoregion/named place, 3 national; levels 2/3 never a district measurement, never allocated), per-district evidence counts, UNEP (2025) region/basin/national context rows on exact region match only (acknowledged, linked, not copied wholesale), cross-boundary neighbours/shared ecoregion, risks/assets, dynamic data gaps, evidence table + CSV with evidence_level; About page (about.html) in five languages with homepage lead and update policy (annual 20, periodic 13, static 13, normal 11, scenario 11, historical 7; Monday monitor read-only, run #6 failed 2026-12-28 not green, rerun needed); passport/catalogue cadence/trigger/reference-period/status; rankings deterioration comparator fix; HighResMIP 2031-2050 RCP8.5-like labels corrected; dead World Bank catalogue search URL replaced by direct file URL; check_sources 502/503/504 warning. Scope unchanged: 70 ecological + 5 context. Analytical report deep link report=analytical. Includes v0.9.2 rankings and v0.9.1 citations foundations.",
  "unep_tables": {
   "chapters": 6,
   "geography": "region/country/basin/city/named area only; never district; not in registry, profiles, rankings or report",
@@ -227,5 +227,5 @@
   "source": "UNEP Atlas of Environmental Change — Republic of Uzbekistan (2025)",
   "tables": 14
  },
- "version": "1.5.0"
+ "version": "2.0.0"
 }
