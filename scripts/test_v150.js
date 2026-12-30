@@ -19,7 +19,7 @@ function setup(lang, query = "") {
       ? [pm, "soil_salinity_share_ece_gt4"].map(hs=>({dataset:{hs},addEventListener(){}})) : []};
   const hooks = {};
   const context = vm.createContext({document, window:{addEventListener(name, cb){hooks[name]=cb;}},
-    location:new URL("https://example.org/?lang="+lang+query), history:{replaceState(){}},
+    location:new URL("https://example.org/?lang="+lang+query), history:{replaceState(_state,_title,url){context.location=new URL(url);}},
     localStorage:{getItem(){}}, URL:CaptureURL, URLSearchParams, Blob, setTimeout(){},
     fetch:async path=>({ok:true, json:()=>JSON.parse(read(path.split("?")[0]))})});
   el("hs-type").value="relative"; el("hs-mode").value="contemporary";
@@ -30,7 +30,7 @@ function setup(lang, query = "") {
       'window.OEReport = {render, region(m,s){REGION="1714"; IS_DISTRICT=false; return compute(m,s);}};');
     vm.runInContext(source,context,{filename:asset+".js"});
   }
-  return {el, w:context.window, show(view){
+  return {el, w:context.window, url:()=>context.location, show(view){
     context.location.hash=view;
     hooks.hashchange();
   }, csv:async id=>{
@@ -39,7 +39,7 @@ function setup(lang, query = "") {
 }
 async function check(){
   for (const lang of ["uz","uz-Cyrl","kaa","ru","en"]) {
-    const {el,w,csv,show}=setup(lang);
+    const {el,w,csv,show,url}=setup(lang);
     await w.OIApp.page("analysis");
     const nav = el("chrome").innerHTML;
     assert.equal((nav.match(/class="nav-group"/g)||[]).length,6);
@@ -63,6 +63,29 @@ async function check(){
     const rows=a.slice(1).map(r=>r.slice(1,-1).split('","'));
     assert.equal(rows.reduce((a,r)=>a+r[6]*r[8],0),11716800);
     assert.match(el("an-body").innerHTML,/29[.,]2 /);
+    const custom=setup(lang,"&threshold=20#exposure");
+    await custom.w.OIApp.page("analysis");
+    assert.equal(custom.el("an-threshold").value,"20");
+    assert.match(custom.el("an-body").innerHTML,/178\/205/);
+    const customRows=(await custom.csv("an-download")).slice(1).map(r=>r.slice(1,-1).split('","'));
+    assert.equal(customRows.reduce((sum,r)=>sum+r[6]*r[8],0),34784300);
+    el("an-threshold").value="0";
+    await el("an-threshold").change();
+    assert.equal(url().searchParams.get("threshold"),"0");
+    el("an-threshold").value="";
+    await el("an-threshold").change();
+    assert.equal(url().searchParams.has("threshold"),false);
+    assert.equal(el("an-threshold").value,"33.23");
+    const ctx=vm.createContext({window:{OI:{lang}}});
+    vm.runInContext(read("assets/source-text.js"),ctx);
+    for(const r of JSON.parse(read("data/catalogue.json")).series){
+      for(const value of [r.scenario,r.coverage.note,r.known_limitations,r.update.path,
+          r.method.calculation,r.method.aggregation,r.method.denominator,r.method.weighting]){
+        if (!value) continue;
+        const translated=ctx.window.OESourceText(value);
+        assert.equal(translated===value,lang==="en",r.id+" "+lang+" "+value);
+      }
+    }
     if (lang !== "en") continue;
     assert.match(el("an-body").innerHTML,/11,716,800/);
     for(const mode of ["absolute","mixed","relative"]){

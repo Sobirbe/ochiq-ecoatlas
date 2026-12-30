@@ -968,24 +968,52 @@ function wireSearch(input, box) {
       sub: T("region"),
       hay: norm([r.name_uz_lat, r.name_uz_cyrl, r.name_ru, r.name_en, r.name_kaa_lat, r.code].join(" "))})),
   ];
+  let active = -1;
+  const reset = () => {
+    active = -1;
+    input.removeAttribute("aria-activedescendant");
+    input.setAttribute("aria-expanded", "false");
+    box.innerHTML = "";
+  };
   input.addEventListener("keydown", e => {
-    if (e.key === "Escape") { box.innerHTML = "";
-      input.setAttribute("aria-expanded", "false"); }
+    if (e.isComposing) return;
+    if (e.key === "Escape" && box.firstChild) {
+      e.preventDefault();
+      reset();
+      return;
+    }
+    const options = box.querySelectorAll("[data-code]");
+    if (!options.length) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      options[Math.max(0, active)].click();
+      return;
+    }
+    if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+    e.preventDefault();
+    const step = e.key === "ArrowDown" ? 1 : -1;
+    active = active < 0 ? (step > 0 ? 0 : options.length - 1)
+      : (active + step + options.length) % options.length;
+    options.forEach((option, i) => option.setAttribute("aria-selected", String(i === active)));
+    input.setAttribute("aria-activedescendant", options[active].id);
+    options[active].scrollIntoView({block: "nearest"});
   });
   input.addEventListener("input", () => {
+    reset();
     const q = norm(input.value);
-    if (q.length < 2) { box.innerHTML = ""; input.setAttribute("aria-expanded","false"); return; }
+    if (q.length < 2) return;
     const hits = entries.filter(e => e.hay.includes(q)).slice(0, 8);
     input.setAttribute("aria-expanded", String(hits.length > 0));
-    box.innerHTML = hits.length ? `<div class="searchresults" role="listbox">` + hits.map(e =>
-      `<button type="button" role="option" data-code="${e.code}">${esc(e.name)} <span class="sub">${esc(e.sub)}</span></button>`).join("") + `</div>`
-      : `<div class="searchresults"><button type="button" disabled>${esc(T("no_results"))}</button></div>`;
-    box.querySelectorAll("button").forEach(b =>
+    box.innerHTML = hits.length ? hits.map(e =>
+      `<button type="button" role="option" aria-selected="false" id="place-${e.code}" data-code="${e.code}">${esc(e.name)} <span class="sub">${esc(e.sub)}</span></button>`).join("")
+      : `<button type="button" role="option" disabled>${esc(T("no_results"))}</button>`;
+    box.querySelectorAll("[data-code]").forEach(b =>
       b.addEventListener("click", () => location.href = profileUrl(b.dataset.code)));
   });
 }
 const searchHtml = () =>
-  `<div class="searchwrap"><input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qbox" placeholder="${esc(T("search_ph_short"))}" aria-label="${esc(T("search_ph"))}"><div id="qbox"></div></div>`;
+  `<div class="searchwrap"><input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qbox" placeholder="${esc(T("search_ph_short"))}" aria-label="${esc(T("search_ph"))}"><div id="qbox" class="searchresults" role="listbox" aria-label="${esc(T("search_ph_short"))}"></div></div>`;
+
 
 /* ---------- indicator card ---------- */
 function trendSvg(pts, unit, breakYear) {
@@ -3067,6 +3095,11 @@ function markView(view) {
     else a.removeAttribute("aria-current");
   });
 }
+function sourceCode(value) {
+  if (!value) return "";
+  const key = "src_" + value;
+  return T(key) === key ? value : T(key);
+}
 async function analysis() {
   renderChrome("analysis.html");
   document.title = `${T("analysis_title")} — ${T("site_name")}`;
@@ -3121,9 +3154,16 @@ async function analysis() {
   const indSel = $("an-ind");
   indSel.value = [...indSel.options].some(o => o.value === qs.get("indicator"))
     ? qs.get("indicator") : "pm25_exposure_population_weighted";
+  // A custom cutoff belongs to the selected indicator, including zero.
+  const thrInput = $("an-threshold");
+  const cutoff = qs.get("threshold");
+  if ((!qs.has("indicator") || qs.get("indicator") === indSel.value) &&
+      cutoff && cutoff.trim() && Number.isFinite(Number(cutoff)))
+    thrInput.value = String(Number(cutoff));
   let lastCsv = "", analysisRequest = 0;
   async function renderInequality() {
-    syncUrl({indicator:indSel.value === "pm25_exposure_population_weighted" ? null : indSel.value});
+    syncUrl({indicator:indSel.value === "pm25_exposure_population_weighted" ? null : indSel.value,
+      threshold: thrInput.value || null});
     const request = ++analysisRequest;
     lastCsv = ""; $("an-download").disabled = true;
     $("an-body").innerHTML = "";
@@ -3137,7 +3177,6 @@ async function analysis() {
     if (!st) { $("an-body").textContent = T("no_data"); return; }
     const {year, weights: pop} = populationWeights(s, population);
     const area = latestAll(areas);
-    const thrInput = $("an-threshold");
     if (thrInput.value === "") thrInput.value = String(Number(st.p75.toPrecision(15)));
     const thr = Number(thrInput.value);
     if (!Number.isFinite(thr)) return;
@@ -3213,6 +3252,14 @@ async function analysis() {
     const yrs = String(periodOf(m) || m.period || "")
       .match(/\d{4}/g);
     return yrs ? Math.max(...yrs.map(Number)) : null; };
+  const hsFields = [...document.querySelectorAll("[data-hs]")];
+  const defaultHs = hsFields.filter(el => el.checked).map(el => el.dataset.hs).join(",");
+  const selected = (qs.get("hs") || "").split(",");
+  if (qs.get("hs") === "none" || selected.some(id => hotspotIds.includes(id)))
+    hsFields.forEach(el => el.checked = selected.includes(el.dataset.hs));
+  for (const key of ["hs-type", "hs-mode"]) {
+    if ([...$(key).options].some(o => o.value === qs.get(key))) $(key).value = qs.get(key);
+  }
   let hsToken = 0;
   async function renderHotspots() {
     const token = ++hsToken;
@@ -3220,6 +3267,10 @@ async function analysis() {
     const mode = $("hs-mode").value;
     let chosen = [...document.querySelectorAll("[data-hs]:checked")]
       .map(el => el.dataset.hs);
+    // Save the explicit choices before period and threshold rules filter them.
+    syncUrl({"hs-mode": mode === "contemporary" ? null : mode,
+      "hs-type": $("hs-type").value === "relative" ? null : $("hs-type").value,
+      hs: chosen.join(",") === defaultHs ? null : chosen.join(",") || "none"});
     const excludedByMode = [];
     if (mode !== "all") chosen = chosen.filter(id => {
       const end = periodEnd(meta(id));
@@ -3348,7 +3399,7 @@ async function analysis() {
     `<th>${esc(T("refresh_status"))}</th></tr></thead><tbody>` +
     REGISTRY.indicators.map(m => `<tr><td><a href="${sourcesUrl(m.id)}">${esc(indLabel(m))}</a></td>` +
       `<td>${esc(periodOf(m))}</td><td>${esc(T("conf_" + (m.evidence_quality || "medium")))}</td>` +
-      `<td>${esc(m.dataset_type || "")} · ${esc(m.expected_update_frequency || "")}</td></tr>`)
+      `<td>${esc(sourceCode(m.dataset_type))} · ${esc(sourceCode(m.expected_update_frequency))}</td></tr>`)
       .join("") + `</tbody></table></div>`;
   await renderInequality();
   await renderHotspots();
@@ -3366,6 +3417,24 @@ async function dataCentre() {
   const field = (label, value) =>
     `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
   const textField = (label, value) => field(label, esc(nr(value)));
+  const translate = window.OESourceText || (value => value);
+  const alternatives = new Map([
+    ["https://doi.org/10.1038/s41597-023-02549-6", "https://www.nature.com/articles/s41597-023-02549-6.pdf"],
+    ["https://doi.org/10.1093/biosci/bix014", "https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017"]
+  ]);
+  function sourceLinks(urls) {
+    const link = (url, label) =>
+      `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">` +
+      `<strong>${esc(T(label))} ↗</strong> ${esc(url)}</a>`;
+    return (urls || []).filter(url => url.startsWith("https://")).map(url => {
+      let html = link(url, "src_external");
+      if (alternatives.has(url)) html += link(alternatives.get(url), "src_alternative");
+      if (url.startsWith("https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/"))
+        html += link(url.replace("raw.githubusercontent.com", "github.com")
+          .replace("/main/", "/blob/main/"), "src_github_file");
+      return html;
+    }).join("") || esc(T("not_recorded"));
+  }
   function passportHtml(m) {
     const r = records[m.id];
     if (!r) return "";
@@ -3387,33 +3456,33 @@ async function dataCentre() {
         `<code>${esc(info.sha256)}</code>)` : esc(T("not_recorded"));
     return `<details class="passport"><summary>${esc(T("passport"))}</summary>` +
       `<dl class="passport-fields">` +
+      field(T("source") + " URL", `<div class="source-links">${sourceLinks(r.source_urls)}</div>`) +
       textField(T("definition_label"),
         r.definition && (r.definition[langKey] || r.definition.en)) +
       textField(T("scope_label"), T("scope_" + r.scope_class)) +
       field(T("col_unit"), esc(unitLabel(m)) +
         ` <span class="meta">(${esc(m.unit)})</span>`) +
       textField(T("direction_label"), dirLabel(m)) +
-      field(T("col_geo"), esc(T("geo_" + m.spatial_support)) +
-        ` <span class="meta">(${esc(m.spatial_support)})</span>`) +
-      textField(T("measurement_label"), r.measurement_type) +
-      textField(T("col_period"), m.period) +
-      textField(T("temporal_label"), r.temporal_support) +
-      textField(T("dataset_type_label"), r.dataset_type) +
-      textField(T("scenario_label"), r.scenario) +
+      textField(T("col_geo"), T("geo_" + m.spatial_support)) +
+      textField(T("measurement_label"), sourceCode(r.measurement_type)) +
+      textField(T("col_period"), periodOf(m)) +
+      textField(T("temporal_label"), periodOf({period:r.temporal_support})) +
+      textField(T("dataset_type_label"), sourceCode(r.dataset_type)) +
+      textField(T("scenario_label"), translate(r.scenario)) +
       textField(T("coverage_label"),
         `${cov.geographies_with_data}/${cov.geographies_total} ` +
         `${T("geographies_label")} · ` +
         `${cov.observations_present}/${cov.observations_total} ` +
         `${T("observations_label")} · ${cov.observations_missing} ` +
         `${T("missing_label")}` +
-        (cov.note ? ` · ${cov.note}` : "")) +
+        (cov.note ? ` · ${translate(cov.note)}` : "")) +
       textField(T("years_label"),
         (cov.years && cov.years.length)
-          ? cov.years.join(", ") : m.period) +
-      textField(T("aggregation_label"), r.method.aggregation) +
-      textField(T("weighting_label"), r.method.weighting) +
-      textField(T("denominator_label"), r.method.denominator) +
-      textField(T("calculation_label"), r.method.calculation) +
+          ? cov.years.join(", ") : periodOf(m)) +
+      textField(T("aggregation_label"), translate(r.method.aggregation)) +
+      textField(T("weighting_label"), translate(r.method.weighting)) +
+      textField(T("denominator_label"), translate(r.method.denominator)) +
+      textField(T("calculation_label"), translate(r.method.calculation)) +
       textField(T("caveat_label"), caveat) +
       field(T("evidence_quality"),
         esc(T("conf_" + (r.evidence_quality || "medium"))) +
@@ -3424,12 +3493,8 @@ async function dataCentre() {
       textField(T("precision_label"),
         `${T("reporting_precision_label")}: ${nr(r.precision.reporting)} · ` +
         `${T("ranking_precision_label")}: ${nr(r.precision.ranking)}`) +
-      textField(T("limitations_label"), r.known_limitations) +
+      textField(T("limitations_label"), translate(r.known_limitations)) +
       textField(T("source"), r.source) +
-      field(T("source") + " URL", (r.source_urls || []).length
-        ? r.source_urls.map(u =>
-            `<a href="${esc(u)}">${esc(u)}</a>`).join("<br>")
-        : esc(T("not_recorded"))) +
       textField(T("source_version_label"), r.source_version) +
       textField(T("publication_date_label"), r.publication_date) +
       textField(T("retrieval_date_label"), r.retrieval_date) +
@@ -3442,19 +3507,29 @@ async function dataCentre() {
         r.update.cadence_class
           ? T("trigger_" + r.update.cadence_class) : null) +
       textField(T("reference_period_label"),
-        r.update.reference_period) +
+        periodOf({period:r.update.reference_period})) +
       textField(T("update_status_label"),
         r.update.status === "last known good retained"
           ? T("status_last_known_good") : r.update.status) +
-      textField(T("update_frequency_label"), r.update.frequency) +
-      textField(T("update_path_label"), r.update.path) +
+      textField(T("update_frequency_label"), translate(sourceCode(r.update.frequency))) +
+      textField(T("update_path_label"), translate(r.update.path)) +
       field(T("downloads"),
         dl("JSON", r.downloads.json) + "<br>" +
         dl("CSV", r.downloads.csv)) +
       field(T("copy_citation"),
         `<span class="citation-text">${esc(r.citation)}</span><br>` +
         copyCitationHtml(r.citation)) +
-      `</dl></details>`;
+      `</dl>` +
+      `<details class="original-source"><summary>${esc(T("src_original"))}</summary>` +
+      `<dl class="passport-fields">` +
+      textField(T("temporal_label"), r.temporal_support) +
+      textField(T("col_geo"), m.spatial_support) +
+      textField(T("aggregation_label"), r.method.aggregation) +
+      textField(T("weighting_label"), r.method.weighting) +
+      textField(T("denominator_label"), r.method.denominator) +
+      textField(T("calculation_label"), r.method.calculation) +
+      textField(T("limitations_label"), r.known_limitations) +
+      `</dl></details></details>`;
   }
   const srcEntry = (id, title, short, body) =>
     `<article class="srcitem" id="src-${id}"><h3>${esc(title)}</h3>` +

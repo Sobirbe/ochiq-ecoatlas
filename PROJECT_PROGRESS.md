@@ -190,3 +190,15 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   covered profile and report entry, rankings, analysis, data and plate
   links. Verified Escape and language changes. External calls mocked out.
 - Existing static summaries still link to the interactive profile and report.
+
+## 2026-12-30 — Visitor launch checks
+- Exposure cutoffs and hotspot choices survive language switches and
+  reloads. Changing indicators clears the previous cutoff. Keyboard
+  search supports arrows, Enter and Escape. Long mobile controls wrap.
+- Localized method summaries for 75 records, with original technical
+  text retained. Source links open in new tabs. Added GitHub file views
+  and alternate references for two DOI responses (403/503, monitor #7).
+- Source integrity, site checks and all Node suites passed. Staged Chromium
+  checks covered all five languages at 320 px and samples up to 1366 px.
+  Verified PM2.5 at 20 (178/205 groups, 34,784,300 residents). External
+  requests intercepted in fixture tests. Native Karakalpak review pending.

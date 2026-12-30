@@ -26,7 +26,9 @@ h3{font-size:20px;margin:26px 0 6px}
 .searchwrap input::placeholder{color:#5a7186;opacity:1;text-overflow:ellipsis}
 .searchresults{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #d7e0ea;border-radius:12px;box-shadow:0 8px 24px rgba(21,52,78,.14);z-index:20;overflow:hidden}
 .searchresults button{display:block;width:100%;text-align:left;padding:11px 16px;border:0;background:#fff;font:inherit;cursor:pointer;min-height:44px}
-.searchresults button:hover,.searchresults button:focus{background:#f2f8fa}
+.searchresults:empty{display:none}
+.searchresults{max-height:min(55vh,26rem);overflow-y:auto}
+.searchresults button:hover,.searchresults button:focus,.searchresults button[aria-selected=true]{background:#e2f3f1;box-shadow:inset 4px 0 #15665e}
 .searchresults .sub{color:#5a7186;font-size:13px}
 .themes{display:flex;flex-wrap:wrap;gap:2px 28px;justify-content:center;margin:26px auto 4px;max-width:900px}
 .themes button{border:0;background:none;font:inherit;font-size:15px;color:#456;cursor:pointer;padding:8px 2px;min-height:44px;border-bottom:2px solid transparent}
@@ -505,3 +507,17 @@ header.top .nav-group a{display:flex;padding:7px 12px;font-size:14px;text-align:
   .section-links[data-sticky]{font-size:13px;gap:0 12px}
   #src-entries [id^="src-"]{scroll-margin-top:106px}
 }
+
+/* Long translated option labels must shrink with their flex container. */
+.compare-controls label,.mapcontrols label,.rank-controls label,.data-controls label{max-width:100%;overflow-wrap:anywhere}
+.compare-controls label,.mapcontrols label,.compare-controls select,.mapcontrols select,.rank-controls select,.data-controls select{min-width:0}
+.compare-controls button,.mapcontrols button,.rank-controls button,.mapcontrols input{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .compare-controls label,.compare-controls select{width:100%}
+  .mapcontrols label{min-width:0}
+}
+.passport-fields .source-links{display:grid;gap:.5rem}
+.passport-fields>div:first-child:has(.source-links){grid-column:1/-1}
+.source-links a{display:block;min-height:44px;padding:8px 12px;border:1px solid #bed8d3;border-radius:7px;color:#115c57;background:#f6fbfa;overflow-wrap:anywhere;font-size:.85rem}
+.source-links strong{display:block;font-size:.95rem}
+.original-source summary{cursor:pointer;color:#36566a}
