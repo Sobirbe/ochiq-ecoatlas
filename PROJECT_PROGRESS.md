@@ -158,3 +158,15 @@ Never mark v1.0 production-ready while critical correctness issues remain.
 - Limitations: Karakalpak native review pending; upstream rasters not
   re-aggregated; MSA variant + LPD variant unrecorded in registry;
   source-monitor first green dispatch verification (see Actions).
+
+## v1.5.0 — 2026-12-29
+- Preserved all observations. Fixed 30 map domains, locale-independent
+  thresholds, 205-group weighting and change, ranking filters, downloaded
+  rows, Namangan report medians, spatial exclusions and hotspot rules.
+- Regression targets: 2024 PM2.5 mean 29.154 (rounded), P75 33.23,
+  51 groups / 11,716,800 residents above it. Namangan change +262,200
+  in 2010–2026. Spatial sample n=204, Moran I 0.77746.
+- Added production-script regression tests and a pre-deployment gate.
+  Preserved seven repository-only legacy files with deployment exclusion checks.
+- Open: original degradation raster variant, band and denominator, 17
+  missing source URLs, online monitor confirmation and native Kaa review.

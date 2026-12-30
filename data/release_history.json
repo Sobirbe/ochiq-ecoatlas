@@ -3,6 +3,11 @@
  "releases": [
   {
    "date": "2026-12-29",
+   "version": "1.5.0",
+   "summary": "Corrected map scales, PM2.5 exposure and population weights, Namangan aggregation, ranking labels and CSV filters, hotspot methods and spatial exclusions. No observation values changed."
+  },
+  {
+   "date": "2026-12-29",
    "version": "1.4.0",
    "summary": "Detailed district ecological report (all 75 series, three evidence levels, UNEP containing-system context, cross-boundary context, evidence CSV with evidence_level), About page with update policy, passport cadence/trigger/status, rankings deterioration fix, HighResMIP future-label correction, World Bank direct-file URL, check_sources transient-5xx warning. No series values changed; three series labels corrected."
   },

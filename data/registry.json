@@ -1152,13 +1152,15 @@
     "period": "2008-2023 window"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5281/zenodo.17514520"
+   ],
    "licence": "CC BY 4.0 (Trends.Earth SDG 15.3.1 datasets v1.2, Zenodo 10.5281/zenodo.17514520; modelled default data, not official UNCCD reporting)",
    "note_key": "note_land_degradation",
    "indicator_id": "land_degradation_share_sdg1531",
    "measurement_type": "satellite_derived",
    "temporal_support": "2008-2023 window",
-   "source_version": null,
+   "source_version": "v1.2",
    "observation_period": "2008-2023 window",
    "publication_date": null,
    "retrieval_date": null,
@@ -1167,10 +1169,10 @@
    "geography_version": "candidate OSM/HDX boundaries, 205 groups / 206 units, Namangan combined (not official)",
    "aggregation_method": "area-weighted district aggregation",
    "weighting_method": "area-weighted",
-   "denominator": "stated unit; see source record",
+   "denominator": "Unverified: land productivity variant, raster band and valid-pixel denominator were not recorded. Experimental only.",
    "reporting_precision": 2,
    "ranking_precision": 2,
-   "direction": "higher_worse",
+   "direction": "descriptive",
    "trend_eligible": false,
    "comparability_group": "land:district_aggregated_grid:% land degraded",
    "quality_dimensions": {
@@ -1217,13 +1219,15 @@
     "period": "2024 modelled"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5281/zenodo.16430116"
+   ],
    "licence": "CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
    "note_key": "note_salinity_modelled",
    "indicator_id": "soil_salinity_share_ece_gt4",
    "measurement_type": "satellite_derived",
    "temporal_support": "2024 modelled",
-   "source_version": null,
+   "source_version": "v2.0",
    "observation_period": "2024 modelled",
    "publication_date": null,
    "retrieval_date": null,

@@ -35,8 +35,8 @@ Honesty conventions, enforced by the builder/checker:
   indicators only authors and/or a repository (Zenodo, figshare,
   EnviDat) are named; those are `publisher: "unknown"` — authors are
   not publishers, and the gap is a warning, not filled by guessing.
-- 19 of 75 indicators have **no source URL** in the registry
-  (56 have URLs; 25 unique URLs in total). Their availability cannot
+- 17 of 75 indicators have **no source URL** in the registry
+  (58 have URLs; 26 unique URLs in total). Their availability cannot
   be checked automatically; see "Manual and authenticated sources".
 - `update_status` is `"last known good retained"` for every entry:
   the published series file is the last known good copy until a

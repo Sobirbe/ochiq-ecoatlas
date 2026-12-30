@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-29",
- "version": "1.4.0",
+ "version": "1.5.0",
  "note": "sha256 of staged data files; regenerate with scripts/build_manifest.py after data changes",
  "files": [
   {
@@ -125,8 +125,8 @@
   },
   {
    "path": "data/catalogue.json",
-   "bytes": 560180,
-   "sha256": "5e20e12a34b27ca7bdd90aba7e109522b8e5abb1e19bfc5ef142d91041b7b179"
+   "bytes": 560628,
+   "sha256": "0c2a0d7413603a79d6984387edd3ab3c1fe4ca482c4dc3f6876ac59fa42c2305"
   },
   {
    "path": "data/climate_hazards.json",
@@ -140,8 +140,8 @@
   },
   {
    "path": "data/data_dictionary.json",
-   "bytes": 93896,
-   "sha256": "5b78c3d0fe23203dc2a9807f585264f213c0f3deb0726eac7cb92b2a986d9c6e"
+   "bytes": 93757,
+   "sha256": "197b517d0d4ccb7922ecd7aa453876c5403510a1659d4c8f2632d216446340ab"
   },
   {
    "path": "data/district_names.json",
@@ -170,18 +170,18 @@
   },
   {
    "path": "data/indicator_registry.json",
-   "bytes": 547950,
-   "sha256": "41acf86e4b776c40598d60fb2a0260377a275892afa3956975240b7af2b7cf36"
+   "bytes": 548300,
+   "sha256": "8c569fd08443232048377dc888527edaf6001dd74b4ef5223917a7c15423d740"
   },
   {
    "path": "data/registry.json",
-   "bytes": 241022,
-   "sha256": "1f3cf59028019f2bc623c69099a2ca02c0542e8660fdf90caa6b41c579544c51"
+   "bytes": 241211,
+   "sha256": "b655efcb62984709d206e2f7a15e57767adbc8bcbcb7f5f962cf88a3c845e702"
   },
   {
    "path": "data/release_history.json",
-   "bytes": 3413,
-   "sha256": "19e450bcac0b3f8ab4e701ee264649cd9c0d912df96df9a01b8959598744df80"
+   "bytes": 3672,
+   "sha256": "c60204eb0e5eb10eab23a8913b5a34c4dfdaee1d119de2ff61e99e70c19f1790"
   },
   {
    "path": "data/series/aral_exposed_bed_area.csv",
@@ -700,8 +700,8 @@
   },
   {
    "path": "data/series/land_degradation_share_sdg1531.json",
-   "bytes": 6401,
-   "sha256": "aea39028a9a96c33d1adc60d3f59ba4e1dbddfba28ec804c3350300f0818c138"
+   "bytes": 6447,
+   "sha256": "b4ddabb1cacf0650c8e160da7cd3d5b0356f19a365c27dce7c74b38d2e8bf9cd"
   },
   {
    "path": "data/series/landcover_bare_share_esri.csv",
@@ -840,8 +840,8 @@
   },
   {
    "path": "data/series/soil_salinity_share_ece_gt4.json",
-   "bytes": 6080,
-   "sha256": "b69a907093cce0687348c8c0c5a544133a74f7ae838e47418bd0918480433ac2"
+   "bytes": 6126,
+   "sha256": "ea07b2d4b90c300c6efee486c85b72788c7bf6a8dd42e810503acdbbb9f4c638"
   },
   {
    "path": "data/series/summer_lst_population_weighted.csv",
@@ -905,8 +905,8 @@
   },
   {
    "path": "data/source_manifest.json",
-   "bytes": 234260,
-   "sha256": "926830e56658b31cc11a765de5d6d5eb2200b534bedcce02d16235d8a21b4775"
+   "bytes": 234360,
+   "sha256": "29590d6206ee62bfe2d9923836d588ce9ad407de06d6fd5817ee32088889df31"
   },
   {
    "path": "data/spatial_adjacency.json",

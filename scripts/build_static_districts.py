@@ -76,11 +76,11 @@ T = {
    "Ekin maydonlari ham kiradi.", "Экин майдонлари ҳам киради.",
    "Egin maydanları da kiredi.", "Пашня включена.", "Cropland is included."],
  "caveat_land_degradation_share_sdg1531": [
-   "Modellaştirilgan; rasmiy UNCCD hisoboti emas.",
-   "Моделлаштирилган; расмий UNCCD ҳисоботи эмас.",
-   "Modellestirilgen; rásmiy UNCCD esabatı emes.",
-   "Модельная оценка; не официальная отчётность UNCCD.",
-   "Modelled; not official UNCCD reporting."],
+   "Tajribaviy baho; rasmiy UNCCD hisoboti emas.",
+   "Тажрибавий баҳо; расмий UNCCD ҳисоботи эмас.",
+   "Tájiriybelik baha; rásmiy UNCCD esabatı emes.",
+   "Экспериментальная оценка; не официальная отчётность UNCCD.",
+   "Experimental estimate; not official UNCCD reporting."],
  "caveat_baseline_water_stress": [
    "Modellaştirilgan havza, maydon böyiça taqsimlangan — tumanda ölçanmagan.",
    "Моделлаштирилган ҳавза, майдон бўйича тақсимланган — туманда ўлчанмаган.",
@@ -581,7 +581,7 @@ def generate(out_root):
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=1.4.0">
+<link rel="stylesheet" href="../assets/style.css?v=1.5.0">
 </head><body><main class="static-district">
 <p class="static-home"><a href="../index.html?lang={lang_q}">{html.escape(T['site'][li])}</a></p>
 {locator(geo, code, d['region_code'], li, name, rname, dlabels[li], rlabels[li], slugs, suffix, tips[li])}
@@ -593,7 +593,7 @@ def generate(out_root):
 <a href="../index.html?soato={code}&amp;report=analytical&amp;lang={lang_q}">{html.escape(T['report'][li])}</a></p>
 <p class="static-note">{html.escape(T['note'][li])} <a class="srclink" href="../data.html?lang={lang_q}#sources">{html.escape(T['sources'][li])}</a> · <a class="srclink" href="../authorship.html?lang={lang_q}">{html.escape(T['authorship'][li])}</a></p>
 <p class="static-note">{html.escape(T['cite'][li])}: {html.escape(T['site'][li])}, {html.escape(name)} ({code}), {self_url} (2026-12-26).</p>
-</main><script src="../assets/locator.js?v=1.4.0" defer></script></body></html>
+</main><script src="../assets/locator.js?v=1.5.0" defer></script></body></html>
 """
             with open(os.path.join(out, f"{slug}{suffix}.html"), "w", encoding="utf-8") as fh:
                 fh.write(page)

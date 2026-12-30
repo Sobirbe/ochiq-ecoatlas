@@ -23,7 +23,7 @@ authors:
   - family-names: "Shukurov"
     given-names: "Sobir"
     orcid: "https://orcid.org/0000-0002-2561-3589"
-version: "1.4.0"
+version: "1.5.0"
 date-released: "2026-12-29"
 url: "https://sobirbe.github.io/ochiq-ecoatlas/"
 repository-code: "https://github.com/Sobirbe/ochiq-ecoatlas"

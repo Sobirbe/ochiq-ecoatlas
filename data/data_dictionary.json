@@ -377,9 +377,11 @@
    "spatial_support": "district_aggregated_grid",
    "temporal_support": "2008-2023 window",
    "source": "SDG 15.3.1 land degradation, 2008-2023 window, modelled",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5281/zenodo.17514520"
+   ],
    "licence": "CC BY 4.0 (Trends.Earth SDG 15.3.1 datasets v1.2, Zenodo 10.5281/zenodo.17514520; modelled default data, not official UNCCD reporting)",
-   "direction": "higher_worse",
+   "direction": "descriptive",
    "reporting_precision": 2,
    "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
@@ -399,7 +401,9 @@
    "spatial_support": "district_aggregated_grid",
    "temporal_support": "2024 modelled",
    "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5281/zenodo.16430116"
+   ],
    "licence": "CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
    "direction": "higher_worse",
    "reporting_precision": 2,
@@ -710,7 +714,6 @@
    "temporal_support": "modelled undefended, 10-year return period, assessment 2022",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -735,7 +738,6 @@
    "temporal_support": "modelled undefended, 100-year return period, assessment 2022",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -760,7 +762,6 @@
    "temporal_support": "modelled undefended, 500-year return period, assessment 2022",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -785,7 +786,6 @@
    "temporal_support": "modelled undefended, 100-year return period, depth >=1 m, assessment 2022",
    "source": "World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED)",
    "source_urls": [
-    "https://datacatalog.worldbank.org/search/dataset/0064236/central-asia-flood-hazard-fluvial-flood-hazard-maps-undefended",
     "https://datacatalogfiles.worldbank.org/ddh-published/0064236/2/DR0091442/FLU_UND_UZB.zip"
    ],
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
@@ -965,11 +965,11 @@
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point.json",
    "labels": {
-    "uz-Latn": ">20 mm yoğin kunlari, tarixiy",
-    "uz-Cyrl": ">20 мм ёғин кунлари, тарихий",
-    "kaa": ">20 mm jawın kúnleri, tariyxıy",
-    "ru": "Дни с осадками >20 мм, исторический",
-    "en": "Days >20 mm precipitation, historical CMIP6"
+    "uz-Latn": ">20 mm yoğin kunlari, 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": ">20 мм ёғин кунлари, 2031–2050 (RCP8.5 га яқин)",
+    "kaa": ">20 mm jawın kúnleri, 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Дни с осадками >20 мм, 2031–2050 (близкий к RCP8.5)",
+    "en": "Days >20 mm precipitation, 2031–2050 RCP8.5-like CMIP6"
    }
   },
   {
@@ -1013,11 +1013,11 @@
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point.json",
    "labels": {
-    "uz-Latn": "Eng uzun quruq davr, tarixiy",
-    "uz-Cyrl": "Энг узун қуруқ давр, тарихий",
-    "kaa": "Eń uzın qurǵaq dáwir, tariyxıy",
-    "ru": "Самый долгий сухой период, исторический",
-    "en": "Longest dry spell, historical CMIP6"
+    "uz-Latn": "Eng uzun quruq davr, 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": "Энг узун қуруқ давр, 2031–2050 (RCP8.5 га яқин)",
+    "kaa": "Eń uzın qurǵaq dáwir, 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Самый долгий сухой период, 2031–2050 (близкий к RCP8.5)",
+    "en": "Longest dry spell, 2031–2050 RCP8.5-like CMIP6"
    }
   },
   {
@@ -1061,11 +1061,11 @@
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point.json",
    "labels": {
-    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), tarixiy",
-    "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), тарихий",
-    "kaa": "Jıldıń eń jawınlı kúni (Rx1day), tariyxıy",
-    "ru": "Самый влажный день года (Rx1day), исторический",
-    "en": "Wettest day of year (Rx1day), historical CMIP6"
+    "uz-Latn": "Yilning eng yomğirli kuni (Rx1day), 2031–2050 (RCP8.5 ga yaqin)",
+    "uz-Cyrl": "Йилнинг энг ёмғирли куни (Rx1day), 2031–2050 (RCP8.5 га яқин)",
+    "kaa": "Jıldıń eń jawınlı kúni (Rx1day), 2031–2050 (RCP8.5 ke jaqın)",
+    "ru": "Самый влажный день года (Rx1day), 2031–2050 (близкий к RCP8.5)",
+    "en": "Wettest day of year (Rx1day), 2031–2050 RCP8.5-like CMIP6"
    }
   },
   {

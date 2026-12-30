@@ -298,3 +298,28 @@ educational/non-commercial only, not CC BY. `trend_eligible` is
 derived from actual series-file years (at least three comparable
 numeric years, not scenario/normal/static/categorical;
 groundwater held for sparse annual means).
+
+## Version 1.5.0 — analytical conventions
+
+The homepage and Analysis use the same 205 geographical groups.
+Population totals are summed within groups before calculating changes or
+weights, requiring both Namangan observations. Individual district reports
+retain their own population. A regional median counts the combined group once.
+National PM2.5 uses annual district estimates and population from the same
+year. For a period or an unavailable weight year, population is dated
+separately and uses the latest available population snapshot. This estimates
+residents of areas over a threshold, not individual exposure.
+
+Analysis uses the unrounded 75th percentile by default. The threshold
+comparison is strict. Relative hotspots use P75 (higher is worse) or P25
+(lower is worse). Absolute mode uses only annual PM2.5 above 5 µg/m³.
+Mixed mode combines that rule with relative rules. Experimental land
+degradation is opt-in and descriptive only. The exact input variant,
+raster band and denominator remain unverified.
+
+The spatial graph approximates neighbours using at least two shared
+vertices rounded to 0.001 degrees. It has not been validated as exact
+queen contiguity. Groups lacking an observed neighbour are excluded
+before centring, permutations, local tests and Gi*. Global Moran uses
+999 permutations and local Moran uses 199 with BH adjustment. Gi* counts
+are exploratory, with unadjusted |z| > 1.96.

@@ -8,8 +8,8 @@
   "ru": "Окружающая среда и климат районов и регионов Узбекистана",
   "en": "Environment and climate of Uzbekistan's districts and regions"
  },
- "version": "1.4.0",
- "generated": "2026-12-29 v1.4.0 detailed district report + About + update policy (three HighResMIP future labels corrected, dead World Bank catalogue search URL removed; series values unchanged)",
+ "version": "1.5.0",
+ "generated": "2026-12-29 v1.5.0 Corrected map scales, PM2.5 exposure and population weights, Namangan aggregation, ranking labels and CSV filters, hotspot methods and spatial exclusions. No observation values changed.",
  "status": "pre-release registry: 6 carry-over + 69 published = 75 series on Ochiq EcoAtlas; 15 removed_optimisation and 26 removed_scope (v0.9.0, files retained in repo, not deployed), 13 candidate_later, 2 gap; 131 registered",
  "languages": [
   "uz-Latn",
@@ -1857,7 +1857,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "SDG 15.3.1 land degradation, 2008-2023 window, modelled",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5281/zenodo.17514520"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "CC BY 4.0 (Trends.Earth SDG 15.3.1 datasets v1.2, Zenodo 10.5281/zenodo.17514520; modelled default data, not official UNCCD reporting)",
    "coverage": {
@@ -1895,7 +1897,10 @@
    ],
    "scope_class": "ecological",
    "source_short": "Trends.Earth SDG 15.3.1",
-   "note_key": "note_land_degradation"
+   "note_key": "note_land_degradation",
+   "source_version": "v1.2",
+   "direction": "descriptive",
+   "denominator": "Unverified: land productivity variant, raster band and valid-pixel denominator were not recorded. Experimental only."
   },
   {
    "indicator_id": "soil_salinity_share_ece_gt4",
@@ -1908,7 +1913,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5281/zenodo.16430116"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
    "coverage": {
@@ -1946,7 +1953,8 @@
    ],
    "scope_class": "ecological",
    "source_short": "Wang et al. soil salinity maps",
-   "note_key": "note_salinity_modelled"
+   "note_key": "note_salinity_modelled",
+   "source_version": "v2.0"
   },
   {
    "indicator_id": "soc_stock_0_30cm",

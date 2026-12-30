@@ -1,5 +1,11 @@
 # Changelog — Ochiq EcoAtlas
 
+## 1.5.0 — 2026-12-29
+
+Corrected map scales, PM2.5 exposure and population weights, Namangan aggregation, ranking labels and CSV filters, hotspot methods and spatial exclusions. No observation values changed.
+
+Land degradation is experimental and descriptive. Two source DOI links were transcribed from existing licence records. See docs/METHODS.md for reference years and thresholds.
+
 ## 1.4.0 — 2026-12-29
 
 Detailed district ecological report: all 75 series classified

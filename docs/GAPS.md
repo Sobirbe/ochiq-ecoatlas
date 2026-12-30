@@ -13,7 +13,7 @@ population, territory area). Pressure/resource series, water
 withdrawal and Plate XII solar/wind were removed 2026-12-26 (below).
 Temperature and PM2.5 are **included** (temperature as context, PM2.5
 as ecological). Excluded socio-economic series live on Ochiq Tuman;
-their EcoAtlas data files were deleted 2026-12-25.
+their historical files remain in Git and are excluded from the published site.
 
 | Indicator | Where it lives | Note |
 |---|---|---|

@@ -3,13 +3,13 @@
  "generated_on": "2026-12-29",
  "generated_by": "scripts/build_source_manifest.py",
  "generated_from": "data/registry.json",
- "registry_sha256": "1f3cf59028019f2bc623c69099a2ca02c0542e8660fdf90caa6b41c579544c51",
+ "registry_sha256": "b655efcb62984709d206e2f7a15e57767adbc8bcbcb7f5f962cf88a3c845e702",
  "note": "Per-indicator source/maintenance manifest. last_checked is null for every entry: building this file checked no source. Frequencies are inferences, publishers are derivations (unknown where only authors/a repository are named), and every published series is 'last known good retained' until a validated replacement is approved. See docs/DATA_MAINTENANCE.md.",
  "counts": {
   "indicators": 75,
-  "with_source_urls": 56,
-  "without_source_urls": 19,
-  "unique_source_urls": 24,
+  "with_source_urls": 58,
+  "without_source_urls": 17,
+  "unique_source_urls": 26,
   "publisher_unknown": 13,
   "by_expected_frequency": {
    "annual": 20,
@@ -836,7 +836,9 @@
    "quality_flag": null,
    "source": "SDG 15.3.1 land degradation, 2008-2023 window, modelled",
    "source_short": "Trends.Earth SDG 15.3.1",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5281/zenodo.17514520"
+   ],
    "publisher": "unknown",
    "publisher_basis": "Zenodo deposit named in licence; publisher not in registry",
    "expected_frequency": "periodic",
@@ -858,8 +860,8 @@
    },
    "licence": "CC BY 4.0 (Trends.Earth SDG 15.3.1 datasets v1.2, Zenodo 10.5281/zenodo.17514520; modelled default data, not official UNCCD reporting)",
    "series_file": "data/series/land_degradation_share_sdg1531.json",
-   "series_bytes": 6401,
-   "series_sha256": "aea39028a9a96c33d1adc60d3f59ba4e1dbddfba28ec804c3350300f0818c138",
+   "series_bytes": 6447,
+   "series_sha256": "b4ddabb1cacf0650c8e160da7cd3d5b0356f19a365c27dce7c74b38d2e8bf9cd",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -884,7 +886,9 @@
    "quality_flag": null,
    "source": "Soil salinity ECe>4 dS/m share 2024 modelled",
    "source_short": "Wang et al. soil salinity maps",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5281/zenodo.16430116"
+   ],
    "publisher": "unknown",
    "publisher_basis": "authors and Zenodo deposit named; publisher not in registry",
    "expected_frequency": "periodic",
@@ -906,8 +910,8 @@
    },
    "licence": "CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
    "series_file": "data/series/soil_salinity_share_ece_gt4.json",
-   "series_bytes": 6080,
-   "series_sha256": "b69a907093cce0687348c8c0c5a544133a74f7ae838e47418bd0918480433ac2",
+   "series_bytes": 6126,
+   "series_sha256": "ea07b2d4b90c300c6efee486c85b72788c7bf6a8dd42e810503acdbbb9f4c638",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",

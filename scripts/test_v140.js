@@ -1,4 +1,4 @@
-/* v1.4.0 tests: detailed district report evidence levels and
+/* v1.5.0 tests: detailed district report evidence levels and
    coverage, About/update policy, rankings deterioration
    comparator, HighResMIP labels, monitor repair guards.
    Run: node scripts/test_v140.js */
@@ -14,8 +14,8 @@ const check = (cond, msg) => {
 
 const ver = json("version.json"), cat = json("data/catalogue.json"),
       reg = json("data/registry.json");
-check(ver.version === "1.4.0" && cat.catalogue_version === "1.4.0"
-  && cat.changelog[0].version === "1.4.0", "version 1.4.0");
+check(ver.version === "1.5.0" && cat.catalogue_version === "1.5.0"
+  && cat.changelog[0].version === "1.5.0", "version 1.5.0");
 
 /* Report themes cover all 75 series exactly once. */
 const report = read("assets/report.js");

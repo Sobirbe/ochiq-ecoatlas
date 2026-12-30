@@ -105,11 +105,11 @@ b_water_ev: ["Bazaviy suv stressi {stress} ball (0–5, modellaştirilgan havza,
 b_land_claim: ["Yer degradatsiyasi: {level}", "Ер деградацияси: {level}",
   "Jer degradaciyası: {level}", "Деградация земель: {level}",
   "Land degradation: {level}"],
-b_land_ev: ["Degradatsiyalangan yer {deg}% ({pct}; tumanlar medianasi {med}%); şörlaniş (ECe>4) {sal}%.",
-  "Деградацияланган ер {deg}% ({pct}; туманлар медианаси {med}%); шўрланиш (ECe>4) {sal}%.",
-  "Degradaciyalanǵan jer {deg}% ({pct}; rayonlar medianası {med}%); duzlanıw (ECe>4) {sal}%.",
-  "Деградированные земли — {deg}% ({pct}; медиана районов {med}%); засоление (ECe>4) — {sal}%.",
-  "Degraded land {deg}% ({pct}; district median {med}%); salinity (ECe>4) {sal}%."],
+b_land_ev: ["Degradatsiyalangan yer {deg}% (tumanlar medianasi {med}%); şörlaniş (ECe>4) {sal}%.",
+  "Деградацияланган ер {deg}% (туманлар медианаси {med}%); шўрланиш (ECe>4) {sal}%.",
+  "Degradaciyalanǵan jer {deg}% (rayonlar medianası {med}%); duzlanıw (ECe>4) {sal}%.",
+  "Деградированные земли — {deg}% (медиана районов {med}%); засоление (ECe>4) — {sal}%.",
+  "Degraded land {deg}% (district median {med}%); salinity (ECe>4) {sal}%."],
 b_air_claim: ["Havo ifloslanişi (PM2.5): {level}", "Ҳаво ифлосланиши (PM2.5): {level}",
   "Hawa pataslanıwı (PM2.5): {level}", "Загрязнение воздуха (PM2.5): {level}",
   "Air pollution (PM2.5): {level}"],
@@ -484,8 +484,11 @@ const levelInv = p => p == null ? R("level_mid")
   : p <= 25 ? R("level_low") : p <= 60 ? R("level_mid") : R("level_high");
 
 function regionDistrictCodes() {
-  return OE.names().districts.filter(d => d.region_code === REGION)
-    .map(d => d.soato_code);
+  return OE.geo().features.map(f => f.properties.map_group).filter(k => k.startsWith(REGION));
+}
+function neighbours() {
+  const group = OE.geo().features.find(f => f.properties.map_group.split("+").includes(CODE));
+  return group ? ADJ[group.properties.map_group] || [] : [];
 }
 /* One indicator resolved for the chosen territory. District: its own
    value (Namangan combined group kept combined). Region: median of
@@ -494,7 +497,7 @@ function regionDistrictCodes() {
 const v1Safe = (m, val) => val == null ? "—"
   : typeof val === "number" ? fmtVal(val) : OE.catLabel(m, val);
 function compute(m, s) {
-  const all = OE.latestAll(s);
+  const all = m.id === "population_context" ? OE.groupValues(m, s) : OE.latestAll(s);
   const cat = OE.isCategorical(m);
   let val = null, when = "", note = "", n = null, range = null;
   if (m.spatial_support === "regional_context") {
@@ -533,10 +536,10 @@ function compute(m, s) {
   const level = evidenceLevel(m.id);
   const numVals = codes => codes.map(c => OE.mapValue(all, c))
     .filter(v => typeof v === "number");
-  const regionVals = level === 1 && IS_DISTRICT && !cat
+  const regionVals = level === 1 && IS_DISTRICT && !cat && m.id !== "population_context"
     ? numVals(regionDistrictCodes()) : [];
-  const nbCodes = IS_DISTRICT ? (ADJ[CODE] || []) : [];
-  const nbVals = level === 1 && !cat ? numVals(nbCodes) : [];
+  const nbCodes = IS_DISTRICT ? neighbours() : [];
+  const nbVals = level === 1 && !cat && m.id !== "population_context" ? numVals(nbCodes) : [];
   let trend = null;
   if (IS_DISTRICT && level === 1 && numeric &&
       m.trend_eligible === true) {
@@ -559,9 +562,9 @@ function compute(m, s) {
           regionMed: regionVals.length ? OE.median(regionVals) : null,
           nbMed: nbVals.length ? OE.median(nbVals) : null,
           nbN: nbVals.length, trend,
-          med: cat || level !== 1 ? null : OE.median([...all.values()]
+          med: cat || level !== 1 || m.id === "population_context" ? null : OE.median([...all.values()]
             .filter(v => typeof v === "number")),
-          pct: numeric && level === 1 && m.rankable !== false
+          pct: numeric && level === 1 && m.rankable !== false && !OE.experimental(m) && m.id !== "population_context"
             ? pctile(val, all) : null};
 }
 async function loadIndicator(id) {
@@ -651,7 +654,7 @@ function hazardValue(id, view) {
     return key ? values[key] : null;
   }
   const vals = regionDistrictCodes()
-    .map(c => values[Object.keys(values).find(k => k.split("+").includes(c))])
+    .map(c => values[c])
     .filter(v => v != null);
   return vals.length ? OE.median(vals) : null;
 }
@@ -919,7 +922,7 @@ function levelsSection() {
     `<div class="levels">${card(1)}${card(2)}${card(3)}</div></section>`;
 }
 function crossSection() {
-  const nb = IS_DISTRICT ? (ADJ[CODE] || []) : [];
+  const nb = IS_DISTRICT ? neighbours() : [];
   const ecoId = "ecoregion_dominant_name";
   const ecoVal = D[ecoId].val;
   const shared = nb.filter(c => {
@@ -934,9 +937,9 @@ function crossSection() {
     `<h2>${esc(R("cross_title"))}</h2>` +
     `<p class="report-intro">${esc(R("cross_intro"))}</p>` +
     (nb.length ? `<h3>${esc(R("neighbours_label"))}</h3>` +
-      `<p class="report-intro">` + nb.map(c =>
+      `<p class="report-intro">` + nb.map(g => g.split("+").map(c =>
         `<a href="index.html?soato=${c}&report=analytical&lang=${LANG}">` +
-        `${esc(OE.districtName(c))}</a>`).join(" · ") + `</p>` +
+        `${esc(OE.districtName(c))}</a>`).join(" + ")).join(" · ") + `</p>` +
       `<p class="report-intro">${esc(R("shared_eco", {n: nb.length,
         k: shared, eco: v1(ecoId)}))}</p>` +
       `<div class="rows">` + keyIds.map(id => {
@@ -985,9 +988,9 @@ function coreBullets() {
       R("b_water_ev", {stress: v1("baseline_water_stress", 2),
         deficit: v1("climatic_water_deficit", 0),
         perm: v1("surface_water_permanent_share", 2)}), "water") +
-    item(R("b_land_claim", {level: levelOf(deg.pct)}),
+    item(R("b_land_claim", {level: T("experimental_estimate")}),
       R("b_land_ev", {deg: v1("land_degradation_share_sdg1531"),
-        pct: pctText(deg), med: fmtVal(deg.med),
+        med: fmtVal(deg.med),
         sal: v1("soil_salinity_share_ece_gt4")}), "land") +
     item(R("b_air_claim", {level: levelOf(pm.pct)}),
       R("b_air_ev", {pm: v1("pm25_exposure_population_weighted", 2),

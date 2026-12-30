@@ -13,7 +13,7 @@ PATH = os.path.join(ROOT, "data/registry.json")
 
 DIRECTION_OVERRIDES = {
     "tree_cover_loss_share_2001_2025": "higher_worse",
-    "land_degradation_share_sdg1531": "higher_worse",
+    "land_degradation_share_sdg1531": "descriptive",
     "soil_salinity_share_ece_gt4": "higher_worse",
     "soc_stock_0_30cm": "higher_better",
     "biodiversity_intactness_msa": "higher_better",
