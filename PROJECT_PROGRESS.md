@@ -180,3 +180,13 @@ Never mark v1.0 production-ready while critical correctness issues remain.
 - Added regional statistics office names for Karakalpakstan and all
   17 local units. Other 189 use Uzbek Latin. Added mixed-script checks.
 - Open: native-speaker review and confirmation of original raster variants.
+
+## 2026-12-30 — Navigation
+- Six localized menus across nine interactive pages. Homepage links to
+  place profiles, district comparison, reports, hotspots and downloads.
+- Grouped the 12 plates by theme. Added report contents, four Data views,
+  five Analysis views and hash navigation. Kept legacy source links.
+- Chromium fixture checks across five locales and 360–1440 px widths
+  covered profile and report entry, rankings, analysis, data and plate
+  links. Verified Escape and language changes. External calls mocked out.
+- Existing static summaries still link to the interactive profile and report.

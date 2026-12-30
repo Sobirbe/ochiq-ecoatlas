@@ -851,18 +851,69 @@ function drawChoropleth(svg, m, s, w = 860, h = 500, opts = {}) {
 }
 
 /* ---------- chrome ---------- */
+const analysisViews = [["inequality","nav_inequality"], ["exposure","nav_exposure"],
+  ["spatial","spatial_title"], ["hotspots","nav_hotspots"], ["status","data_status_title"]];
+const dataViews = [["indicators","nav_catalogue"], ["downloads","downloads"],
+  ["about","nav_method"], ["sources","sources"]];
+const plateGroups = [
+  ["theme_water", [1,11]], ["theme_land", [2,3]], ["theme_air", [6,8]],
+  ["theme_biodiversity", [4,12]], ["theme_hazards", [5,9]], ["nav_climate", [7,10]]
+];
+const routes = [
+  ["nav_explore","index", [["nav_map","#map"],["nav_districts","#districts"],
+    ["nav_regions","#regions"],["nav_compare","#compare"],["nav_reports","#reports"]]],
+  ["nav_atlas","plates", [["plates",""], ...plateGroups.map(([key,[n]]) => [key,"#group-"+n]),
+    ["aral_title","","aral"],["nav_unep","","unep"]]],
+  ["rankings","rankings", ["condition","extremes","improvement","deterioration"]
+    .map(mode => ["rank_"+mode, "&mode="+mode])],
+  ["nav_analysis","analysis", analysisViews.map(([id,key]) => [key,"#"+id])],
+  ["data_short","data", dataViews.map(([id,key]) => [key,"#"+id])],
+  ["about","about", [["nav_project",""],["authorship_rights","","authorship"],
+    ["about_limits_t","#about_limits_t"],["about_update_t","#about_update_t"]]]
+];
 function renderChrome(active) {
-  const nav = [["plates.html", "plates"], ["rankings.html", "rankings"],
-               ["analysis.html", "analysis_title"],
-               ["data.html", "data_short"]]
-    .map(([href, k]) =>
-      `<a href="${href}?lang=${LANG}"${active === href ? ' aria-current="page"' : ""}>${esc(T(k))}</a>`)
-    .join("");
+  const nav = routes.map(([title,page,items]) => {
+    const current = items.some(([, ,target=page]) => active === target+".html");
+    const links = items.map(([key, suffix, target=page]) => {
+      const local = active === target+".html" && suffix.startsWith("#") &&
+        (target !== "index" || (!qs.has("soato") && !qs.has("region")));
+      const url = local ? suffix : target+".html?lang="+LANG+suffix;
+      return `<a href="${esc(url)}">${esc(T(key))}</a>`;
+    }).join("");
+    return `<details class="nav-group" data-page="${page}"><summary${current ? ' aria-current="page"' : ""}>${esc(T(title))}</summary><div>${links}</div></details>`;
+  }).join("");
   const langs = window.OE_LANGS.map(([code, label]) =>
     `<button type="button" data-lang="${code}" aria-pressed="${code === LANG}">${esc(label)}</button>`).join("");
   $("chrome").innerHTML =
     `<header class="top"><a class="brand" href="index.html?lang=${LANG}">${esc(T("site_name"))}</a>` +
-    `<nav>${nav}<span class="langbar">${langs}</span></nav></header>`;
+    `<button id="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">${esc(T("nav_menu"))}</button>` +
+    `<nav id="main-menu" aria-label="${esc(T("nav_menu"))}">${nav}</nav><span class="langbar">${langs}</span></header>`;
+  const toggle = $("menu-toggle"), groups = $("chrome").querySelectorAll(".nav-group");
+  const close = () => {
+    groups.forEach(g => g.open = false);
+    toggle.setAttribute("aria-expanded","false");
+  };
+  toggle.addEventListener("click", () => {
+    if (toggle.getAttribute("aria-expanded") === "true") close();
+    else toggle.setAttribute("aria-expanded","true");
+  });
+  groups.forEach(g => g.addEventListener("toggle", () => {
+    if (g.open) groups.forEach(other => { if (other !== g) other.open = false; });
+  }));
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    const group = [...groups].find(g => g.open);
+    if (group) { group.open = false; group.querySelector("summary").focus(); }
+    else if (toggle.getAttribute("aria-expanded") === "true") { close(); toggle.focus(); }
+  });
+  document.addEventListener("focusin", e => {
+    if (!$("chrome").contains(e.target)) close();
+    else groups.forEach(g => { if (!g.contains(e.target)) g.open = false; });
+  });
+  document.addEventListener("click", e => {
+    if (!$("chrome").contains(e.target) || e.target.closest("a")) close();
+  });
+
   $("chrome").querySelectorAll("[data-lang]").forEach(b =>
     b.addEventListener("click", () => window.OI.setLang(b.dataset.lang)));
   $("foot").innerHTML = `<footer><p>${esc(T("independent_note"))}</p>` +
@@ -915,7 +966,7 @@ function wireSearch(input, box) {
                  d.name_kaa_lat, d.soato_code].join(" "))})),
     ...NAMES.regions.map(r => ({code: r.code, name: pickName(r),
       sub: T("region"),
-      hay: norm([r.name_uz_lat, r.name_uz_cyrl, r.name_ru, r.name_en, r.code].join(" "))})),
+      hay: norm([r.name_uz_lat, r.name_uz_cyrl, r.name_ru, r.name_en, r.name_kaa_lat, r.code].join(" "))})),
   ];
   input.addEventListener("keydown", e => {
     if (e.key === "Escape") { box.innerHTML = "";
@@ -923,7 +974,7 @@ function wireSearch(input, box) {
   });
   input.addEventListener("input", () => {
     const q = norm(input.value);
-    if (q.length < 2) { box.innerHTML = ""; return; }
+    if (q.length < 2) { box.innerHTML = ""; input.setAttribute("aria-expanded","false"); return; }
     const hits = entries.filter(e => e.hay.includes(q)).slice(0, 8);
     input.setAttribute("aria-expanded", String(hits.length > 0));
     box.innerHTML = hits.length ? `<div class="searchresults" role="listbox">` + hits.map(e =>
@@ -1040,6 +1091,47 @@ const themeIndicators = theme =>
 
 
 /* ---------- landing ---------- */
+function homePaths() {
+  const link = (href, key) => `<a href="${href}">${esc(T(key))}</a>`;
+  return `<nav class="paths" aria-label="${esc(T("nav_explore"))}">` +
+    `<div><b>${esc(T("nav_explore"))}</b>${link("#districts","nav_districts")}${link("#regions","nav_regions")}${link("#compare","nav_compare")}</div>` +
+    `<div><b>${esc(T("nav_research"))}</b>${link("#reports","nav_reports")}${link("analysis.html?lang="+LANG+"#hotspots","nav_hotspots")}${link("data.html?lang="+LANG+"#downloads","downloads")}</div></nav>` +
+    `<form id="place-picker" hidden><label><span id="place-label"></span> <select id="place-code" required></select></label> ` +
+    `<button type="submit">${esc(T("nav_open"))}</button></form>`;
+}
+function wirePaths() {
+  const form = $("place-picker"), select = $("place-code");
+  function pick() {
+    const view = location.hash.slice(1);
+    form.hidden = !["districts","regions","compare","reports"].includes(view);
+    if (form.hidden) return;
+    $("qbox").innerHTML = "";
+    $("q").setAttribute("aria-expanded","false");
+    const region = view === "regions";
+    $("place-label").textContent = T("nav_"+view);
+    select.innerHTML = `<option value="">${esc(T(region ? "nav_choose_region" : "nav_choose"))}</option>` +
+      NAMES.regions.map(r => region
+        ? `<option value="${r.code}">${esc(pickName(r))}</option>`
+        : `<optgroup label="${esc(pickName(r))}">` + NAMES.districts.filter(d => d.region_code === r.code)
+          .map(d => `<option value="${d.soato_code}">${esc(pickName(d))}</option>`).join("") + "</optgroup>").join("");
+    select.focus({preventScroll:true});
+    form.scrollIntoView({block:"nearest"});
+  }
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (select.value) location.href = profileUrl(select.value) +
+      (location.hash === "#reports" ? "&report=analytical" : location.hash === "#compare" ? "#compare-card" : "");
+  });
+  $("chrome").querySelectorAll('[data-page="index"] a').forEach(a => {
+    a.addEventListener("click", () => {
+      if (a.hash === location.hash && !form.hidden) select.focus();
+    });
+  });
+  window.addEventListener("hashchange", pick);
+  pick();
+}
+
+
 async function landing() {
   renderChrome("index.html");
   document.title = T("site_name");
@@ -1059,10 +1151,10 @@ async function landing() {
     `<p class="tagline">${esc(T("tagline"))}</p>` +
     `<p class="home-lead">${esc(T("home_lead"))} ` +
     `<a href="about.html?lang=${LANG}">${esc(T("about_link"))}</a></p>` +
-    searchHtml() +
+    searchHtml() + homePaths() +
     `<section aria-label="${esc(T("headline_indicators"))}">` +
     `<h2>${esc(T("headline_indicators"))}</h2><div id="headlines" class="headlines"></div></section>` +
-    `<div class="themes" role="group">` + THEMES.map(th =>
+    `<div class="themes" id="map" role="group">` + THEMES.map(th =>
       `<button type="button" data-theme="${th}" aria-pressed="${th === state.theme}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
     `<div class="mapcontrols">` +
     `<label>${esc(T("year_label"))}<select id="map-year"></select></label>` +
@@ -1091,19 +1183,9 @@ async function landing() {
     `<div class="mapframe"><svg id="natmap2" role="group" aria-label="map"></svg></div></figure></div>` +
     `<p class="mapcaption" id="mapcap"></p><div id="landing-twin"></div>` +
     `<div class="mapinds" id="mapinds" role="group" aria-label="${esc(T("map_indicator_label"))}"></div>` +
-    `<div class="tasks">
-       <a href="#q" id="task-profile"><b>${esc(T("task_profile"))}</b>${esc(T("task_profile_d"))}</a>
-       <a href="plates.html?lang=${LANG}"><b>${esc(T("plates"))}</b>${esc(T("task_atlas_d"))}</a>
-       <a href="rankings.html?lang=${LANG}"><b>${esc(T("rankings"))}</b>${esc(T("task_rankings_d"))}</a>
-       <a href="analysis.html?lang=${LANG}"><b>${esc(T("analysis_title"))}</b>${esc(T("hotspots_title"))} · ${esc(T("inequality_title"))}</a>
-       <a href="data.html?lang=${LANG}"><b>${esc(T("task_data"))}</b>${esc(T("task_data_d"))}</a>
-     </div>
-     <p class="note"><a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))} (UNEP 2025)</a></p>`;
+    `<p class="note"><a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))} (UNEP 2025)</a></p>`;
+  wirePaths();
   wireSearch($("q"), $("qbox"));
-  $("task-profile").addEventListener("click", e => {
-    e.preventDefault(); $("q").focus();
-    window.scrollTo({top: 0, behavior: "smooth"});
-  });
   /* Headlines: population-weighted PM2.5 (weights = population),
      area-weighted permanent water share, median July temperature
      normal (labelled median), total population. */
@@ -2017,7 +2099,9 @@ async function profile(code) {
         .catch(()=>{});
     }
   }
-  if (isDistrict) compareAndCard(code, regionCode, title);
+  if (isDistrict) compareAndCard(code, regionCode, title).then(() => {
+    if (location.hash === "#compare-card") $("compare-card").scrollIntoView();
+  });
   async function showTab(theme) {
     if (!THEMES.includes(theme)) theme = "water";
     syncUrl({soato: code, tab: theme === "water" ? null : theme,
@@ -2170,17 +2254,17 @@ async function plates() {
     ["plate_climate", "era5_precipitation_normal_1991_2020_point", null],
     ["plate_dust", "cams_dust_concentration_mean_annual_point", null],
   ];
-  const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+  const numerals = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+  const titles = [...chapters.map(c => c[0]), "plate_climate_risk",
+    "plate_climate_normals","plate_groundwater","plate_zones"];
   let html = `<h1>${esc(T("plates"))}</h1><div class="rule"></div>` +
-    `<p class="tagline">${esc(T("plates_intro"))}</p><nav class="contents">` +
-    chapters.map(([key], i) =>
-      `<a href="#plate-${i + 1}">${esc(T(key))}<span>${numerals[i]}</span></a>`).join("") +
-    `<a href="#plate-9">${esc(T("plate_climate_risk"))}<span>IX</span></a>` +
-    `<a href="#plate-10">${esc(T("plate_climate_normals"))}<span>X</span></a>` +
-    `<a href="#plate-11">${esc(T("plate_groundwater"))}<span>XI</span></a>` +
-    `<a href="#plate-12">${esc(T("plate_zones"))}<span>XII</span></a>` +
-    `<a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))}` +
-    `<span>UNEP (2025)</span></a></nav>`;
+    `<p class="tagline">${esc(T("plates_intro"))}</p><nav class="contents" id="atlas-contents" aria-label="${esc(T("nav_contents"))}">` +
+    plateGroups.map(([title, numbers]) =>
+      `<section id="group-${numbers[0]}"><h2>${esc(T(title))}</h2>` +
+      numbers.map(n => `<a href="#plate-${n}">${esc(T(titles[n-1]))}<span>${numerals[n-1]}</span></a>`).join("") +
+      (numbers[0] === 1 ? `<a href="aral.html?lang=${LANG}">${esc(T("aral_title"))} →</a>` : "") +
+      `</section>`).join("") +
+    `<a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))}<span>UNEP (2025)</span></a></nav>`;
   /* v1.3.0 guided bundles: collapsed routes through existing
      plates/tables only, no new hub pages or data. */
   const bundleLink = (href, label) =>
@@ -2286,6 +2370,16 @@ async function plates() {
   }
   html += `<p class="note">${sourcesLink()}</p>`;
   $("app").innerHTML = html;
+  function highlightGroup() {
+    document.querySelectorAll(".contents section").forEach(section => {
+      section.classList.toggle("selected-group", location.hash === "#"+section.id);
+    });
+  }
+  highlightGroup();
+  window.addEventListener("hashchange", highlightGroup);
+  document.querySelectorAll(".plate").forEach(plate => {
+    plate.insertAdjacentHTML("beforeend", `<a class="return-contents no-print" href="#atlas-contents">↑ ${esc(T("nav_contents"))}</a>`);
+  });
   /* v0.9.0: all plate series fetch in parallel (was serial awaits);
      every section is already in the DOM, so anchors/print behave
      as before, maps fill in as their series arrives. Hazard and
@@ -2641,6 +2735,10 @@ async function rankings() {
     yearSel.disabled = years.length < 2;
     for (const option of modeSel.options)
       if (["improvement", "deterioration"].includes(option.value)) option.disabled = years.length < 2;
+    $("main-menu").querySelectorAll('[data-page="rankings"] a').forEach(a => {
+      const mode = new URL(a.href).searchParams.get("mode");
+      a.setAttribute("aria-disabled", String(years.length < 2 && ["improvement","deterioration"].includes(mode)));
+    });
     if (years.length < 2 && ["improvement","deterioration"].includes(modeSel.value))
       modeSel.value = "condition";
     yearSel.value = years.map(String).includes(keepYear)
@@ -2784,6 +2882,21 @@ async function rankings() {
   indSel.addEventListener("change", () => { sortKey = "rank"; sortDir = 1; yearSel.value = ""; render(); });
   regSel.addEventListener("change", render);
   modeSel.addEventListener("change", render);
+  $("main-menu").querySelectorAll('[data-page="rankings"] a').forEach(a => {
+    a.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const mode = new URL(a.href).searchParams.get("mode");
+      if (![...modeSel.options].some(o => o.value === mode && !o.disabled)) {
+        e.preventDefault();
+        indSel.focus();
+        return;
+      }
+      e.preventDefault();
+      modeSel.value = mode;
+      modeSel.focus();
+      render();
+    });
+  });
   yearSel.addEventListener("change", render);
   qualSel.addEventListener("change", render);
   $("rank-download").addEventListener("click", () => {
@@ -2944,6 +3057,16 @@ function exposure(vals, pop, thr) {
   return {popAbove, groupsAbove, unweighted};
 }
 const exactNumber = n => nf(0, 12).format(n);
+function sectionLinks(views, label) {
+  return `<nav class="section-links"${views === dataViews ? " data-sticky" : ""} aria-label="${esc(T(label))}">` +
+    views.map(([id,key]) => `<a href="#${id}" data-view="${id}">${esc(T(key))}</a>`).join("") + "</nav>";
+}
+function markView(view) {
+  document.querySelectorAll("[data-view]").forEach(a => {
+    if (a.dataset.view === view) a.setAttribute("aria-current","location");
+    else a.removeAttribute("aria-current");
+  });
+}
 async function analysis() {
   renderChrome("analysis.html");
   document.title = `${T("analysis_title")} — ${T("site_name")}`;
@@ -2959,13 +3082,14 @@ async function analysis() {
     .filter(id => meta(id));
   $("app").innerHTML =
     `<h1>${esc(T("analysis_title"))}</h1><div class="rule"></div>` +
-    `<section><h2>${esc(T("inequality_title"))}</h2>` +
+    sectionLinks(analysisViews, "analysis_title") +
+    `<section id="an-metrics"><h2 id="an-title"></h2>` +
     `<div class="rank-controls"><label>${esc(T("indicator"))}` +
     `<select id="an-ind">${opts}</select></label>` +
-    `<label>${esc(T("threshold_label"))}<input id="an-threshold" type="number" step="any"></label>` +
+    `<label id="an-limit">${esc(T("threshold_label"))}<input id="an-threshold" type="number" step="any"></label>` +
     `<button type="button" id="an-download">${esc(T("download_table"))}</button></div>` +
     `<div id="an-body" aria-live="polite"></div></section>` +
-    `<section><h2>${esc(T("hotspots_title"))}</h2>` +
+    `<section id="an-hotspots"><h2>${esc(T("hotspots_title"))}</h2>` +
     `<p class="note">${esc(T("no_composite"))}. ${esc(T("missing_not_safe"))}.</p>` +
     `<div class="rank-controls" id="hs-controls">` +
     hotspotIds.map(id => `<label><input type="checkbox" data-hs="${id}"${experimental(meta(id)) ? "" : " checked"}> ${esc(indLabel(meta(id)))}</label>`).join("") +
@@ -2980,11 +3104,26 @@ async function analysis() {
     `<button type="button" id="hs-download">${esc(T("download_table"))}</button></div>` +
     `<div class="mapframe"><svg id="hs-map" role="group" aria-label="${esc(T("hotspots_title"))}"></svg></div>` +
     `<div id="hs-body" aria-live="polite"></div></section>` +
-    `<section><h2>${esc(T("data_status_title"))}</h2><div id="ds-body"></div></section>`;
+    `<section id="an-status"><h2>${esc(T("data_status_title"))}</h2><div id="ds-body"></div></section>`;
+  function selectAnalysis() {
+    const [view,key] = analysisViews.find(([id]) => "#"+id === location.hash) || analysisViews[0];
+    markView(view);
+    $("an-title").textContent = T(key);
+    $("an-metrics").hidden = ["hotspots","status"].includes(view);
+    $("an-metrics").setAttribute("data-analysis", view);
+    $("an-hotspots").hidden = view !== "hotspots";
+    $("an-status").hidden = view !== "status";
+    $("an-limit").hidden = view !== "exposure";
+    $("an-download").hidden = view === "spatial";
+  }
+  window.addEventListener("hashchange", selectAnalysis);
+  selectAnalysis();
   const indSel = $("an-ind");
-  indSel.value = "pm25_exposure_population_weighted";
+  indSel.value = [...indSel.options].some(o => o.value === qs.get("indicator"))
+    ? qs.get("indicator") : "pm25_exposure_population_weighted";
   let lastCsv = "", analysisRequest = 0;
   async function renderInequality() {
+    syncUrl({indicator:indSel.value === "pm25_exposure_population_weighted" ? null : indSel.value});
     const request = ++analysisRequest;
     lastCsv = ""; $("an-download").disabled = true;
     $("an-body").innerHTML = "";
@@ -3010,9 +3149,10 @@ async function analysis() {
       `${esc(T("coverage_excluded"))}: ${vals.size}/205 · ` +
       `<a class="srclink" href="${sourcesUrl(m.id)}">${esc(T("source_method_link"))}</a></p>` +
       qualityDetailHtml(m) +
-      `<div class="tablewrap"><table><tbody>` +
+      `<div class="tablewrap an-table"><table><tbody class="exposure-rows">` +
       row(`${T("weighted_mean")} (${year})`, f(weightedMean(vals, pop))) +
       row(T("area_weighted_mean"), f(weightedMean(vals, area))) +
+      `</tbody><tbody class="inequality-rows">` +
       row("P10 / P25 / P50 / P75 / P90",
         [st.p10, st.p25, st.p50 ?? st.median, st.p75, st.p90]
           .map(v => exactNumber(v)).join(" / ")) +
@@ -3020,14 +3160,16 @@ async function analysis() {
       row("CV", st.cv == null ? null : fmtNum(st.cv, 3)) +
       row(T("gini_label"), st.gini == null ? null : fmtNum(st.gini, 3)) +
       row(T("theil_label"), st.theil == null ? null : fmtNum(st.theil, 3)) +
+      `</tbody><tbody class="exposure-rows">` +
       row(`${T("population_above")} (${year}, > ${exactNumber(thr)} ${unitLabel(m)})`,
         `${unweighted ? "—" : fmtVal(popAbove)} · ${groupsAbove}/${vals.size}`) +
       `</tbody></table></div>` +
-      `<p class="note">${esc(T("not_individual_exposure"))}. ` +
+      `<p class="note exposure-rows">${esc(T("not_individual_exposure"))}.</p>` +
+      `<p class="note inequality-rows">` +
       (inequalityEligible(m)
         ? esc(T("ratio_scale"))
         : esc(T("inequality_ineligible"))) + `</p>` +
-      `<div id="an-spatial"></div>`;
+      `<div id="an-spatial"><p class="note">${esc(T("no_data"))}</p></div>`;
     lastCsv = "group_id,value,unit,period,indicator,population_year,population,threshold,above_threshold\n" +
       [...vals.entries()].map(([k,v]) => [k,v,unitLabel(m),obs ?? periodOf(m),
         m.id,year,pop.get(k) ?? "",thr,Number(v > thr)].map(x =>
@@ -3326,7 +3468,8 @@ async function dataCentre() {
   $("app").innerHTML =
     `<h1>${esc(T("data_centre"))}</h1><div class="rule"></div>` +
     `<p class="tagline">${esc(T("data_intro"))}</p>` +
-    `<div class="data-controls">` +
+    sectionLinks(dataViews,"data_centre") +
+    `<div class="data-controls" id="data-filters">` +
     `<label>${esc(T("col_indicator"))} ` +
     `<input id="data-q" type="search" placeholder="${esc(T("data_search_ph"))}"></label>` +
     `<label>${esc(T("col_theme"))} <select id="themefilter">` +
@@ -3340,11 +3483,11 @@ async function dataCentre() {
       `<option value="${esc(g)}">${esc(T("geo_" + g))}</option>`).join("") +
     `</select></label>` +
     `<span id="data-count" role="status"></span></div>` +
-    `<div class="tablewrap"><table><thead><tr><th>${esc(T("col_indicator"))}</th>` +
+    `<div class="tablewrap" id="indicators"><table><thead><tr><th>${esc(T("col_indicator"))}</th>` +
     `<th>${esc(T("col_theme"))}</th><th>${esc(T("col_geo"))}</th><th>${esc(T("col_period"))}</th>` +
     `<th>${esc(T("col_unit"))}</th><th>${esc(T("source"))}</th><th>${esc(T("col_download"))}</th></tr></thead>` +
     `<tbody id="catalogue"></tbody></table></div>` +
-    `<h2>${esc(T("downloads"))}</h2><p class="downloads">` +
+    `<section id="downloads"><h2>${esc(T("downloads"))}</h2><p class="downloads">` +
     ["data/catalogue.json", "data/release_history.json",
      "data/environment.csv", "data/registry.json", "data/indicator_registry.json",
      "data/district_names.json", "data/boundaries.geojson", "data/aral_rivers.json",
@@ -3356,8 +3499,8 @@ async function dataCentre() {
      "data/source_manifest.json", "data/data_dictionary.json",
      "data/geography_crosswalk.json", "data/spatial_adjacency.json"]
       .map(href => `<a href="${href}" download>${esc(href.split("/").pop())}</a>`).join(" · ") +
-    `</p><p class="note">${esc(T("downloads_attribution_note"))}</p>` +
-    `<section id="about"><h2>${esc(T("about"))}</h2>` +
+    `</p><p class="note">${esc(T("downloads_attribution_note"))}</p></section>` +
+    `<section id="about"><h2>${esc(T("nav_method"))}</h2>` +
     `<p class="note">${esc(T("about_intro"))}</p>` +
     `<p class="note">${esc(T("cite_this"))} ${authorshipLink()}<br>` +
     copyCitationHtml(T("cite_this") + " " + SITE_URL +
@@ -3412,6 +3555,11 @@ async function dataCentre() {
   function render(scrollToHash) {
     const list = REGISTRY.indicators.filter(matches);
     /* A #src-<id> deep link always resolves, even under filters. */
+    const view = location.hash.startsWith("#src-") ? "sources" :
+      dataViews.find(([id]) => "#"+id === location.hash)?.[0] || "indicators";
+    markView(view);
+    $("data-filters").hidden = view !== "indicators" && view !== "sources";
+    dataViews.forEach(([id]) => { $(id).hidden = id !== view; });
     const hashId = location.hash.startsWith("#src-")
       ? location.hash.slice(5) : null;
     const shown = [...list];
@@ -3449,13 +3597,13 @@ async function dataCentre() {
   qInput.addEventListener("input", () => render(false));
   themeSel.addEventListener("change", () => render(false));
   geoSel.addEventListener("change", () => render(false));
-  window.addEventListener("hashchange", () => render(true));
-  render(true);
-  if (location.hash && !location.hash.startsWith("#src-")) {
-    const el = document.getElementById(
-      decodeURIComponent(location.hash.slice(1)));
-    if (el) el.scrollIntoView();
+  function showData() {
+    render(true);
+    if (location.hash && !location.hash.startsWith("#src-"))
+      document.querySelector(".section-links").scrollIntoView({block:"nearest"});
   }
+  window.addEventListener("hashchange", showData);
+  showData();
 }
 
 /* ---------- authorship and rights (v1.1.1) ---------- */
@@ -3500,7 +3648,7 @@ function authorshipPage() {
 function aboutPage() {
   renderChrome("about.html");
   document.title = `${T("about_link")} — ${T("site_name")}`;
-  const sec = (t, b) => `<h2>${esc(T(t))}</h2><p>${esc(T(b))}</p>`;
+  const sec = (t, b) => `<h2 id="${t}">${esc(T(t))}</h2><p>${esc(T(b))}</p>`;
   $("app").innerHTML =
     `<div class="about-body"><h1>${esc(T("about_link"))}</h1>` +
     `<div class="rule"></div><p class="tagline">${esc(T("about_lead"))}</p>` +
@@ -3542,7 +3690,7 @@ async function analyticalReport(code) {
   if (!window.OEReport) {
     await new Promise((resolve, reject) => {
       const el = document.createElement("script");
-      el.src = "assets/report.js?v=" + BUILD;
+      el.src = "assets/report.js?v=" + BUILD + "&nav=2";
       el.onload = resolve; el.onerror = reject;
       document.head.appendChild(el);
     });
@@ -3574,6 +3722,13 @@ async function unepPage() {
 window.OIApp = {
   norm,  /* exposed for search-normalisation QA */
   async page(kind) {
+    const fragment = location.hash;
+    await this.render(kind);
+    if (fragment && fragment === location.hash && ["index","about","plates"].includes(kind)) {
+      document.getElementById(fragment.slice(1))?.scrollIntoView();
+    }
+  },
+  async render(kind) {
     try {
       /* Data centre needs only the registry (v0.9.0): skip names /
          boundaries / Aral geometry (~268k raw / ~56k gz). */

@@ -290,7 +290,7 @@ for m in inds:
 
 css = text("assets/style.css")
 check("h1,h2,h3{text-align:center" in css, "centred titles")
-check("overflow-x:hidden" in css and "@media(max-width:700px)" in css,
+check("overflow-x:clip" in css and "@media(max-width:700px)" in css,
       "mobile no-overflow guards")
 for page in ["index.html", "aral.html", "data.html"]:
     html = text(page)
@@ -347,7 +347,7 @@ for gone in ["hookbox", "waterHookBox", "phase1_water", "air_future",
              '["index.html", "home"]', '["aral.html", "atlas"]']:
     check(gone not in app, f"redesign deletion stays gone: {gone}")
 for needle, msg in [
-        ('[["plates.html", "plates"], ["rankings.html", "rankings"],', "chrome nav Plates + Rankings + Data"),
+        ('id="main-menu"', "shared responsive main navigation"),
         ('class="mapcontrols"', "landing map controls (v1.0)"),
         ('class="contents"', "plates contents page"),
         ('plate-map-', "one map per plate"),
@@ -493,7 +493,7 @@ check(hz["hazards"]["heat_waves"]["views"]["ssp585"]
       "heat SSP5-8.5 tasmax change present (Nukus)")
 for needle, msg in [
         ('id="plate-9"', "plate IX section"),
-        ('href="#plate-9"', "plate IX in contents"),
+        ('["theme_hazards", [5,9]]', "plate IX in hazards contents"),
         ("data/climate_hazards_runtime.json", "hazard slim runtime loaded"),
         ("drawHazardMap", "hazard choropleth"),
         ('data-hzview="${view}"', "scenario switch buttons"),
@@ -1490,10 +1490,9 @@ check("Sobir" not in _unep_html and "Собир" not in _unep_html
       and "Sobir" not in _unep_js and "Собир" not in _unep_js
       and "<img" not in _unep_html and "<img" not in _unep_js,
       "no author name and no images on UNEP companion")
-_chrome_fn = app[app.index("function renderChrome("):]
-_chrome_fn = _chrome_fn[:_chrome_fn.index("/* ---------- multi-script search")]
-check("unep.html" not in _chrome_fn,
-      "no new top navigation for UNEP companion")
+_routes = app.split("const routes = [", 1)[1].split("function renderChrome(", 1)[0]
+check('["nav_unep","","unep"]' in _routes and '["aral_title","","aral"]' in _routes,
+      "UNEP and Aral pages reachable under Atlas")
 _unep_fn = app[app.index("async function unepPage()"):]
 _unep_fn = _unep_fn[:_unep_fn.index("/* ---------- boot")]
 check('NAMES = await loadJSON("data/district_names.json")' in _unep_fn
@@ -1894,7 +1893,7 @@ check("irrigated_share_of_agricultural_land_pct" not in _report
 check(_report.index("levelsSection()") <
       _report.index('id="report-core"'),
       "evidence summary before core argument")
-# About page + homepage lead, nav unchanged, no author in body
+# About page and homepage navigation
 _about_html = text("about.html")
 check('OIApp.page("about")' in _about_html
       and "?v=1.5.0" in _about_html
@@ -1906,10 +1905,10 @@ for _needle, _msg in [
         ("home_lead", "homepage lead"),
         ('about.html?lang=${LANG}', "discreet About links")]:
     check(_needle in app, f"v1.5.0 about: {_msg}")
-check('[["plates.html", "plates"], ["rankings.html", "rankings"],'
-      in app and '["about.html"' not in app.split("const nav =")[1]
-      .split("renderChrome")[0],
-      "top navigation unchanged (single row, no About item)")
+check(all(',"'+page+'",' in _routes for page in
+          ("index", "plates", "rankings", "analysis", "data", "about"))
+      and 'aria-controls="main-menu"' in app and 'id="report-jump"' in text("assets/report.js"),
+      "six navigation groups, responsive disclosure and report contents")
 for _key in ["home_lead", "about_lead", "about_what_b", "about_why_b",
              "about_who_b", "about_levels_b", "about_scope_b",
              "about_read_b", "about_update_b", "about_sources_b",

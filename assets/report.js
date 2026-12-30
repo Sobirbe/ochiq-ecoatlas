@@ -1211,6 +1211,8 @@ async function render(code) {
     `<p class="note">${esc(R("generated"))}: ${esc(today)} · ${esc(T("site_name"))}</p>` +
     `<p class="report-actions no-print"><button type="button" id="report-print">${esc(R("print"))}</button>` +
     `<button type="button" id="report-csv">${esc(R("csv"))}</button></p>` +
+    `<details id="report-jump" class="report-jump no-print"><summary>${esc(T("nav_contents"))}</summary>` +
+    `<nav aria-label="${esc(T("nav_contents"))}"></nav></details>` +
     `<div class="context">` +
     `<div class="ctx"><div class="lab">${esc(R("context_pop"))}</div><strong>${fmtVal(ctxSum("population_context"))} <small>${esc(OE.unitLabel(D.population_context.m))}</small></strong><div class="meta">${esc(D.population_context.when)}${IS_DISTRICT ? "" : " · " + esc(R("sum_districts"))}</div></div>` +
     `<div class="ctx"><div class="lab">${esc(R("context_area"))}</div><strong>${fmtVal(ctxSum("district_area_context"))} <small>km²</small></strong><div class="meta">${IS_DISTRICT ? "" : esc(R("sum_districts")) + " · "}${OE.periodLine(D.district_area_context.m)}</div></div>` +
@@ -1247,6 +1249,22 @@ async function render(code) {
     `<td>—</td><td>${esc(T("geo_point_station"))}</td></tr>` +
     `</tbody></table></div><p class="note">${OE.sourcesLink()}</p></section>`;
   document.getElementById("app").innerHTML = html;
+  const jump = document.getElementById("report-jump");
+  const list = jump.querySelector("nav");
+  document.querySelectorAll(".report-section[id]").forEach(section => {
+    const a = document.createElement("a");
+    a.href = "#"+section.id;
+    a.textContent = section.querySelector("h2").textContent;
+    section.tabIndex = -1;
+    list.append(a);
+  });
+  list.addEventListener("click", e => {
+    if (e.target.closest("a")) jump.open = false;
+  });
+  jump.addEventListener("keydown", e => {
+    if (e.key === "Escape") { jump.open = false; jump.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", e => { if (!jump.contains(e.target)) jump.open = false; });
   OE.drawLocator(code, REGION, "report");  /* neighbours -> report */
   for (const id of ["baseline_water_stress", "land_degradation_share_sdg1531",
                     "pm25_exposure_population_weighted",

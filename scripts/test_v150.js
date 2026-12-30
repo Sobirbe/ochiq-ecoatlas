@@ -17,7 +17,8 @@ function setup(lang, query = "") {
   const document = {documentElement:{}, addEventListener(){}, getElementById:el,
     createElement:()=>el("link"), querySelectorAll:sel => sel.includes("data-hs")
       ? [pm, "soil_salinity_share_ece_gt4"].map(hs=>({dataset:{hs},addEventListener(){}})) : []};
-  const context = vm.createContext({document, window:{addEventListener(){}},
+  const hooks = {};
+  const context = vm.createContext({document, window:{addEventListener(name, cb){hooks[name]=cb;}},
     location:new URL("https://example.org/?lang="+lang+query), history:{replaceState(){}},
     localStorage:{getItem(){}}, URL:CaptureURL, URLSearchParams, Blob, setTimeout(){},
     fetch:async path=>({ok:true, json:()=>JSON.parse(read(path.split("?")[0]))})});
@@ -29,15 +30,30 @@ function setup(lang, query = "") {
       'window.OEReport = {render, region(m,s){REGION="1714"; IS_DISTRICT=false; return compute(m,s);}};');
     vm.runInContext(source,context,{filename:asset+".js"});
   }
-  return {el, w:context.window, csv:async id=>{
+  return {el, w:context.window, show(view){
+    context.location.hash=view;
+    hooks.hashchange();
+  }, csv:async id=>{
     assert(!el(id).disabled); el(id).click(); return (await download.text()).split("\n");
   }};
 }
 async function check(){
   for (const lang of ["uz","uz-Cyrl","kaa","ru","en"]) {
-    const {el,w,csv}=setup(lang);
+    const {el,w,csv,show}=setup(lang);
     await w.OIApp.page("analysis");
-    assert.equal(el("an-threshold").value,"33.23",lang);
+    const nav = el("chrome").innerHTML;
+    assert.equal((nav.match(/class="nav-group"/g)||[]).length,6);
+    assert.doesNotMatch(nav,/>nav_[a-z_]+</);
+    for(const page of ["index","plates","unep","aral","data","rankings","about","authorship"])
+      assert(nav.includes(page+".html?lang="+lang), page);
+    for(const view of ["exposure","spatial","status","hotspots","inequality","unknown"]){
+      show(view);
+      assert.equal(el("an-limit").hidden,view!=="exposure");
+      assert.equal(el("an-metrics").hidden,["status","hotspots"].includes(view));
+      assert.equal(el("an-status").hidden,view!=="status");
+      assert.equal(el("an-hotspots").hidden,view!=="hotspots");
+      assert.equal(el("an-threshold").value,"33.23",lang);
+    }
     assert.match(el("an-body").innerHTML,/51\/205/);
     assert.match(el("an-spatial").innerHTML,/n=204/);
     assert.match(el("an-spatial").innerHTML,/0[.,]777/);
