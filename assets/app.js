@@ -3758,13 +3758,14 @@ function aboutPage() {
 /* Ecological-only report builder, lazy-loaded on
    ?soato=<code>&report=analytical so profiles stay light. */
 window.OE = {
+  loadCore, registry: () => REGISTRY, aral: () => ARAL, sourceShort, experimental,
   T, LANG, esc, fmt, fmtVal, fmtInd, BUILD, loadText, pickName,
   locale: () => LOCALES[LANG] || "en-GB",
   names: () => NAMES, geo: () => GEO,
   meta, series, loadJSON, indLabel, unitLabel, periodOf, whenLabel,
-  latest, latestAll, points, resolveKey, mapValue, median, groupValues, experimental,
+  latest, latestAll, points, resolveKey, mapValue, median, groupValues,
   isCategorical, catLabel, geoBadge, districtName, regionName,
-  sourceShort, periodLine, sourcesUrl, sourcesLink, authorshipLink, noteLine,
+  periodLine, sourcesUrl, sourcesLink, authorshipLink, noteLine,
   profileUrl, locatorUrl, renderChrome, locatorHtml, drawLocator,
   drawChoropleth,
   featCentroid, gwChartSvg,
