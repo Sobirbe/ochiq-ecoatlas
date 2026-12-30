@@ -25,6 +25,29 @@ DESCRIPTIVE = ("temperature", "precipitation", "elevation", "slope",
                "koppen", "ecoregion", "soil_moisture", "evapotranspiration",
                "aridity", "population_context", "district_area")
 
+# How the values were produced, by product family. Spatial support
+# (grid, point, basin) does not tell a satellite product from a
+# climate model, so the family decides.
+SATELLITE = ("vegetation_", "summer_lst_", "surface_water_", "aral_",
+             "tree_cover_", "landcover_", "pm25_", "elevation_", "slope_")
+MODELLED = ("climatic_water_deficit", "baseline_water_stress",
+            "flood_risk_score", "flood_hazard_", "land_degradation_",
+            "soil_salinity_", "soc_stock_", "biodiversity_intactness_",
+            "landslide_", "cams_", "cmip6_", "era5_", "chelsa_",
+            "koppen_geiger_", "groundwater_")
+
+
+def measurement_type(m):
+    if "categorical" in (m.get("unit") or ""):
+        return "categorical"
+    if m["id"].startswith(SATELLITE):
+        return "satellite_derived"
+    if m["id"].startswith(MODELLED):
+        return "modelled_estimate"
+    return ("measured" if m["spatial_support"] == "district_measured"
+            else "derived_aggregate")
+
+
 def precision(unit):
     if unit in ("°C", "µg/m³", "mm", "mm/year", "mm/month", "mm/day"):
         return 1
@@ -118,13 +141,7 @@ def main():
         dims, summary = quality(m)
         m.update({
             "indicator_id": m["id"],
-            "measurement_type": ("categorical" if "categorical" in unit else
-                "modelled_estimate" if "modelled" in m["spatial_support"]
-                or m.get("quality_flag") == "modelled" else
-                "satellite_derived" if m["spatial_support"] ==
-                "district_aggregated_grid" else
-                "measured" if m["spatial_support"] == "district_measured"
-                else "derived_aggregate"),
+            "measurement_type": measurement_type(m),
             "temporal_support": m.get("period") or
                 (f"{yrs[0]}–{yrs[-1]}" if yrs else None),
             "source_version": m.get("source_version"),

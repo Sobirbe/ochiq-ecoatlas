@@ -218,3 +218,13 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   `historical_snapshot` labels on 18 multi-year series; Karakalpak
   text of `most_common_district` needs native review; version number
   not bumped.
+
+## Data-type labels (2026-12-30, branch fix/measurement-types)
+- `measurement_type` now follows the product family, not the spatial
+  support: 50 of 75 labels corrected (CHELSA, CMIP6, ERA5, CAMS,
+  Köppen and flood series modelled; Sentinel-2, Landsat, surface
+  water and Aral series satellite-derived). No observation, unit,
+  source or evidence rating changed.
+- Open: re-running `scripts/enrich_registry.py` in full would also
+  change 14 evidence ratings, because source details were
+  added after the last run. Not applied; needs a decision.
