@@ -974,6 +974,26 @@ async function render() {
   };
   if (!render.wired) {
     render.wired = true;
+    /* Excel needs a byte-order mark to read Cyrillic. The repository
+       files stay as they are; the mark is added to the saved copy. */
+    document.addEventListener("click", async e => {
+      const a = e.target.closest && e.target.closest(
+        'a[download][href^="data/atlas/"][href$=".csv"]');
+      if (!a) return;
+      e.preventDefault();
+      const href = a.getAttribute("href");
+      try {
+        const res = await fetch(href);
+        if (!res.ok) throw new Error(res.status);
+        const text = (await res.text()).replace(/^\ufeff/, "");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob(["\ufeff" + text],
+          {type: "text/csv;charset=utf-8"}));
+        link.download = href.split("/").pop();
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      } catch (err) { location.href = href; }
+    });
     window.addEventListener("hashchange", openHash);
     let printState = null;
     window.addEventListener("beforeprint", () => {

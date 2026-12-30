@@ -581,7 +581,7 @@ function tableTwinHtml(title, rows, m, csvKey, opts = {}) {
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".csvbtn");
   if (!b || !twinCsv.has(b.dataset.csv)) return;
-  const blob = new Blob([twinCsv.get(b.dataset.csv)],
+  const blob = new Blob(["\ufeff" + twinCsv.get(b.dataset.csv)],
     {type: "text/csv;charset=utf-8"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -2945,7 +2945,7 @@ async function rankings() {
           rankUnit(m), r.when, `${r.regionRank}/${r.regionN}`,
           sourceShort(m), m.licence || "", r.group, m.id, modeSel.value, regSel.value, qualSel.value]
           .map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
+    const blob = new Blob(["\ufeff" + csv], {type: "text/csv;charset=utf-8"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `ecoatlas-ranking-${m.id}.csv`; a.click();
@@ -3243,7 +3243,7 @@ async function analysis() {
   $("an-threshold").addEventListener("change", renderInequality);
   $("an-download").addEventListener("click", () => {
     if (!lastCsv) return;
-    const blob = new Blob([lastCsv], {type: "text/csv;charset=utf-8"});
+    const blob = new Blob(["\ufeff" + lastCsv], {type: "text/csv;charset=utf-8"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `ecoatlas-analysis-${indSel.value}.csv`; a.click();
@@ -3396,7 +3396,7 @@ async function analysis() {
   $("hs-mode").addEventListener("change", renderHotspots);
   $("hs-download").addEventListener("click", () => {
     if (!hsCsv) return;
-    const blob = new Blob([hsCsv], {type: "text/csv;charset=utf-8"});
+    const blob = new Blob(["\ufeff" + hsCsv], {type: "text/csv;charset=utf-8"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "ecoatlas-hotspots.csv"; a.click();
