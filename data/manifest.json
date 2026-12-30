@@ -11,7 +11,7 @@
   {
    "path": "data/all_series_codebook.csv",
    "bytes": 48072,
-   "sha256": "c43eea9b67b2f702f76598a8ba876619350a4d82dc1af774bfe4e8b6ea8ce9d5"
+   "sha256": "771614afd3d96f3a14d0340c66ecb8e0794bed5534fc1d90a306f09d332f2eb8"
   },
   {
    "path": "data/aqueduct_district_water_stress.csv",
@@ -136,7 +136,7 @@
   {
    "path": "data/catalogue.json",
    "bytes": 562092,
-   "sha256": "c7d28b956a2fc30fb76555348ddace70119529cc5c6f6278c0e89e24a22dce0c"
+   "sha256": "4b4a013063e2a3fc4c6d426e4320336e1a0f820c79751f1a2c050a7e98f1246e"
   },
   {
    "path": "data/climate_hazards.json",
@@ -186,7 +186,7 @@
   {
    "path": "data/registry.json",
    "bytes": 242581,
-   "sha256": "14f6453d4d35e8fdee3503ff2ded39fab8153e912b88fdbaa17ba0c2e07a6e21"
+   "sha256": "0b5e0ad6b70edaac1b360bc017cac8bf217c74fa0a6fd1852407e7ff3e633e3a"
   },
   {
    "path": "data/release_history.json",
