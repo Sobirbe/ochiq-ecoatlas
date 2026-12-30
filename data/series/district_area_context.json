@@ -7,7 +7,9 @@
  "source_short": "OpenStreetMap + HDX (ODbL)",
  "source": "Candidate boundary geometry area, context only",
  "licence": "ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
- "source_urls": [],
+ "source_urls": [
+  "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/boundary_source.geojson"
+ ],
  "values": {
   "1703202": [
    209.161

@@ -18,7 +18,7 @@
   "ru",
   "en"
  ],
- "language_note": "Five languages from launch. Karakalpak labels/definitions are drafts pending native review; Karakalpak district names remain unsourced (0/206) and fall back to Uzbek Latin — never invented.",
+ "language_note": "Five languages. Karakalpak text awaits native review. Regional statistics office names cover 17/206 units and one region. Other names use Uzbek Latin.",
  "district_universe": 206,
  "district_groups_note": "Grid-aggregated series use 205 district groups: Namangan city + Namangan district combined, never split. Boundaries are candidate research geometry (OSM admin_level=6 + HDX COD-AB gap assignment, ODbL derivative), not official.",
  "spatial_support_classes": [
@@ -1705,7 +1705,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded",
-   "source_urls": [],
+   "source_urls": [
+    "https://www.wri.org/data/aqueduct-global-maps-40-data"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "CC BY 4.0 (WRI Aqueduct 4.0; attribution: Source: WRI Aqueduct)",
    "coverage": {
@@ -1756,7 +1758,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "coverage": {
@@ -1806,7 +1810,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "coverage": {
@@ -1967,7 +1973,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%",
-   "source_urls": [],
+   "source_urls": [
+    "https://maps.isric.org/generated/soilgrids/ocs.html"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0)",
    "coverage": {
@@ -1981,14 +1989,14 @@
    "labels": {
     "uz-Latn": "Tuproq organik uglerodi zaxirasi 0–30 sm",
     "uz-Cyrl": "Тупроқ органик углероди захираси 0–30 см",
-    "kaa": "Topıraq organikalıq uglerodı qоры 0–30 sm",
+    "kaa": "Topıraqtaǵı organikalıq uglerod qorı (0–30 sm)",
     "ru": "Запас органического углерода почвы 0–30 см",
     "en": "Soil organic carbon stock 0–30 cm"
    },
    "definition": {
     "uz-Latn": "Tuproq organik uglerodi zaxirasi 0–30 sm",
     "uz-Cyrl": "Тупроқ органик углероди захираси 0–30 см",
-    "kaa": "Topıraq organikalıq uglerodı qоры 0–30 sm",
+    "kaa": "Topıraqtaǵı organikalıq uglerod qorı (0–30 sm)",
     "ru": "Запас органического углерода почвы 0–30 см",
     "en": "Soil organic carbon stock 0–30 cm"
    },
@@ -2011,7 +2019,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "GLOBIO mean species abundance 2015 modelled, not observed richness",
-   "source_urls": [],
+   "source_urls": [
+    "https://www.globio.info/globio-data-downloads"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "CC BY 4.0 (GLOBIO4 mean species abundance 2015, Schipper et al. 2020)",
    "coverage": {
@@ -2062,7 +2072,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "Landslide susceptibility modelled, high/very-high share",
-   "source_urls": [],
+   "source_urls": [
+    "https://gis.earthdata.nasa.gov/portal/home/item.html?id=d9c8e1279e3e48c2ab3dd318a6649b3a"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
    "coverage": {
@@ -2105,9 +2117,11 @@
    "unit": "µg/m³",
    "polarity": "context",
    "quality_flag": "modelled",
-   "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
-   "source_urls": [],
-   "calculation": "see docs/OVERNIGHT_2026-12-24.md",
+   "source": "ACAG V6.GL.03 satellite-derived annual PM2.5 via Ochiq Mahalla and Ochiq Tuman, population-weighted within mapped groups",
+   "source_urls": [
+    "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/pm25_district_2015_2024.csv"
+   ],
+   "calculation": "Sum of mahalla PM2.5 times modelled 2025 population divided by the sum of included weights.",
    "licence": "CC BY 4.0 (ACAG satellite PM2.5, Washington University in St. Louis, via Ochiq Mahalla; exact citation/DOI unverified)",
    "coverage": {
     "units_with_data": 205,
@@ -2124,14 +2138,14 @@
    "labels": {
     "uz-Latn": "PM2.5 taʼsiri (aholi bilan tortilgan)",
     "uz-Cyrl": "PM2.5 таъсири (аҳоли билан тортилган)",
-    "kaa": "PM2.5 tásiri (xalıq penen ólshemli)",
+    "kaa": "PM2.5 tásiri (xalıq sanı boyınsha salmaqlanǵan)",
     "ru": "Воздействие PM2.5 (взвешено по населению)",
     "en": "PM2.5 exposure (population-weighted)"
    },
    "definition": {
     "uz-Latn": "PM2.5 taʼsiri (aholi bilan tortilgan)",
     "uz-Cyrl": "PM2.5 таъсири (аҳоли билан тортилган)",
-    "kaa": "PM2.5 tásiri (xalıq penen ólshemli)",
+    "kaa": "PM2.5 tásiri (xalıq sanı boyınsha salmaqlanǵan)",
     "ru": "Воздействие PM2.5 (взвешено по населению)",
     "en": "PM2.5 exposure (population-weighted)"
    },
@@ -2166,7 +2180,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "SIAT population, context only — allowed non-ecological context",
-   "source_urls": [],
+   "source_urls": [
+    "https://siat.stat.uz/data/246/"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)",
    "coverage": {
@@ -2232,7 +2248,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "Candidate boundary geometry area, context only",
-   "source_urls": [],
+   "source_urls": [
+    "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/boundary_source.geojson"
+   ],
    "calculation": "see docs/OVERNIGHT_2026-12-24.md",
    "licence": "ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
    "coverage": {
@@ -7761,7 +7779,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "calculation": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "coverage": {
@@ -7805,7 +7825,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "calculation": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "coverage": {
@@ -7849,7 +7871,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "calculation": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "coverage": {
@@ -7893,7 +7917,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "calculation": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "coverage": {
@@ -8281,7 +8307,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5880/G3P.2024.001"
+   ],
    "calculation": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)",
    "licence": "CC BY 4.0 (GFZ Data Services).",
    "coverage": {
@@ -8338,7 +8366,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.6084/m9.figshare.21789074"
+   ],
    "calculation": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
    "licence": "CC BY 4.0 (Beck et al. 2023).",
    "coverage": {
@@ -8382,7 +8412,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.6084/m9.figshare.21789074"
+   ],
    "calculation": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
    "licence": "CC BY 4.0 (Beck et al. 2023).",
    "coverage": {
@@ -8426,7 +8458,9 @@
    "polarity": "context",
    "quality_flag": "modelled",
    "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/teow2016/Ecoregions2017.zip"
+   ],
    "calculation": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name",
    "licence": "CC BY 4.0 (RESOLVE Ecoregions 2017).",
    "coverage": {

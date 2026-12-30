@@ -4,7 +4,7 @@
 Generated in CI by scripts/stage_site.py into _site/district/ (not
 committed), plus the full sitemap.xml. Canonical page is Uzbek Latin
 (latest orthography, Law ZRU-1184); variants .uzc/.kaa/.ru/.en.
-Karakalpak district names unsourced (0/206): Uzbek Latin fallback,
+Karakalpak names for 17/206 units, Uzbek Latin fallback elsewhere,
 never invented. Namangan city+district grid values are combined and
 labelled. Boundaries candidate research geometry, not official.
 v1.3.0 citations: headline rows show period/year + unit only, no
@@ -19,7 +19,7 @@ BASE = "https://sobirbe.github.io/ochiq-ecoatlas"
 LANGS = [  # key, suffix, hreflang, html lang, name field, label key
     ("uz", "", "uz", "uz", "name_uz_lat", "uz-Latn"),
     ("uzc", ".uzc", "uz-Cyrl", "uz-Cyrl", "name_uz_cyrl", "uz-Cyrl"),
-    ("kaa", ".kaa", "kaa", "kaa", "name_uz_lat", "kaa"),
+    ("kaa", ".kaa", "kaa", "kaa", "name_kaa_lat", "kaa"),
     ("ru", ".ru", "ru", "ru", "name_ru", "ru"),
     ("en", ".en", "en", "en", "name_en", "en"),
 ]
@@ -42,7 +42,7 @@ T = {
  "period": ["Davr", "Давр", "Dáwir", "Период", "Period"],
  "nodata": ["Maʼlumot yöq", "Маълумот йўқ", "Maǵlıwmat joq", "Нет данных", "No data"],
  "combined": ["Namangan şahri va tumani birlaştirilgan (setka yiğindisi)", "Наманган шаҳри ва тумани бирлаштирилган (сетка йиғиндиси)", "Namangan qalası hám rayonu birlestirilgen (setka jıyındısı)", "Город Наманган и район объединены (агрегация по сетке)", "Namangan city and district combined (grid aggregate)"],
- "kaa_note": ["", "", "Rayon atları ózbek latınında: qaraqalpaqsha atlar ele dereklenbegen (0/206), oylap tabılmaydı.", "", ""],
+ "kaa_note": ["", "", "Qaraqalpaqstandaǵı 17 rayon hám qalanıń atları qaraqalpaq tilinde berilgen (17/206). Basqa aymaqlardıń atları ózbek tilinde latın jazıwında kórsetiledi.", "", ""],
  "cite": ["Iqtibos", "Иқтибос", "Sıltama", "Цитирование", "Citation"],
  "note": ["Har bir raqamda davr körsatilgan; töliq iqtiboslar Maʼlumotlar sahifasida. Çegaralar tadqiqot geometriyasi, rasmiy emas. Yetişmayotgan maʼlumot nol bilan töldirilmaydi.",
           "Ҳар бир рақамда давр кўрсатилган; тўлиқ иқтибослар Маълумотлар саҳифасида. Чегаралар тадқиқот геометрияси, расмий эмас. Етишмаётган маълумот ноль билан тўлдирилмайди.",

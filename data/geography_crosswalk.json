@@ -8,7 +8,7 @@
    "name_uz_cyrl": "Нукус шаҳри",
    "name_ru": "Город Нукус",
    "name_en": "Nukus city",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Nókis qalası",
    "name_kaa_cyrl": null,
    "map_group": "1735401"
   },
@@ -19,7 +19,7 @@
    "name_uz_cyrl": "Амударё тумани",
    "name_ru": "Амударьинский район",
    "name_en": "Amudarya district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Ámiwdárya rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735204"
   },
@@ -30,7 +30,7 @@
    "name_uz_cyrl": "Беруний тумани",
    "name_ru": "Берунийский район",
    "name_en": "Beruniy  district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Beruniy rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735207"
   },
@@ -41,7 +41,7 @@
    "name_uz_cyrl": "Бўзатов тумани",
    "name_ru": "Бозатауский район",
    "name_en": "Bozatau district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Bozataw rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735209"
   },
@@ -52,7 +52,7 @@
    "name_uz_cyrl": "Қораўзак тумани",
    "name_ru": "Караузякский район",
    "name_en": "Karauzak district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Qaraózek rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735211"
   },
@@ -63,7 +63,7 @@
    "name_uz_cyrl": "Кегейли тумани",
    "name_ru": "Кегейлийский район",
    "name_en": "Kegeyli district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Kegeyli rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735212"
   },
@@ -74,7 +74,7 @@
    "name_uz_cyrl": "Қўнғирот тумани",
    "name_ru": "Кунградский район",
    "name_en": "Kungrad district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Qońırat rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735215"
   },
@@ -85,7 +85,7 @@
    "name_uz_cyrl": "Қанликўл тумани",
    "name_ru": "Канлыкульский район",
    "name_en": "Kanlykul district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Qanlıkól rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735218"
   },
@@ -96,7 +96,7 @@
    "name_uz_cyrl": "Мўйноқ тумани",
    "name_ru": "Муйнакский район",
    "name_en": "Muynak district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Moynaq rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735222"
   },
@@ -107,7 +107,7 @@
    "name_uz_cyrl": "Нукус тумани",
    "name_ru": "Нукусский район",
    "name_en": "Nukus district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Nókis rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735225"
   },
@@ -118,7 +118,7 @@
    "name_uz_cyrl": "Тахиатош тумани",
    "name_ru": "Тахиаташский район",
    "name_en": "Takhiatash district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Taqıyatas rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735228"
   },
@@ -129,7 +129,7 @@
    "name_uz_cyrl": "Тахтакўпир тумани",
    "name_ru": "Тахтакупырский район",
    "name_en": "Takhtakupyr district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Taxtakópir rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735230"
   },
@@ -140,7 +140,7 @@
    "name_uz_cyrl": "Тўрткўл тумани",
    "name_ru": "Турткульский район",
    "name_en": "Turtkul district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Tórtkúl rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735233"
   },
@@ -151,7 +151,7 @@
    "name_uz_cyrl": "Хўжайли тумани",
    "name_ru": "Ходжейлийский район",
    "name_en": "Khojeyli district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Xojeli rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735236"
   },
@@ -162,7 +162,7 @@
    "name_uz_cyrl": "Чимбой тумани",
    "name_ru": "Чимбайский район",
    "name_en": "Chimbay district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Shımbay rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735240"
   },
@@ -173,7 +173,7 @@
    "name_uz_cyrl": "Шуманай тумани",
    "name_ru": "Шуманайский район",
    "name_en": "Shumanai district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Shomanay rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735243"
   },
@@ -184,7 +184,7 @@
    "name_uz_cyrl": "Елликкала тумани",
    "name_ru": "Элликкалинский район",
    "name_en": "Ellikkala district",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Ellikqala rayonı",
    "name_kaa_cyrl": null,
    "map_group": "1735250"
   },
@@ -2275,7 +2275,7 @@
    "name_uz_cyrl": "Қорақалпоғистон Республикаси",
    "name_ru": "Республика Каракалпакстан",
    "name_en": "Republic of Karakalpakstan",
-   "name_kaa_lat": null,
+   "name_kaa_lat": "Qaraqalpaqstan Respublikası",
    "name_kaa_cyrl": null
   },
   {

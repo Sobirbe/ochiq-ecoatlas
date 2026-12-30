@@ -35,9 +35,10 @@ Honesty conventions, enforced by the builder/checker:
   indicators only authors and/or a repository (Zenodo, figshare,
   EnviDat) are named; those are `publisher: "unknown"` — authors are
   not publishers, and the gap is a warning, not filled by guessing.
-- 17 of 75 indicators have **no source URL** in the registry
-  (58 have URLs; 26 unique URLs in total). Their availability cannot
-  be checked automatically; see "Manual and authenticated sources".
+- Every published indicator needs a source URL. The current 75 entries
+  share 35 distinct URLs. Entries can link to the product documentation,
+  the original download or the upstream file used in the atlas. Availability
+  alone cannot establish which raster variant was used.
 - `update_status` is `"last known good retained"` for every entry:
   the published series file is the last known good copy until a
   validated, approved replacement exists.
@@ -67,7 +68,7 @@ registry source strings), `download` (42: direct file/bucket URL in
 the registry, or a build-script download input documented in
 `docs/REPRODUCIBILITY.md`), `manual review` (16: everything else —
 SIAT portal series, Ochiq Mahalla held copies, transcribed published
-values, and series with no URL and no documented download path).
+values, and series with no documented download path).
 "Manual review" is the default; it is upgraded only on evidence,
 never on plausibility.
 
@@ -87,8 +88,8 @@ with `--json <file>` / `--md <file>` (the weekly workflow does this).
   the correct response is investigation, not regenerating the
   manifest to make it pass.
 - `--online`: offline validation first, then HEAD on each of
-  the 25 unique source URLs, falling back to a ranged GET (first
-  byte only, body never stored) when HEAD is refused (403/405/501).
+  the 35 unique source URLs, falling back to a ranged GET (first
+  byte only, body never stored) when HEAD is refused (403/404/405/501).
   Per-URL timeout (`--timeout`, default 15 s). Redirects, ETag,
   Last-Modified and Content-Length are reported.
 - Exit codes: `0` pass (warnings allowed), `1` local validation
@@ -120,10 +121,11 @@ The weekly Monday monitor is this checker run read-only: a
 source/integrity check, never automatic replacement of published
 data. Candidate vintages are quarantined, validated, diffed and
 approved before replacing the last known good copy (below).
-Monitor run #6 on 2026-12-28 **failed and is not green**; after
-the v1.4.0 repair it needs a rerun to go green (the workflow file
-is untouched by v1.4.0 and cannot be dispatched via the GitHub
-connector). No frequent/weekly data update is claimed anywhere:
+Monitor run #6 on 2026-12-28 failed and is not green. The repaired
+monitor also runs online when the published registry, source manifest,
+checker or monitoring workflow changes on main. Check the latest report
+for blocked and temporarily unavailable endpoints even when the job passes.
+These checks do not refresh the underlying observations. In this release
 the cadence mix is annual 20, periodic 13, static 13, normal 11,
 scenario 11, historical 7, with live temperature/current air as
 separate unregistered runtime fetches. Per-series cadence class,
@@ -255,18 +257,21 @@ Per-indicator rules are recorded in the source manifest
 
 ## Manual and authenticated sources
 
-- **No-URL series (19)** cannot be availability-checked: Aqueduct
-  flood risk, Hansen tree cover (2), land degradation, soil salinity,
-  SoilGrids SOC, GLOBIO MSA, landslide susceptibility, ACAG PM2.5,
-  population context, district area, CHELSA (4), G3P, Köppen-Geiger
-  class (2), ecoregion name. Several have DOIs or dataset names in
-  the source/licence strings (CHELSA EnviDat DOI, G3P DOI, Zenodo
-  deposits) — recording canonical URLs for them in the registry is
-  the single highest-value maintenance fix, but it is a registry
-  edit for the owner/parent to make, not something this manifest
-  invents.
+- **Source reconciliation, 2026-12-30**. Aqueduct and Hansen links
+  follow the local build scripts. CHELSA and G3P use the DOIs in the
+  source records. Köppen and RESOLVE use the companion datasets behind
+  the class shares. ISRIC, GLOBIO and NASA link to the stock layer,
+  model downloads and susceptibility map respectively. The MSA variant
+  and precise NASA revision remain unconfirmed.
+- [Ochiq Tuman's SIAT dictionary](https://github.com/Sobirbe/ochiq-tuman/blob/main/data/SIAT_dictionary.csv)
+  identifies resident population as SIAT 246 in thousands. District area
+  links to the candidate boundary file, not the simplified display copy.
+  All 2,050 annual PM2.5 values matched the upstream file by group and year.
+  The [codebook](https://github.com/Sobirbe/ochiq-tuman/blob/main/data/codebook.csv)
+  distinguishes the fixed 2025 GHSL weights within groups from the
+  year-specific population weights used in EcoAtlas national summaries.
 - **Manual-review series (16)** — SIAT portal, Ochiq Mahalla held
-  copies, transcribed Aral values, and no-URL modelled cross-sections
+  copies, transcribed Aral values, and modelled cross-sections
   — are checked by a person opening the source, confirming the
   vintage and terms, and recording the date. Transcribed published
   values are re-checked against the paper, not scraped.

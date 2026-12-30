@@ -1,70 +1,16 @@
-# Source monitor — Ochiq EcoAtlas (PROPOSED, not yet active).
-#
-# To activate: copy this file to .github/workflows/source-monitor.yml
-# (see docs/SOURCE_MONITORING.md). It is kept under docs/ so that it
-# does not run until a maintainer deliberately enables it.
-#
-# What it does
-# ------------
-# Runs scripts/check_sources.py (stdlib-only, read-only) in two modes:
-#   1. Offline integrity check — every run. Verifies data/sources.json
-#      against the schema rules and the files on disk, recomputes
-#      sha256 where a local copy exists, and checks manifest<->registry
-#      consistency. No network.
-#   2. Online availability check — scheduled runs, and manual runs
-#      with mode=online. Probes each registry URL (HEAD, GET fallback)
-#      and compares status / ETag / Last-Modified against the recorded
-#      baseline in data/sources.json.
-# The checker never edits data/ and never commits. Updating a
-# baseline after a DRIFT / BASELINE_CHANGED finding stays a manual,
-# reviewed decision (docs/SOURCE_MONITORING.md).
-#
-# Exit-code contract (scripts/check_sources.py)
-# ---------------------------------------------
-#   0  all checked sources OK / UNCHANGED / UNVERIFIED_OFFLINE
-#   1  integrity findings need attention (DRIFT, BASELINE_CHANGED,
-#      HASH_MISMATCH, MISSING, ...)
-#   2  a source was UNREACHABLE or returned 404/410/5xx online
-#      (403/429 is a warning only — bot protection / rate limit)
-#
-# Gating
-# ------
-# Both checks run with `set +e` and capture their exit code; the
-# report artifact and job summary are always published first. A
-# final gate step then re-raises a non-zero code so the run fails
-# (offline failure takes precedence). This is intentional: a silent
-# green run would hide exactly the drift this workflow exists to
-# surface.
-#
-# Notification
-# ------------
-# On a scheduled run that fails, the last step opens (or reuses) a
-# single issue labelled `source-monitor` with the run link, so a
-# weekly failure is not lost in the Actions tab. Manual dispatches
-# never open issues. The notification step never masks the real
-# failure (continue-on-error: true).
-#
-# Reports
-# -------
-# Each check writes JSON + Markdown into source-monitor-report/
-# (uploaded as the `source-monitor-report` artifact, kept 90 days)
-# and the Markdown is appended to the job summary.
-# source-monitor-report/ is git-ignored output; never committed.
-#
-# Triggers
-# --------
-# - schedule: Mondays 03:17 UTC (weekly; off the hour to avoid the
-#   top-of-hour Actions queue). Scheduled runs always run online.
-# - workflow_dispatch: manual; mode=offline (default, integrity
-#   only, no network) or mode=online (integrity + availability).
-#
-# Permissions: contents: read; issues: write only for the scheduled
-# failure notification. No secrets; GITHUB_TOKEN is the only
-# credential.
-
+# Check all published source URLs on metadata changes and weekly.
+# Manual runs default to offline. A failed scheduled run reuses one issue.
+# Reports record response headers, never replace the published data.
 name: Source monitor
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - data/registry.json
+      - data/source_manifest.json
+      - scripts/check_sources.py
+      - .github/workflows/source-monitor.yml
   schedule:
     # Mondays 03:17 UTC.
     - cron: "17 3 * * 1"
@@ -89,7 +35,7 @@ concurrency:
 
 jobs:
   check-sources:
-    name: Check sources (${{ github.event_name == 'schedule' && 'scheduled, online' || inputs.mode }})
+    name: Check sources (${{ github.event_name != 'workflow_dispatch' && 'online' || inputs.mode }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -118,14 +64,14 @@ jobs:
           echo "Offline check exit code: ${code}"
           exit 0
 
-      # Online check: scheduled runs always; manual runs only with
+      # Online check: push and scheduled runs always; manual runs only with
       # mode=online; and only if the offline check passed (a broken
       # registry makes availability results meaningless).
       - name: Online availability check
         id: online
         if: >-
           steps.offline.outputs.exit_code == '0' &&
-          (github.event_name == 'schedule' || inputs.mode == 'online')
+          (github.event_name != 'workflow_dispatch' || inputs.mode == 'online')
         shell: bash
         run: |
           set +e
@@ -146,7 +92,7 @@ jobs:
             echo "# Source monitor report"
             echo
             echo "- Trigger: \`${{ github.event_name }}\`"
-            echo "- Mode: \`${{ github.event_name == 'schedule' && 'online (scheduled)' || inputs.mode }}\`"
+            echo "- Mode: \`${{ github.event_name != 'workflow_dispatch' && 'online' || inputs.mode }}\`"
             echo "- Offline exit code: \`${{ steps.offline.outputs.exit_code }}\`"
             echo "- Online exit code: \`${{ steps.online.outputs.exit_code || 'skipped' }}\`"
             echo
@@ -190,10 +136,14 @@ jobs:
         shell: bash
         env:
           OFFLINE_CODE: ${{ steps.offline.outputs.exit_code }}
+          REQUIRE_ONLINE: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'online' }}
           ONLINE_CODE: ${{ steps.online.outputs.exit_code }}
         run: |
           offline="${OFFLINE_CODE:-1}"
-          online="${ONLINE_CODE:-0}"
+          online="${ONLINE_CODE:-}"
+          if [ "${REQUIRE_ONLINE}" = "true" ] && [ -z "${online}" ]; then
+            online=2
+          fi
           echo "Offline exit code: ${offline}"
           echo "Online exit code: ${online:-skipped}"
           if [ "${offline}" != "0" ]; then
@@ -225,9 +175,9 @@ jobs:
               '- Report: see the job summary and the `source-monitor-report` artifact on the run page.',
               '',
               'A red run means the checker found integrity findings (exit 1)',
-              'or unreachable / erroring sources online (exit 2). Updating a',
-              'baseline after a DRIFT / BASELINE_CHANGED finding is a manual,',
-              'reviewed decision — see docs/SOURCE_MONITORING.md.',
+              'or unreachable / erroring sources online (exit 2). Refreshing',
+              'data or changing a source URL requires review.',
+              'See docs/DATA_MAINTENANCE.md.',
               '',
               'This issue is reused for later scheduled failures; close it',
               'once the underlying finding is resolved.',

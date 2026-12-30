@@ -11,7 +11,7 @@ Modes
 --offline   Same as the default, stated explicitly.
 --online    Offline validation first, then an availability check of
             every unique source URL: HEAD, falling back to a ranged
-            GET (first byte only) when HEAD is refused (403/405/501)
+            GET (first byte only) when HEAD is refused (403/404/405/501)
             or fails. Per-URL timeout, redirects followed, response
             body never stored.
 
@@ -41,12 +41,9 @@ both modes.
 
 Exit codes
 ----------
-0  pass (warnings allowed: e.g. indicators with no source URL,
-   publisher "unknown", 403/429 responses that may be bot/rate
-limiting, 502/503/504 temporarily unavailable (retry next run),
-   limiting rather than a vanished source)
+0  pass (warnings allowed for unknown publisher, 403/429 and 502/503/504)
 1  local validation failure (schema, checksum, coverage mismatch)
-2  online availability failure (URL unreachable, 404/410, 5xx)
+2  online availability failure (unreachable or other HTTP errors)
 64 usage error
 
 Standard library only. Examples:
@@ -153,7 +150,7 @@ def validate_offline(manifest, registry, staged):
                           "runtime fetches, not series")
         urls = e.get("source_urls") or []
         if not urls:
-            warnings.append(f"{iid}: no source URL in registry; "
+            errors.append(f"{iid}: no source URL in registry; "
                             "availability cannot be checked")
         for url in urls:
             parsed = urllib.parse.urlparse(url)
@@ -206,6 +203,8 @@ def validate_offline(manifest, registry, staged):
             try:
                 with open(path, encoding="utf-8") as fh:
                     series = json.load(fh)
+                if isinstance(series, dict) and "source_urls" in series and series["source_urls"] != urls:
+                    errors.append(f"{iid}: series source_urls differ from manifest")
                 if isinstance(series, dict) and \
                         series.get("id") not in (None, iid):
                     errors.append(f"{iid}: series file id "
@@ -261,7 +260,7 @@ def probe(url, timeout):
                         "etag": resp.headers.get("ETag"),
                         "last_modified": resp.headers.get("Last-Modified")}
         except urllib.error.HTTPError as exc:
-            if method == "HEAD" and exc.code in (403, 405, 501):
+            if method == "HEAD" and exc.code in (403, 404, 405, 501):
                 continue  # some hosts refuse HEAD; try ranged GET
             return {"url": url, "method": method, "status": exc.code,
                     "final_url": exc.geturl(),
@@ -291,7 +290,7 @@ def check_online(entries, timeout):
         results.append(result)
         status = result.get("status")
         label = f"{url} ({', '.join(by_url[url])})"
-        if status is not None and 200 <= status < 400:
+        if status is not None and 200 <= status < 300:
             if result.get("final_url") not in (None, url):
                 warnings.append(f"{label}: redirects to "
                                 f"{result['final_url']} -- record the "
@@ -314,6 +313,8 @@ def check_online(entries, timeout):
                             f"({result.get('error')})")
         else:
             failures.append(f"{label}: HTTP {status}")
+    if not by_url:
+        failures.append("No URLs available for the requested online check")
     return failures, warnings, results
 
 

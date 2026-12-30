@@ -135,7 +135,7 @@
  ],
  "licence": "Data compilation CC BY 4.0 with carve-outs (UNEP tables non-commercial educational; IMRS/CAREC transcribed notes not licensed for reuse and not deployed; boundary ODbL) — see LICENSE-DATA.md",
  "limitations": [
-  "Karakalpak native review pending; Karakalpak district names not yet sourced (0/206), Uzbek Latin fallback",
+  "Karakalpak native review pending; 17/206 Karakalpak district and city names sourced, Uzbek Latin fallback elsewhere",
   "Boundaries are candidate research geometry, not official",
   "GSW ever-water (1984-2024) is not current water; permanent share is the 2022-2024 epoch; Aral published series are not spliced and GSW window metrics include the delta",
   "Aqueduct water stress is modelled basin context allocated by area, not district measurement",

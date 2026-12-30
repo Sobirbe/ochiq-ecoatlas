@@ -248,8 +248,18 @@ check(len(_prof) == 42 and registry["counts"]["in_district_profile"] == 42
 names = load("data/district_names.json")
 check(len(names["districts"]) == 206 and len(names["regions"]) == 14,
       "206 districts / 14 regions")
-check(all(d["name_kaa_lat"] is None for d in names["districts"]),
-      "Karakalpak district names unsourced -> Uzbek fallback (never invented)")
+_kaa_by_code = {d["soato_code"]: d["name_kaa_lat"]
+                for d in names["districts"] if d["name_kaa_lat"]}
+check(len(_kaa_by_code) == len(set(_kaa_by_code.values())) == 17
+      and all(k.startswith("1735") for k in _kaa_by_code)
+      and _kaa_by_code.get("1735401") == "Nókis qalası"
+      and _kaa_by_code.get("1735225") == "Nókis rayonı"
+      and names.get("kaa_sources", {}).get("directory", "").startswith("https://qrstat.uz/"),
+      "Regional statistics office names and explicit fallback elsewhere")
+check(not any(re.search(r"[\u0400-\u04ff]", (m.get(field) or {}).get("kaa", ""))
+              for m in full["indicators"]
+              for field in ("labels", "definition")),
+      "Karakalpak Latin labels and definitions contain no Cyrillic letters")
 geo = load("data/boundaries.geojson")
 check(len(geo["features"]) == 205, "205 boundary map groups")
 check(any("+" in f["properties"]["map_group"] for f in geo["features"]),
@@ -810,10 +820,11 @@ _rows_block = lang_js[lang_js.index("const ROWS = ["):]
 _rows_block = _rows_block[:_rows_block.index("\n];")]
 _lits = re.findall(r'"([^"\\]*)"', _rows_block)
 check(len(_lits) % 6 == 0, f"language ROWS parse for orthography ({len(_lits)} strings)")
+check(not any(re.search(r"[\u0400-\u04ff]", t) for t in _lits[3::6]),
+      "Karakalpak Latin UI strings contain no Cyrillic letters")
 for _i in range(0, len(_lits), 6):
     _key, _uz, _kaa = _lits[_i], _lits[_i + 1], _lits[_i + 3]
-    if _key != "kaa_names_note":  # Karakalpak text, kaa-only display
-        _uz_scan(f"language.js {_key} uz", _uz)
+    _uz_scan(f"language.js {_key} uz", _uz)
     if _key.startswith("eco_"):  # kaa column = Uzbek Latin fallback
         _uz_scan(f"language.js {_key} kaa-fallback", _kaa)
 
@@ -953,7 +964,12 @@ with _tf.TemporaryDirectory() as _td:
           "static uz page latest Latin, locator, report link, PM2.5")
     _kaa = open(os.path.join(_td, "district", "kumkurgan-district.kaa.html"),
                 encoding="utf-8").read()
-    check("0/206" in _kaa, "static kaa page names fallback note")
+    check("17/206" in _kaa and "Qumqörğon" in _kaa,
+          "static kaa page shows Uzbek fallback and coverage")
+    with open(os.path.join(_td, "district", "nukus-city.kaa.html"), encoding="utf-8") as fh:
+        _nokis = fh.read()
+    check("Nókis qalası" in _nokis and "Qaraqalpaqstan Respublikası" in _nokis,
+          "static kaa page uses sourced city and region names")
     check('class="locator-v5"' in _uz and 'class="loc-nation"' in _uz
           and 'class="loc-names"><h1>Qumqörğon' in _uz
           and 'class="loc-region"' in _uz and 'class="loc-district"' in _uz
@@ -1579,7 +1595,7 @@ for _needle, _msg in [
         ("built-up territories class is not shown",
          "table10 omission stated"),
         ("CSV retains the printed Russian names", "CSV Russian names"),
-        ("Karakalpak region names are not yet sourced",
+        ("Regions without verified Karakalpak names use Uzbek Latin",
          "Karakalpak fallback stated")]:
     check(_needle in _s_en, f"unep rights/scope text: {_msg}")
 # Name maps cover every CSV value they translate.
@@ -1684,7 +1700,9 @@ for _r in _cat["series"]:
             and _r["source"] == _m["source"]
             and _r["licence"] == _m["licence"]
             and _r["source_version"] == _m.get("source_version")
-            and (not _r["source_version"] or _r["source_version"] in _r["licence"])
+            and _r["source_urls"] == _m["source_urls"] and _r["source_urls"]
+            and (not _r["source_version"] or any(
+                _r["source_version"] in _r[field] for field in ("source", "licence")))
             and _r["publication_date"] is None
             and _r["retrieval_date"] is None
             and _r["last_checked"] is None

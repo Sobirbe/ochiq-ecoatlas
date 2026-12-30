@@ -958,13 +958,15 @@
     "period": "baseline 1979-2019 modelled"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://www.wri.org/data/aqueduct-global-maps-40-data"
+   ],
    "licence": "CC BY 4.0 (WRI Aqueduct 4.0; attribution: Source: WRI Aqueduct)",
    "note_key": "note_flood_risk_score",
    "indicator_id": "flood_risk_score",
    "measurement_type": "modelled_estimate",
    "temporal_support": "baseline 1979-2019 modelled",
-   "source_version": null,
+   "source_version": "4.0",
    "observation_period": "baseline 1979-2019 modelled",
    "publication_date": null,
    "retrieval_date": null,
@@ -1023,12 +1025,14 @@
     "period": "2000"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html"
+   ],
    "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "indicator_id": "tree_cover_ge30_share_2000",
    "measurement_type": "satellite_derived",
    "temporal_support": "2000",
-   "source_version": null,
+   "source_version": "2025 v1.13",
    "observation_period": "2000",
    "publication_date": null,
    "retrieval_date": null,
@@ -1087,13 +1091,15 @@
     "period": "2001-2025 gross loss"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html"
+   ],
    "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "note_key": "note_hansen_loss",
    "indicator_id": "tree_cover_loss_share_2001_2025",
    "measurement_type": "satellite_derived",
    "temporal_support": "2001-2025 gross loss",
-   "source_version": null,
+   "source_version": "2025 v1.13",
    "observation_period": "2001-2025 gross loss",
    "publication_date": null,
    "retrieval_date": null,
@@ -1267,7 +1273,7 @@
    "labels": {
     "uz-Latn": "Tuproq organik uglerodi zaxirasi 0–30 sm",
     "uz-Cyrl": "Тупроқ органик углероди захираси 0–30 см",
-    "kaa": "Topıraq organikalıq uglerodı qоры 0–30 sm",
+    "kaa": "Topıraqtaǵı organikalıq uglerod qorı (0–30 sm)",
     "ru": "Запас органического углерода почвы 0–30 см",
     "en": "Soil organic carbon stock 0–30 cm"
    },
@@ -1282,13 +1288,15 @@
     "period": "SoilGrids 2.0 baseline"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://maps.isric.org/generated/soilgrids/ocs.html"
+   ],
    "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0)",
    "note_key": "note_soc_modelled",
    "indicator_id": "soc_stock_0_30cm",
    "measurement_type": "satellite_derived",
    "temporal_support": "SoilGrids 2.0 baseline",
-   "source_version": null,
+   "source_version": "2.0",
    "observation_period": "SoilGrids 2.0 baseline",
    "publication_date": null,
    "retrieval_date": null,
@@ -1347,13 +1355,15 @@
     "period": "2015 modelled"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://www.globio.info/globio-data-downloads"
+   ],
    "licence": "CC BY 4.0 (GLOBIO4 mean species abundance 2015, Schipper et al. 2020)",
    "note_key": "note_msa_modelled",
    "indicator_id": "biodiversity_intactness_msa",
    "measurement_type": "satellite_derived",
    "temporal_support": "2015 modelled",
-   "source_version": null,
+   "source_version": "GLOBIO4",
    "observation_period": "2015 modelled",
    "publication_date": null,
    "retrieval_date": null,
@@ -1379,7 +1389,7 @@
     "observation_recency": "low"
    },
    "evidence_quality": "low",
-   "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
+   "known_limitations": "The source offers multiple 2015 MSA rasters. The original variant has not been confirmed.",
    "scenario": null,
    "reference_period": "2015 modelled"
   },
@@ -1408,7 +1418,9 @@
     "period": "modelled susceptibility"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://gis.earthdata.nasa.gov/portal/home/item.html?id=d9c8e1279e3e48c2ab3dd318a6649b3a"
+   ],
    "licence": "NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
    "note_key": "note_landslide_susceptibility",
    "indicator_id": "landslide_susceptibility_high_share",
@@ -1440,7 +1452,7 @@
     "observation_recency": "low"
    },
    "evidence_quality": "low",
-   "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
+   "known_limitations": "The NASA product page describes susceptibility. The exact raster revision used for the district calculation is unconfirmed.",
    "scenario": null,
    "reference_period": "modelled susceptibility"
   },
@@ -1449,12 +1461,12 @@
    "theme": "air",
    "unit": "µg/m³",
    "spatial_support": "district_aggregated_grid",
-   "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
+   "source": "ACAG V6.GL.03 satellite-derived annual PM2.5 via Ochiq Mahalla and Ochiq Tuman, population-weighted within mapped groups",
    "source_short": "ACAG PM2.5",
    "labels": {
     "uz-Latn": "PM2.5 taʼsiri (aholi bilan tortilgan)",
     "uz-Cyrl": "PM2.5 таъсири (аҳоли билан тортилган)",
-    "kaa": "PM2.5 tásiri (xalıq penen ólshemli)",
+    "kaa": "PM2.5 tásiri (xalıq sanı boyınsha salmaqlanǵan)",
     "ru": "Воздействие PM2.5 (взвешено по населению)",
     "en": "PM2.5 exposure (population-weighted)"
    },
@@ -1473,22 +1485,24 @@
     "period": "2015-2024 modelled"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/pm25_district_2015_2024.csv"
+   ],
    "licence": "CC BY 4.0 (ACAG satellite PM2.5, Washington University in St. Louis, via Ochiq Mahalla; exact citation/DOI unverified)",
    "note_key": "note_pm25_modelled",
    "indicator_id": "pm25_exposure_population_weighted",
    "measurement_type": "satellite_derived",
    "temporal_support": "2015-2024 modelled",
-   "source_version": null,
+   "source_version": "ACAG V6.GL.03",
    "observation_period": "2015-2024 modelled",
    "publication_date": null,
    "retrieval_date": null,
    "expected_update_frequency": "none_expected",
    "dataset_type": "historical_snapshot",
    "geography_version": "candidate OSM/HDX boundaries, 205 groups / 206 units, Namangan combined (not official)",
-   "aggregation_method": "area-weighted district aggregation",
-   "weighting_method": "population-weighted",
-   "denominator": "stated unit; see source record",
+   "aggregation_method": "Population-weighted mean of modelled mahalla PM2.5 within each mapped group",
+   "weighting_method": "Fixed 2025 GHSL GHS-POP weights within groups. National summaries use SIAT population for the exposure year.",
+   "denominator": "Sum of population weights for mahallas with valid exposure and weight",
    "reporting_precision": 1,
    "ranking_precision": 1,
    "direction": "higher_worse",
@@ -1538,7 +1552,9 @@
     "period": "2010-2026"
    },
    "scope_class": "allowed_context",
-   "source_urls": [],
+   "source_urls": [
+    "https://siat.stat.uz/data/246/"
+   ],
    "licence": "Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)",
    "indicator_id": "population_context",
    "measurement_type": "measured",
@@ -1598,7 +1614,9 @@
     "period": "candidate geometry"
    },
    "scope_class": "allowed_context",
-   "source_urls": [],
+   "source_urls": [
+    "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/boundary_source.geojson"
+   ],
    "licence": "ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
    "note_key": "note_area_candidate",
    "indicator_id": "district_area_context",
@@ -4718,13 +4736,15 @@
     "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
    },
    "scope_class": "allowed_context",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "note_key": "note_chelsa_baseline",
    "indicator_id": "chelsa_temperature_january_1981_2010",
    "measurement_type": "satellite_derived",
    "temporal_support": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
-   "source_version": null,
+   "source_version": "2.1",
    "observation_period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
    "publication_date": null,
    "retrieval_date": null,
@@ -4784,13 +4804,15 @@
     "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
    },
    "scope_class": "allowed_context",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "note_key": "note_chelsa_baseline",
    "indicator_id": "chelsa_temperature_july_1981_2010",
    "measurement_type": "satellite_derived",
    "temporal_support": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
-   "source_version": null,
+   "source_version": "2.1",
    "observation_period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
    "publication_date": null,
    "retrieval_date": null,
@@ -4849,13 +4871,15 @@
     "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "note_key": "note_chelsa_baseline",
    "indicator_id": "chelsa_precipitation_january_1981_2010",
    "measurement_type": "satellite_derived",
    "temporal_support": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
-   "source_version": null,
+   "source_version": "2.1",
    "observation_period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
    "publication_date": null,
    "retrieval_date": null,
@@ -4914,13 +4938,15 @@
     "period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "note_key": "note_chelsa_baseline",
    "indicator_id": "chelsa_precipitation_july_1981_2010",
    "measurement_type": "satellite_derived",
    "temporal_support": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
-   "source_version": null,
+   "source_version": "2.1",
    "observation_period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)",
    "publication_date": null,
    "retrieval_date": null,
@@ -4976,13 +5002,15 @@
     "period": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5880/G3P.2024.001"
+   ],
    "licence": "CC BY 4.0 (GFZ Data Services).",
    "note_key": "note_groundwater_national",
    "indicator_id": "groundwater_storage_anomaly_g3p",
    "measurement_type": "derived_aggregate",
    "temporal_support": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)",
-   "source_version": null,
+   "source_version": "1.12",
    "observation_period": "2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)",
    "publication_date": null,
    "retrieval_date": null,
@@ -5038,13 +5066,15 @@
     "period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.6084/m9.figshare.21789074"
+   ],
    "licence": "CC BY 4.0 (Beck et al. 2023).",
    "note_key": "note_dominant_by_area",
    "indicator_id": "koppen_geiger_dominant_class_1991_2020",
    "measurement_type": "categorical",
    "temporal_support": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
-   "source_version": null,
+   "source_version": "v2",
    "observation_period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
    "publication_date": null,
    "retrieval_date": null,
@@ -5103,13 +5133,15 @@
     "period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.6084/m9.figshare.21789074"
+   ],
    "licence": "CC BY 4.0 (Beck et al. 2023).",
    "note_key": "note_dominant_by_area",
    "indicator_id": "koppen_geiger_dominant_class_2041_2070_ssp245",
    "measurement_type": "categorical",
    "temporal_support": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
-   "source_version": null,
+   "source_version": "v2",
    "observation_period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only",
    "publication_date": null,
    "retrieval_date": null,
@@ -5168,13 +5200,15 @@
     "period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name"
    },
    "scope_class": "ecological",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/teow2016/Ecoregions2017.zip"
+   ],
    "licence": "CC BY 4.0 (RESOLVE Ecoregions 2017).",
    "note_key": "note_dominant_by_area",
    "indicator_id": "ecoregion_dominant_name",
    "measurement_type": "categorical",
    "temporal_support": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name",
-   "source_version": null,
+   "source_version": "2017",
    "observation_period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name",
    "publication_date": null,
    "retrieval_date": null,

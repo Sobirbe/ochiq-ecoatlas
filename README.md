@@ -192,9 +192,10 @@ and national values are never presented as district values.
 Five languages from launch. Uzbek Latin uses the new orthography of
 Law ZRU-1184 (Ö/Ğ/Ş/Ç, tutuq ʼ; see `docs/ORTHOGRAPHY.md`); search
 accepts old and new spellings. Karakalpak labels and definitions are drafts
-pending native review (the Karakalpak subtitle above included), and
-Karakalpak district names are not yet sourced — they fall back to Uzbek
-Latin and are never invented. District boundaries are candidate research
+pending native review. The [regional statistics office](https://qrstat.uz/kk/haqida-2/hududiy-boshqarmalar)
+and its [district table](https://qrstat.uz/kk/malimleme-x-zmeti/qo-mita-yangiliklar/15862-den-sawliqti-saqlaw-ham-socialliq-xizmetler-korsetiw-tarawinda-i-karxanalar-sani-2)
+supply the Karakalpak names for Karakalpakstan and its 17 districts and
+cities. Other places retain the Uzbek Latin fallback. District boundaries are candidate research
 geometry (OpenStreetMap `admin_level=6` + HDX COD-AB gap assignment, an
 ODbL derivative), not official boundaries; grid-aggregated series use 205
 district groups with Namangan city + district combined.

@@ -7,7 +7,9 @@
  "source_short": "NASA LHASA",
  "source": "Landslide susceptibility modelled, high/very-high share",
  "licence": "NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
- "source_urls": [],
+ "source_urls": [
+  "https://gis.earthdata.nasa.gov/portal/home/item.html?id=d9c8e1279e3e48c2ab3dd318a6649b3a"
+ ],
  "values": {
   "1703202": [
    0.0

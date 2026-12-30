@@ -37,7 +37,8 @@ for (const r of cat.series) {
   const m = byId[r.id];
   if (!m || r.source !== m.source || r.licence !== m.licence) bad.push(r.id);
   if (Object.keys(r.definition).length !== 5) bad.push(r.id + ":def");
-  if (r.source_version !== (m.source_version ?? null) || (r.source_version && !r.licence.includes(r.source_version)) || r.last_checked !== null)
+  if (r.source_version !== (m.source_version ?? null) || (r.source_version &&
+      ![r.licence, r.source].some(s => s.includes(r.source_version))) || r.last_checked !== null)
     bad.push(r.id + ":nulls");
   for (const kind of ["json", "csv"]) {
     const info = r.downloads[kind];

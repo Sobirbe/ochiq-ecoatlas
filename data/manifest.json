@@ -125,8 +125,8 @@
   },
   {
    "path": "data/catalogue.json",
-   "bytes": 560628,
-   "sha256": "0c2a0d7413603a79d6984387edd3ab3c1fe4ca482c4dc3f6876ac59fa42c2305"
+   "bytes": 562092,
+   "sha256": "c7d28b956a2fc30fb76555348ddace70119529cc5c6f6278c0e89e24a22dce0c"
   },
   {
    "path": "data/climate_hazards.json",
@@ -140,13 +140,13 @@
   },
   {
    "path": "data/data_dictionary.json",
-   "bytes": 93757,
-   "sha256": "197b517d0d4ccb7922ecd7aa453876c5403510a1659d4c8f2632d216446340ab"
+   "bytes": 94906,
+   "sha256": "7ffc546ca314b46742f1941abbe0b9c68de593c60165a540c523e96bfc256a6e"
   },
   {
    "path": "data/district_names.json",
-   "bytes": 62788,
-   "sha256": "0a1b4b4c39f0258451bbf236bf4ae2ff756d211120238671eff6bec40053296e"
+   "bytes": 63453,
+   "sha256": "2b1cdf2ff1ab48c3a704a4451f94a288582c27e15d61990df884aeb8d1e8eb8d"
   },
   {
    "path": "data/environment.csv",
@@ -155,8 +155,8 @@
   },
   {
    "path": "data/geography_crosswalk.json",
-   "bytes": 68030,
-   "sha256": "ad58192b782a856bf8171eae1a06220a24033516caec295d3e1b88d0efebe6d5"
+   "bytes": 68297,
+   "sha256": "f4e751cbcb37c18006c0d450ebd44d3dac58a47fc1afe648b681235e3ebfc4ed"
   },
   {
    "path": "data/groundwater_g3p.json",
@@ -170,13 +170,13 @@
   },
   {
    "path": "data/indicator_registry.json",
-   "bytes": 548300,
-   "sha256": "8c569fd08443232048377dc888527edaf6001dd74b4ef5223917a7c15423d740"
+   "bytes": 549485,
+   "sha256": "b42699091ac7c070e5c8951599d4244806054420c1ed207a699b589d768c0ce8"
   },
   {
    "path": "data/registry.json",
-   "bytes": 241211,
-   "sha256": "b655efcb62984709d206e2f7a15e57767adbc8bcbcb7f5f962cf88a3c845e702"
+   "bytes": 242581,
+   "sha256": "14f6453d4d35e8fdee3503ff2ded39fab8153e912b88fdbaa17ba0c2e07a6e21"
   },
   {
    "path": "data/release_history.json",
@@ -210,8 +210,8 @@
   },
   {
    "path": "data/series/biodiversity_intactness_msa.json",
-   "bytes": 6542,
-   "sha256": "5193291c710714b83a17f8180b580fe6933cd60d4fbbdbfa880d64e9d29a1144"
+   "bytes": 6594,
+   "sha256": "470d0b9f553b238b6a1011181598f3aad854b2eef0469326f1f44e964bcc481e"
   },
   {
    "path": "data/series/cams_aerosol_optical_depth_mean_annual_point.csv",
@@ -260,8 +260,8 @@
   },
   {
    "path": "data/series/chelsa_precipitation_january_1981_2010.json",
-   "bytes": 4557,
-   "sha256": "c858fb9e85068f5292774169900fba060821cc3dc455e59b2e0419ed83e0ba7a"
+   "bytes": 4600,
+   "sha256": "0e36e45ee433193dc4ec4b744217424deccd7a4b5504b12041a2c10917cdda2f"
   },
   {
    "path": "data/series/chelsa_precipitation_july_1981_2010.csv",
@@ -270,8 +270,8 @@
   },
   {
    "path": "data/series/chelsa_precipitation_july_1981_2010.json",
-   "bytes": 4370,
-   "sha256": "3b56c56923aa8c705872a43f103d64eb88972115a5a2130e55115417a6ee2cb7"
+   "bytes": 4413,
+   "sha256": "86d58cbda8e9c8cb812e151ef475fd4f9297862134f95c74fc487a468b3d51b3"
   },
   {
    "path": "data/series/chelsa_temperature_january_1981_2010.csv",
@@ -280,8 +280,8 @@
   },
   {
    "path": "data/series/chelsa_temperature_january_1981_2010.json",
-   "bytes": 4616,
-   "sha256": "f2a30ec854bd0f8689e10b0345d8e4102b0958d6d0496962be711a2d51d758f8"
+   "bytes": 4659,
+   "sha256": "160b8873b31c24d51e60ecd4572846bb6aa0e34dd1aa9c6b722483ae3960bfbb"
   },
   {
    "path": "data/series/chelsa_temperature_july_1981_2010.csv",
@@ -290,8 +290,8 @@
   },
   {
    "path": "data/series/chelsa_temperature_july_1981_2010.json",
-   "bytes": 4725,
-   "sha256": "b545f797be37b88aa1da4617c9b2fd3f19a6d15c372cd18510df95f3a1c8f493"
+   "bytes": 4768,
+   "sha256": "f17423b2096983a905e9a44f19cf9d8a5ff2a1aa14d5b02036661b9c47567f62"
   },
   {
    "path": "data/series/climatic_water_deficit.csv",
@@ -440,8 +440,8 @@
   },
   {
    "path": "data/series/district_area_context.json",
-   "bytes": 6778,
-   "sha256": "7c98b31b4f879f7b70861461bf502ed8e59b128955de3c102f64627d9361042f"
+   "bytes": 6872,
+   "sha256": "227be76d9f9bcd1622b30e78f32edadc31dd7415dd4d05de57dddbd40d094e09"
   },
   {
    "path": "data/series/ecoregion_dominant_name.csv",
@@ -450,8 +450,8 @@
   },
   {
    "path": "data/series/ecoregion_dominant_name.json",
-   "bytes": 10069,
-   "sha256": "c7dcb31225ca9e354c1350ce1dbb569054568bfe5458924f531598c91a9af80c"
+   "bytes": 10134,
+   "sha256": "09982ad4b30cdebb802555589351a3ef39e8050a9d19c961774599e85bc12f07"
   },
   {
    "path": "data/series/ecoregion_dominant_share.csv",
@@ -570,8 +570,8 @@
   },
   {
    "path": "data/series/flood_hazard_undefended_100y_area_share.json",
-   "bytes": 6936,
-   "sha256": "c1b272cd640e496cc6bd6750f9add004655a30617a7ba595e0a47746d784de46"
+   "bytes": 6811,
+   "sha256": "96e0cef71e84ba3d166201f4322fe765a49bd810fec0f143dda32e2e98fcad47"
   },
   {
    "path": "data/series/flood_hazard_undefended_100y_depth_ge1m_area_share.csv",
@@ -580,8 +580,8 @@
   },
   {
    "path": "data/series/flood_hazard_undefended_100y_depth_ge1m_area_share.json",
-   "bytes": 6902,
-   "sha256": "cc59907de3a675db265b11ba85ff76dbf2c762a8816910e24e80221f53aad79c"
+   "bytes": 6777,
+   "sha256": "28c67f91c8ce4c3766387fd474ab9436161e01e1e02926f8c776e53f75bdb233"
   },
   {
    "path": "data/series/flood_hazard_undefended_10y_area_share.csv",
@@ -590,8 +590,8 @@
   },
   {
    "path": "data/series/flood_hazard_undefended_10y_area_share.json",
-   "bytes": 6868,
-   "sha256": "2a239ec268f6b5935868fac23896a265a1950e2a0fcaa72833a71cb72dc21fee"
+   "bytes": 6743,
+   "sha256": "d1e75314fff016c73276c1a1663abcbcc90ac080576cdf40041307ecdef18526"
   },
   {
    "path": "data/series/flood_hazard_undefended_500y_area_share.csv",
@@ -600,8 +600,8 @@
   },
   {
    "path": "data/series/flood_hazard_undefended_500y_area_share.json",
-   "bytes": 6954,
-   "sha256": "dcb6ec951cdfb743a5380bcc91b37075ee965a8eb7310d3c4217ff3bf99e5beb"
+   "bytes": 6829,
+   "sha256": "9f862d77cb7e6354a1fd357b1beeaaea4f922e9852acf546708f5acf8d11a65a"
   },
   {
    "path": "data/series/flood_risk_score.csv",
@@ -610,8 +610,8 @@
   },
   {
    "path": "data/series/flood_risk_score.json",
-   "bytes": 6562,
-   "sha256": "a0964cf4d3b172bbc2c10d1dd6e298ed1134330029dd093ea8be36e34ce04808"
+   "bytes": 6622,
+   "sha256": "1c516e3e38cfbfc54b559c286533f8e7591c91115a94821cfaaf67ab0c1b6537"
   },
   {
    "path": "data/series/forest_area.csv",
@@ -630,8 +630,8 @@
   },
   {
    "path": "data/series/groundwater_storage_anomaly_g3p.json",
-   "bytes": 834,
-   "sha256": "f388f32a73e593f495b3da841e9c57b250f1c0a1a57988fd66ec149a269e5882"
+   "bytes": 877,
+   "sha256": "c63830ae1887b4e47e4aabd8b843a399afd8b9d24222458edf17069990d26adf"
   },
   {
    "path": "data/series/koppen_geiger_dominant_class_1991_2020.csv",
@@ -640,8 +640,8 @@
   },
   {
    "path": "data/series/koppen_geiger_dominant_class_1991_2020.json",
-   "bytes": 5112,
-   "sha256": "fb92affb5633646ee8988ea99d8c3a855b3266127fc2a35d28d4c91e6e16c03c"
+   "bytes": 5163,
+   "sha256": "1a79869d67a00fb3047839b82f452d566832c1f4594bd15379382ed7ca6db150"
   },
   {
    "path": "data/series/koppen_geiger_dominant_class_2041_2070_ssp245.csv",
@@ -650,8 +650,8 @@
   },
   {
    "path": "data/series/koppen_geiger_dominant_class_2041_2070_ssp245.json",
-   "bytes": 5189,
-   "sha256": "dade1529cbb2493e51f364905303484c69330c976a298e84b8aed4ea762d1a52"
+   "bytes": 5240,
+   "sha256": "9b7ad25357e5a5510a1a47af9acb236f55d96b277fc295884fce1a107787074c"
   },
   {
    "path": "data/series/koppen_geiger_dominant_class_share_1991_2020.csv",
@@ -770,8 +770,8 @@
   },
   {
    "path": "data/series/landslide_susceptibility_high_share.json",
-   "bytes": 6074,
-   "sha256": "2736aaf031b37a3afb0574fc69e59987d61466b83dd86996808fe2276b7353bf"
+   "bytes": 6169,
+   "sha256": "bf19780949203bba1bb52a4160aaaff6126e7873f2a936eb1b83701ac2bbfdc4"
   },
   {
    "path": "data/series/pm25_exposure_population_weighted.csv",
@@ -780,8 +780,8 @@
   },
   {
    "path": "data/series/pm25_exposure_population_weighted.json",
-   "bytes": 24766,
-   "sha256": "0897196b67e27d007184e4b92c08fc78a1a999c63c4696e267b38401ec07b5f5"
+   "bytes": 24865,
+   "sha256": "da64153c40a5f2c48177abeddc75b50fea3c823eb69ca5f72e85f64a3c4d0e8d"
   },
   {
    "path": "data/series/population_context.csv",
@@ -790,8 +790,8 @@
   },
   {
    "path": "data/series/population_context.json",
-   "bytes": 48640,
-   "sha256": "ba23d4bcf9407405c717dbe3266b4ceb5697e9c56519190e538432a41493f269"
+   "bytes": 48677,
+   "sha256": "e5902c22bf8dffaf3449a3faccb8a642c5778ad354219a572a723b7b01cf5452"
   },
   {
    "path": "data/series/protected_areas.csv",
@@ -830,8 +830,8 @@
   },
   {
    "path": "data/series/soc_stock_0_30cm.json",
-   "bytes": 6480,
-   "sha256": "4449678dbdd833cf93f4e9f7d545ec768ddf99bd001c4bf08f1597a30298097f"
+   "bytes": 6538,
+   "sha256": "a43dbaba86bac4f02e3c5be02f8c20d8aed6f71ec0a179ddc5bff99c9c884e92"
   },
   {
    "path": "data/series/soil_salinity_share_ece_gt4.csv",
@@ -870,8 +870,8 @@
   },
   {
    "path": "data/series/tree_cover_ge30_share_2000.json",
-   "bytes": 6323,
-   "sha256": "20c842da8bce5a04eed3819078048ba9eb5d87cbb9ed60bb2a70517c980556d1"
+   "bytes": 6416,
+   "sha256": "4dc5c57e6c4a29d7dc0756f13a71692ff4c9f9e6649c0b025a54e50ca7dc4d03"
   },
   {
    "path": "data/series/tree_cover_loss_share_2001_2025.csv",
@@ -880,8 +880,8 @@
   },
   {
    "path": "data/series/tree_cover_loss_share_2001_2025.json",
-   "bytes": 6321,
-   "sha256": "2d1721630853f8cb17fdcbf91fabc289231dfef619e67f00b3158cb43954695f"
+   "bytes": 6414,
+   "sha256": "97a095fa52ce701bbc3de9727d3c0300e5a55f7eccfc78dcdead588ce190dc5b"
   },
   {
    "path": "data/series/vegetation_change.csv",
@@ -905,8 +905,8 @@
   },
   {
    "path": "data/source_manifest.json",
-   "bytes": 234360,
-   "sha256": "29590d6206ee62bfe2d9923836d588ce9ad407de06d6fd5817ee32088889df31"
+   "bytes": 235490,
+   "sha256": "daaf5bdedaacd8cde186fd72890c99b5c2cc482b9e6e0799d1468256244e6ce3"
   },
   {
    "path": "data/spatial_adjacency.json",

@@ -358,8 +358,8 @@ NON_SERIES = [
     ("indicator_registry", "data/indicator_registry.json",
      "Canonical registry (all statuses, definitions, licences)."),
     ("district_names", "data/district_names.json",
-     "District/region names; Karakalpak district names not yet "
-     "sourced (Uzbek Latin fallback, never invented)."),
+     "District/region names; Karakalpak names for 17/206 units "
+     "and one region, Uzbek Latin fallback elsewhere."),
     ("boundaries", "data/boundaries.geojson",
      "Candidate research boundary geometry (205 groups / 206 units, "
      "Namangan combined), not official; ODbL derivative."),
@@ -583,7 +583,7 @@ def main():
             {"code": "uz-Cyrl", "label": "Uzbek Cyrillic"},
             {"code": "kaa", "label": "Karakalpak",
              "status": "draft, native review pending; Karakalpak "
-                       "district names not yet sourced (0/206), "
+                       "district and city names sourced for 17/206, "
                        "Uzbek Latin fallback, never invented"},
             {"code": "ru", "label": "Russian"},
             {"code": "en", "label": "English"}],

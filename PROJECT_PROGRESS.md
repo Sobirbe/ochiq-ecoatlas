@@ -170,3 +170,13 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   Preserved seven repository-only legacy files with deployment exclusion checks.
 - Open: original degradation raster variant, band and denominator, 17
   missing source URLs, online monitor confirmation and native Kaa review.
+
+## 2026-12-30 — Source coverage and Karakalpak names
+- Added sources for 17 series (75/75, 35 unique URLs). Removed stale
+  World Bank links from four downloads. Validated 2,050 PM2.5 records
+  against Ochiq Tuman. All 75 observation payloads unchanged.
+- Online monitor runs on main for source changes and weekly. Blocking,
+  rate limits and temporary failures remain visible in its reports.
+- Added regional statistics office names for Karakalpakstan and all
+  17 local units. Other 189 use Uzbek Latin. Added mixed-script checks.
+- Open: native-speaker review and confirmation of original raster variants.

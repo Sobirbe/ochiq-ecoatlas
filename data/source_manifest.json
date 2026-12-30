@@ -1,15 +1,15 @@
 {
  "schema_version": 1,
- "generated_on": "2026-12-29",
+ "generated_on": "2026-12-30",
  "generated_by": "scripts/build_source_manifest.py",
  "generated_from": "data/registry.json",
- "registry_sha256": "b655efcb62984709d206e2f7a15e57767adbc8bcbcb7f5f962cf88a3c845e702",
+ "registry_sha256": "14f6453d4d35e8fdee3503ff2ded39fab8153e912b88fdbaa17ba0c2e07a6e21",
  "note": "Per-indicator source/maintenance manifest. last_checked is null for every entry: building this file checked no source. Frequencies are inferences, publishers are derivations (unknown where only authors/a repository are named), and every published series is 'last known good retained' until a validated replacement is approved. See docs/DATA_MAINTENANCE.md.",
  "counts": {
   "indicators": 75,
-  "with_source_urls": 58,
-  "without_source_urls": 17,
-  "unique_source_urls": 26,
+  "with_source_urls": 75,
+  "without_source_urls": 0,
+  "unique_source_urls": 35,
   "publisher_unknown": 13,
   "by_expected_frequency": {
    "annual": 20,
@@ -691,7 +691,9 @@
    "quality_flag": null,
    "source": "WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded",
    "source_short": "WRI Aqueduct 4.0",
-   "source_urls": [],
+   "source_urls": [
+    "https://www.wri.org/data/aqueduct-global-maps-40-data"
+   ],
    "publisher": "World Resources Institute (WRI)",
    "publisher_basis": "derived from registry source string: 'WRI Aqueduct 4.0'",
    "expected_frequency": "normal",
@@ -713,8 +715,8 @@
    },
    "licence": "CC BY 4.0 (WRI Aqueduct 4.0; attribution: Source: WRI Aqueduct)",
    "series_file": "data/series/flood_risk_score.json",
-   "series_bytes": 6562,
-   "series_sha256": "a0964cf4d3b172bbc2c10d1dd6e298ed1134330029dd093ea8be36e34ce04808",
+   "series_bytes": 6622,
+   "series_sha256": "1c516e3e38cfbfc54b559c286533f8e7591c91115a94821cfaaf67ab0c1b6537",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -740,7 +742,9 @@
    "quality_flag": null,
    "source": "Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0",
    "source_short": "Hansen GFC 2025 v1.13",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html"
+   ],
    "publisher": "Hansen / University of Maryland / Google / USGS / NASA",
    "publisher_basis": "derived from registry licence string: 'Hansen GFC 2025 v1.13'",
    "expected_frequency": "historical",
@@ -762,8 +766,8 @@
    },
    "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "series_file": "data/series/tree_cover_ge30_share_2000.json",
-   "series_bytes": 6323,
-   "series_sha256": "20c842da8bce5a04eed3819078048ba9eb5d87cbb9ed60bb2a70517c980556d1",
+   "series_bytes": 6416,
+   "series_sha256": "4dc5c57e6c4a29d7dc0756f13a71692ff4c9f9e6649c0b025a54e50ca7dc4d03",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -788,7 +792,9 @@
    "quality_flag": null,
    "source": "Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly",
    "source_short": "Hansen GFC 2025 v1.13",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html"
+   ],
    "publisher": "Hansen / University of Maryland / Google / USGS / NASA",
    "publisher_basis": "derived from registry licence string: 'Hansen GFC 2025 v1.13'",
    "expected_frequency": "periodic",
@@ -810,8 +816,8 @@
    },
    "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "series_file": "data/series/tree_cover_loss_share_2001_2025.json",
-   "series_bytes": 6321,
-   "series_sha256": "2d1721630853f8cb17fdcbf91fabc289231dfef619e67f00b3158cb43954695f",
+   "series_bytes": 6414,
+   "series_sha256": "97a095fa52ce701bbc3de9727d3c0300e5a55f7eccfc78dcdead588ce190dc5b",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -936,7 +942,9 @@
    "quality_flag": null,
    "source": "ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%",
    "source_short": "ISRIC SoilGrids 2.0",
-   "source_urls": [],
+   "source_urls": [
+    "https://maps.isric.org/generated/soilgrids/ocs.html"
+   ],
    "publisher": "ISRIC",
    "publisher_basis": "derived from registry source string: 'ISRIC SoilGrids 2.0'",
    "expected_frequency": "static",
@@ -954,8 +962,8 @@
    },
    "licence": "CC BY 4.0 (ISRIC SoilGrids 2.0)",
    "series_file": "data/series/soc_stock_0_30cm.json",
-   "series_bytes": 6480,
-   "series_sha256": "4449678dbdd833cf93f4e9f7d545ec768ddf99bd001c4bf08f1597a30298097f",
+   "series_bytes": 6538,
+   "series_sha256": "a43dbaba86bac4f02e3c5be02f8c20d8aed6f71ec0a179ddc5bff99c9c884e92",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -980,7 +988,9 @@
    "quality_flag": null,
    "source": "GLOBIO mean species abundance 2015 modelled, not observed richness",
    "source_short": "GLOBIO4 (Schipper et al. 2020)",
-   "source_urls": [],
+   "source_urls": [
+    "https://www.globio.info/globio-data-downloads"
+   ],
    "publisher": "unknown",
    "publisher_basis": "authors named; publisher not in registry",
    "expected_frequency": "static",
@@ -1002,8 +1012,8 @@
    },
    "licence": "CC BY 4.0 (GLOBIO4 mean species abundance 2015, Schipper et al. 2020)",
    "series_file": "data/series/biodiversity_intactness_msa.json",
-   "series_bytes": 6542,
-   "series_sha256": "5193291c710714b83a17f8180b580fe6933cd60d4fbbdbfa880d64e9d29a1144",
+   "series_bytes": 6594,
+   "series_sha256": "470d0b9f553b238b6a1011181598f3aad854b2eef0469326f1f44e964bcc481e",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -1028,7 +1038,9 @@
    "quality_flag": null,
    "source": "Landslide susceptibility modelled, high/very-high share",
    "source_short": "NASA LHASA",
-   "source_urls": [],
+   "source_urls": [
+    "https://gis.earthdata.nasa.gov/portal/home/item.html?id=d9c8e1279e3e48c2ab3dd318a6649b3a"
+   ],
    "publisher": "NASA",
    "publisher_basis": "derived from registry source string: 'NASA LHASA'",
    "expected_frequency": "static",
@@ -1046,8 +1058,8 @@
    },
    "licence": "NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
    "series_file": "data/series/landslide_susceptibility_high_share.json",
-   "series_bytes": 6074,
-   "series_sha256": "2736aaf031b37a3afb0574fc69e59987d61466b83dd86996808fe2276b7353bf",
+   "series_bytes": 6169,
+   "series_sha256": "bf19780949203bba1bb52a4160aaaff6126e7873f2a936eb1b83701ac2bbfdc4",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -1070,9 +1082,11 @@
    "polarity": "context",
    "rankable": true,
    "quality_flag": null,
-   "source": "ACAG satellite PM2.5 population-weighted exposure, modelled; ecological indicator included by scope decision 2026-12-24",
+   "source": "ACAG V6.GL.03 satellite-derived annual PM2.5 via Ochiq Mahalla and Ochiq Tuman, population-weighted within mapped groups",
    "source_short": "ACAG PM2.5",
-   "source_urls": [],
+   "source_urls": [
+    "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/pm25_district_2015_2024.csv"
+   ],
    "publisher": "Atmospheric Composition Analysis Group, Washington University in St. Louis",
    "publisher_basis": "derived from registry licence string: 'ACAG PM2.5'",
    "expected_frequency": "annual",
@@ -1094,8 +1108,8 @@
    },
    "licence": "CC BY 4.0 (ACAG satellite PM2.5, Washington University in St. Louis, via Ochiq Mahalla; exact citation/DOI unverified)",
    "series_file": "data/series/pm25_exposure_population_weighted.json",
-   "series_bytes": 24766,
-   "series_sha256": "0897196b67e27d007184e4b92c08fc78a1a999c63c4696e267b38401ec07b5f5",
+   "series_bytes": 24865,
+   "series_sha256": "da64153c40a5f2c48177abeddc75b50fea3c823eb69ca5f72e85f64a3c4d0e8d",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -1120,7 +1134,9 @@
    "quality_flag": null,
    "source": "SIAT population, context only — allowed non-ecological context",
    "source_short": "SIAT",
-   "source_urls": [],
+   "source_urls": [
+    "https://siat.stat.uz/data/246/"
+   ],
    "publisher": "National Statistics Agency of Uzbekistan (SIAT)",
    "publisher_basis": "derived from registry source string: 'SIAT'",
    "expected_frequency": "annual",
@@ -1142,8 +1158,8 @@
    },
    "licence": "Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)",
    "series_file": "data/series/population_context.json",
-   "series_bytes": 48640,
-   "series_sha256": "ba23d4bcf9407405c717dbe3266b4ceb5697e9c56519190e538432a41493f269",
+   "series_bytes": 48677,
+   "series_sha256": "e5902c22bf8dffaf3449a3faccb8a642c5778ad354219a572a723b7b01cf5452",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -1168,7 +1184,9 @@
    "quality_flag": null,
    "source": "Candidate boundary geometry area, context only",
    "source_short": "OpenStreetMap + HDX (ODbL)",
-   "source_urls": [],
+   "source_urls": [
+    "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/boundary_source.geojson"
+   ],
    "publisher": "OpenStreetMap contributors / HDX COD-AB",
    "publisher_basis": "derived from registry source string: 'OpenStreetMap + HDX (ODbL)'",
    "expected_frequency": "static",
@@ -1186,8 +1204,8 @@
    },
    "licence": "ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
    "series_file": "data/series/district_area_context.json",
-   "series_bytes": 6778,
-   "series_sha256": "7c98b31b4f879f7b70861461bf502ed8e59b128955de3c102f64627d9361042f",
+   "series_bytes": 6872,
+   "series_sha256": "227be76d9f9bcd1622b30e78f32edadc31dd7415dd4d05de57dddbd40d094e09",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -1534,8 +1552,8 @@
    },
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "series_file": "data/series/flood_hazard_undefended_10y_area_share.json",
-   "series_bytes": 6868,
-   "series_sha256": "2a239ec268f6b5935868fac23896a265a1950e2a0fcaa72833a71cb72dc21fee",
+   "series_bytes": 6743,
+   "series_sha256": "d1e75314fff016c73276c1a1663abcbcc90ac080576cdf40041307ecdef18526",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -1582,8 +1600,8 @@
    },
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "series_file": "data/series/flood_hazard_undefended_100y_area_share.json",
-   "series_bytes": 6936,
-   "series_sha256": "c1b272cd640e496cc6bd6750f9add004655a30617a7ba595e0a47746d784de46",
+   "series_bytes": 6811,
+   "series_sha256": "96e0cef71e84ba3d166201f4322fe765a49bd810fec0f143dda32e2e98fcad47",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -1630,8 +1648,8 @@
    },
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "series_file": "data/series/flood_hazard_undefended_500y_area_share.json",
-   "series_bytes": 6954,
-   "series_sha256": "dcb6ec951cdfb743a5380bcc91b37075ee965a8eb7310d3c4217ff3bf99e5beb",
+   "series_bytes": 6829,
+   "series_sha256": "9f862d77cb7e6354a1fd357b1beeaaea4f922e9852acf546708f5acf8d11a65a",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -1678,8 +1696,8 @@
    },
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "series_file": "data/series/flood_hazard_undefended_100y_depth_ge1m_area_share.json",
-   "series_bytes": 6902,
-   "series_sha256": "cc59907de3a675db265b11ba85ff76dbf2c762a8816910e24e80221f53aad79c",
+   "series_bytes": 6777,
+   "series_sha256": "28c67f91c8ce4c3766387fd474ab9436161e01e1e02926f8c776e53f75bdb233",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -3479,7 +3497,9 @@
    "quality_flag": null,
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
    "source_short": "CHELSA V2.1",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "publisher": "unknown",
    "publisher_basis": "authors and EnviDat repository (DOI in source string); publisher not in registry",
    "expected_frequency": "normal",
@@ -3497,8 +3517,8 @@
    },
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "series_file": "data/series/chelsa_temperature_january_1981_2010.json",
-   "series_bytes": 4616,
-   "series_sha256": "f2a30ec854bd0f8689e10b0345d8e4102b0958d6d0496962be711a2d51d758f8",
+   "series_bytes": 4659,
+   "series_sha256": "160b8873b31c24d51e60ecd4572846bb6aa0e34dd1aa9c6b722483ae3960bfbb",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -3524,7 +3544,9 @@
    "quality_flag": null,
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
    "source_short": "CHELSA V2.1",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "publisher": "unknown",
    "publisher_basis": "authors and EnviDat repository (DOI in source string); publisher not in registry",
    "expected_frequency": "normal",
@@ -3542,8 +3564,8 @@
    },
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "series_file": "data/series/chelsa_temperature_july_1981_2010.json",
-   "series_bytes": 4725,
-   "series_sha256": "b545f797be37b88aa1da4617c9b2fd3f19a6d15c372cd18510df95f3a1c8f493",
+   "series_bytes": 4768,
+   "series_sha256": "f17423b2096983a905e9a44f19cf9d8a5ff2a1aa14d5b02036661b9c47567f62",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -3569,7 +3591,9 @@
    "quality_flag": null,
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
    "source_short": "CHELSA V2.1",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "publisher": "unknown",
    "publisher_basis": "authors and EnviDat repository (DOI in source string); publisher not in registry",
    "expected_frequency": "normal",
@@ -3587,8 +3611,8 @@
    },
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "series_file": "data/series/chelsa_precipitation_january_1981_2010.json",
-   "series_bytes": 4557,
-   "series_sha256": "c858fb9e85068f5292774169900fba060821cc3dc455e59b2e0419ed83e0ba7a",
+   "series_bytes": 4600,
+   "series_sha256": "0e36e45ee433193dc4ec4b744217424deccd7a4b5504b12041a2c10917cdda2f",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -3614,7 +3638,9 @@
    "quality_flag": null,
    "source": "CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.",
    "source_short": "CHELSA V2.1",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.16904/envidat.228"
+   ],
    "publisher": "unknown",
    "publisher_basis": "authors and EnviDat repository (DOI in source string); publisher not in registry",
    "expected_frequency": "normal",
@@ -3632,8 +3658,8 @@
    },
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "series_file": "data/series/chelsa_precipitation_july_1981_2010.json",
-   "series_bytes": 4370,
-   "series_sha256": "3b56c56923aa8c705872a43f103d64eb88972115a5a2130e55115417a6ee2cb7",
+   "series_bytes": 4413,
+   "series_sha256": "86d58cbda8e9c8cb812e151ef475fd4f9297862134f95c74fc487a468b3d51b3",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -3659,7 +3685,9 @@
    "quality_flag": null,
    "source": "Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.",
    "source_short": "G3P (Güntner et al. 2024)",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.5880/G3P.2024.001"
+   ],
    "publisher": "GFZ Data Services",
    "publisher_basis": "derived from registry licence string: 'G3P (Güntner et al. 2024)'",
    "expected_frequency": "annual",
@@ -3677,8 +3705,8 @@
    },
    "licence": "CC BY 4.0 (GFZ Data Services).",
    "series_file": "data/series/groundwater_storage_anomaly_g3p.json",
-   "series_bytes": 834,
-   "series_sha256": "f388f32a73e593f495b3da841e9c57b250f1c0a1a57988fd66ec149a269e5882",
+   "series_bytes": 877,
+   "series_sha256": "c63830ae1887b4e47e4aabd8b843a399afd8b9d24222458edf17069990d26adf",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -3703,7 +3731,9 @@
    "quality_flag": null,
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.",
    "source_short": "Beck et al. (2023) Köppen-Geiger",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.6084/m9.figshare.21789074"
+   ],
    "publisher": "unknown",
    "publisher_basis": "authors and figshare repository named; publisher not in registry",
    "expected_frequency": "normal",
@@ -3721,8 +3751,8 @@
    },
    "licence": "CC BY 4.0 (Beck et al. 2023).",
    "series_file": "data/series/koppen_geiger_dominant_class_1991_2020.json",
-   "series_bytes": 5112,
-   "series_sha256": "fb92affb5633646ee8988ea99d8c3a855b3266127fc2a35d28d4c91e6e16c03c",
+   "series_bytes": 5163,
+   "series_sha256": "1a79869d67a00fb3047839b82f452d566832c1f4594bd15379382ed7ca6db150",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -3748,7 +3778,9 @@
    "quality_flag": null,
    "source": "Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.",
    "source_short": "Beck et al. (2023) Köppen-Geiger",
-   "source_urls": [],
+   "source_urls": [
+    "https://doi.org/10.6084/m9.figshare.21789074"
+   ],
    "publisher": "unknown",
    "publisher_basis": "authors and figshare repository named; publisher not in registry",
    "expected_frequency": "scenario",
@@ -3766,8 +3798,8 @@
    },
    "licence": "CC BY 4.0 (Beck et al. 2023).",
    "series_file": "data/series/koppen_geiger_dominant_class_2041_2070_ssp245.json",
-   "series_bytes": 5189,
-   "series_sha256": "dade1529cbb2493e51f364905303484c69330c976a298e84b8aed4ea762d1a52",
+   "series_bytes": 5240,
+   "series_sha256": "9b7ad25357e5a5510a1a47af9acb236f55d96b277fc295884fce1a107787074c",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
@@ -3793,7 +3825,9 @@
    "quality_flag": null,
    "source": "RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.",
    "source_short": "RESOLVE Ecoregions 2017",
-   "source_urls": [],
+   "source_urls": [
+    "https://storage.googleapis.com/teow2016/Ecoregions2017.zip"
+   ],
    "publisher": "RESOLVE",
    "publisher_basis": "derived from registry source string: 'RESOLVE Ecoregions 2017'",
    "expected_frequency": "static",
@@ -3811,8 +3845,8 @@
    },
    "licence": "CC BY 4.0 (RESOLVE Ecoregions 2017).",
    "series_file": "data/series/ecoregion_dominant_name.json",
-   "series_bytes": 10069,
-   "series_sha256": "c7dcb31225ca9e354c1350ce1dbb569054568bfe5458924f531598c91a9af80c",
+   "series_bytes": 10134,
+   "series_sha256": "09982ad4b30cdebb802555589351a3ef39e8050a9d19c961774599e85bc12f07",
    "in_data_manifest": true,
    "validation_rules": [
     "schema: candidate parses, indicator id matches registry id, unit/spatial_support/source/licence unchanged unless the change is itself reviewed and recorded",
