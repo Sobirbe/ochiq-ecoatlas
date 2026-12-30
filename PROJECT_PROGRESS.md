@@ -219,7 +219,7 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   text of `most_common_district` needs native review; version number
   not bumped.
 
-## Data-type labels (2026-12-30, branch fix/measurement-types)
+## Data-type labels (2026-12-30, merged to main)
 - `measurement_type` now follows the product family, not the spatial
   support: 50 of 75 labels corrected (CHELSA, CMIP6, ERA5, CAMS,
   Köppen and flood series modelled; Sentinel-2, Landsat, surface
