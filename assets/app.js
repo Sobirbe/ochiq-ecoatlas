@@ -1043,14 +1043,24 @@ async function cardHtml(m, code, regionCode) {
   let l = latest(s, geoCode);
   const all = latestAll(s);
   let regionMedianNote = "";
-  if (!l && !isCategorical(m) && m.spatial_support.startsWith("district")
-      && code.length === 4) {
+  /* Region page, series with no region value: summarise the region's
+     districts, as assets/report.js does (every spatial support except
+     regional, national and Aral-window context). */
+  if (!l && code.length === 4 && !["regional_context", "national_context",
+      "aral_window_context"].includes(m.spatial_support)) {
     const vals = [...groupValues(m, s).entries()]
       .filter(([k]) => k.slice(0, 4) === code)
       .map(([, v]) => v).filter(v => v != null);
     if (vals.length) {
-      l = {when: periodOf(m), value: median(vals)};
-      regionMedianNote = `${T("region")} · ${T("median_district")} (n=${vals.length})`;
+      const counts = {};
+      if (isCategorical(m)) vals.forEach(v => counts[v] = (counts[v] || 0) + 1);
+      const when = s.years && s.years.length
+        ? String(s.years[s.years.length - 1]) : periodOf(m);
+      l = {when, value: isCategorical(m)
+        ? Object.entries(counts).sort((x, y) => y[1] - x[1])[0][0]
+        : median(vals)};
+      regionMedianNote = `${T("region")} · ` +
+        `${T(isCategorical(m) ? "most_common_district" : "median_district")} (n=${vals.length})`;
     }
   }
   let bench = "";
