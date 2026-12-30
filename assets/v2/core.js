@@ -150,14 +150,9 @@ const NATIONAL = ["national_context", "aral_window_context"];
 const isNational = m => NATIONAL.includes(m.spatial_support);
 const isRegional = m => m.spatial_support === "regional_context";
 const isSum = m => m.id === "population_context" || m.id === "district_area_context";
-/* The registry's measurement_type calls CHELSA, CMIP6 and Köppen
-   series satellite-derived, and Sentinel-2, land-surface temperature
-   and surface water modelled. The prototype labels them by product
-   family instead; the registry itself is not changed. */
-const SAT = /^(summer_lst|vegetation_|surface_water|tree_cover|landcover_|pm25_|aral_|land_degradation|elevation_|slope_)/;
-const CALC = /^(district_area|ecoregion_|lake_reservoir)/;
-const kind = m => m.quality_flag === "official" || m.id === "population_context" ? "official"
-  : SAT.test(m.id) ? "satellite" : CALC.test(m.id) ? "calculated" : "modelled";
+const kind = m => m.quality_flag === "official" || m.measurement_type === "measured" ? "official"
+  : m.measurement_type === "satellite_derived" ? "satellite"
+  : m.measurement_type === "modelled_estimate" || /^koppen/.test(m.id) ? "modelled" : "calculated";
 const periodKind = (m, when) => { const p = String(when || OE.periodOf(m)), k = x(kind(m));
   return p.toLowerCase().includes(OE.LANG === "en" ? "modelled" : k.toLowerCase()) ? p : `${p}, ${k}`; };
 const median = OE.median;
@@ -370,14 +365,38 @@ function sectionSvg(vals, scale, w, h, o = {}) {
   const ks = Object.keys(by).sort((p, q) => (p === "#16382a") - (q === "#16382a"));
   return {order: a, bw, Y, svg: ks.map(k => `<path fill="${k}" d="${by[k]}"/>`).join("") + (lo < 0 ? `<path d="M0 ${Y(0)}H${w}" stroke="#16382a" stroke-width=".7"/>` : "")};
 }
+/* Section with class breaks, value labels, marker and pointer link. */
+function sectionBlock(el, o) {
+  const {m, scale, vals, lv} = o;
+  if (scale.cat) { el.innerHTML = `<div class="cap">${x("section_c")}</div><div class="cats">${scale.cat.map(c => `<span><i style="background:${scale.of(c)}"></i>${OE.fmtInd(m, c)} <b>${[...vals.values()].filter(v => v === c).length}</b></span>`).join("")}</div>`; return {order: [], mark() {}}; }
+  const st = getComputedStyle(el), w = Math.max(200, el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight)), h = o.h;
+  const c = sectionSvg(vals, scale, w, h), order = c.order, bw = c.bw; let lab = "", lines = "", prev = -99;
+  const put = (px, t) => lab += `<span style="left:${px / w * 100}%">${t}</span>`;
+  put(0, fmt(m, order[0][1]));
+  for (const b of scale.breaks) { const i = order.findIndex(a => a[1] >= b); if (i < 1) continue; const px = i * bw;
+    if (px > 60 && px < w - 48 && px - prev > 48) { put(px, fmt(m, b)); lines += `<path d="M${px} 8V${h + 8}" stroke="#16382a" stroke-width=".8" stroke-dasharray="2 2"/>`; prev = px; } }
+  put(w, fmt(m, order[order.length - 1][1]));
+  const si = order.findIndex(a => a[0] === o.sel), miss = (lv === "r" ? 14 : 205) - order.length;
+  el.innerHTML = `<div class="cap"><span>${x(lv === "r" ? "section_r" : "section")}</span>${miss ? `<span>${x("no_data")}: ${miss}</span>` : ""}</div><svg viewBox="0 0 ${w} ${h + 8}" height="${h + 8}" role="img" aria-label="${x("section")}"><g transform="translate(0 8)">${c.svg}</g>${lines}${si >= 0 ? `<path d="M${(si + .5) * bw - 5} 0h10l-5 8z" fill="#0b1f16"/><path d="M${(si + .5) * bw} 6V${h + 8}" stroke="#0b1f16" stroke-width="1.4"/>` : ""}<path class="cur" fill="#53675a"/></svg><div class="scale">${lab}</div>`;
+  const sv = el.querySelector("svg"), cur = el.querySelector(".cur");
+  const mark = k => { const i = order.findIndex(a => a[0] === k); cur.setAttribute("d", i < 0 ? "" : `M${(i + .5) * bw - 4} 0h8l-4 6z`); };
+  const hit = e => { const r = sv.getBoundingClientRect(); return order[Math.max(0, Math.min(order.length - 1, Math.floor((e.clientX - r.left) / r.width * order.length)))][0]; };
+  sv.onpointermove = e => { const k = hit(e); mark(k); o.onHover(k, e); }; sv.onpointerleave = () => { mark(null); o.onHover(null); }; sv.onclick = e => o.onPick(hit(e));
+  return {order, mark};
+}
+/* Tooltip over a map box, for the map and the section below it. */
+function tipper(t, host) { return (c, e, html, low) => { if (!c || !e || (e.pointerType === "touch" && !low)) { t.hidden = true; return; }
+  const r = host.getBoundingClientRect(); t.hidden = false; t.innerHTML = `<b>${esc(nameOf(c))}</b>${html}`; const px = e.clientX - r.left, py = e.clientY - r.top;
+  if (low) { t.style.left = Math.min(r.width - 210, Math.max(0, px - 60)) + "px"; t.style.top = r.height - 66 + "px"; return; }
+  t.style.left = (px > r.width - 250 ? px - t.offsetWidth - 14 : px + 14) + "px"; t.style.top = Math.max(4, py > r.height - 70 ? py - 60 : py + 14) + "px"; }; }
 function spark(pts, w, h) {
   const v = pts.map(p => p[1]), lo = Math.min(...v), hi = Math.max(...v), xs = pts.map(p => +p[0]);
   const X1 = i => 3 + (w - 6) * (xs[i] - xs[0]) / (xs[xs.length - 1] - xs[0] || 1), Y = q => 4 + (h - 8) * (1 - (q - lo) / (hi - lo || 1));
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${pts.map((p, i) => (i ? "L" : "M") + X1(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("")}"/><circle cx="${X1(pts.length - 1)}" cy="${Y(v[v.length - 1])}" r="2.6"/></svg>`;
 }
 function chrome(active) {
-  const nav = [["nav_over", "index.html"], ["nav_atlas", "atlas2.html"], ["nav_terr", "territory2.html?soato=1703"], ["nav_data", "data.html"], ["nav_about", "about.html"]];
-  document.getElementById("chrome").innerHTML = `<a class="brand" href="index.html?lang=${LANG}">Ochiq EcoAtlas</a><nav>` +
+  const nav = [["nav_over", "overview2.html"], ["nav_atlas", "atlas2.html"], ["nav_terr", "territory2.html?soato=1703"], ["nav_data", "data2.html"], ["nav_about", "about.html"]];
+  document.getElementById("chrome").innerHTML = `<a class="brand" href="overview2.html?lang=${LANG}">Ochiq EcoAtlas</a><nav>` +
     nav.map(([k, u]) => `<a href="${u}${u.includes("?") ? "&" : "?"}lang=${LANG}"${k === active ? ' aria-current="page"' : ""}>${x(k)}</a>`).join("") +
     `</nav><select id="lang" aria-label="Language">` + [["uz", "Özbekça"], ["uz-Cyrl", "Ўзбекча"], ["kaa", "Qaraqalpaqsha"], ["ru", "Русский"], ["en", "English"]]
       .map(([v, n]) => `<option value="${v}"${v === LANG ? " selected" : ""}>${n}</option>`).join("") + `</select>`;
@@ -398,7 +417,7 @@ function saveCsv(name, rows) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], {type: "text/csv;charset=utf-8"}));
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-window.V2 = {x, THEMES, themeOf, famOf, famName, isNational, isRegional, isChange, isSum, kind, yearsOf, at, regions, regionValue,
+window.V2 = {x, add: o => Object.assign(X, o), sectionBlock, tipper, THEMES, themeOf, famOf, famName, isNational, isRegional, isChange, isSum, kind, yearsOf, at, regions, regionValue,
   valuesFor, scaleFor, unitOf, fmt, nameOf, short, listName, periodKind, territoryUrl, atlasUrl, Sheet, sectionSvg, spark, chrome, wireSearch, saveCsv, median,
   async start() { await OE.loadCore();
     const ids = THEMES.flatMap(t => t.fam.flatMap(f => f.ids)), reg = OE.registry().indicators.map(i => i.id);

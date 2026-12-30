@@ -124,3 +124,37 @@ dl{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;border-top:1px so
   .more{grid-template-columns:minmax(0,1fr);padding:4px 4px 16px} .bars{columns:1} .bars a{min-height:44px;grid-template-columns:112px 1fr 56px}
 }
 @media(max-width:1180px) and (min-width:900px){.r>button,.hd{grid-template-columns:minmax(130px,1.4fr) minmax(96px,.8fr) minmax(120px,1.1fr) 80px} .r .p,.hd .p{display:none} .bars{columns:1}}
+
+/* overview */
+.overview .top{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,31vw,600px);border-bottom:1.4px solid var(--deep)}
+.overview .mapcol{height:calc(100vh - 46px);max-height:1050px;min-height:560px}
+.hl{padding:14px 20px 16px 18px;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch}
+.hl .lead{font-size:23px;line-height:1.2;font-weight:500;text-wrap:balance;margin-bottom:12px}
+.hl h2{font-size:17px;font-weight:600;margin:18px 0 4px}
+.hls{border-top:1.4px solid var(--deep)} .hls button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:8px;cursor:pointer;align-items:baseline}
+.hls button:hover{background:#e6ece2} .hls button[aria-pressed=true]{background:var(--forest);color:#fff}
+.hn{line-height:1.2} .hv{font-size:25px;font-weight:500;line-height:1.1;white-space:nowrap} .hv small{font-size:15px;font-weight:400} .hr{grid-column:1/-1;font-size:14px;color:var(--soft)} [aria-pressed=true] .hr{color:#d5e0d3}
+.hl .go{align-self:flex-start;margin-top:14px}
+.index{padding:18px 16px 24px} .index h2{font-size:22px;font-weight:600} .cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 22px;margin-top:8px}
+.cols h3{font-size:18px;font-weight:600;padding:6px 0;border-bottom:1px solid var(--line)} .cols h3 i{display:block;height:5px;margin-bottom:8px}
+.cols ul{list-style:none;margin:6px 0 0;padding:0} .cols li{padding:3px 0;line-height:1.22} .cols small{color:var(--soft);font-size:14px} .cols a,.regs a{color:var(--ink);text-decoration-color:#93a594} .cols a:hover,.regs a:hover{text-decoration-color:currentColor}
+.two{display:grid;grid-template-columns:2fr 1.3fr;gap:20px 40px;margin-top:24px;padding-top:12px;border-top:1px solid var(--line)} .regs{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
+
+/* data */
+.data main{display:grid;grid-template-columns:clamp(290px,25vw,440px) minmax(0,1fr);align-items:start}
+.data .ctl{position:sticky;top:0;max-height:100vh;overflow-y:auto} .pickd{display:flex;justify-content:space-between;align-items:center} .data .ctl .find{margin-bottom:4px}
+.picks summary{cursor:pointer;font-size:18px;min-height:38px;display:flex;align-items:center;border-top:1px solid var(--line);list-style:none} .picks summary::-webkit-details-marker{display:none} .picks summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--soft)} .picks [open]>summary{font-weight:600} .picks [open]>summary::after{content:"−"} .picks summary small{margin-left:8px;background:var(--forest);color:#fff;padding:0 7px;font-size:14px;font-weight:400} .picks summary small:empty{display:none}
+.picks label{display:flex;gap:9px;padding:4px 0;line-height:1.22;cursor:pointer} .picks label[hidden],.picks details[hidden]{display:none} .picks label:last-child{padding-bottom:10px} .picks input{accent-color:var(--forest);width:18px;height:18px;flex:none;margin:0}
+.data .main h1{font-size:27px;font-weight:600;line-height:1.1} .opts{display:grid;grid-template-columns:1.4fr .7fr .7fr 1.7fr;gap:12px;margin-top:12px} .opts label{font-size:14px;color:var(--soft);min-width:0} .opts select{color:var(--ink);font-size:16px} .opts select:disabled{color:#94a398}
+.xp{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:14px;flex-wrap:wrap} .btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap} .btns .go{border:0;cursor:pointer;margin:0} .btns button:disabled{background:#d9e1d6;color:#74857a;cursor:default} .btns .lnk:disabled{background:none}
+.note2{font-size:14px;margin-top:6px;min-height:20px} .tbl{overflow:auto;max-height:calc(100vh - 290px);min-height:260px;margin-top:4px;border-top:1.4px solid var(--deep);border-bottom:1.4px solid var(--deep);background:var(--sheet)}
+.tbl table{border-collapse:collapse;width:100%} .tbl th{position:sticky;top:0;background:#e6ece2;font-weight:500;text-align:left;padding:7px 10px;white-space:nowrap} .tbl td{padding:5px 10px;border-top:1px solid #e4eae1;white-space:nowrap} .tbl td:first-child{white-space:normal;min-width:150px} .tbl .num{text-align:right} .empty{padding:24px 14px}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 34px;margin-top:22px} .below h2{font-size:18px;font-weight:600;margin-bottom:4px} .below p+p{margin-top:8px} .code{display:block;margin:0;border:0} .code dt{border:0;padding:4px 0 0;font-weight:500} .code dd{border:0;padding:0;text-align:left;font-weight:400} code{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:1180px) and (min-width:900px){.cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px}}
+@media(max-width:899px){
+  .overview .top{display:block} .overview .mapcol{height:auto;min-height:0;max-height:none} .hl{border:0;padding:14px 12px} .hl .lead{font-size:21px}
+  .hls{display:grid;grid-template-columns:1fr 1fr} .hls button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;padding:10px 8px} .hls button:nth-child(odd){border-right:1px solid var(--line)} .hv{order:-1;font-size:24px;white-space:normal}
+  .index{padding:16px 12px} .cols{grid-template-columns:1fr 1fr;gap:16px 18px} .cols li{padding:7px 0} .two{grid-template-columns:1fr} .regs{gap:0 20px} .regs a{line-height:40px}
+  .data main{display:block} .data .ctl{position:static;display:block;max-height:none;padding:10px 12px 0} .picks{max-height:46vh;overflow-y:auto;border-bottom:1px solid var(--line)} .picks summary,.picks label{min-height:44px;align-items:center} .picks label{padding:2px 0;font-size:16px!important;color:var(--ink)!important} .picks input{width:22px;height:22px}
+  .opts{grid-template-columns:1fr 1fr} .opts label:first-child,.opts label:last-child{grid-column:1/-1} .opts select{min-height:44px} .tbl{max-height:300px;min-height:0} .below{grid-template-columns:1fr} .btns .go{min-height:44px;padding:0 15px}
+}

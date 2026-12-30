@@ -14,7 +14,7 @@ $("app").innerHTML = `<aside class="ctl" id="ctl"></aside>
 <aside class="info" id="info" aria-live="polite"></aside>`;
 $("foot").innerHTML = `<p>${x("proto")}</p><p>${esc(OE.T("boundaries_attribution"))}</p>`;
 const mobile = matchMedia("(max-width:899px)");
-let m, s, scale, vals, order = [], bw = 1, openTheme = V.themeOf(S.id).id;
+let m, s, scale, vals, order = [], openTheme = V.themeOf(S.id).id;
 const pick = c => { S.sel = c && S.level === "r" && c.length > 4 ? c.slice(0, 4) : c; if (S.sel && S.sel.length === 4 && S.level === "d") S.level = "r";
   if (S.sel && S.sel.length > 4 && S.level === "r" && !V.isRegional(m)) S.level = "d"; draw(); };
 const map = V.Sheet($("host"), {onPick: pick, onHover(c, e) { tip(c, e); mark(c); }});
@@ -22,12 +22,8 @@ $("zi").onclick = () => map.zoomBy(1.7); $("zo").onclick = () => map.zoomBy(1 / 
 document.querySelectorAll(".lvl button").forEach(b => b.onclick = () => { S.level = b.dataset.l;
   if (S.sel) S.sel = S.level === "r" ? S.sel.slice(0, 4) : S.sel.length === 4 ? null : S.sel; draw(); });
 const val = v => `${V.fmt(m, v)}${v == null ? "" : " " + esc(V.unitOf(m))}`;
-function tip(c, e) { const t = $("tip"); if (!c || !e || e.pointerType === "touch") { t.hidden = true; return; }
-  const r = $("host").getBoundingClientRect(), v = vals.get(c); t.hidden = false;
-  t.innerHTML = `<b>${esc(V.nameOf(c))}</b>${v == null ? x("no_data") : val(v)}`;
-  const px = e.clientX - r.left, py = e.clientY - r.top; t.style.left = (px > r.width - 250 ? px - t.offsetWidth - 14 : px + 14) + "px"; t.style.top = Math.max(4, py > r.height - 70 ? py - 60 : py + 14) + "px"; }
-function mark(c) { const p = $("cur"); if (!p) return; const i = order.findIndex(a => a[0] === c);
-  p.setAttribute("d", i < 0 ? "" : `M${(i + .5) * bw - 4} 0h8l-4 6z`); }
+const T2 = V.tipper($("tip"), $("host")); const tip = (c, e, low) => T2(c, e, c ? (vals.get(c) == null ? x("no_data") : val(vals.get(c))) : "", low);
+let bar = {mark() {}}; const mark = c => bar.mark(c);
 function controls() {
   const T = V.themeOf(S.id), F = V.famOf(S.id), mapped = t => t.fam.filter(f => !V.isNational(OE.meta(f.ids[0])));
   const vs = F.ids.length > 1 ? `<select class="sel-in" id="var">${F.ids.map(i => `<option value="${i}"${i === S.id ? " selected" : ""}>${esc(OE.indLabel(OE.meta(i)))}</option>`).join("")}</select>` : "";
@@ -62,19 +58,8 @@ function draw() {
   const u = new URL(location.href); u.search = ""; for (const [k, v] of [["ind", S.id], ["year", S.year], ["level", lv === "r" ? "r" : ""], ["t", S.sel], ["lang", OE.LANG]]) if (v) u.searchParams.set(k, v); history.replaceState(null, "", u);
 }
 function section(lv) {
-  const el = $("sec");
-  if (scale.cat) { order = []; el.innerHTML = `<div class="cap">${x("section_c")}</div><div class="cats">${scale.cat.map(c => `<span><i style="background:${scale.of(c)}"></i>${OE.fmtInd(m, c)} <b>${[...vals.values()].filter(v => v === c).length}</b></span>`).join("")}</div>`; return; }
-  const w = Math.max(200, el.clientWidth - (mobile.matches ? 8 : 46)), h = mobile.matches ? 52 : 74, c = V.sectionSvg(vals, scale, w, h); order = c.order; bw = c.bw;
-  let lab = "", lines = "", prev = -99; const put = (px, t) => lab += `<span style="left:${px / w * 100}%">${t}</span>`;
-  put(0, V.fmt(m, order[0][1]));
-  for (const b of scale.breaks) { const i = order.findIndex(a => a[1] >= b); if (i < 1) continue; const px = i * bw; if (px > 60 && px < w - 48 && px - prev > 48) { put(px, V.fmt(m, b)); lines += `<path d="M${px} 8V${h + 8}" stroke="#16382a" stroke-width=".8" stroke-dasharray="2 2"/>`; prev = px; } }
-  put(w, V.fmt(m, order[order.length - 1][1]));
-  const si = order.findIndex(a => a[0] === S.sel), miss = (lv === "r" ? 14 : 205) - order.length;
-  el.innerHTML = `<div class="cap"><span>${x(lv === "r" ? "section_r" : "section")}</span>${miss ? `<span>${x("no_data")}: ${miss}</span>` : ""}</div><svg id="ssvg" viewBox="0 0 ${w} ${h + 8}" height="${h + 8}" role="img" aria-label="${x("section")}"><g transform="translate(0 8)">${c.svg}</g>${lines}${si >= 0 ? `<path d="M${(si + .5) * bw - 5} 0h10l-5 8z" fill="#0b1f16"/><path d="M${(si + .5) * bw} 6V${h + 8}" stroke="#0b1f16" stroke-width="1.4"/>` : ""}<path id="cur" fill="#53675a"/></svg><div class="scale">${lab}</div>`;
-  const hit = e => { const r = $("ssvg").getBoundingClientRect(); return order[Math.max(0, Math.min(order.length - 1, Math.floor((e.clientX - r.left) / r.width * order.length)))][0]; };
-  $("ssvg").onpointermove = e => { const k = hit(e); map.hover(k); mark(k); const r = $("host").getBoundingClientRect(); const t = $("tip"); t.hidden = false; t.innerHTML = `<b>${esc(V.nameOf(k))}</b>${val(vals.get(k))}`; t.style.left = Math.min(r.width - 210, Math.max(0, e.clientX - r.left - 60)) + "px"; t.style.top = r.height - 66 + "px"; };
-  $("ssvg").onpointerleave = () => { map.hover(null); mark(null); $("tip").hidden = true; };
-  $("ssvg").onclick = e => { $("tip").hidden = true; pick(hit(e)); };
+  bar = V.sectionBlock($("sec"), {m, scale, vals, lv, sel: S.sel, h: mobile.matches ? 52 : 74, onPick: k => { $("tip").hidden = true; pick(k); }, onHover: (k, e) => { map.hover(k); tip(k, e, true); }});
+  order = bar.order;
 }
 const how = r => r.how === "regional" || r.how === "none" ? "" : x(r.how, {n: r.n});
 function info(lv) {
