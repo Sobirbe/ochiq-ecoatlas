@@ -663,10 +663,10 @@ check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
 check("Sitemap:" in text("robots.txt")
-      and text("sitemap.xml").count("<url>") == 9
+      and text("sitemap.xml").count("<url>") == 11
       and "unep.html" in text("sitemap.xml")
       and "about.html" in text("sitemap.xml"),
-      "robots.txt + sitemap.xml (9 pages, hreflang alternates)")
+      "robots.txt + sitemap.xml (11 pages, hreflang alternates)")
 check(":focus-visible" in css and "#8899aa" not in css
       and "min-height:32px" not in css and "min-height:36px" not in css,
       "focus outline visible, AA greys, 44px targets")
@@ -952,10 +952,10 @@ with _tf.TemporaryDirectory() as _td:
     check(_n == 1030 and len(_pages) == 1030,
           f"static district pages 206x5=1030 ({len(_pages)})")
     _sm = open(os.path.join(_td, "sitemap.xml"), encoding="utf-8").read()
-    check(_sm.count("<url>") == 1039 and "district/nukus-city.html" in _sm
+    check(_sm.count("<url>") == 1041 and "district/nukus-city.html" in _sm
           and "authorship.html" in _sm and "unep.html" in _sm
           and 'hreflang="kaa"' in _sm and "about.html" in _sm,
-          "sitemap 1039 urls with hreflang + about")
+          "sitemap 1041 urls with hreflang + about")
     _uz = open(os.path.join(_td, "district", "kumkurgan-district.html"),
                encoding="utf-8").read()
     check("Qumqörğon" in _uz and "report=analytical" in _uz
@@ -1462,7 +1462,7 @@ check("Sobir Shukurov (2026)" in _lic and "authorship.html" in _lic
       and "Sobir Shukurov is the author, editor and" in text("README.md")
       and ver.get("authorship", {}).get("author") == "Sobir Shukurov"
       and ver.get("authorship", {}).get("orcid") == "0000-0002-2561-3589"
-      and ver.get("static_district_pages", {}).get("sitemap_urls") == 1039,
+      and ver.get("static_district_pages", {}).get("sitemap_urls") == 1041,
       "LICENSE-DATA/README/version authorship consistency")
 
 
@@ -1550,7 +1550,7 @@ for _gone in ["table05", "table07"]:
 check('"unep.html"' in _stage_src
       and "table05_built_up_area_region" in _stage_src
       and "table07_aral_withdrawal_limits_by_country" in _stage_src
-      and "1039 urls" in _stage_src
+      and "1041 urls" in _stage_src
       and '"unep.html"' in _bsd and "2026-12-29" in _bsd,
       "staging/sitemap include unep, exclusions unchanged")
 # Display columns: no raw QA/basin-note, scope omissions honoured.
@@ -1895,7 +1895,7 @@ check(_report.index("levelsSection()") <
       "evidence summary before core argument")
 # About page and homepage navigation
 _about_html = text("about.html")
-check('OIApp.page("about")' in _about_html
+check('assets/v2/about.js' in _about_html
       and "?v=1.5.0" in _about_html
       and "Sobir" not in _about_html,
       "about.html shell, no author name")
@@ -1970,6 +1970,18 @@ check('"about.html",' in _stage_src,
       "about.html staged")
 
 
+# 2.0: five destinations, shared core, 1.x addresses redirected.
+for _p, _j in [("index.html", "overview"), ("atlas.html", "atlas"),
+               ("territory.html", "territory"), ("data.html", "data"),
+               ("about.html", "about")]:
+    check(f"assets/v2/{_j}.js" in text(_p) and "assets/v2/core.js" in text(_p),
+          f"2.0 page {_p} wired")
+_core = text("assets/v2/core.js")
+check(all(_i["id"] in _core or _i["id"].startswith("cmip6_")
+          for _i in load("data/registry.json")["indicators"]),
+      "2.0 theme map names every published series")
+check('"report.html"' in text("index.html") and "p.set(\"soato\",s)" in text("index.html"),
+      "1.x profile, report and map links redirected")
 import subprocess  # noqa: E402
 check(subprocess.run([sys.executable, "-B",
                       os.path.join(ROOT, "scripts/build_full_export.py"),

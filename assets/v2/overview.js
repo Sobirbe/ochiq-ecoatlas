@@ -35,7 +35,6 @@ $("app").innerHTML = `<div class="top"><section class="mapcol"><div class="mhead
   return `<li><a href="${nat ? (f.ids[0].startsWith("aral") ? "aral.html" : "plates.html") + "?lang=" + OE.LANG : V.atlasUrl(f.ids[0])}">${esc(f.ids[0].startsWith("aral") ? OE.T("aral_title") : V.famName(f))}</a>${nat ? ` <small>${f.ids[0].startsWith("aral") ? 3 : ""}</small>` : f.ids.length > 1 ? ` <small>${f.ids.length}</small>` : ""}</li>`; }).join("")}</ul></div>`).join("")}</div>
 <div class="two"><div><h2>${x("regs")}</h2><p class="regs">${OE.names().regions.map(r => `<a href="${V.territoryUrl(r.code)}">${esc(OE.pickName(r))}</a>`).join("")}</p></div>
 <div><h2>${x("more")}</h2><p class="regs">${[["plates.html", "plates"], ["rankings.html", "rankings"], ["analysis.html", "analysis_title"], ["aral.html", "aral_title"], ["unep.html", "unep_companion"]].map(([u, k]) => `<a href="${u}?lang=${OE.LANG}">${esc(OE.T(k))}</a>`).join("")}</p></div></div></section>`;
-$("foot").innerHTML = `<p>${x("proto")} ${esc(OE.T("boundaries_attribution"))}</p>`;
 let cur, m, vals, scale, lv, bar = {mark() {}};
 const T2 = V.tipper($("tip"), $("host")), tip = (c, e, low) => T2(c, e, c ? (vals.get(c) == null ? x("no_data") : `${V.fmt(m, vals.get(c))} ${esc(V.unitOf(m))}`) : "", low);
 const open = c => { if (c) location.href = V.territoryUrl(c, cur); };

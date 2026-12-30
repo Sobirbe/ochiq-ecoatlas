@@ -1,0 +1,16 @@
+/* Version 1.x pages in the 2.0 look: same type, colours, full width. */
+@import url("fonts.css"); @import url("chrome.css");
+html,body{background:var(--paper)} body{font-family:"Fira Sans Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+main{max-width:none;padding:10px 20px 40px} a{color:var(--forest)}
+h1,h2,h3,.tagline{font-family:inherit;color:var(--ink);text-align:left;letter-spacing:0;font-weight:600} h1{font-size:clamp(30px,3.4vw,46px);margin:14px 0 6px} h2{font-size:26px;margin:30px 0 8px} .rule{display:none}
+.tagline{font-weight:400;font-size:19px;margin:0 0 18px;max-width:78ch} .note,.mapcaption,.mapinds,.backline{text-align:left;margin-left:0;margin-right:0;color:var(--soft)} .note{max-width:90ch}
+/* Everything starts at the left edge; maps, tables and grids use the width. */
+.themes,.paths,.section-links,.contents,.plate-contents,.plate,.mapframe,.locator-v5,.context,.rows,.hazard,.tablewrap,.downloads,.report-section,.core-list,.report-chart,.snapshot,.srcitem,.rank-controls,.rank-cols,#rank-body>.meta,.twin,.compare,.compare-controls,.district-card,.rights,.unep,.unep-contents,.unep-chapter,.unep-table-article,.unep-details,.unep-tablewrap,.crosswalk,.about-body,.levels,#place-picker,.report-jump,.searchwrap,.home-lead,.report-intro,.unep p,.plate p,.rights p,.unep-table-article h3{margin-left:0!important;margin-right:0!important}
+.contents,.plate,.rows,.tablewrap,.report-section,.rank-controls,.rank-cols,.twin,.compare,.unep,.unep-contents,.unep-table-article,.unep-details,.unep-tablewrap,.levels,.report-jump,.rights,.downloads,.core-list{max-width:none!important} .mapframe,.locator-v5,.report-chart{max-width:1280px}
+.themes,.context,.report-actions,.rank-controls,.compare-controls,.compare-controls label,.mapcontrols,.unep-details summary,.data-controls,.paths,.section-links,.paths>div{justify-content:flex-start!important}
+.context,.loc-names,.plate p,.downloads,.reportline,.report-intro,.snapshot,#rank-body>.meta,.map-pair figcaption,.rights-author,.unep-links,.unep-details summary,.home-lead,.report-jump summary,.return-contents,.locator-v5 figcaption{text-align:left!important}
+.contents,.contents *,.unep-contents,.unep-contents *,.section-links,.section-links *,.unep h1,.unep h2,.unep h3{font-family:inherit!important}
+.section-links{background:var(--paper)!important} .searchwrap input,select,button,input,details,.locator-v5 svg{border-radius:0!important}
+main select,main input,main button{font-family:inherit}
+.static-home,.static-note{text-align:left} footer{max-width:none;text-align:left}
+@media(max-width:700px){main{padding:8px 12px 30px}}

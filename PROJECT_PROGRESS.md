@@ -228,3 +228,20 @@ Never mark v1.0 production-ready while critical correctness issues remain.
 - Open: re-running `scripts/enrich_registry.py` in full would also
   change 14 evidence ratings, because source details were
   added after the last run. Not applied; needs a decision.
+
+## Version 2.0 (2026-12-30, branch prototype/v2, not merged or deployed)
+- Five destinations: index.html (overview), atlas.html,
+  territory.html (profiles and comparison of up to four territories),
+  data.html (selection, exports, 75 source records), about.html.
+  Shared code in assets/v2/. Plates, rankings, analysis, Aral, UNEP,
+  authorship and the report keep their 1.x content with the new
+  header and full width (assets/v2/legacy.css).
+- 1.x links redirect: profiles, `report=analytical` (now
+  report.html), `compare=`, `tab=`, map state, `data.html#src-<id>`.
+- Verified: 1,280 profile values for 32 territories equal version
+  1.5; exports of all 75 series equal data/all_series.csv; internal
+  links; five languages at 390 and 1366 px; axe WCAG A/AA rules on
+  the five new pages.
+- Before release: native review of new Karakalpak text, version
+  number and citation to 2.0.0, README and CHANGELOG, removal of
+  unused 1.x page code in assets/app.js.

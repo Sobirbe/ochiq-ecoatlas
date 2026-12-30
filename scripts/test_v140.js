@@ -56,7 +56,7 @@ check(!report.includes("irrigated_share_of_agricultural_land_pct"),
 
 /* About page + update policy. */
 const app = read("assets/app.js"), lang = read("assets/language.js");
-check(read("about.html").includes('OIApp.page("about")')
+check(read("about.html").includes('assets/v2/about.js')
   && !read("about.html").includes("Sobir"), "about.html shell");
 for (const needle of ["function aboutPage()", 'kind === "about"',
                       "home_lead", "about.html?lang=${LANG}",

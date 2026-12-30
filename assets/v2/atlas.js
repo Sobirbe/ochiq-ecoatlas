@@ -12,7 +12,6 @@ $("app").innerHTML = `<aside class="ctl" id="ctl"></aside>
 <div class="mapbox"><div class="host" id="host"></div><div class="zm"><button id="zi" aria-label="${x("zoom_in")}">+</button><button id="zo" aria-label="${x("zoom_out")}">−</button><button id="zr" aria-label="${x("whole")}" title="${x("whole")}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button></div><div class="tip" id="tip" hidden></div></div>
 <div class="yr" id="yr" hidden></div><div class="sec" id="sec"></div></section>
 <aside class="info" id="info" aria-live="polite"></aside>`;
-$("foot").innerHTML = `<p>${x("proto")}</p><p>${esc(OE.T("boundaries_attribution"))}</p>`;
 const mobile = matchMedia("(max-width:899px)");
 let m, s, scale, vals, order = [], openTheme = V.themeOf(S.id).id;
 const pick = c => { S.sel = c && S.level === "r" && c.length > 4 ? c.slice(0, 4) : c; if (S.sel && S.sel.length === 4 && S.level === "d") S.level = "r";
@@ -73,7 +72,7 @@ function info(lv) {
     h = `<h2>${esc(V.nameOf(c))}</h2>${c.length > 4 ? `<p class="soft">${esc(OE.regionName(c.slice(0, 4)))}</p>` : ""}<p class="big${num ? "" : " txt"}">${V.fmt(m, v)} <small>${v == null ? x("no_data") : esc(V.unitOf(m))}</small></p>${c.length === 4 && how(r) ? `<p class="soft">${how(r)}</p>` : ""}` +
       (num && v != null ? `${m.rankable === false ? "" : `<p>${x("rank", {r: greater + 1, n: order.length})}</p>`}<dl>${pr && pr.v != null && !V.isSum(m) ? `<dt>${esc(V.short(OE.regionName(c.slice(0, 4))))}, ${x("med_n", {n: pr.n})}</dt><dd>${V.fmt(m, pr.v)}</dd>` : ""}<dt>${x(lv === "r" ? "med_r" : "med_d")}</dt><dd>${V.fmt(m, med)}</dd></dl>` : "") +
       (pts.length > 2 ? `<div class="tr">${V.spark(pts, 280, 62)}<div><span>${pts[0][0]}: ${V.fmt(m, pts[0][1])}</span><span>${pts[pts.length - 1][0]}: ${V.fmt(m, pts[pts.length - 1][1])}</span></div></div>` : "") +
-      `<div class="acts"><a class="go" href="${V.territoryUrl(c, S.id)}">${x("open")}</a><button class="lnk" id="clr">${x("clear")}</button>${save}</div>`;
+      `<div class="acts"><a class="go" href="${V.territoryUrl(c, S.id)}">${x("open")}</a><a class="lnk" style="line-height:32px" href="${V.territoryUrl(c, S.id)}#compare">${x("compare")}</a><button class="lnk" id="clr">${x("clear")}</button>${save}</div>`;
   } else {
     const li = a => a.map(([k, v]) => `<li><button data-c="${k}"><span>${esc(V.listName(k))}</span><span>${V.fmt(m, v)}</span></button></li>`).join("");
     h = `<h2>${x("uz")}</h2>` + (num ? `<p class="big">${V.fmt(m, med)} <small>${esc(V.unitOf(m))}</small></p><p class="soft">${x(lv === "r" ? "med_r" : "med_d")}</p>` +

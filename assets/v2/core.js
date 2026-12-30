@@ -82,7 +82,8 @@ const X = {
   zoom_in: ["Yaqinlaştiriş", "Яқинлаштириш", "Jaqınlastırıw", "Приблизить", "Zoom in"],
   zoom_out: ["Uzoqlaştiriş", "Узоқлаштириш", "Uzaqlastırıw", "Отдалить", "Zoom out"],
   whole: ["Butun mamlakat", "Бутун мамлакат", "Pútkil mámleket", "Вся страна", "Whole country"],
-  proto: ["2.0 prototipi. Amaldagi sayt özgarmagan.", "2.0 прототипи. Амалдаги сайт ўзгармаган.", "2.0 prototipi. Ámeldegi sayt ózgermegen.", "Прототип 2.0. Действующий сайт не изменён.", "Prototype of version 2.0. The live site is unchanged."],
+  more_nav: ["Boşqa bölimlar", "Бошқа бўлимлар", "Basqa bólimler", "Другие разделы", "Other sections"],
+  compare: ["Taqqoslaş", "Таққослаш", "Salıstırıw", "Сравнить", "Compare"],
 };
 const x = (k, v = {}) => (X[k] ? X[k][LI] : T(k))
   .replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
@@ -216,8 +217,8 @@ const nameOf = code => code.length === 4 ? OE.regionName(code)
 /* Short name, unless two places share it (Termiz city and district). */
 let twins; const listName = c => { twins ||= OE.geo().features.reduce((a, f) => { const s = short(nameOf(f.properties.map_group)); a[s] = (a[s] || 0) + 1; return a; }, {});
   const s = short(nameOf(c)); return c.length > 4 && twins[s] > 1 ? nameOf(c) : s; };
-const territoryUrl = (code, id) => `territory2.html?soato=${code.split("+")[0]}${id ? "&ind=" + id : ""}&lang=${LANG}`;
-const atlasUrl = (id, code) => `atlas2.html?ind=${id}${code ? "&t=" + encodeURIComponent(code) : ""}&lang=${LANG}`;
+const territoryUrl = (code, id) => `territory.html?soato=${code.split("+")[0]}${id ? "&ind=" + id : ""}&lang=${LANG}`;
+const atlasUrl = (id, code) => `atlas.html?ind=${id}${code ? "&t=" + encodeURIComponent(code) : ""}&lang=${LANG}`;
 
 /* ---------- map sheet ---------- */
 const rings = g => g.type === "Polygon" ? g.coordinates : g.coordinates.flat();
@@ -394,17 +395,28 @@ function spark(pts, w, h) {
   const X1 = i => 3 + (w - 6) * (xs[i] - xs[0]) / (xs[xs.length - 1] - xs[0] || 1), Y = q => 4 + (h - 8) * (1 - (q - lo) / (hi - lo || 1));
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${pts.map((p, i) => (i ? "L" : "M") + X1(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("")}"/><circle cx="${X1(pts.length - 1)}" cy="${Y(v[v.length - 1])}" r="2.6"/></svg>`;
 }
+/* Footer and header are shared with the 1.x pages (plates, rankings,
+   analysis, Aral, UNEP, report, authorship), which call V2chrome. */
+const MORE = [["plates.html", "plates"], ["rankings.html", "rankings"], ["analysis.html", "analysis_title"], ["aral.html", "aral_title"], ["unep.html", "unep_companion"]];
+function foot() { document.getElementById("foot").innerHTML = `<p>${esc(T("independent_note"))}</p><p>${esc(T("footer_note"))}</p><p class="regs">${[...MORE, ["data.html", "sources", "#sources"], ["authorship.html", "authorship_rights"]].map(([u, k, h]) => `<a href="${u}?lang=${LANG}${h || ""}">${esc(T(k))}</a>`).join("")}</p>`; }
 function chrome(active) {
-  const nav = [["nav_over", "overview2.html"], ["nav_atlas", "atlas2.html"], ["nav_terr", "territory2.html?soato=1703"], ["nav_data", "data2.html"], ["nav_about", "about.html"]];
-  document.getElementById("chrome").innerHTML = `<a class="brand" href="overview2.html?lang=${LANG}">Ochiq EcoAtlas</a><nav>` +
+  const nav = [["nav_over", "index.html"], ["nav_atlas", "atlas.html"], ["nav_terr", "territory.html?soato=1703"], ["nav_data", "data.html"], ["nav_about", "about.html"]];
+  document.getElementById("chrome").innerHTML = `<a class="brand" href="index.html?lang=${LANG}">${esc(T("site_name"))}</a><nav>` +
     nav.map(([k, u]) => `<a href="${u}${u.includes("?") ? "&" : "?"}lang=${LANG}"${k === active ? ' aria-current="page"' : ""}>${x(k)}</a>`).join("") +
     `</nav><select id="lang" aria-label="Language">` + [["uz", "Özbekça"], ["uz-Cyrl", "Ўзбекча"], ["kaa", "Qaraqalpaqsha"], ["ru", "Русский"], ["en", "English"]]
       .map(([v, n]) => `<option value="${v}"${v === LANG ? " selected" : ""}>${n}</option>`).join("") + `</select>`;
   document.getElementById("lang").onchange = e => window.OI.setLang(e.target.value);
+  foot();
 }
-function wireSearch(input, list, go) {
+window.V2chrome = active => { chrome(""); const f = document.getElementById("foot"), bar = document.createElement("nav");
+  if (!document.getElementById("more")) { bar.id = "more"; bar.setAttribute("aria-label", x("more_nav")); document.getElementById("chrome").after(bar); }
+  document.getElementById("more").innerHTML = MORE.map(([u, k]) => `<a href="${u}?lang=${LANG}"${u === active ? ' aria-current="page"' : ""}>${esc(T(k))}</a>`).join("");
+  f.insertAdjacentHTML("beforeend", `<p>${esc(T("unep_attribution_short"))} <a href="https://open-meteo.com/">Open-Meteo</a> (Copernicus/ECMWF, CC BY 4.0)</p><div class="print-footer" id="print-footer"></div>`);
+  const fill = () => { document.getElementById("print-footer").textContent = `Ochiq EcoAtlas · ${T("print_date_label")}: ${new Date().toISOString().slice(0, 10)} · ${T("print_version_label")} ${OE.BUILD} · ${location.href} · ${T("print_licence_label")} · ${T("footer_note")}`; };
+  fill(); addEventListener("beforeprint", fill); };
+function wireSearch(input, list, go, keep) {
   const all = [...OE.names().regions.map(r => ({c: r.code, n: OE.pickName(r)})),
-    ...OE.names().districts.map(d => ({c: d.soato_code, n: `${OE.pickName(d)}, ${short(OE.regionName(d.region_code))}`}))];
+    ...OE.names().districts.map(d => ({c: d.soato_code, n: `${OE.pickName(d)}, ${short(OE.regionName(d.region_code))}`}))].filter(a => !keep || keep(a.c));
   list.innerHTML = all.map(a => `<option value="${esc(a.n)}"></option>`).join("");
   const run = () => { const q = input.value.trim().toLowerCase(); if (!q) return;
     const hit = all.find(a => a.n.toLowerCase() === q) || (list._enter && all.find(a => a.n.toLowerCase().includes(q)));
