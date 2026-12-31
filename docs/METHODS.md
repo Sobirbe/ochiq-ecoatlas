@@ -323,3 +323,27 @@ queen contiguity. Groups lacking an observed neighbour are excluded
 before centring, permutations, local tests and Gi*. Global Moran uses
 999 permutations and local Moran uses 199 with BH adjustment. Gi* counts
 are exploratory, with unadjusted |z| > 1.96.
+
+## Evidence quality ratings (corrected in v2.1.1)
+
+`scripts/enrich_registry.py` scores eight dimensions per series (high 2,
+medium 1, low 0): provenance, measurement method, spatial
+representativeness, temporal completeness, spatial coverage, validation,
+comparability and recency. A total of 12 or more is high, 6 to 11 medium,
+below 6 low. The rating is separate from ranking eligibility and is not
+a measured error.
+
+- A source link counts for provenance only. Validation stays low until a
+  documented check is recorded in `validation_record`; none is recorded.
+- Modelled estimates, reanalysis, projections and Köppen classes score
+  low on method. Satellite-derived shares score medium.
+- Coverage is the share of the series' own geographies with a value.
+- A published 30-year climate normal counts as complete in time.
+- Land degradation is held at low: it is experimental and about 15
+  percentage points above the share reported to the UNCCD.
+
+This raised 9 ratings and lowered 23. No observation values changed.
+
+PM2.5: the 2019-2020 rise in the source product is not confirmed by World
+Bank data (docs/UPSTREAM_VERIFICATION.md). The site says so wherever a
+range containing 2020 is shown as a trend.

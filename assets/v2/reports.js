@@ -122,7 +122,8 @@ function model() {
   const changes = ms => { const l = long(ms); if (!l.length) return null;
     return cmp ? {title: x("chg"), head: [x("col_ind"), ...S.t.map(sh)], num: [0, ...S.t.map(() => 1)], widths: [3, ...S.t.map(() => 1.5)], rows: l.map(m => [`${OE.indLabel(m)}, ${win(m)[0]}–${win(m).pop()}`, ...S.t.map(c => { const r = V.trend(m, pts(c, m)); return r ? r.change : "—"; })])}
       : {title: x("chg"), head: [x("col_ind"), x("yrs"), x("chg1"), x("test")], num: [0, 0, 1, 0], widths: [2.8, 1.1, 2, 3], rows: l.map(m => { const r = V.trend(m, pts(c0, m)); return r ? [OE.indLabel(m), `${r.t.first[0]}–${r.t.last[0]}`, r.change, r.verdict] : null; }).filter(Boolean)}; };
-  const fig = m => add("fig", {...chart(m), title: `${name(m)}, ${win(m)[0]}–${win(m).pop()}`, alt: name(m), share: wide() ? .66 : T === "brief" ? .8 : .9});
+  const warn = m => { const t = V.caution(m, pts(c0, m)); if (t) add("note", {text: t}); };
+  const fig = m => { add("fig", {...chart(m), title: `${name(m)}, ${win(m)[0]}–${win(m).pop()}`, alt: name(m), share: wide() ? .66 : T === "brief" ? .8 : .9}); warn(m); };
   if (T === "brief") {
     const ms = live(list.flatMap(g => g.ms)); if (ms.length) { add("h2", {text: x("key")}); add("table", tab(rowsOf(ms))); }
     const ch = long(ms); if (ch.length) { add("h2", {text: x("chg")}); fig(ch[0]); add("table", {...changes(ms), title: ""}); }

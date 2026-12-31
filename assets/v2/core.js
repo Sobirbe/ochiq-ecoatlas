@@ -92,6 +92,7 @@ const X = {
   tr_short: ["Trendni tekşiriş uçun yillar kam (kamida 10 ta kerak).", "Трендни текшириш учун йиллар кам (камида 10 та керак).", "Trendti tekseriw ushın jıllar az (keminde 10 kerek).", "Для проверки тренда мало лет (нужно не менее 10).", "Too few years to test for a trend (10 needed)."],
   rep: ["Hisobotlar", "Ҳисоботлар", "Esabatlar", "Отчёты", "Reports"],
   rep_make: ["Hisobot tayyorlaş (Word, PDF)", "Ҳисобот тайёрлаш (Word, PDF)", "Esabat tayarlaw (Word, PDF)", "Создать отчёт (Word, PDF)", "Make a report (Word, PDF)"],
+  pm_caution: ["2019–2020-yillardagi keskin ösiş Jahon banki maʼlumotida tasdiqlanmagan: trendni ehtiyot bilan öqing.", "2019–2020 йиллардаги кескин ўсиш Жаҳон банки маълумотида тасдиқланмаган: трендни эҳтиёт билан ўқинг.", "2019–2020-jıllardaǵı keskin ósiw Jáhán banki maǵlıwmatında tastıyıqlanbaǵan: trendti itiyat penen oqıń.", "Резкий рост в 2019–2020 гг. не подтверждается данными Всемирного банка: читайте тренд с осторожностью.", "The sharp rise in 2019–2020 is not confirmed by World Bank data: read the trend with caution."],
   compare: ["Taqqoslaş", "Таққослаш", "Salıstırıw", "Сравнить", "Compare"],
 };
 const x = (k, v = {}) => (X[k] ? X[k][LI] : T(k))
@@ -431,6 +432,9 @@ function saveCsv(name, rows) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], {type: "text/csv;charset=utf-8"}));
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+/* Warning for a year range that contains the unconfirmed 2019-2020 rise
+   in the PM2.5 product (docs/UPSTREAM_VERIFICATION.md, section 1). */
+const caution = (m, pts) => /^pm25_/.test(m.id) && pts.length && +pts[0][0] <= 2020 && +pts[pts.length - 1][0] >= 2020 ? x("pm_caution") : "";
 /* Trend sentences. Direction is claimed only for ten or more years
    and p < 0.05; percentages only for units with a true zero. */
 const signed = (v, u) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString(OE.locale(), {maximumSignificantDigits: 2}) + (u ? " " + u : "");
@@ -441,7 +445,7 @@ function trend(m, pts) {
   return {t, change: c.replace(/-(?=\d)/g, "−"), slope: t.slope ? signed(t.slope, unitOf(m)) : "",
     verdict: t.mk ? x("tr_test", {t: x(t.mk.p < .05 && t.slope ? t.slope > 0 ? "tr_up" : "tr_down" : "tr_none"), p: t.mk.p < .001 ? "< " + num(.001) : "= " + num(t.mk.p, {minimumFractionDigits: 3, maximumFractionDigits: 3})}) : x("tr_short")};
 }
-const trendLines = (m, pts) => { const r = trend(m, pts); return !r ? [] : [x("tr_change", {a: r.t.first[0], b: r.t.last[0], v: r.change}), ...(r.slope ? [x("tr_slope", {v: r.slope})] : []), r.verdict].map(a => a.replace(/\.$/, "") + "."); };
+const trendLines = (m, pts) => { const r = trend(m, pts); return !r ? [] : [x("tr_change", {a: r.t.first[0], b: r.t.last[0], v: r.change}), ...(r.slope ? [x("tr_slope", {v: r.slope})] : []), r.verdict, ...(caution(m, pts) ? [caution(m, pts)] : [])].map(a => a.replace(/\.$/, "") + "."); };
 /* Largest gaps from the national district median: one indicator per
    family, numeric, rankable, no geography context. Descriptive only.
    get(m) gives the value of the territory, year(m) an optional year. */
@@ -467,7 +471,7 @@ async function svgPng(text, w, h, k = 2) { const img = new Image(); img.src = "d
 const saveBlob = (name, blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 const groupOf = c => c.length === 4 ? (regions().includes(c) ? c : null) : OE.geo().features.map(f => f.properties.map_group).find(g => g.split("+").includes(c)) || null;
 const COL = ["#16382a", "#c4571b", "#2b6ea3", "#8a3f97", "#9a7a16", "#5d6b73"];
-window.V2 = {x, trend, trendLines, gaps, sheetSvg, svgPng, saveBlob, groupOf, COL, searchBox, add: o => Object.assign(X, o), sectionBlock, tipper, THEMES, themeOf, famOf, famName, isNational, isRegional, isChange, isSum, kind, yearsOf, at, regions, regionValue,
+window.V2 = {x, caution, trend, trendLines, gaps, sheetSvg, svgPng, saveBlob, groupOf, COL, searchBox, add: o => Object.assign(X, o), sectionBlock, tipper, THEMES, themeOf, famOf, famName, isNational, isRegional, isChange, isSum, kind, yearsOf, at, regions, regionValue,
   valuesFor, scaleFor, unitOf, fmt, nameOf, short, listName, periodKind, territoryUrl, atlasUrl, Sheet, sectionSvg, spark, chrome, wireSearch, saveCsv, median,
   async start() { await OE.loadCore();
     const ids = THEMES.flatMap(t => t.fam.flatMap(f => f.ids)), reg = OE.registry().indicators.map(i => i.id);

@@ -3,6 +3,11 @@
  "releases": [
   {
    "date": "2026-12-31",
+   "version": "2.1.1",
+   "summary": "Evidence quality ratings follow a corrected rule: 9 raised and 23 lowered. PM2.5 trends carry a warning about the unconfirmed 2019-2020 rise. No observation values changed."
+  },
+  {
+   "date": "2026-12-31",
    "version": "2.1.0",
    "summary": "Report builder with brief, full and comparative reports, chosen themes and period, saved as Word, PDF or Excel; several districts and regions can be chosen on the Data page. No observation values changed."
   },

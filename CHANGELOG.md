@@ -1,5 +1,15 @@
 # Changelog — Ochiq EcoAtlas
 
+## 2.1.1 — 2026-12-31
+
+No observation values changed.
+
+- Evidence quality ratings follow a corrected rule (docs/METHODS.md):
+  9 raised, 23 lowered. A source link no longer counts as validation,
+  and modelled data score low on method.
+- PM2.5 trends say that the 2019-2020 rise is not confirmed by World
+  Bank data: in profiles, the Atlas, reports and source records.
+
 ## 2.1.0 — 2026-12-31
 
 No observation values changed.
