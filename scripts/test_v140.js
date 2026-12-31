@@ -14,8 +14,8 @@ const check = (cond, msg) => {
 
 const ver = json("version.json"), cat = json("data/catalogue.json"),
       reg = json("data/registry.json");
-check(ver.version === "2.0.1" && cat.catalogue_version === "2.0.1"
-  && cat.changelog[0].version === "2.0.1", "version 2.0.1");
+check(ver.version === "2.0.2" && cat.catalogue_version === "2.0.2"
+  && cat.changelog[0].version === "2.0.2", "version 2.0.2");
 
 /* Report themes cover all 75 series exactly once. */
 const report = read("assets/report.js");

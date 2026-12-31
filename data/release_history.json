@@ -3,6 +3,11 @@
  "releases": [
   {
    "date": "2026-12-31",
+   "version": "2.0.2",
+   "summary": "Territory profiles have one tab per theme, a comparison panel that stays visible and trend statistics; pages load faster; source versions and dates are recorded where documented. No observation values changed."
+  },
+  {
+   "date": "2026-12-31",
    "version": "2.0.1",
    "summary": "Place search accepts all five languages and old and new Uzbek spelling again, the Atlas saves maps as PNG and SVG again, and unused version 1 code is removed. No observation values changed."
   },

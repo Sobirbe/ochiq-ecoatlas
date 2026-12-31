@@ -357,7 +357,7 @@ check("background:#15344e" not in css and ".themes button[aria-pressed" in css
 check(".mapframe{max-width:980px" in css
       and ".mapframe svg{border" not in css,
       "landing map large, no beige box (locator boxes framed)")
-check(ver["version"] == "2.0.1", "version 2.0.1 district report")
+check(ver["version"] == "2.0.2", "version 2.0.2 district report")
 
 # Locator v5 guard (2026-12-25, Ochiq Tuman contract): small
 # nation box top-left, region box top-right, names centred between,
@@ -653,7 +653,7 @@ for _page in ["index.html", "plates.html", "rankings.html", "analysis.html", "da
     _h = text(_page)
     check("og:image" in _h and "twitter:card" in _h
           and 'hreflang="uz-Cyrl"' in _h and 'hreflang="kaa"' in _h
-          and "?v=2.0.1" in _h, f"{_page} og/twitter/hreflang/cache-bust")
+          and "?v=2.0.2" in _h, f"{_page} og/twitter/hreflang/cache-bust")
 check("Atlas plates" in text("plates.html")
       and "Aral Sea atlas plate" not in text("plates.html"),
       "plates.html title fixed (not Aral copy-paste)")
@@ -668,7 +668,7 @@ check(":focus-visible" in css and "#8899aa" not in css
 check("wireMapPaths" in app and 'setAttribute("tabindex", "0")' in app
       and 'role="group"' in app,
       "map district picking keyboard-operable")
-check('const BUILD = "2.0.1"' in app and '"v=" + BUILD' in app,
+check('const BUILD = "2.0.2"' in app and '"v=" + BUILD' in app,
       "data cache-busting BUILD version")
 check("uz-Latn-UZ" in app and "uz-Cyrl-UZ" in app,
       "number locales per language (not ru-RU for all)")
@@ -718,7 +718,7 @@ for _e in _man["files"]:
     _data = open(os.path.join(ROOT, _e["path"]), "rb").read()
     if len(_data) != _e["bytes"] or _hl.sha256(_data).hexdigest() != _e["sha256"]:
         _bad.append(_e["path"])
-check(_man["version"] == "2.0.1", "manifest version 2.0.1 (regenerated)")
+check(_man["version"] == "2.0.2", "manifest version 2.0.2 (regenerated)")
 check(not _bad, f"manifest sha256 verifies ({len(_man['files'])} files)"
       + (f" bad={_bad[:3]}" if _bad else ""))
 check("cannot rebuild every" in text("docs/REPRODUCIBILITY.md")
@@ -979,8 +979,8 @@ with _tf.TemporaryDirectory() as _td:
           and "Aholi (kontekst) (2026):" in _uz
           and 'aria-label="Boysun tumani — PM2.5' in _uz
           and "<title>Boysun tumani — PM2.5" in _uz
-          and 'assets/locator.js?v=2.0.1' in _uz
-          and 'assets/style.css?v=2.0.1' in _uz
+          and 'assets/locator.js?v=2.0.2' in _uz
+          and 'assets/style.css?v=2.0.2' in _uz
           and "#src-" not in _uz
           and "ACAG" not in _uz and "Manba:" not in _uz
           and "#sources" in _uz and "../authorship.html?lang=uz" in _uz
@@ -1216,7 +1216,7 @@ check("OE.periodLine(m)" in _report and "OE.noteLine(m)" in _report
 _bsd = text("scripts/build_static_districts.py")
 check("source_short" not in _bsd and "#src-" not in _bsd
       and "#sources" in _bsd
-      and "caveat_" in _bsd and "?v=2.0.1" in _bsd,
+      and "caveat_" in _bsd and "?v=2.0.2" in _bsd,
       "static pages period + caveat, one Sources link, no source names")
 _env_head = _env.splitlines()[0]
 check(_env_head.endswith("source_short,source,licence"),
@@ -1233,11 +1233,11 @@ check(os.path.isfile(os.path.join(ROOT, "CHANGELOG.md"))
       and "## 1.1.0" in text("CHANGELOG.md")
       and "CHANGELOG.md" in _stage_src,
       "CHANGELOG 1.2.0 + 1.1.1 + 1.1.0 present and staged")
-check(full["version"] == "2.0.1"
-      and "2.0.1" in text("CITATION.cff")
-      and "version 2.0.1" in _lic
+check(full["version"] == "2.0.2"
+      and "2.0.2" in text("CITATION.cff")
+      and "version 2.0.2" in _lic
       and ver.get("citations_v094"),
-      "canonical registry/CITATION/LICENSE-DATA at 2.0.1")
+      "canonical registry/CITATION/LICENSE-DATA at 2.0.2")
 
 # --- Rankings guard (v0.9.3) ---
 _rankable = [i for i in inds if i.get("rankable") is not False
@@ -1337,7 +1337,7 @@ check('name="author" content="Sobir Shukurov"' in _auth_html
       and 'rel="canonical" href="https://sobirbe.github.io/ochiq-ecoatlas/authorship.html"' in _auth_html
       and 'hreflang="uz-Cyrl"' in _auth_html
       and 'hreflang="kaa"' in _auth_html
-      and "?v=2.0.1" in _auth_html
+      and "?v=2.0.2" in _auth_html
       and 'OIApp.page("authorship")' in _auth_html
       and _auth_html.count("<h1>") == 1,
       "authorship.html shell: author meta, ORCID, canonical/hreflang, one h1")
@@ -1412,7 +1412,7 @@ for _needle, _msg in [
         ("check restricted or commercial terms before reuse",
          "check restricted/commercial terms"),
         ("Sobir Shukurov (2026)", "suggested citation author/year"),
-        ("Version 2.0.1", "suggested citation version"),
+        ("Version 2.0.2", "suggested citation version"),
         ("Send corrections via GitHub Issues", "corrections via issues")]:
     check(_needle in _auth_en, f"authorship rights text: {_msg}")
 check("authorship.html" in _stage_src
@@ -1424,7 +1424,7 @@ _cff = text("CITATION.cff")
 check('family-names: "Shukurov"' in _cff
       and 'given-names: "Sobir"' in _cff
       and "https://orcid.org/0000-0002-2561-3589" in _cff
-      and 'version: "2.0.1"' in _cff
+      and 'version: "2.0.2"' in _cff
       and 'date-released: "2026-12-31"' in _cff
       and "no personal author credit" not in _cff,
       "CITATION.cff author/ORCID/version")
@@ -1449,7 +1449,7 @@ check(_unep_html.count("<h1>") == 1
       and 'hreflang="uz-Cyrl"' in _unep_html
       and 'hreflang="kaa"' in _unep_html
       and "og:image" in _unep_html and "twitter:card" in _unep_html
-      and "?v=2.0.1" in _unep_html
+      and "?v=2.0.2" in _unep_html
       and 'OIApp.page("unep")' in _unep_html
       and 'name="author"' not in _unep_html
       and "plates.html" in _unep_html
@@ -1612,7 +1612,7 @@ check(".unep-tablewrap{" in css and "position:sticky" in css
       and 'tabindex="0" role="region"' in _unep_js
       and 'scope="row"' in _unep_js and 'scope="col"' in _unep_js,
       "unep accessible tables, sticky, hash/print behaviour")
-check(lang_js.count("2.0.1") >= 10 and "Versiya 1.2.0" not in lang_js
+check(lang_js.count("2.0.2") >= 10 and "Versiya 1.2.0" not in lang_js
       and "Версия 1.2.0" not in lang_js,
       "authorship citation version current in all languages")
 check(ver.get("unep_tables", {}).get("tables") == 14
@@ -1631,14 +1631,14 @@ import csv as _csv, io as _io
 _cat = load("data/catalogue.json")
 _rel = load("data/release_history.json")
 check(_cat["schema_version"] == 1
-      and _cat["catalogue_version"] == "2.0.1"
+      and _cat["catalogue_version"] == "2.0.2"
       and _cat["release_date"] == ver["date"]
       and _cat["scope"] == {"ecological": 70, "allowed_context": 5,
                              "total": 75, "rule": _cat["scope"]["rule"]}
       and len(_cat["languages"]) == 5
       and "native review pending" in _cat["languages"][2]["status"]
       and _cat["changelog"] == _rel["releases"]
-      and _rel["releases"][0]["version"] == "2.0.1",
+      and _rel["releases"][0]["version"] == "2.0.2",
       "catalogue schema/version/date/scope/languages/changelog")
 check(_cat["boundary"]["status"] == "candidate_not_official"
       and _cat["boundary"]["vintage_date"] is None
@@ -1660,6 +1660,12 @@ _cat_ids = [r["id"] for r in _cat["series"]]
 check(len(_cat_ids) == 75 and set(_cat_ids) == set(_reg_by_id)
       and _cat["series_count"] == 75,
       "catalogue exactly 75 series matching registry")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import apply_source_dates as _asd
+check(all(_reg_by_id[i]["source_version"] == v for i, v in _asd.VERSION.items())
+      and {i for i, m in _reg_by_id.items() if m.get("publication_date")} == set(_asd.PUBLISHED)
+      and {i for i, m in _reg_by_id.items() if m.get("retrieval_date")} == set(_asd.RETRIEVED),
+      "source versions and dates only where documented")
 _internal = ("docs/", "work/", "scripts/", ".md", ".py", "pipeline")
 _passport_bad = []
 for _r in _cat["series"]:
@@ -1672,13 +1678,13 @@ for _r in _cat["series"]:
             and _r["source_urls"] == _m["source_urls"] and _r["source_urls"]
             and (not _r["source_version"] or any(
                 _r["source_version"] in _r[field] for field in ("source", "licence")))
-            and _r["publication_date"] is None
-            and _r["retrieval_date"] is None
+            and _r["publication_date"] == _m.get("publication_date")
+            and _r["retrieval_date"] == _m.get("retrieval_date")
             and _r["last_checked"] is None
             and _r["coverage"]["geographies_total"] > 0
             and _r["citation"].startswith("Sobir Shukurov (2026)")
             and "#src-" + _r["id"] in _r["citation"]
-            and "Version 2.0.1" in _r["citation"]):
+            and "Version 2.0.2" in _r["citation"]):
         _passport_bad.append(_r["id"] + ":fields")
     for _f in (_r["method"]["calculation"], _r["update"]["frequency"],
                _r["update"]["path"]):
@@ -1804,10 +1810,10 @@ check("not an uncertainty" in _sens["method"]
       and _sens["hazards"]["heat_waves"]["views"]["baseline"]
           ["components"]["summer_lst_2025_c"]["groups_with_data"] == 177,
       "Plate IX component coverage/sensitivity labelled descriptive")
-check("## 2.0.1" in text("CHANGELOG.md")
+check("## 2.0.2" in text("CHANGELOG.md")
       and "## 1.3.0" in text("CHANGELOG.md")
       and ver.get("benchmark_c", {}).get("catalogue")
-      and "Version 2.0.1" in text("README.md"),
+      and "Version 2.0.2" in text("README.md"),
       "version/docs v1.5.0 + Phase C history consistency")
 
 
@@ -1863,7 +1869,7 @@ check(_report.index("levelsSection()") <
 # About page and homepage navigation
 _about_html = text("about.html")
 check('assets/v2/about.js' in _about_html
-      and "?v=2.0.1" in _about_html
+      and "?v=2.0.2" in _about_html
       and "Sobir" not in _about_html,
       "about.html shell, no author name")
 for _needle, _msg in [

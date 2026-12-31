@@ -1,5 +1,22 @@
 # Changelog — Ochiq EcoAtlas
 
+## 2.0.2 — 2026-12-31
+
+No observation values changed.
+
+- Territory profiles: one tab per theme on desktop and phone, with an
+  "All" tab; the comparison panel stays visible while scrolling; the
+  report button is beside the territory name.
+- Trend statistics in profiles: change, Theil–Sen slope from five years,
+  and a Mann–Kendall test from ten years. A direction is stated only
+  when p < 0.05.
+- Pages load about 25% less: Uzbek and Karakalpak letters have their own
+  small font files.
+- Source versions recorded for 14 more series, publication dates for 20 and
+  retrieval dates for 6, only where documented
+  (`scripts/apply_source_dates.py`). The rest stay blank.
+- Source monitor repeats a failed request once before reporting it.
+
 ## 2.0.1 — 2026-12-31
 
 No observation values changed.
