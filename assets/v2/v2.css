@@ -174,3 +174,20 @@ dl{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;border-top:1px so
 /* one theme per tab; print shows every theme */
 @media screen{.grp:not(.on){display:none}}
 .rep{margin:10px 0 0} .rep .go{margin:0} .stat{margin:6px 0 0;padding:0;list-style:none;line-height:1.4}
+
+/* data page: several territories */
+.terr{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(220px,1.2fr) 2fr;gap:4px 12px;align-items:end;margin-top:12px} .terr label{font-size:14px;color:var(--soft)} .terr select{color:var(--ink)} .terr .find{margin:0;width:100%}
+.chips2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;align-self:center} .chips2 li{display:flex;align-items:center} .chips2 button:not(.lnk){border:0;background:none;min-width:32px;min-height:32px;font-size:18px;cursor:pointer}
+.opts{grid-template-columns:.7fr .7fr 1.7fr}
+@media(max-width:899px){.terr{grid-template-columns:minmax(0,1fr)} .terr select,.terr .find{min-height:44px} .chips2 button:not(.lnk){min-width:44px;min-height:44px} .opts{grid-template-columns:1fr 1fr} .opts label:first-child{grid-column:auto} .opts label:last-child{grid-column:1/-1}}
+.rep a:not(.go){display:inline-block;margin-top:6px}
+
+/* report builder */
+.reports main{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr)} .rb h1{font-size:27px;font-weight:600;line-height:1.1;margin-bottom:8px} .rb fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0} .rb legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:6px} .rb legend+*{clear:both}
+.ty,.ck{display:flex;gap:9px;align-items:flex-start;padding:5px 0;cursor:pointer} .ty small{display:block;color:var(--soft);font-size:14px} .ty input,.ck input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--forest);flex:none} .yy{display:grid;grid-template-columns:1fr 1fr;gap:12px} .yy label{font-size:14px;color:var(--soft)} .yy select{color:var(--ink)}
+.chips2 li i{width:12px;height:12px;margin-right:7px} .rb .chips2{margin-bottom:8px;clear:both}
+.paper{background:#fff;border:1px solid var(--line);margin-top:14px;padding:clamp(16px,3vw,44px);line-height:1.45} .paper h1{font-size:clamp(28px,2.6vw,40px);line-height:1.1;font-weight:600;margin-bottom:8px} .paper h2{font-size:24px;font-weight:600;margin:28px 0 8px} .paper h3,.paper figcaption{font-size:17px;font-weight:600;margin:16px 0 6px} .paper p{margin:0 0 8px;max-width:80ch} .paper ul{margin:0;padding-left:20px} .paper li{margin-bottom:5px;max-width:95ch;overflow-wrap:anywhere} .paper figure{margin:0} .paper img{height:auto;max-width:100%;display:block}
+.tw{overflow-x:auto} .paper table{border-collapse:collapse;table-layout:fixed;overflow-wrap:break-word;width:100%;border-top:1.4px solid var(--deep);border-bottom:1.4px solid var(--deep)} .paper th,.paper td{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);font-weight:400} .paper thead th{font-weight:600;vertical-align:bottom} .paper .num{text-align:right;font-variant-numeric:tabular-nums} 
+@media(max-width:899px){.reports main{display:block} .reports .ctl{display:block;overflow:visible;max-height:none} .rb .cks{display:grid;grid-template-columns:1fr 1fr;gap:0 12px} .rb .ck,.rb .ty{font-size:16px;color:var(--ink)} .rb .chips2 li button{min-height:40px} .ty,.ck{min-height:44px;align-items:center} .ty input,.ck input{margin:0} .yy select{min-height:44px} .paper{margin:12px -12px 0;border-width:1px 0} .paper table{min-width:560px} .paper img{width:100%!important}}
+@media print{@page{size:A4;margin:16mm} .reports #chrome,.reports #foot,.rb,.reports .xp,.reports #more{display:none!important} .reports main{display:block} .reports .main{padding:0} .paper{border:0;padding:0;margin:0;font-size:11pt} .paper table{min-width:0;font-size:10pt} .tw{overflow:visible} .paper thead{display:table-header-group} .paper tr,.paper figure{break-inside:avoid} .paper h2,.paper h3,.paper figcaption{break-after:avoid}}
+.ty,.ck{font-size:16px;color:var(--ink)}

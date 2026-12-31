@@ -83,6 +83,15 @@ const X = {
   zoom_out: ["Uzoqlaştiriş", "Узоқлаштириш", "Uzaqlastırıw", "Отдалить", "Zoom out"],
   whole: ["Butun mamlakat", "Бутун мамлакат", "Pútkil mámleket", "Вся страна", "Whole country"],
   more_nav: ["Boşqa bölimlar", "Бошқа бўлимлар", "Basqa bólimler", "Другие разделы", "Other sections"],
+  tr_change: ["{a}–{b} yillarda özgariş: {v}", "{a}–{b} йилларда ўзгариш: {v}", "{a}–{b} jıllardaǵı ózgeris: {v}", "Изменение за {a}–{b} гг.: {v}", "Change {a}–{b}: {v}"],
+  tr_slope: ["Yiliga örtaça {v} (Teyl–Sen usuli)", "Йилига ўртача {v} (Тейл–Сен усули)", "Jılına ortasha {v} (Teyl–Sen usılı)", "В среднем {v} в год (метод Тейла — Сена)", "{v} per year (Theil–Sen)"],
+  tr_up: ["Statistik işonçli ösiş", "Статистик ишончли ўсиш", "Statistikalıq isenimli ósiw", "Статистически значимый рост", "Statistically clear increase"],
+  tr_down: ["Statistik işonçli kamayiş", "Статистик ишончли камайиш", "Statistikalıq isenimli kemeyiw", "Статистически значимое снижение", "Statistically clear decrease"],
+  tr_none: ["Aniq trend yöq", "Аниқ тренд йўқ", "Anıq trend joq", "Явного тренда нет", "No clear trend"],
+  tr_test: ["{t} (Mann–Kendall testi, p {p})", "{t} (Манн–Кендалл тести, p {p})", "{t} (Mann–Kendall testi, p {p})", "{t} (тест Манна — Кендалла, p {p})", "{t} (Mann–Kendall test, p {p})"],
+  tr_short: ["Trendni tekşiriş uçun yillar kam (kamida 10 ta kerak).", "Трендни текшириш учун йиллар кам (камида 10 та керак).", "Trendti tekseriw ushın jıllar az (keminde 10 kerek).", "Для проверки тренда мало лет (нужно не менее 10).", "Too few years to test for a trend (10 needed)."],
+  rep: ["Hisobotlar", "Ҳисоботлар", "Esabatlar", "Отчёты", "Reports"],
+  rep_make: ["Hisobot tayyorlaş (Word, PDF)", "Ҳисобот тайёрлаш (Word, PDF)", "Esabat tayarlaw (Word, PDF)", "Создать отчёт (Word, PDF)", "Make a report (Word, PDF)"],
   compare: ["Taqqoslaş", "Таққослаш", "Salıstırıw", "Сравнить", "Compare"],
 };
 const x = (k, v = {}) => (X[k] ? X[k][LI] : T(k))
@@ -213,7 +222,7 @@ function scaleFor(m, s, level) {
 const unitOf = m => OE.isCategorical(m) ? "" : OE.unitLabel(m);
 const fmt = (m, v) => v == null ? "—" : OE.fmtInd(m, v).replace(/^-/, "−");
 const nameOf = code => code.length === 4 ? OE.regionName(code)
-  : code.split("+").map(c => OE.districtName(c)).join(" + ");
+  : code.split("+").map(c => OE.districtName(c).replace(/\s+/g, " ")).join(" + ");
 /* Short name, unless two places share it (Termiz city and district). */
 let twins; const listName = c => { twins ||= OE.geo().features.reduce((a, f) => { const s = short(nameOf(f.properties.map_group)); a[s] = (a[s] || 0) + 1; return a; }, {});
   const s = short(nameOf(c)); return c.length > 4 && twins[s] > 1 ? nameOf(c) : s; };
@@ -345,7 +354,7 @@ function Sheet(host, o) {
   svg.addEventListener("pointermove", e => { if (o.onHover) o.onHover(key(e), e); });
   svg.addEventListener("pointerleave", () => { hover(null); if (o.onHover) o.onHover(null); });
   svg.addEventListener("focusin", e => { const k = key(e); hover(k); });
-  new ResizeObserver(() => { if (host.clientWidth !== W || host.clientHeight !== Hh) { if (W) { z.x *= host.clientWidth / W; z.y *= host.clientHeight / Hh; } layout(); } }).observe(host);
+  new ResizeObserver(() => { if (!host.clientWidth || !host.clientHeight) return; if (host.clientWidth !== W || host.clientHeight !== Hh) { if (W) { z.x *= host.clientWidth / W; z.y *= host.clientHeight / Hh; } layout(); } }).observe(host);
   layout();
   return {paint, hover, zoomBy: f => zoom(z.k * f), reset: () => { z = {k: 1, x: 0, y: 0}; svg.style.touchAction = "pan-y"; move(); },
     focus(c) { const q = c.length === 4 ? rcent.get(c) : cent.get(c); if (!q) return; const p = P(q); z.k = c.length === 4 ? 2.4 : 5;
@@ -397,8 +406,8 @@ function spark(pts, w, h) {
 }
 /* Footer and header are shared with the 1.x pages (plates, rankings,
    analysis, Aral, UNEP, report, authorship), which call V2chrome. */
-const MORE = [["plates.html", "plates"], ["rankings.html", "rankings"], ["analysis.html", "analysis_title"], ["aral.html", "aral_title"], ["unep.html", "unep_companion"]];
-function foot() { document.getElementById("foot").innerHTML = `<p>${esc(T("independent_note"))}</p><p>${esc(T("footer_note"))}</p><p class="regs">${[...MORE, ["data.html", "sources", "#sources"], ["authorship.html", "authorship_rights"]].map(([u, k, h]) => `<a href="${u}?lang=${LANG}${h || ""}">${esc(T(k))}</a>`).join("")}</p>`; }
+const MORE = [["reports.html", "rep"], ["plates.html", "plates"], ["rankings.html", "rankings"], ["analysis.html", "analysis_title"], ["aral.html", "aral_title"], ["unep.html", "unep_companion"]];
+function foot() { document.getElementById("foot").innerHTML = `<p>${esc(T("independent_note"))}</p><p>${esc(T("footer_note"))}</p><p class="regs">${[...MORE, ["data.html", "sources", "#sources"], ["authorship.html", "authorship_rights"]].map(([u, k, h]) => `<a href="${u}?lang=${LANG}${h || ""}">${esc(x(k))}</a>`).join("")}</p>`; }
 function chrome(active) {
   const nav = [["nav_over", "index.html"], ["nav_atlas", "atlas.html"], ["nav_terr", "territory.html?soato=1703"], ["nav_data", "data.html"], ["nav_about", "about.html"]];
   document.getElementById("chrome").innerHTML = `<a class="brand" href="index.html?lang=${LANG}">${esc(T("site_name"))}</a><nav>` +
@@ -410,7 +419,7 @@ function chrome(active) {
 }
 window.V2chrome = active => { chrome(""); const f = document.getElementById("foot"), bar = document.createElement("nav");
   if (!document.getElementById("more")) { bar.id = "more"; bar.setAttribute("aria-label", x("more_nav")); document.getElementById("chrome").after(bar); }
-  document.getElementById("more").innerHTML = MORE.map(([u, k]) => `<a href="${u}?lang=${LANG}"${u === active ? ' aria-current="page"' : ""}>${esc(T(k))}</a>`).join("");
+  document.getElementById("more").innerHTML = MORE.map(([u, k]) => `<a href="${u}?lang=${LANG}"${u === active ? ' aria-current="page"' : ""}>${esc(x(k))}</a>`).join("");
   f.insertAdjacentHTML("beforeend", `<p>${esc(T("unep_attribution_short"))} <a href="https://open-meteo.com/">Open-Meteo</a> (Copernicus/ECMWF, CC BY 4.0)</p><div class="print-footer" id="print-footer"></div>`);
   const fill = () => { document.getElementById("print-footer").textContent = `Ochiq EcoAtlas · ${T("print_date_label")}: ${new Date().toISOString().slice(0, 10)} · ${T("print_version_label")} ${OE.BUILD} · ${location.href} · ${T("print_licence_label")} · ${T("footer_note")}`; };
   fill(); window.addEventListener("beforeprint", fill); };
@@ -422,7 +431,43 @@ function saveCsv(name, rows) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], {type: "text/csv;charset=utf-8"}));
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-window.V2 = {x, searchBox, add: o => Object.assign(X, o), sectionBlock, tipper, THEMES, themeOf, famOf, famName, isNational, isRegional, isChange, isSum, kind, yearsOf, at, regions, regionValue,
+/* Trend sentences. Direction is claimed only for ten or more years
+   and p < 0.05; percentages only for units with a true zero. */
+const signed = (v, u) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString(OE.locale(), {maximumSignificantDigits: 2}) + (u ? " " + u : "");
+function trend(m, pts) {
+  if (m.trend_eligible === false || pts.length < 3) return null;
+  const t = OE.trendOf(pts); if (!t) return null; const num = (v, o) => v.toLocaleString(OE.locale(), o);
+  let c = OE.fmtChange(m, t.endpoint, /°C|%/.test(m.unit) || t.min <= 0 ? null : t.first[1]); if (c.includes("<")) c = signed(t.endpoint, unitOf(m));
+  return {t, change: c.replace(/-(?=\d)/g, "−"), slope: t.slope ? signed(t.slope, unitOf(m)) : "",
+    verdict: t.mk ? x("tr_test", {t: x(t.mk.p < .05 && t.slope ? t.slope > 0 ? "tr_up" : "tr_down" : "tr_none"), p: t.mk.p < .001 ? "< " + num(.001) : "= " + num(t.mk.p, {minimumFractionDigits: 3, maximumFractionDigits: 3})}) : x("tr_short")};
+}
+const trendLines = (m, pts) => { const r = trend(m, pts); return !r ? [] : [x("tr_change", {a: r.t.first[0], b: r.t.last[0], v: r.change}), ...(r.slope ? [x("tr_slope", {v: r.slope})] : []), r.verdict].map(a => a.replace(/\.$/, "") + "."); };
+/* Largest gaps from the national district median: one indicator per
+   family, numeric, rankable, no geography context. Descriptive only.
+   get(m) gives the value of the territory, year(m) an optional year. */
+function gaps(shown, D, get, year = () => null) { return THEMES.filter(t => t.id !== "context").flatMap(t => t.fam.map(f => {
+  const m = f.ids.map(OE.meta).find(a => shown.includes(a) && !OE.isCategorical(a) && a.rankable !== false && !isNational(a) && !isRegional(a) && !OE.experimental(a) && !/_share_ge|dominant_class_share/.test(a.id));
+  if (!m) return null; const r = get(m); if (!r || r.v == null) return null;
+  const vs = [...valuesFor(m, D[m.id], "d", year(m))].map(a => a[1]), lo = vs.filter(v => v < r.v).length / vs.length * 100, hi = vs.filter(v => v > r.v).length / vs.length * 100;
+  return {m, r, up: lo >= hi, p: Math.round(Math.max(lo, hi))}; }).filter(Boolean)).sort((a, b) => b.p - a.p).slice(0, 3); }
+/* A map sheet drawn once at a fixed size with its styles written into
+   the elements, for images. */
+function sheetSvg(state, W, H, o = {}) {
+  const box = document.createElement("div"); box.className = "host"; box.style.cssText = `position:absolute;left:-9999px;top:0;width:${W}px;height:${H}px`;
+  document.getElementById("app").append(box); Sheet(box, o).paint(state);
+  const svg = box.querySelector("svg");
+  svg.querySelectorAll("path,rect,text").forEach(e => { if (e.closest("defs")) return; const c = getComputedStyle(e);
+    for (const k of ["fill", "stroke", "stroke-width", "stroke-dasharray", "opacity", "paint-order", "stroke-linejoin", ...(e.tagName === "text" ? ["font-size", "font-weight", "font-style"] : [])]) e.style.setProperty(k, c.getPropertyValue(k));
+    if (e.getAttribute("vector-effect") || c.vectorEffect !== "none") e.style.vectorEffect = c.vectorEffect;
+    for (const a of ["class", "tabindex", "role", "aria-label", "data-g"]) e.removeAttribute(a); });
+  const body = svg.innerHTML; box.remove(); return body;
+}
+async function svgPng(text, w, h, k = 2) { const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(text); await img.decode();
+  const c = document.createElement("canvas"); c.width = w * k; c.height = h * k; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return new Promise(r => c.toBlob(r, "image/png")); }
+const saveBlob = (name, blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+const groupOf = c => c.length === 4 ? (regions().includes(c) ? c : null) : OE.geo().features.map(f => f.properties.map_group).find(g => g.split("+").includes(c)) || null;
+const COL = ["#16382a", "#c4571b", "#2b6ea3", "#8a3f97", "#9a7a16", "#5d6b73"];
+window.V2 = {x, trend, trendLines, gaps, sheetSvg, svgPng, saveBlob, groupOf, COL, searchBox, add: o => Object.assign(X, o), sectionBlock, tipper, THEMES, themeOf, famOf, famName, isNational, isRegional, isChange, isSum, kind, yearsOf, at, regions, regionValue,
   valuesFor, scaleFor, unitOf, fmt, nameOf, short, listName, periodKind, territoryUrl, atlasUrl, Sheet, sectionSvg, spark, chrome, wireSearch, saveCsv, median,
   async start() { await OE.loadCore();
     const ids = THEMES.flatMap(t => t.fam.flatMap(f => f.ids)), reg = OE.registry().indicators.map(i => i.id);

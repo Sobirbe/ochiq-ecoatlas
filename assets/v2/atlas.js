@@ -64,15 +64,7 @@ function section(lv) {
    source, licence, version and address, so it can stand alone. */
 const wrap = (t, n) => String(t).split(/\s+/).reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + " " + w).length > n) a.push(w); else a[a.length - 1] = (l + " " + w).trim(); return a; }, [""]);
 function mapSvg(lv) {
-  const W = 1400, H = 860, box = document.createElement("div"); box.className = "host"; box.style.cssText = `position:absolute;left:-9999px;top:0;width:${W}px;height:${H}px`;
-  $("app").append(box);
-  V.Sheet(box, {}).paint({vals, scale, level: lv, sel: S.sel, fmt: v => V.fmt(m, v)});
-  const svg = box.querySelector("svg");
-  svg.querySelectorAll("path,rect,text").forEach(e => { if (e.closest("defs")) return; const c = getComputedStyle(e);
-    for (const k of ["fill", "stroke", "stroke-width", "stroke-dasharray", "opacity", "paint-order", "stroke-linejoin", ...(e.tagName === "text" ? ["font-size", "font-weight", "font-style"] : [])]) e.style.setProperty(k, c.getPropertyValue(k));
-    if (e.getAttribute("vector-effect") || c.vectorEffect !== "none") e.style.vectorEffect = c.vectorEffect;
-    for (const a of ["class", "tabindex", "role", "aria-label", "data-g"]) e.removeAttribute(a); });
-  const body = svg.innerHTML; box.remove();
+  const W = 1400, H = 860, body = V.sheetSvg({vals, scale, level: lv, sel: S.sel, fmt: v => V.fmt(m, v)}, W, H);
   const t = (px, py, z, str, more = "") => `<text x="${px}" y="${py}" font-size="${z}" fill="#16382a" ${more}>${esc(str)}</text>`;
   const title = wrap(OE.indLabel(m) + (S.sel ? ". " + V.nameOf(S.sel) : ""), 78), top = 30 + title.length * 38;
   let ly = top + 40 + H + 34, lx = 34, leg = "";
@@ -88,10 +80,8 @@ function mapSvg(lv) {
     `<svg x="0" y="${top + 40}" width="${W}" height="${H}">${body}</svg>${leg}${notes.map((l, i) => t(34, ly + 40 + i * 21, 15, l)).join("")}</svg>`};
 }
 async function saveMap(lv, type) {
-  const {w, h, text} = mapSvg(lv); let blob = new Blob([text], {type: "image/svg+xml"});
-  if (type === "png") { const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(text); await img.decode();
-    const c = document.createElement("canvas"); c.width = w * 2; c.height = h * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); blob = await new Promise(r => c.toBlob(r, "image/png")); }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `ecoatlas-${m.id}-${S.year || "period"}${S.sel ? "-" + S.sel.split("+")[0] : ""}.${type}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const {w, h, text} = mapSvg(lv);
+  V.saveBlob(`ecoatlas-${m.id}-${S.year || "period"}${S.sel ? "-" + S.sel.split("+")[0] : ""}.${type}`, type === "png" ? await V.svgPng(text, w, h) : new Blob([text], {type: "image/svg+xml"}));
 }
 const how = r => r.how === "regional" || r.how === "none" ? "" : x(r.how, {n: r.n});
 function info(lv) {

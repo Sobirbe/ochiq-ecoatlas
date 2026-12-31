@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-31",
- "version": "2.0.2",
+ "version": "2.1.0",
  "note": "sha256 of staged data files; regenerate with scripts/build_manifest.py after data changes",
  "files": [
   {
@@ -135,8 +135,8 @@
   },
   {
    "path": "data/catalogue.json",
-   "bytes": 563193,
-   "sha256": "0cdbb504be35883320cd8f296fc8f30fdbd733b2b7489bd43c318fb6f0f700bc"
+   "bytes": 563471,
+   "sha256": "84c909661ed85c1f1d7d9272de59fffd300ed5d80f7714e05e196805cc26e899"
   },
   {
    "path": "data/climate_hazards.json",
@@ -180,8 +180,8 @@
   },
   {
    "path": "data/indicator_registry.json",
-   "bytes": 549509,
-   "sha256": "412943f0aa760c7c3c81cef268bbb96a3c210fca8bce0d32d87cacc614bbd51c"
+   "bytes": 549504,
+   "sha256": "e4f61e50b7981d306709a208738e8994c629822af8ed87ddbd742c27b23f5495"
   },
   {
    "path": "data/registry.json",
@@ -190,8 +190,8 @@
   },
   {
    "path": "data/release_history.json",
-   "bytes": 4610,
-   "sha256": "a4f516f2737e2500a4b5786341fe773ecd365928810a4d06a6ea35444a2f3823"
+   "bytes": 4888,
+   "sha256": "5cf7676ffa4edf21a0740a3fc6f43576efdc684b2973c8e7d5da53efeba94460"
   },
   {
    "path": "data/series/aral_exposed_bed_area.csv",

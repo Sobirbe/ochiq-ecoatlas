@@ -3,6 +3,11 @@
  "releases": [
   {
    "date": "2026-12-31",
+   "version": "2.1.0",
+   "summary": "Report builder with brief, full and comparative reports, chosen themes and period, saved as Word, PDF or Excel; several districts and regions can be chosen on the Data page. No observation values changed."
+  },
+  {
+   "date": "2026-12-31",
    "version": "2.0.2",
    "summary": "Territory profiles have one tab per theme, a comparison panel that stays visible and trend statistics; pages load faster; source versions and dates are recorded where documented. No observation values changed."
   },

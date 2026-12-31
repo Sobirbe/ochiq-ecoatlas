@@ -262,7 +262,7 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   scheduled run (2027-01-04) must confirm it.
 - Checks that looked for removed code now look for its 2.0 equivalent.
 
-## 2.0.2 — prepared 2026-12-31, awaiting approval to publish
+## 2.0.2 — published 2026-12-31 (`07bd683`)
 - 2.0.1 published at `03bde94` (first deployment failed at GitHub; a new
   run succeeded).
 - P01: the 2026-12-28 failure was two addresses: the dead World Bank page
@@ -274,3 +274,9 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   button, trend statistics.
 - P07: open: publication date for 55 series, retrieval date for 69,
   source version for 45; 14 evidence ratings need the owner.
+
+## 2.1.0 — prepared 2026-12-31, awaiting approval to publish
+- P04 report builder and P05 multi-territory selection done.
+- Checked: 2,034 report values against `data/all_series.csv`; Word files
+  opened in LibreOffice and python-docx; five languages, phone and desktop.
+- Not checked: Microsoft Word itself, and a real phone.

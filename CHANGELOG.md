@@ -1,5 +1,20 @@
 # Changelog — Ochiq EcoAtlas
 
+## 2.1.0 — 2026-12-31
+
+No observation values changed.
+
+- `reports.html`: brief factsheet, full report or comparison of two to
+  six territories, with chosen themes and years, in five languages.
+  Saved as Word (.docx), PDF through printing, or Excel tables. Reports
+  are made in the browser; nothing is sent to a server.
+- A value published only for a region is marked in district reports and
+  is not charted or tested as a district series.
+- Data page: any number of districts and regions at once. A notice names
+  indicators that are not published for the chosen districts. Links with
+  `region=` still work.
+- The interactive analytical report is unchanged.
+
 ## 2.0.2 — 2026-12-31
 
 No observation values changed.
