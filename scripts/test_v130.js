@@ -77,27 +77,27 @@ check(trend.pm25_exposure_population_weighted && trend.population_context
   && !trend.groundwater_storage_anomaly_g3p,
   "trend derivation, groundwater held");
 
+const v2 = ["core", "atlas", "data"].map(n => read(`assets/v2/${n}.js`)).join("");
 const app = read("assets/app.js"), lang = read("assets/language.js"),
       css = read("assets/style.css");
 for (const [needle, msg] of [
   ['const BUILD = "2.0.0"', "BUILD 2.0.0"],
   ["function syncUrl(params, hash)", "URL state helper"],
-  ["effectiveClass", "effective fixed class"],
-  ["twinRows(m, s, state.year)", "twin selected year"],
   ["values: mapVals", "rankings map values"],
   ["groupValues(m, s)", "205-group medians"],
-  ["exportFilename", "export filename"],
-  ["nodata-hatch", "export no-data"],
-  ["print-footer", "print footer"],
-  ['details class="passport"', "passports"],
-  ['id="data-q"', "Data search"],
   ["bundles_title", "guided bundles"],
-  ["crosswalk_title", "crosswalk"],
   ["plate_ix_sensitivity", "Plate IX sensitivity"],
-  ["copyCitationHtml", "copy citations"],
-  ['unep.html?lang=${LANG}">${esc(T("unep_companion"))} (UNEP 2025)',
-   "homepage UNEP link"]])
+])
   check(app.includes(needle), "app: " + msg);
+for (const [needle, msg] of [
+  ["`ecoatlas-${m.id}-${S.year || \"period\"}", "map image filename"],
+  ['["url(#nd)", OE.T("no_data")]', "map image no-data key"],
+  ["print-footer", "print footer"],
+  ['T1("definition_label")', "source records"],
+  ["crosswalk_title", "crosswalk"],
+  ["data-cite", "copy citations"],
+  ['["unep.html", "unep_companion"]', "UNEP link"]])
+  check(v2.includes(needle), "2.0: " + msg);
 for (const key of ["passport", "not_recorded", "copy_citation",
                    "crosswalk_intro", "bundles_title",
                    "plate_ix_sensitivity_intro"])

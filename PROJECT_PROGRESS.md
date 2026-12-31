@@ -245,3 +245,19 @@ Never mark v1.0 production-ready while critical correctness issues remain.
 - Rollback point: tag v1.5.0.
 - Later: native review of new Karakalpak text; removal of unused 1.x
   page code in assets/app.js; decision on 14 evidence ratings.
+
+## After 2.0.0 — version 1 code removed (2026-12-31, branch, not deployed)
+- Removed 18 unused version 1 parts from `assets/app.js`
+  (201,303 to about 146,000 bytes): old home page, profile, Data and About
+  renderers. Shared functions used by plates, rankings, analysis, Aral,
+  UNEP, authorship and reports stay.
+- Fixed two losses of the 2.0 redesign: place search again accepts all five
+  languages, old and new Uzbek spelling, and h/x variants; the Atlas again
+  saves the map as PNG and SVG, with legend, source, licence and version.
+- Still not carried over from 1.x: two-year side-by-side map, map animation,
+  choice of classification, and trend statistics in profiles. The code is in
+  git at `d4aa53f`.
+- Source monitor failure of 2026-12-28: a dead World Bank catalogue URL was
+  removed on 2026-12-29 (v1.4.0). Online runs on 2026-12-30 passed; the next
+  scheduled run (2027-01-04) must confirm it.
+- Checks that looked for removed code now look for its 2.0 equivalent.

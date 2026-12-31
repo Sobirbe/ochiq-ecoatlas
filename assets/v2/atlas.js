@@ -27,7 +27,7 @@ function controls() {
   const T = V.themeOf(S.id), F = V.famOf(S.id), mapped = t => t.fam.filter(f => !V.isNational(OE.meta(f.ids[0])));
   const vs = F.ids.length > 1 ? `<select class="sel-in" id="var">${F.ids.map(i => `<option value="${i}"${i === S.id ? " selected" : ""}>${esc(OE.indLabel(OE.meta(i)))}</option>`).join("")}</select>` : "";
   const nat = t => { const n = t.fam.filter(f => V.isNational(OE.meta(f.ids[0]))); return n.length ? `<div class="nat">${x("national_only")}${n.map(f => `<a href="${f.ids[0].startsWith("aral") ? "aral.html" : "plates.html"}?lang=${OE.LANG}">${esc(V.famName(f))}</a>`).join("")}</div>` : ""; };
-  const find = `<input class="find wide" id="find" list="fl" placeholder="${x("find")}" aria-label="${x("find")}"><datalist id="fl"></datalist>`;
+  const find = `${V.searchBox("find", x("find"), "wide")}`;
   $("ctl").innerHTML = mobile.matches ? `<label>${esc(OE.T("col_theme"))}<select class="sel-in" id="mt">${V.THEMES.map(t => `<option value="${t.id}"${t === T ? " selected" : ""}>${x("t_" + t.id)}</option>`).join("")}</select></label>
     <label>${x("col_ind")}<select class="sel-in" id="mi">${mapped(T).map(f => `<option value="${f.ids[0]}"${f === F ? " selected" : ""}>${esc(V.famName(f))}</option>`).join("")}</select></label>${vs ? `<label class="wide">${x("variant")}${vs}</label>` : ""}${find}`
     : find + V.THEMES.map(t => `<button class="th" data-th="${t.id}" aria-expanded="${t.id === openTheme}">${x("t_" + t.id)}<i>${t.ramp.map(c => `<b style="background:${c}"></b>`).join("")}</i></button>` +
@@ -37,7 +37,7 @@ function controls() {
   $("ctl").querySelectorAll("[data-id]").forEach(b => b.onclick = () => set(b.dataset.id));
   if ($("var")) $("var").onchange = e => set(e.target.value);
   if ($("mt")) { $("mt").onchange = e => set(mapped(V.THEMES.find(t => t.id === e.target.value))[0].ids[0]); $("mi").onchange = e => set(e.target.value); }
-  V.wireSearch($("find"), $("fl"), c => { const k = keyOf(c); S.level = k.length === 4 ? "r" : "d"; pick(k); map.focus(S.sel); });
+  V.wireSearch($("find"), c => { const k = keyOf(c); S.level = k.length === 4 ? "r" : "d"; pick(k); map.focus(S.sel); });
 }
 async function load() { m = OE.meta(S.id); s = await OE.series(S.id); const ys = V.yearsOf(s); if (!ys.includes(S.year)) S.year = ys.length > 1 ? ys[ys.length - 1] : null; controls(); draw(); }
 function draw() {
@@ -60,10 +60,43 @@ function section(lv) {
   bar = V.sectionBlock($("sec"), {m, scale, vals, lv, sel: S.sel, h: mobile.matches ? 52 : 74, onPick: k => { $("tip").hidden = true; pick(k); }, onHover: (k, e) => { map.hover(k); tip(k, e, true); }});
   order = bar.order;
 }
+/* Map image: drawn afresh at a fixed size, with legend, period, unit,
+   source, licence, version and address, so it can stand alone. */
+const wrap = (t, n) => String(t).split(/\s+/).reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + " " + w).length > n) a.push(w); else a[a.length - 1] = (l + " " + w).trim(); return a; }, [""]);
+function mapSvg(lv) {
+  const W = 1400, H = 860, box = document.createElement("div"); box.className = "host"; box.style.cssText = `position:absolute;left:-9999px;top:0;width:${W}px;height:${H}px`;
+  $("app").append(box);
+  V.Sheet(box, {}).paint({vals, scale, level: lv, sel: S.sel, fmt: v => V.fmt(m, v)});
+  const svg = box.querySelector("svg");
+  svg.querySelectorAll("path,rect,text").forEach(e => { if (e.closest("defs")) return; const c = getComputedStyle(e);
+    for (const k of ["fill", "stroke", "stroke-width", "stroke-dasharray", "opacity", "paint-order", "stroke-linejoin", ...(e.tagName === "text" ? ["font-size", "font-weight", "font-style"] : [])]) e.style.setProperty(k, c.getPropertyValue(k));
+    if (e.getAttribute("vector-effect") || c.vectorEffect !== "none") e.style.vectorEffect = c.vectorEffect;
+    for (const a of ["class", "tabindex", "role", "aria-label", "data-g"]) e.removeAttribute(a); });
+  const body = svg.innerHTML; box.remove();
+  const t = (px, py, z, str, more = "") => `<text x="${px}" y="${py}" font-size="${z}" fill="#16382a" ${more}>${esc(str)}</text>`;
+  const title = wrap(OE.indLabel(m) + (S.sel ? ". " + V.nameOf(S.sel) : ""), 78), top = 30 + title.length * 38;
+  let ly = top + 40 + H + 34, lx = 34, leg = "";
+  const items = scale.cat ? scale.cat.map(c => [scale.of(c), OE.fmtInd(m, c).replace(/<[^>]+>/g, "")])
+    : scale.colors.map((c, i) => [c, `${V.fmt(m, i ? scale.breaks[i - 1] : scale.lo)} – ${V.fmt(m, i < scale.breaks.length ? scale.breaks[i] : scale.hi)}`]);
+  for (const [c, l] of [...items, ["url(#nd)", OE.T("no_data")]]) { const w = 50 + l.length * 10; if (lx + w > W - 20) { lx = 34; ly += 30; }
+    leg += `<rect x="${lx}" y="${ly - 15}" width="30" height="18" fill="${c}" stroke="#53675a" stroke-width=".6"/>` + t(lx + 38, ly, 18, l); lx += w; }
+  const notes = [`${x(V.kind(m)).replace(/^./, a => a.toUpperCase())}, ${OE.T("geo_" + m.spatial_support)}`, `${OE.T("source")}: ${m.source}`, `${OE.T("licence_label")}: ${m.licence || ""}`, OE.T("footer_note"),
+    `EcoAtlas ${OE.BUILD}, ${OE.T("print_date_label")}: ${new Date().toISOString().slice(0, 10)}`, location.href].flatMap(a => wrap(a, 165));
+  const h = ly + 22 + notes.length * 21 + 16;
+  return {w: W, h, text: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" font-family="'Arial Narrow',Arial,'Noto Sans',sans-serif"><title>${esc(OE.indLabel(m))}</title><rect width="${W}" height="${h}" fill="#fff"/>` +
+    title.map((l, i) => t(34, 44 + i * 38, 32, l, 'font-weight="700"')).join("") + t(34, top + 24, 21, $("subt").textContent) +
+    `<svg x="0" y="${top + 40}" width="${W}" height="${H}">${body}</svg>${leg}${notes.map((l, i) => t(34, ly + 40 + i * 21, 15, l)).join("")}</svg>`};
+}
+async function saveMap(lv, type) {
+  const {w, h, text} = mapSvg(lv); let blob = new Blob([text], {type: "image/svg+xml"});
+  if (type === "png") { const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(text); await img.decode();
+    const c = document.createElement("canvas"); c.width = w * 2; c.height = h * 2; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); blob = await new Promise(r => c.toBlob(r, "image/png")); }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `ecoatlas-${m.id}-${S.year || "period"}${S.sel ? "-" + S.sel.split("+")[0] : ""}.${type}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 const how = r => r.how === "regional" || r.how === "none" ? "" : x(r.how, {n: r.n});
 function info(lv) {
   const c = S.sel, num = !scale.cat, srcs = `<div class="src"><p>${x(V.kind(m)).replace(/^./, a => a.toUpperCase())}, ${esc(OE.T("geo_" + m.spatial_support))}.</p>${m.rankable === false ? `<p>${x("norank")}</p>` : ""}<p>${esc(OE.sourceShort(m))}. <a href="${OE.sourcesUrl(m.id)}">${esc(OE.T("source_method_link"))}</a></p></div>`;
-  const save = `<button class="lnk" id="save">${x("save")}</button>`, med = num && order.length ? V.median(order.map(a => a[1])) : null;
+  const save = `<button class="lnk" id="save">${x("save")}</button><button class="lnk" data-img="png">${esc(OE.T("download_png"))}</button><button class="lnk" data-img="svg">${esc(OE.T("download_map"))}</button>`, med = num && order.length ? V.median(order.map(a => a[1])) : null;
   let h;
   if (c) {
     const r = c.length === 4 ? V.regionValue(m, s, c, S.year) : {v: vals.get(c) ?? null}, v = r.v;
@@ -81,6 +114,7 @@ function info(lv) {
   $("info").innerHTML = h + srcs;
   $("info").querySelectorAll("[data-c]").forEach(b => b.onclick = () => pick(b.dataset.c));
   if ($("clr")) $("clr").onclick = () => pick(null);
+  $("info").querySelectorAll("[data-img]").forEach(b => b.onclick = () => saveMap(lv, b.dataset.img));
   $("save").onclick = () => V.saveCsv(`ecoatlas-${m.id}-${S.year || "latest"}.csv`, [["indicator_id", "territory_code", "territory", "year_or_period", "value", "unit", "level", "data_type", "source", "licence"],
     ...[...vals].map(([k, v]) => [m.id, k, V.nameOf(k), S.year || m.period, v, m.unit, lv === "r" ? (V.isRegional(m) ? "region (published)" : V.isSum(m) ? "region (sum of districts)" : "region (median of districts)") : "district", V.kind(m), m.source, m.licence])]);
 }

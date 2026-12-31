@@ -413,23 +413,16 @@ window.V2chrome = active => { chrome(""); const f = document.getElementById("foo
   document.getElementById("more").innerHTML = MORE.map(([u, k]) => `<a href="${u}?lang=${LANG}"${u === active ? ' aria-current="page"' : ""}>${esc(T(k))}</a>`).join("");
   f.insertAdjacentHTML("beforeend", `<p>${esc(T("unep_attribution_short"))} <a href="https://open-meteo.com/">Open-Meteo</a> (Copernicus/ECMWF, CC BY 4.0)</p><div class="print-footer" id="print-footer"></div>`);
   const fill = () => { document.getElementById("print-footer").textContent = `Ochiq EcoAtlas · ${T("print_date_label")}: ${new Date().toISOString().slice(0, 10)} · ${T("print_version_label")} ${OE.BUILD} · ${location.href} · ${T("print_licence_label")} · ${T("footer_note")}`; };
-  fill(); addEventListener("beforeprint", fill); };
-function wireSearch(input, list, go, keep) {
-  const all = [...OE.names().regions.map(r => ({c: r.code, n: OE.pickName(r)})),
-    ...OE.names().districts.map(d => ({c: d.soato_code, n: `${OE.pickName(d)}, ${short(OE.regionName(d.region_code))}`}))].filter(a => !keep || keep(a.c));
-  list.innerHTML = all.map(a => `<option value="${esc(a.n)}"></option>`).join("");
-  const run = () => { const q = input.value.trim().toLowerCase(); if (!q) return;
-    const hit = all.find(a => a.n.toLowerCase() === q) || (list._enter && all.find(a => a.n.toLowerCase().includes(q)));
-    if (hit) { input.value = ""; go(hit.c); } };
-  input.addEventListener("input", () => { list._enter = false; run(); });
-  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); list._enter = true; run(); } });
-}
+  fill(); window.addEventListener("beforeprint", fill); };
+/* Search in any script and old or new Uzbek spelling: OE.wireSearch. */
+const searchBox = (id, label, cls = "") => `<div class="finder ${cls}"><input class="find" id="${id}" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-hits" placeholder="${label}" aria-label="${label}"><div class="hits" id="${id}-hits" role="listbox" aria-label="${label}"></div></div>`;
+const wireSearch = (input, go, keep) => OE.wireSearch(input, document.getElementById(input.id + "-hits"), go, keep);
 function saveCsv(name, rows) {
   const t = rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], {type: "text/csv;charset=utf-8"}));
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-window.V2 = {x, add: o => Object.assign(X, o), sectionBlock, tipper, THEMES, themeOf, famOf, famName, isNational, isRegional, isChange, isSum, kind, yearsOf, at, regions, regionValue,
+window.V2 = {x, searchBox, add: o => Object.assign(X, o), sectionBlock, tipper, THEMES, themeOf, famOf, famName, isNational, isRegional, isChange, isSum, kind, yearsOf, at, regions, regionValue,
   valuesFor, scaleFor, unitOf, fmt, nameOf, short, listName, periodKind, territoryUrl, atlasUrl, Sheet, sectionSvg, spark, chrome, wireSearch, saveCsv, median,
   async start() { await OE.loadCore();
     const ids = THEMES.flatMap(t => t.fam.flatMap(f => f.ids)), reg = OE.registry().indicators.map(i => i.id);

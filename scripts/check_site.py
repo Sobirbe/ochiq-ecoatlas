@@ -213,12 +213,12 @@ check(by_id["aral_exposed_bed_area"]["spatial_support"] == "aral_window_context"
       "exposed bed badge is Aral+delta window, not sea-only")
 
 app = text("assets/app.js")
+v2 = "".join(text(f"assets/v2/{_n}.js") for _n in ("core", "overview", "atlas", "territory", "data", "about"))
 for needle, msg in [
         ("aralChartSvg", "Aral plate published-series chart"),
         ("aral_gsw_window.json", "Aral plate GSW window metrics"),
         ("aqueduct_runtime.json", "Aqueduct dominant category (slim runtime)"),
         ("CAT_KEYS", "modelled-basin category labels"),
-        ("map_options", "landing water map selector"),
         ("combined_namangan", "combined Namangan badge"),
         ("note_key", "per-indicator warning notes rendered")]:
     check(needle in app, f"front end: {msg}")
@@ -313,8 +313,7 @@ check(all("Sobir " not in text(p) and "Собир" not in text(p)
                     "plates.html", "rankings.html", "analysis.html",
                     "unep.html", "assets/report.js",
                     "assets/unep.js"])
-      and app.count("Sobir Shukurov (2026). Ochiq EcoAtlas") == 1
-      and app.count("Sobir ") == 1,
+      and "Sobir " not in app and "Sobir " not in v2,
       "no author credit outside authorship page/citation rows")
 _auth_rows = [ln for ln in lang_js.splitlines()
               if "Sobir" in ln or "Собир" in ln]
@@ -347,12 +346,8 @@ for gone in ["hookbox", "waterHookBox", "phase1_water", "air_future",
              '["index.html", "home"]', '["aral.html", "atlas"]']:
     check(gone not in app, f"redesign deletion stays gone: {gone}")
 for needle, msg in [
-        ('id="main-menu"', "shared responsive main navigation"),
-        ('class="mapcontrols"', "landing map controls (v1.0)"),
         ('class="contents"', "plates contents page"),
         ('plate-map-', "one map per plate"),
-        ('class="context" id="tiles"', "profile context strip"),
-        ('"population_context", "district_area_context"', "context pop+area"),
         ('<details><summary>', "indicator details behind tap"),
         ('class="rows"', "indicator rows not cards")]:
     check(needle in app, f"redesign: {msg}")
@@ -636,8 +631,8 @@ for _needle in ["Carve-outs", "non-commercial educational",
                 "not licensed for reuse", "WIPO Mediation",
                 "open-meteo.com", "Global Solar Atlas"]:
     check(_needle in _lic, f"LICENSE-DATA carve-out: {_needle}")
-check("open-meteo.com" in app and "globalsolaratlas.info" not in app
-      and "unep_attribution" in app and "unep_attribution_short" in app,
+check("open-meteo.com" in v2 and "globalsolaratlas.info" not in app + v2
+      and 'T("unep_attribution")' in v2 and "unep_attribution_short" in v2,
       "attribution on site: Open-Meteo + UNEP short/full, no solar (Plate XII removed)")
 from collections import Counter as _Counter
 _sc = _Counter(i.get("scope_class") for i in inds)
@@ -752,10 +747,6 @@ check(_units.get("people", [""])[0] == "kişi"
       and _units.get("people", ["", "", "", ""])[3] == "человек",
       "population unit localised (was 'people' on Uzbek profile)")
 for _needle, _msg in [
-        ('placeholder="${esc(T("search_ph_short"))}"',
-         "short search placeholder (full text as aria-label)"),
-        ('aria-label="${esc(T("search_ph"))}"',
-         "full search instruction kept for assistive tech"),
         ('trendSvg(points(s, geoCode), unitLabel(m),',
          "trend chart unit localised, not raw registry unit"),
         ('T("hazard_index")', "hazard legend index label localised"),
@@ -887,10 +878,8 @@ _report = text("assets/report.js")
 check(os.path.isfile(os.path.join(ROOT, "docs/REPORT.md")),
       "docs/REPORT.md report documentation")
 for _needle, _msg in [
-        ('qs.get("report") === "analytical"', "deep link ?soato=&report=analytical"),
         ('assets/report.js?v=" + BUILD', "report module lazy-loaded cache-busted"),
         ('report=analytical&lang=${LANG}', "Report button on profile"),
-        ('T("report_btn")', "Report button label five languages"),
         ('data-group="${f.properties.map_group}"', "choropleth exposes map group for outline")]:
     check(_needle in app, f"report: {_msg}")
 check('["report_btn",' in lang_js, "report_btn language row")
@@ -1075,14 +1064,9 @@ check(len(_aq_slim["records"]) == 205 and all(
 check("data/climate_hazards_runtime.json" in _report
       and 'loadJSON("data/climate_hazards.json")' not in app,
       "plates/report fetch slim hazards, full file is download only")
-check('"data/climate_hazards.json"' in app
-      and '"data/aqueduct_district_water_stress.json"' in app,
-      "full hazards/aqueduct JSON stay in data-centre downloads")
-check('if (kind === "data")' in app
-      and 'loadJSON("data/registry.json")' in app
-      and 'loadJSON("data/catalogue.json")' in app
-      and app.index('if (kind === "data")') < app.index("await loadCore()"),
-      "data centre loads registry + catalogue only, no loadCore")
+check('"climate_hazards.json"' in v2
+      and '"aqueduct_district_water_stress.json"' in v2,
+      "full hazards/aqueduct JSON stay in Data page downloads")
 check("await Promise.all(chapters.map" in app
       and "extraPlates.flatMap" in app
       and "hzPromise" in app and "gwPromise" in app,
@@ -1217,17 +1201,11 @@ for _key in ["sources", "about", "full_citations", "sources_intro",
              "note_era5_point", "note_nex_coarse", "note_chelsa_baseline",
              "note_hansen_loss", "note_flood_risk_score"]:
     check(f'["{_key}",' in lang_js, f"citations language key {_key}")
-check(app.count("esc(nr(r.source))") == 0 and "textField(T(\"source\"), r.source)" in app
-      and 'id="about"' in app and 'id="sources"' in app
-      and 'id="src-${id}"' in app
-      and 'srcEntry("boundaries"' in app
-      and 'srcEntry("unep"' in app
-      and 'srcEntry("imrs-hse"' in app
-      and 'srcEntry("open-meteo"' in app,
+check('id="sources"' in v2 and 'id="src-${i}"' in v2
+      and all(f'["{_k}"' in v2 for _k in ("boundaries", "unep", "imrs-hse", "open-meteo")),
       "full source renders once: Data passport anchored entries")
 check("periodLine(m)" in app and "noteLine(m)" in app
-      and "sourcesLink()" in app and "unep_attribution_short" in app
-      and ".srclink{" in css and ".srcitem{" in css
+      and "sourcesLink()" in app + _report
       and "sourceLine" not in app and "sourceLine" not in _report
       and 'T("source"))}: ${esc(sourceShort' not in app,
       "period only beside figures, no per-indicator source names")
@@ -1304,14 +1282,8 @@ for needle, msg in [
         ("freshnessChip", "freshness badges"),
         ("howHtml", "why/how-to-read per series"),
         ("independent_note", "independent disclaimer"),
-        ("compareAndCard", "compare tray + district card"),
-        ("neighbourCodes", "neighbour median from shared boundary"),
-        ("compare_neighbours", "neighbour median column"),
-        ("district-card", "one-page printable card"),
-        ("printing-card", "print only card"),
         ("tableTwinHtml", "table twin per map"),
         ("twinCsv", "CSV of exact map view"),
-        ("landing-twin", "landing map twin"),
         ("plate-twin-", "plate map twins"),
         ("hz-twin-", "hazard map twins"),
         ("extra-twin-", "extra plate twins")]:
@@ -1348,9 +1320,9 @@ for needle, msg in [("fmtNum", "adaptive formatter"),
                     ("fmtNum", "below-precision less-than notation"),
                     ("theilSen", "Theil-Sen"), ("mannKendall", "Mann-Kendall"),
                     ("inequalityStats", "inequality module"),
-                    ("moransI", "spatial Moran"), ("renderHotspots", "hotspots"),
+                    ("spatialInference", "spatial Moran"), ("renderHotspots", "hotspots"),
                     ("data_status_title", "data status"),
-                    ("map-play", "map animation"), ("class_fixed", "fixed breaks")]:
+                    ("class_fixed", "fixed breaks")]:
     check(needle in app or needle in lang_js, f"v1.0: {msg}")
 check(os.path.exists(os.path.join(ROOT, "analysis.html")), "v1.0: analysis page")
 check(os.path.exists(os.path.join(ROOT, "PROJECT_PROGRESS.md")),
@@ -1370,7 +1342,7 @@ check('name="author" content="Sobir Shukurov"' in _auth_html
       and _auth_html.count("<h1>") == 1,
       "authorship.html shell: author meta, ORCID, canonical/hreflang, one h1")
 _auth_fn = app[app.index("function authorshipPage()"):]
-_auth_fn = _auth_fn[:_auth_fn.index("/* ---------- About page")]
+_auth_fn = _auth_fn[:_auth_fn.index("async function analyticalReport")]
 check(_auth_fn.count("<h1>") == 1
       and 'renderChrome("authorship.html")' in _auth_fn
       and "https://orcid.org/0000-0002-2561-3589" in _auth_fn
@@ -1380,10 +1352,8 @@ check(_auth_fn.count("<h1>") == 1
       and 'href="CITATION.cff"' in _auth_fn
       and 'if (kind === "authorship") return authorshipPage();' in app,
       "authorship page renders once: ORCID, issues, licence links, dispatch")
-check("authorshipLink()" in app
-      and 'href="authorship.html?lang=${LANG}"' in app
-      and app.count("authorshipLink()") >= 2
-      and app.count("Sobir ") == 1,
+check('href="authorship.html?lang=${LANG}"' in app
+      and app.count("Sobir ") == 0 and "authorship_rights" in v2,
       "discreet footer/Data authorship links, no repeated footer credit")
 _lang_rows = {_lits[_i]: _lits[_i + 1:_i + 6]
               for _i in range(0, len(_lits), 6)}
@@ -1490,9 +1460,9 @@ check("Sobir" not in _unep_html and "Собир" not in _unep_html
       and "Sobir" not in _unep_js and "Собир" not in _unep_js
       and "<img" not in _unep_html and "<img" not in _unep_js,
       "no author name and no images on UNEP companion")
-_routes = app.split("const routes = [", 1)[1].split("function renderChrome(", 1)[0]
-check('["nav_unep","","unep"]' in _routes and '["aral_title","","aral"]' in _routes,
-      "UNEP and Aral pages reachable under Atlas")
+_core = text("assets/v2/core.js")
+check('["unep.html", "unep_companion"]' in _core and '["aral.html", "aral_title"]' in _core,
+      "UNEP and Aral pages reachable from every page")
 _unep_fn = app[app.index("async function unepPage()"):]
 _unep_fn = _unep_fn[:_unep_fn.index("/* ---------- boot")]
 check('NAMES = await loadJSON("data/district_names.json")' in _unep_fn
@@ -1796,31 +1766,28 @@ check(_trend["pm25_exposure_population_weighted"]
       "trend_eligible derived from series years, groundwater held")
 # App: passports, filters, URL state, correctness, export/print.
 for _needle, _msg in [
-        ('details class="passport"', "passport details in Data"),
-        ('id="data-q"', "Data search input"),
-        ('id="geofilter"', "Data geography filter"),
-        ("hashId && !shown.some", "src anchor resolves under filters"),
         ("function syncUrl(params, hash)", "bookmarkable URL helper"),
-        ("state.year2", "landing year2 state"),
-        ("effectiveClass", "side-by-side effective fixed class"),
-        ("compare_primary_note", "twin primary-year label"),
-        ("twinRows(m, s, state.year)", "twin follows selected year"),
         ("rows[0].regional", "regional twin rows"),
         ("values: mapVals", "rankings map selected values"),
         ("syncRankUrl", "rankings URL state"),
         ("hzview: view ===", "plates hzview URL"),
-        ("tab: theme ===", "profile tab URL"),
         ("groupValues(m, s)", "compare/card medians 205 groups"),
-        ("exportFilename", "export filename never null"),
-        ("nodata-hatch", "export no-data legend"),
-        ("print-footer", "print footer"),
         ("bundles_title", "guided bundles"),
-        ("crosswalk_title", "SDG/Rio/NDC-NAP crosswalk"),
-        ("plate_ix_sensitivity", "Plate IX sensitivity"),
-        ("copyCitationHtml", "copy citations"),
-        ('unep.html?lang=${LANG}">${esc(T("unep_companion"))} (UNEP 2025)',
-         "homepage discreet UNEP link")]:
+        ("plate_ix_sensitivity", "Plate IX sensitivity")]:
     check(_needle in app, f"Phase C app: {_msg}")
+for _needle, _msg in [
+        ('T1("definition_label")', "source records on the Data page"),
+        ("data-cite", "copy citations"),
+        ("crosswalk_title", "SDG/Rio/NDC-NAP crosswalk"),
+        ('"cadence_" + U.cadence_class', "update cadence"),
+        ('"trigger_" + U.cadence_class', "update trigger"),
+        ("status_last_known_good", "update status"),
+        ("print-footer", "print footer"),
+        ('S.year || "period"', "map image filename never null"),
+        ('["url(#nd)", OE.T("no_data")]', "map image no-data key"),
+        ('data-img="svg"', "map image as SVG"),
+        ('data-img="png"', "map image as PNG")]:
+    check(_needle in v2, f"2.0 pages: {_msg}")
 for _key in ["passport", "definition_label", "not_recorded",
              "copy_citation", "data_search_ph", "bundles_title",
              "crosswalk_intro", "plate_ix_sensitivity_intro",
@@ -1900,15 +1867,13 @@ check('assets/v2/about.js' in _about_html
       and "Sobir" not in _about_html,
       "about.html shell, no author name")
 for _needle, _msg in [
-        ("function aboutPage()", "About page renderer"),
-        ('kind === "about"', "About routing"),
-        ("home_lead", "homepage lead"),
-        ('about.html?lang=${LANG}', "discreet About links")]:
-    check(_needle in app, f"v1.5.0 about: {_msg}")
-check(all(',"'+page+'",' in _routes for page in
-          ("index", "plates", "rankings", "analysis", "data", "about"))
-      and 'aria-controls="main-menu"' in app and 'id="report-jump"' in text("assets/report.js"),
-      "six navigation groups, responsive disclosure and report contents")
+        ("about_lead", "About page text"),
+        ('["nav_about", "about.html"]', "About in the main navigation")]:
+    check(_needle in v2, f"v1.5.0 about: {_msg}")
+check(all(f'"{page}.html' in _core for page in
+          ("index", "atlas", "territory", "data", "about", "plates", "rankings", "analysis"))
+      and 'id="report-jump"' in text("assets/report.js"),
+      "navigation to every page and report contents")
 for _key in ["home_lead", "about_lead", "about_what_b", "about_why_b",
              "about_who_b", "about_levels_b", "about_scope_b",
              "about_read_b", "about_update_b", "about_sources_b",
@@ -1932,9 +1897,6 @@ check(all(r["last_checked"] is None
           and r["update"].get("reference_period")
           for r in _cat["series"]),
       "last_checked null, status/reference period in catalogue")
-check("cadence_label" in app and "trigger_label" in app
-      and "status_last_known_good" in app,
-      "passport cadence/trigger/status fields")
 # Rankings deterioration comparator: no self-closure recursion
 check("improvementBetter" in app
       and "better = (a, b) => -better(a, b)" not in app,

@@ -58,11 +58,10 @@ check(!report.includes("irrigated_share_of_agricultural_land_pct"),
 const app = read("assets/app.js"), lang = read("assets/language.js");
 check(read("about.html").includes('assets/v2/about.js')
   && !read("about.html").includes("Sobir"), "about.html shell");
-for (const needle of ["function aboutPage()", 'kind === "about"',
-                      "home_lead", "about.html?lang=${LANG}",
-                      "cadence_label", "trigger_label",
-                      "status_last_known_good"])
-  check(app.includes(needle), "app: " + needle);
+const v2 = ["core", "data", "about"].map(n => read(`assets/v2/${n}.js`)).join("");
+for (const needle of ["about_lead", '"about.html"', "cadence_label",
+                      "trigger_label", "status_last_known_good"])
+  check(v2.includes(needle), "2.0: " + needle);
 check(lang.includes("not updated weekly")
   && lang.includes("run #6 on 2026-12-28 failed and is not green"),
   "update policy + monitor honesty in About strings");
