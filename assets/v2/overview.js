@@ -29,7 +29,7 @@ const head = HEAD.map(id => { const m = M(id), s = D[id], ys = V.yearsOf(s), y =
 const mobile = matchMedia("(max-width:899px)");
 $("app").innerHTML = `<div class="top"><section class="mapcol"><div class="mhead"><div><h1 id="ttl"></h1><p class="soft" id="subt"></p></div></div>
 <div class="mapbox"><div class="host" id="host"></div><div class="tip" id="tip" hidden></div></div><div class="sec" id="sec"></div></section>
-<aside class="hl"><p class="lead">${x("lead", {n: OE.registry().indicators.length, d: OE.names().districts.length})}</p><input class="find" id="find" list="fl" placeholder="${x("find")}" aria-label="${x("find")}"><datalist id="fl"></datalist>
+<aside class="hl"><p class="lead">${x("lead", {n: OE.registry().indicators.length, d: OE.names().districts.length})}</p>${V.searchBox("find", x("find"))}
 <h2>${x("country")}</h2><div class="hls">${head.map(h => `<button data-id="${h.id}"><span class="hn">${esc(OE.indLabel(M(h.id)))}</span><span class="hv">${V.fmt(M(h.id), M(h.id).unit === "thousand hectares" ? Math.round(h.v) : h.v)} <small>${/^%/.test(M(h.id).unit) ? "%" : esc(V.unitOf(M(h.id)))}</small></span><span class="hr">${esc(h.y || OE.periodOf(M(h.id)))}, ${h.rule}</span></button>`).join("")}</div><a class="go" id="go"></a></aside></div>
 <section class="index"><h2>${x("all_ind")}</h2><div class="cols">${V.THEMES.map(t => `<div><h3><i style="background:${t.ramp[3]}"></i>${x("t_" + t.id)}</h3><ul>${t.fam.filter(f => !/^aral_(sea_remaining_water_area_chang|exposed)/.test(f.ids[0])).map(f => { const m = M(f.ids[0]), nat = V.isNational(m);
   return `<li><a href="${nat ? (f.ids[0].startsWith("aral") ? "aral.html" : "plates.html") + "?lang=" + OE.LANG : V.atlasUrl(f.ids[0])}">${esc(f.ids[0].startsWith("aral") ? OE.T("aral_title") : V.famName(f))}</a>${nat ? ` <small>${f.ids[0].startsWith("aral") ? 3 : ""}</small>` : f.ids.length > 1 ? ` <small>${f.ids.length}</small>` : ""}</li>`; }).join("")}</ul></div>`).join("")}</div>
@@ -45,7 +45,7 @@ function show(id) { cur = id; m = M(id); const s = D[id], h = head.find(a => a.i
   document.querySelectorAll(".hls button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
   $("go").textContent = x("explore"); $("go").href = V.atlasUrl(id); map.paint({vals, scale, level: lv, fmt: v => `${V.fmt(m, v)} ${V.unitOf(m)}`}); sec(); }
 document.querySelectorAll(".hls button").forEach(b => b.onclick = () => show(b.dataset.id));
-V.wireSearch($("find"), $("fl"), c => location.href = V.territoryUrl(c));
+V.wireSearch($("find"), c => location.href = V.territoryUrl(c));
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(sec, 120); });
 show(HEAD[0]);
 })();

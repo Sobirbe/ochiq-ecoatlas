@@ -2,9 +2,9 @@
    hotspot missing-data semantics, inequality eligibility, BH-FDR. */
 const fs = require("fs"), assert = require("assert");
 const app = fs.readFileSync("assets/app.js", "utf8");
+assert(fs.readFileSync("assets/v2/atlas.js", "utf8").includes("download_png"));
 for (const needle of ["tieKey", "conditions_assessed",
-  "spatialInference", "inequalityEligible", "mannKendallAdj",
-  "map-download-png", "natmap2"])
+  "spatialInference", "inequalityEligible", "mannKendallAdj"])
   assert(app.includes(needle), "missing " + needle);
 function tieKey(v, rp) {
   const r = Math.round(v * 10 ** rp) / 10 ** rp;

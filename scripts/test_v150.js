@@ -8,7 +8,7 @@ const nam = "1714401+1714212";
 function setup(lang, query = "") {
   const elements = {}, el = id => elements[id] ||= {
     value: "", innerHTML: "", options: [], setAttribute(){}, click(){},
-    addEventListener(name, cb){this[name] = cb;}, querySelectorAll(){return [];}
+    addEventListener(name, cb){this[name] = cb;}, after(){}, insertAdjacentHTML(_pos, html){this.innerHTML += html;}, querySelectorAll(){return [];}
   };
   let download = "";
   class CaptureURL extends URL {
@@ -24,7 +24,7 @@ function setup(lang, query = "") {
     fetch:async path=>({ok:true, json:()=>JSON.parse(read(path.split("?")[0]))})});
   el("hs-type").value="relative"; el("hs-mode").value="contemporary";
   el("rank-mode").value="condition";
-  for(const asset of ["language","app","report"]){
+  for(const asset of ["language","app","v2/core","report"]){
     let source = read("assets/"+asset+".js");
     if(asset === "report") source = source.replace("window.OEReport = {render};",
       'window.OEReport = {render, region(m,s){REGION="1714"; IS_DISTRICT=false; return compute(m,s);}};');
@@ -42,10 +42,11 @@ async function check(){
     const {el,w,csv,show,url}=setup(lang);
     await w.OIApp.page("analysis");
     const nav = el("chrome").innerHTML;
-    assert.equal((nav.match(/class="nav-group"/g)||[]).length,6);
-    assert.doesNotMatch(nav,/>nav_[a-z_]+</);
-    for(const page of ["index","plates","unep","aral","data","rankings","about","authorship"])
-      assert(nav.includes(page+".html?lang="+lang), page);
+    const all = nav + el("more").innerHTML + el("foot").innerHTML;
+    assert.doesNotMatch(all,/>nav_[a-z_]+</);
+    for(const page of ["index","atlas","plates","unep","aral","data","rankings","analysis","about","authorship"])
+      assert(all.includes(page+".html?lang="+lang), page);
+    assert(all.includes("territory.html?soato=1703&lang="+lang));
     for(const view of ["exposure","spatial","status","hotspots","inequality","unknown"]){
       show(view);
       assert.equal(el("an-limit").hidden,view!=="exposure");

@@ -28,7 +28,7 @@ water/heating) and drinking-water provision are socio-economic and
 live on Ochiq Tuman; their data files were deleted from this
 repository on 2026-12-25.
 
-Status: **version 2.0.0**, live at
+Status: **version 2.0.1**, live at
 https://sobirbe.github.io/ochiq-ecoatlas/ — 75 series (42 shown in a
 district profile; 33 in the data centre / plates / Aral / region context
 only), atlas plates I–XII, plus a Rankings page (best/worst 10 and full sortable ranking by indicator across 205 district groups). Version 0.9.4 (2026-12-26) removes per-indicator source names (period/year + unit beside figures; full citations once in Data About/Sources). Version 0.9.3 (2026-12-26) adds benchmark A+B: state/trend/confidence/freshness chips, why/how-to-read, independent disclaimer, compare tray, one-page printable district card and table twins with CSV for maps. Version 0.9.2 (2026-12-26) adds rankings; version 0.9.1 (2026-12-26) is a citations release: full citation/reference repetition is removed from every district, profile, plate, static and report page — each figure shows only its short source and period, linked to the full citation, licence and URLs rendered once in the Data page About/Sources section (`data.html#sources`, per series `data.html#src-<id>`); denominator and caveat notes stay visible beside the figures, and downloads retain the full attribution (registry, series JSON, `environment.csv`, evidence CSV, UNEP provenance). Version 0.9.0 is an optimisation release
@@ -97,6 +97,9 @@ undeployed. Values stay at region/country/basin/city/named-area
 level and are not added to the registry, profiles, rankings or
 report except as labelled level 2/3 containing-system context in
 the v1.4.0 district report; the 75 series are unchanged.
+
+Version 2.0.1 (2026-12-31) — place search in all languages and spellings,
+map download as PNG and SVG, unused version 1 code removed.
 
 Version 2.0.0 (2026-12-30) — new interface with five destinations
 (Overview, Atlas, Territories, Data, About), comparison, data

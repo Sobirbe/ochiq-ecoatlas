@@ -164,3 +164,9 @@ dl{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;border-top:1px so
 .about main{display:grid;grid-template-columns:clamp(220px,20vw,320px) minmax(0,1fr);gap:0 34px;padding:18px 20px 30px 16px;align-items:start} .about nav.toc{position:sticky;top:14px;display:flex;flex-direction:column} .toc a{padding:7px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)} .toc a:hover{text-decoration:underline}
 .about h1{font-size:clamp(30px,3.1vw,46px);line-height:1.04;font-weight:600} .about .lead{font-size:22px;line-height:1.3;max-width:62ch;margin:10px 0 22px} .txt{columns:2 420px;column-gap:44px} .txt section{break-inside:avoid;padding:10px 0 16px;border-top:1px solid var(--line)} .txt h2{font-size:21px;font-weight:600;margin-bottom:4px} .txt p{font-size:17px;line-height:1.45;max-width:68ch} .txt p+p{margin-top:8px}
 @media(max-width:899px){.about main{display:block;padding:14px 12px 24px} .about nav.toc{display:none} .txt{columns:1} .sgrid{columns:1} .ps summary{min-height:44px} .srcs{padding:14px 12px}}
+
+/* place search */
+.finder{position:relative} .ctl .finder{margin-bottom:10px} .ctl .finder .find,.side .finder .find{margin:0} .side .finder{margin-bottom:12px} .cmp .finder{width:min(330px,100%)} .cmp .finder .find{width:100%}
+.hits{position:absolute;left:0;right:0;top:100%;z-index:9;background:var(--sheet);border:1px solid var(--deep);border-top:0;max-height:min(330px,60vh);overflow-y:auto} .hits:empty{display:none}
+.hits button{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:7px 10px;min-height:40px;cursor:pointer} .hits button:hover,.hits [aria-selected=true]{background:#e6ece2} .hits .sub{color:var(--soft);font-size:14px;margin-left:6px}
+@media(max-width:899px){.hits button{min-height:46px} .ctl .finder.wide{grid-column:1/-1;margin:0} .cmp .finder{width:100%}}

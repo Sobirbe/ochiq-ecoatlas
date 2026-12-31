@@ -31,7 +31,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "2.0.0";  /* cache-busting, matches version.json */
+const BUILD = "2.0.1";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -234,12 +234,6 @@ function syncUrl(params, hash) {
   history.replaceState(null, "", url);
   return url;
 }
-const SITE_URL = "https://sobirbe.github.io/ochiq-ecoatlas/";
-function copyCitationHtml(citation) {
-  return `<button type="button" class="copybtn" data-copy="${esc(citation)}">` +
-    `${esc(T("copy_citation"))}</button> ` +
-    `<span class="copy-status" role="status"></span>`;
-}
 document.addEventListener("click", async e => {
   const b = e.target.closest && e.target.closest(".copybtn");
   if (!b) return;
@@ -304,7 +298,6 @@ const periodOf = m => {
   for (const [re, w] of words) out = out.replace(re, w[i]);
   return out;
 };
-
 
 /* Benchmark A (v0.9.3): state/trend/confidence/freshness chips and
    why/how-to-read microcopy. State is a percentile fifth among the
@@ -859,85 +852,8 @@ const plateGroups = [
   ["theme_water", [1,11]], ["theme_land", [2,3]], ["theme_air", [6,8]],
   ["theme_biodiversity", [4,12]], ["theme_hazards", [5,9]], ["nav_climate", [7,10]]
 ];
-const routes = [
-  ["nav_explore","index", [["nav_map","#map"],["nav_districts","#districts"],
-    ["nav_regions","#regions"],["nav_compare","#compare"],["nav_reports","#reports"]]],
-  ["nav_atlas","plates", [["plates",""], ...plateGroups.map(([key,[n]]) => [key,"#group-"+n]),
-    ["aral_title","","aral"],["nav_unep","","unep"]]],
-  ["rankings","rankings", ["condition","extremes","improvement","deterioration"]
-    .map(mode => ["rank_"+mode, "&mode="+mode])],
-  ["nav_analysis","analysis", analysisViews.map(([id,key]) => [key,"#"+id])],
-  ["data_short","data", dataViews.map(([id,key]) => [key,"#"+id])],
-  ["about","about", [["nav_project",""],["authorship_rights","","authorship"],
-    ["about_limits_t","#about_limits_t"],["about_update_t","#about_update_t"]]]
-];
-function renderChrome(active) {
-  if (window.V2chrome) return window.V2chrome(active);
-  const nav = routes.map(([title,page,items]) => {
-    const current = items.some(([, ,target=page]) => active === target+".html");
-    const links = items.map(([key, suffix, target=page]) => {
-      const local = active === target+".html" && suffix.startsWith("#") &&
-        (target !== "index" || (!qs.has("soato") && !qs.has("region")));
-      const url = local ? suffix : target+".html?lang="+LANG+suffix;
-      return `<a href="${esc(url)}">${esc(T(key))}</a>`;
-    }).join("");
-    return `<details class="nav-group" data-page="${page}"><summary${current ? ' aria-current="page"' : ""}>${esc(T(title))}</summary><div>${links}</div></details>`;
-  }).join("");
-  const langs = window.OE_LANGS.map(([code, label]) =>
-    `<button type="button" data-lang="${code}" aria-pressed="${code === LANG}">${esc(label)}</button>`).join("");
-  $("chrome").innerHTML =
-    `<header class="top"><a class="brand" href="index.html?lang=${LANG}">${esc(T("site_name"))}</a>` +
-    `<button id="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">${esc(T("nav_menu"))}</button>` +
-    `<nav id="main-menu" aria-label="${esc(T("nav_menu"))}">${nav}</nav><span class="langbar">${langs}</span></header>`;
-  const toggle = $("menu-toggle"), groups = $("chrome").querySelectorAll(".nav-group");
-  const close = () => {
-    groups.forEach(g => g.open = false);
-    toggle.setAttribute("aria-expanded","false");
-  };
-  toggle.addEventListener("click", () => {
-    if (toggle.getAttribute("aria-expanded") === "true") close();
-    else toggle.setAttribute("aria-expanded","true");
-  });
-  groups.forEach(g => g.addEventListener("toggle", () => {
-    if (g.open) groups.forEach(other => { if (other !== g) other.open = false; });
-  }));
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    const group = [...groups].find(g => g.open);
-    if (group) { group.open = false; group.querySelector("summary").focus(); }
-    else if (toggle.getAttribute("aria-expanded") === "true") { close(); toggle.focus(); }
-  });
-  document.addEventListener("focusin", e => {
-    if (!$("chrome").contains(e.target)) close();
-    else groups.forEach(g => { if (!g.contains(e.target)) g.open = false; });
-  });
-  document.addEventListener("click", e => {
-    if (!$("chrome").contains(e.target) || e.target.closest("a")) close();
-  });
-
-  $("chrome").querySelectorAll("[data-lang]").forEach(b =>
-    b.addEventListener("click", () => window.OI.setLang(b.dataset.lang)));
-  $("foot").innerHTML = `<footer><p>${esc(T("independent_note"))}</p>` +
-    `<p>${esc(T("footer_note"))}</p>` +
-    `<p>${esc(T("unep_attribution_short"))} ` +
-    `<a href="https://open-meteo.com/">Open-Meteo</a> ` +
-    `(Copernicus/ECMWF, CC BY 4.0) · <a class="srclink" href="about.html?lang=${LANG}">${esc(T("about_link"))}</a> · ${sourcesLink()} · ${authorshipLink()}</p></footer>` +
-    `<div class="print-footer" id="print-footer"></div>`;
-  const fillPrintFooter = () => {
-    const el = $("print-footer");
-    if (!el) return;
-    const date = new Date().toISOString().slice(0, 10);
-    el.textContent = `Ochiq EcoAtlas · ${T("print_date_label")}: ${date} · ` +
-      `${T("print_version_label")} ${BUILD} · ${location.href} · ` +
-      `${T("print_licence_label")} · ${T("footer_note")}`;
-  };
-  fillPrintFooter();
-  if (!window.__oePrintFooter) {
-    window.__oePrintFooter = true;
-    window.addEventListener("beforeprint", fillPrintFooter);
-  }
-  /* page functions set document.title */
-}
+/* Header and footer are drawn by assets/v2/core.js on every page. */
+const renderChrome = active => window.V2chrome(active);
 
 /* ---------- multi-script search ---------- */
 const CYR = {а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",ж:"j",з:"z",и:"i",й:"y",
@@ -959,16 +875,19 @@ function norm(s) {
     .normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[‘’'`ʻʼ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
-function wireSearch(input, box) {
+/* go(code) runs on a choice; keep(code) limits the list. */
+function wireSearch(input, box, go, keep) {
+  /* h and x (ҳ and х) are often exchanged in place names. */
+  const fold = t => norm(t).replace(/ҳ/g, "х").replace(/h/g, "x");
   const entries = [
     ...NAMES.districts.map(d => ({code: d.soato_code, name: pickName(d),
       sub: regionName(d.region_code),
-      hay: norm([d.name_uz_lat, d.name_uz_cyrl, d.name_ru, d.name_en,
+      hay: fold([d.name_uz_lat, d.name_uz_cyrl, d.name_ru, d.name_en,
                  d.name_kaa_lat, d.soato_code].join(" "))})),
     ...NAMES.regions.map(r => ({code: r.code, name: pickName(r),
       sub: T("region"),
-      hay: norm([r.name_uz_lat, r.name_uz_cyrl, r.name_ru, r.name_en, r.name_kaa_lat, r.code].join(" "))})),
-  ];
+      hay: fold([r.name_uz_lat, r.name_uz_cyrl, r.name_ru, r.name_en, r.name_kaa_lat, r.code].join(" "))})),
+  ].filter(e => !keep || keep(e.code));
   let active = -1;
   const reset = () => {
     active = -1;
@@ -999,22 +918,23 @@ function wireSearch(input, box) {
     input.setAttribute("aria-activedescendant", options[active].id);
     options[active].scrollIntoView({block: "nearest"});
   });
+  input.parentElement.addEventListener("focusout", e => { if (!input.parentElement.contains(e.relatedTarget)) reset(); });
   input.addEventListener("input", () => {
     reset();
-    const q = norm(input.value);
+    const q = fold(input.value);
     if (q.length < 2) return;
-    const hits = entries.filter(e => e.hay.includes(q)).slice(0, 8);
+    /* Names that start with the typed text come first, regions before
+       districts; then any other match. */
+    const place = e => (e.hay.startsWith(q) || fold(e.name).startsWith(q) ? 0 : 2) + (e.code.length === 4 ? 0 : 1);
+    const hits = entries.filter(e => e.hay.includes(q)).sort((a, b) => place(a) - place(b)).slice(0, 8);
     input.setAttribute("aria-expanded", String(hits.length > 0));
     box.innerHTML = hits.length ? hits.map(e =>
-      `<button type="button" role="option" aria-selected="false" id="place-${e.code}" data-code="${e.code}">${esc(e.name)} <span class="sub">${esc(e.sub)}</span></button>`).join("")
+      `<button type="button" role="option" aria-selected="false" id="${box.id}-${e.code}" data-code="${e.code}">${esc(e.name)} <span class="sub">${esc(e.sub)}</span></button>`).join("")
       : `<button type="button" role="option" disabled>${esc(T("no_results"))}</button>`;
     box.querySelectorAll("[data-code]").forEach(b =>
-      b.addEventListener("click", () => location.href = profileUrl(b.dataset.code)));
+      b.addEventListener("click", () => { input.value = ""; reset(); go(b.dataset.code); }));
   });
 }
-const searchHtml = () =>
-  `<div class="searchwrap"><input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qbox" placeholder="${esc(T("search_ph_short"))}" aria-label="${esc(T("search_ph"))}"><div id="qbox" class="searchresults" role="listbox" aria-label="${esc(T("search_ph_short"))}"></div></div>`;
-
 
 /* ---------- indicator card ---------- */
 function trendSvg(pts, unit, breakYear) {
@@ -1116,420 +1036,6 @@ async function aqueductExtra(group) {
       out += `<div class="meta">${esc(T("capped_area"))}: ${fmtVal(r.bws_raw_capped9999_area_share_pct)}%</div>`;
     return out;
   } catch (e) { return ""; }
-}
-const WATER_ORDER = ["drinking_water_provision_share", "surface_water_extent_share",
-  "surface_water_permanent_share", "baseline_water_stress", "climatic_water_deficit",
-  "sewage_share"];
-const themeIndicators = theme =>
-  REGISTRY.indicators
-    .filter(m => (m.theme === theme || (m.also_in||[]).includes(theme))
-                 && m.show_in_profile !== false)
-    .sort((a, b) => theme === "water"
-      ? WATER_ORDER.indexOf(a.id) - WATER_ORDER.indexOf(b.id)
-      : (b.theme === theme) - (a.theme === theme));
-
-
-/* ---------- landing ---------- */
-function homePaths() {
-  const link = (href, key) => `<a href="${href}">${esc(T(key))}</a>`;
-  return `<nav class="paths" aria-label="${esc(T("nav_explore"))}">` +
-    `<div><b>${esc(T("nav_explore"))}</b>${link("#districts","nav_districts")}${link("#regions","nav_regions")}${link("#compare","nav_compare")}</div>` +
-    `<div><b>${esc(T("nav_research"))}</b>${link("#reports","nav_reports")}${link("analysis.html?lang="+LANG+"#hotspots","nav_hotspots")}${link("data.html?lang="+LANG+"#downloads","downloads")}</div></nav>` +
-    `<form id="place-picker" hidden><label><span id="place-label"></span> <select id="place-code" required></select></label> ` +
-    `<button type="submit">${esc(T("nav_open"))}</button></form>`;
-}
-function wirePaths() {
-  const form = $("place-picker"), select = $("place-code");
-  function pick() {
-    const view = location.hash.slice(1);
-    form.hidden = !["districts","regions","compare","reports"].includes(view);
-    if (form.hidden) return;
-    $("qbox").innerHTML = "";
-    $("q").setAttribute("aria-expanded","false");
-    const region = view === "regions";
-    $("place-label").textContent = T("nav_"+view);
-    select.innerHTML = `<option value="">${esc(T(region ? "nav_choose_region" : "nav_choose"))}</option>` +
-      NAMES.regions.map(r => region
-        ? `<option value="${r.code}">${esc(pickName(r))}</option>`
-        : `<optgroup label="${esc(pickName(r))}">` + NAMES.districts.filter(d => d.region_code === r.code)
-          .map(d => `<option value="${d.soato_code}">${esc(pickName(d))}</option>`).join("") + "</optgroup>").join("");
-    select.focus({preventScroll:true});
-    form.scrollIntoView({block:"nearest"});
-  }
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    if (select.value) location.href = profileUrl(select.value) +
-      (location.hash === "#reports" ? "&report=analytical" : location.hash === "#compare" ? "#compare-card" : "");
-  });
-  $("chrome").querySelectorAll('[data-page="index"] a').forEach(a => {
-    a.addEventListener("click", () => {
-      if (a.hash === location.hash && !form.hidden) select.focus();
-    });
-  });
-  window.addEventListener("hashchange", pick);
-  pick();
-}
-
-
-async function landing() {
-  renderChrome("index.html");
-  document.title = T("site_name");
-  /* Phase 6/7: search → validated national headlines (documented
-     weighting, never a plain mean of district percentages) → map
-     with year/classification/animation/zoom/download/share. */
-  const state = {theme: qs.get("theme") && THEMES.includes(qs.get("theme"))
-      ? qs.get("theme") : "water",
-    ind: qs.get("indicator"), year: qs.get("year"),
-    year2: qs.get("year2"),
-    classification: ["fixed", "quantile", "equal"].includes(qs.get("class"))
-      ? qs.get("class") : "fixed",
-    region: NAMES.regions.some(r => r.code === qs.get("region"))
-      ? qs.get("region") : "", timer: null, exportMeta: null};
-  $("app").innerHTML =
-    `<h1>${esc(T("site_name"))}</h1><div class="rule"></div>` +
-    `<p class="tagline">${esc(T("tagline"))}</p>` +
-    `<p class="home-lead">${esc(T("home_lead"))} ` +
-    `<a href="about.html?lang=${LANG}">${esc(T("about_link"))}</a></p>` +
-    searchHtml() + homePaths() +
-    `<section aria-label="${esc(T("headline_indicators"))}">` +
-    `<h2>${esc(T("headline_indicators"))}</h2><div id="headlines" class="headlines"></div></section>` +
-    `<div class="themes" id="map" role="group">` + THEMES.map(th =>
-      `<button type="button" data-theme="${th}" aria-pressed="${th === state.theme}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
-    `<div class="mapcontrols">` +
-    `<label>${esc(T("year_label"))}<select id="map-year"></select></label>` +
-    `<label>${esc(T("classification_label"))}<select id="map-class">` +
-    `<option value="fixed">${esc(T("class_fixed"))}</option>` +
-    `<option value="quantile">${esc(T("class_quantile"))}</option>` +
-    `<option value="equal">${esc(T("class_equal"))}</option></select></label>` +
-    `<label>${esc(T("region_zoom"))}<select id="map-region">` +
-    `<option value="">${esc(T("all_regions"))}</option>` +
-    NAMES.regions.map(r =>
-      `<option value="${r.code}">${esc(regionName(r.code))}</option>`).join("") +
-    `</select></label>` +
-    `<button type="button" id="map-play">${esc(T("play_animation"))}</button>` +
-    `<button type="button" id="map-reset">${esc(T("reset_view"))}</button>` +
-    `<label>${esc(T("compare_year"))}<select id="map-year2">` +
-    `<option value="">—</option></select></label>` +
-    `<button type="button" id="map-download">${esc(T("download_map"))}</button>` +
-    `<button type="button" id="map-download-png">${esc(T("download_png"))}</button>` +
-    `<button type="button" id="map-full">${esc(T("fullscreen"))}</button>` +
-    `<button type="button" id="map-share">${esc(T("share_url"))}</button>` +
-    `<span id="map-share-msg" role="status"></span></div>` +
-    `<div class="map-pair" id="map-pair">` +
-    `<figure><figcaption id="mapcap-a"></figcaption>` +
-    `<div class="mapframe" id="mapframe"><svg id="natmap" role="group" aria-label="map"></svg></div></figure>` +
-    `<figure id="map-fig-b" hidden><figcaption id="mapcap-b"></figcaption>` +
-    `<div class="mapframe"><svg id="natmap2" role="group" aria-label="map"></svg></div></figure></div>` +
-    `<p class="mapcaption" id="mapcap"></p><div id="landing-twin"></div>` +
-    `<div class="mapinds" id="mapinds" role="group" aria-label="${esc(T("map_indicator_label"))}"></div>` +
-    `<p class="note"><a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))} (UNEP 2025)</a></p>`;
-  wirePaths();
-  wireSearch($("q"), $("qbox"));
-  /* Headlines: population-weighted PM2.5 (weights = population),
-     area-weighted permanent water share, median July temperature
-     normal (labelled median), total population. */
-  (async () => {
-    try {
-      const [pm, pop, water, area, temp] = await Promise.all(
-        ["pm25_exposure_population_weighted", "population_context",
-         "surface_water_permanent_share", "district_area_context",
-         "chelsa_temperature_july_1981_2010"].map(series));
-      const pmV = groupValues(meta(pm.id), pm, pm.years.at(-1));
-      const popV = groupValues(meta(pop.id), pop, pop.years.at(-1));
-      const {year, weights} = populationWeights(pm, pop);
-      const cards = [
-        ["pm25_exposure_population_weighted", weightedMean(pmV, weights),
-         T("weighted_mean") + " (" + year + ")"],
-        ["surface_water_permanent_share",
-         weightedMean(latestAll(water), latestAll(area)), T("area_weighted_mean")],
-        ["chelsa_temperature_july_1981_2010",
-         median([...latestAll(temp).values()]), T("median_district")],
-        ["population_context",
-         [...popV.values()].reduce((a, b) => a + b, 0), ""],
-      ];
-      $("headlines").innerHTML = cards.map(([id, v, how]) => {
-        const m = meta(id);
-        return `<article class="headline-card"><div class="rname">${esc(indLabel(m))}` +
-          `<small>${esc(id === pm.id ? pm.years.at(-1) : id === pop.id ? pop.years.at(-1) : periodOf(m))}${how ? " · " + esc(how) : ""}</small></div>` +
-          `<div class="rval">${fmtInd(m, v)} <small>${esc(unitLabel(m))}</small></div>` +
-          `<a class="srclink" href="${sourcesUrl(id)}">${esc(T("source_method_link"))}</a></article>`;
-      }).join("");
-    } catch (e) { $("headlines").innerHTML = ""; }
-  })();
-  let mapRequest = 0;
-  async function showTheme(theme, indId) {
-    const request = ++mapRequest;
-    state.theme = theme;
-    document.querySelectorAll("[data-theme]").forEach(b =>
-      b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
-    const options = (REGISTRY.map_options || {})[theme] ||
-      [REGISTRY.map_indicator[theme]];
-    const m = meta(options.includes(indId || state.ind)
-      ? (indId || state.ind) : REGISTRY.map_indicator[theme]);
-    state.ind = m.id;
-    $("mapinds").innerHTML = options.length > 1
-      ? options.map(id => `<button type="button" data-mapind="${id}" aria-pressed="${id === m.id}">${esc(indLabel(meta(id)))}</button>`).join("")
-      : "";
-    $("mapinds").querySelectorAll("[data-mapind]").forEach(b =>
-      b.addEventListener("click", () => showTheme(theme, b.dataset.mapind)));
-    const s = await series(m.id);
-    const years = seriesYears(s);
-    if (request !== mapRequest) return;
-    const yearSel = $("map-year");
-    yearSel.innerHTML = years.length ? years.map(y =>
-      `<option value="${y}">${y}</option>`).join("")
-      : `<option value="">${esc(periodOf(m))}</option>`;
-    yearSel.disabled = years.length < 2;
-    if (!years.map(String).includes(String(state.year)))
-      state.year = years[years.length - 1];
-    yearSel.value = state.year ?? "";
-    const year2Sel = $("map-year2");
-    const keep2 = state.year2 != null ? String(state.year2)
-      : year2Sel.value;
-    year2Sel.innerHTML = `<option value="">—</option>` + years.map(y =>
-      `<option value="${y}">${y}</option>`).join("");
-    year2Sel.value = years.map(String).includes(keep2) &&
-      String(keep2) !== String(state.year) ? keep2 : "";
-    year2Sel.disabled = years.length < 2;
-    state.year2 = year2Sel.value || null;
-    /* Side-by-side always uses the effective fixed (all-years)
-       classification so panels are comparable; the user's class
-       choice is restored when the comparison year is cleared. */
-    const sideBySide = Boolean(state.year2);
-    const effectiveClass = sideBySide ? "fixed" : state.classification;
-    $("map-class").value = effectiveClass;
-    $("map-class").disabled = sideBySide;
-    $("map-region").value = state.region;
-    let scale = drawChoropleth($("natmap"), m, s, 980, 560,
-      {year: state.year, classification: effectiveClass,
-       regionZoom: state.region || null});
-    /* v1.1 side-by-side: identical classification + fixed all-years
-       scale, same region zoom; hover highlights both panels. */
-    $("mapcap-a").textContent = String(state.year || periodOf(m));
-    const figB = $("map-fig-b");
-    if (state.year2 && String(state.year2) !== String(state.year)) {
-      figB.hidden = false;
-      $("mapcap-b").textContent = String(state.year2);
-      drawChoropleth($("natmap2"), m, s, 980, 560,
-        {year: state.year2, classification: "fixed",
-         regionZoom: state.region || null});
-      scale = drawChoropleth($("natmap"), m, s, 980, 560,
-        {year: state.year, classification: "fixed",
-         regionZoom: state.region || null});
-      for (const svg of [$("natmap"), $("natmap2")])
-        svg.querySelectorAll("path.district").forEach(path => {
-          const sync = on => document.querySelectorAll(
-            `#map-pair path[data-group="${CSS.escape(path.dataset.group)}"]`)
-            .forEach(q => q.classList.toggle("rank-hover", on));
-          path.addEventListener("mouseenter", () => sync(true));
-          path.addEventListener("mouseleave", () => sync(false));
-          path.addEventListener("focus", () => sync(true));
-          path.addEventListener("blur", () => sync(false));
-        });
-    } else figB.hidden = true;
-    const pal = IND_PALETTES[m.id] || PALETTES[theme];
-    state.exportMeta = {m, scale, palette: pal,
-      classification: effectiveClass, sideBySide};
-    $("mapcap").innerHTML =
-      `<b>${esc(indLabel(m))}</b> · ${esc(state.year || periodOf(m))} · ` +
-      `<span class="legend">${fmtInd(m, scale.lo)} ` +
-      pal.map(c => `<span class="sw" style="background:${c}"></span>`).join("") +
-      ` ${fmtInd(m, scale.hi)} ${esc(unitLabel(m))} · ` +
-      (scale.breaks.length ? esc(scale.breaks.map(b => fmtInd(m, b)).join(" / ")) + " · " : "") +
-      `<span class="sw nodata-sw"></span> ${esc(T("no_data"))}</span> ` +
-      `<a class="srclink" href="${sourcesUrl(m.id)}">${esc(T("source_method_link"))}</a>` +
-      pointNote(m);
-    /* Twin follows the selected (primary) year, labelled as such
-       when a comparison year is also shown. */
-    const twinTitle = indLabel(m) + " · " +
-      (state.year || periodOf(m)) +
-      (sideBySide ? ` (${T("primary_year_label")})` : "");
-    $("landing-twin").innerHTML = tableTwinHtml(twinTitle,
-      twinRows(m, s, state.year), m,
-      "landing-" + m.id + "-" + (state.year || "period"),
-      {period: state.year || periodOf(m),
-       note: sideBySide ? T("compare_primary_note") : ""});
-    const latestYear = years[years.length - 1];
-    syncUrl({
-      theme: theme === "water" && !state.region ? null : theme,
-      indicator: m.id === REGISTRY.map_indicator[theme] ? null : m.id,
-      year: state.year != null &&
-        String(state.year) !== String(latestYear) ? state.year : null,
-      year2: state.year2,
-      class: effectiveClass === "fixed" ? null : effectiveClass,
-      region: state.region || null});
-  }
-  const redraw = () => showTheme(state.theme, state.ind);
-  $("map-year").addEventListener("change", e => {
-    state.year = e.target.value; redraw(); });
-  $("map-year2").addEventListener("change", e => {
-    state.year2 = e.target.value || null; redraw(); });
-  $("map-class").addEventListener("change", e => {
-    state.classification = e.target.value; redraw(); });
-  $("map-region").addEventListener("change", e => {
-    state.region = e.target.value; redraw(); });
-  $("map-play").addEventListener("click", async () => {
-    if (state.timer) { clearInterval(state.timer); state.timer = null;
-      $("map-play").textContent = T("play_animation"); return; }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const s = await series(state.ind), years = seriesYears(s);
-    if (years.length < 2) return;
-    $("map-play").textContent = T("pause_animation");
-    state.timer = setInterval(() => {
-      const i = years.map(String).indexOf(String(state.year));
-      state.year = years[(i + 1) % years.length]; redraw();
-    }, 1200);
-  });
-  $("map-reset").addEventListener("click", () => {
-    state.year = null; state.year2 = null; state.region = "";
-    state.classification = "fixed";
-    if (state.timer) { clearInterval(state.timer); state.timer = null; }
-    redraw();
-  });
-  /* v1.3.0 self-contained export: inline styles, legend with
-     breaks + no-data, period/unit, classification, region, spatial
-     support, candidate-boundary note, date, version, stable URL,
-     licence and passport link; both side-by-side panels. */
-  function exportFilename(ext) {
-    const slug = String(state.year || periodOf(meta(state.ind)) ||
-      "period").toLowerCase().replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "period";
-    return `ecoatlas-${state.ind}-${slug}` +
-      (state.year2 ? `-vs-${state.year2}` : "") + "." + ext;
-  }
-  function wrapText(text, width) {
-    const words = String(text).split(/\s+/), lines = [];
-    let line = "";
-    for (const w of words) {
-      if ((line + " " + w).trim().length > width && line) {
-        lines.push(line); line = w;
-      } else line = (line + " " + w).trim();
-    }
-    if (line) lines.push(line);
-    return lines;
-  }
-  async function exportSvg() {
-    const m = meta(state.ind);
-    const metaEx = state.exportMeta || {};
-    const scale = metaEx.scale || {lo: null, hi: null, breaks: []};
-    const pal = metaEx.palette || IND_PALETTES[m.id] ||
-      PALETTES[state.theme] || PALETTES.land;
-    const side = Boolean(state.year2 && !$("map-fig-b").hidden);
-    const panelW = 980, panelH = 560;
-    const width = side ? panelW * 2 + 24 : panelW;
-    const titleY = 34, mapY = 52;
-    const legendY = mapY + panelH + 34;
-    const date = new Date().toISOString().slice(0, 10);
-    const stable = SITE_URL + location.pathname.split("/").pop() +
-      location.search;
-    const passport = SITE_URL + `data.html?lang=${LANG}#src-${m.id}`;
-    const classLabel = T("class_" +
-      (metaEx.classification || state.classification));
-    const regionLabel = state.region ? regionName(state.region)
-      : T("all_regions");
-    const infoLines = [
-      `${state.year || periodOf(m)}` +
-        (side ? ` · ${state.year2}` : "") +
-        ` · ${unitLabel(m)} · ${T("classification_label")}: ${classLabel}`,
-      `${T("region")}: ${regionLabel} · ${T("geo_" + m.spatial_support)}`,
-      T("footer_note"),
-      `${T("print_date_label")}: ${date} · ${T("print_version_label")} ${BUILD}`,
-      stable,
-      `${T("passport")}: ${passport}`,
-    ];
-    const licenceLines = wrapText(
-      `${T("licence_label")}: ${m.licence || ""}`, side ? 150 : 92);
-    const height = legendY + 26 + (infoLines.length +
-      licenceLines.length) * 21 + 18;
-    const panel = (id, x, label) =>
-      `<text x="${x + panelW / 2}" y="${mapY - 8}" text-anchor="middle" ` +
-      `font-size="19" font-weight="600" fill="#15344e">${esc(label)}</text>` +
-      `<g transform="translate(${x},${mapY})">${$(id).innerHTML}</g>`;
-    const legendItems = pal.map((c, i) => {
-      const lo = i === 0 ? scale.lo : scale.breaks[i - 1];
-      const hi = i === pal.length - 1 ? scale.hi : scale.breaks[i];
-      const x = 24 + i * 150;
-      return `<rect x="${x}" y="${legendY - 13}" width="26" height="14" ` +
-        `fill="${c}" stroke="#93a9ba"/>` +
-        `<text x="${x + 32}" y="${legendY}" font-size="14" fill="#24384c">` +
-        `${esc(fmtInd(m, lo))}–${esc(fmtInd(m, hi))}</text>`;
-    }).join("");
-    const nodataX = 24 + pal.length * 150;
-    const legend = legendItems +
-      `<rect x="${nodataX}" y="${legendY - 13}" width="26" height="14" ` +
-      `fill="url(#nodata-hatch)" stroke="#93a9ba"/>` +
-      `<text x="${nodataX + 32}" y="${legendY}" font-size="14" ` +
-      `fill="#24384c">${esc(T("no_data"))} · ${esc(unitLabel(m))}</text>`;
-    let y = legendY + 30;
-    const textLines = [...infoLines, ...licenceLines].map(line => {
-      const out = `<text x="24" y="${y}" font-size="15" ` +
-        `fill="#345">${esc(line)}</text>`;
-      y += 21;
-      return out;
-    }).join("");
-    const svgText =
-      `<svg xmlns="http://www.w3.org/2000/svg" ` +
-      `xmlns:xlink="http://www.w3.org/1999/xlink" ` +
-      `viewBox="0 0 ${width} ${height}" width="${width}" ` +
-      `height="${height}" role="img">` +
-      `<title>${esc(indLabel(m))}</title>` +
-      `<defs><pattern id="nodata-hatch" width="6" height="6" ` +
-      `patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-      `<rect width="6" height="6" fill="#ffffff"/>` +
-      `<rect width="3" height="6" fill="#d9d9d9"/></pattern></defs>` +
-      `<style>path.district{stroke:#93a9ba;stroke-width:.4}` +
-      `path.district.nodata{fill:#d9d9d9;stroke-dasharray:3 2}` +
-      `.region-border{fill:none;stroke:#5a7186}` +
-      `text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}</style>` +
-      `<rect width="${width}" height="${height}" fill="#ffffff"/>` +
-      `<text x="${width / 2}" y="${titleY}" text-anchor="middle" ` +
-      `font-size="25" font-weight="600" fill="#15344e">` +
-      `${esc(indLabel(m))}</text>` +
-      panel("natmap", 0, String(state.year || periodOf(m))) +
-      (side ? panel("natmap2", panelW + 24, String(state.year2)) : "") +
-      legend +
-      `<a href="${esc(passport)}">${textLines}</a></svg>`;
-    return {svgText, width, height};
-  }
-  $("map-download").addEventListener("click", async () => {
-    const {svgText} = await exportSvg();
-    const blob = new Blob([svgText], {type: "image/svg+xml"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = exportFilename("svg"); a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-  $("map-download-png").addEventListener("click", async () => {
-    const {svgText, width, height} = await exportSvg();
-    const img = new Image();
-    img.src = "data:image/svg+xml;charset=utf-8," +
-      encodeURIComponent(svgText);
-    await img.decode();
-    const canvas = document.createElement("canvas");
-    canvas.width = width * 3; canvas.height = height * 3;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob(blob => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = exportFilename("png"); a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }, "image/png");
-  });
-  $("map-full").addEventListener("click", () => {
-    const el = $("mapframe");
-    if (el.requestFullscreen) el.requestFullscreen();
-  });
-  $("map-share").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(location.href);
-      $("map-share-msg").textContent = T("link_copied");
-    } catch (e) { $("map-share-msg").textContent = location.href; }
-  });
-  document.querySelectorAll("[data-theme]").forEach(b =>
-    b.addEventListener("click", () => showTheme(b.dataset.theme)));
-  await showTheme(state.theme, state.ind);
 }
 
 /* ---------- locator v5 (Ochiq Tuman contract, 2026-12-25) ----------
@@ -1931,244 +1437,6 @@ function drawLocator(code, regionCode, context = "profile") {
   }
 }
 
-
-/* Benchmark B: compare tray + one-page printable district card.
-   District vs neighbour median vs region median vs national median,
-   plus up to two added districts (URL ?compare=code,code). */
-const COMPARE_IDS = ["pm25_exposure_population_weighted",
-  "vegetation_fraction_sentinel", "land_degradation_share_sdg1531",
-  "surface_water_permanent_share", "climatic_water_deficit",
-  "biodiversity_intactness_msa", "soil_salinity_share_ece_gt4",
-  "summer_lst_population_weighted"];
-function neighbourCodes(code) {
-  const feat = GEO.features.find(f =>
-    f.properties.map_group.split("+").includes(code));
-  if (!feat) return [];
-  const verts = new Set();
-  for (const r of rings(feat.geometry))
-    for (const [x, y] of r) verts.add(x.toFixed(4) + "," + y.toFixed(4));
-  const out = [];
-  for (const f of GEO.features) {
-    if (f === feat) continue;
-    let shared = 0;
-    for (const r of rings(f.geometry))
-      for (const [x, y] of r)
-        if (verts.has(x.toFixed(4) + "," + y.toFixed(4))) shared++;
-    if (shared >= 2) out.push(f.properties.map_group);
-  }
-  return out;
-}
-async function compareAndCard(code, regionCode, title) {
-  const host = $("compare-card");
-  if (!host) return;
-  let chosen = (qs.get("compare") || "").split(",")
-    .filter(c => /^\d{7}$/.test(c) && districtObj(c) && c !== code)
-    .slice(0, 2);
-  const neighbours = neighbourCodes(code);
-  const data = await Promise.all(COMPARE_IDS.map(async id => {
-    const m = meta(id), ser = await series(id);
-    return {m, ser, all: latestAll(ser)};
-  }));
-  const valOf = (d, c) => {
-    const l = latest(d.ser, c);
-    return l && typeof l.value === "number" ? l.value : null;
-  };
-  /* Medians over the 205 boundary groups (Namangan combined once,
-     population summed), never 206 double-counting. */
-  const groupValOf = (d, group) => {
-    const codes = group.split("+");
-    if (d.m.id === "population_context" && codes.length > 1) {
-      const parts = codes.map(c => valOf(d, c));
-      return parts.every(v => v != null)
-        ? parts.reduce((a, v) => a + v, 0) : null;
-    }
-    return valOf(d, codes[0]);
-  };
-  const medOf = (d, groups) => median(groups
-    .map(g => groupValOf(d, g)).filter(v => v != null));
-  function render(scrollToHash) {
-    const regionCodes = GEO.features
-      .map(f => f.properties.map_group)
-      .filter(g => g.slice(0, 4) === regionCode);
-    const allCodes = GEO.features.map(f => f.properties.map_group);
-    const cols = [
-      {label: title, get: d => valOf(d, code), strong: true},
-      ...chosen.map(c => ({label: districtName(c),
-        get: d => valOf(d, c), remove: c})),
-      {label: T("compare_neighbours"), get: d => medOf(d, neighbours)},
-      {label: T("compare_region"), get: d => medOf(d, regionCodes)},
-      {label: T("compare_national"), get: d => medOf(d, allCodes)},
-    ];
-    const rows = data.map(d => {
-      const own = valOf(d, code);
-      const pct = percentileOf(own, [...d.all.values()]);
-      return `<tr><th>${esc(indLabel(d.m))}<br><small>${periodLine(d.m)}</small>` +
-        (pct != null ? `<span class="pctbar" role="img" aria-label="${pct}%">` +
-          `<i style="width:${pct}%"></i></span>` : "") + `</th>` +
-        cols.map(c => {
-          const v = c.get(d);
-          return `<td class="num">${v == null ? "—" :
-            (c.strong ? "<b>" : "") + fmtInd(d.m, v) +
-            (c.strong ? "</b>" : "") + " <small>" +
-            esc(unitLabel(d.m)) + "</small>"}</td>`;
-        }).join("") + `</tr>`;
-    }).join("");
-    const options = NAMES.districts
-      .filter(d => d.soato_code !== code && !chosen.includes(d.soato_code))
-      .map(d => `<option value="${d.soato_code}">${esc(pickName(d))} — ` +
-        `${esc(regionName(d.region_code))}</option>`).join("");
-    const cardRows = data.map(d => {
-      const l = latest(d.ser, code);
-      return `<div class="cardrow"><div><b>${esc(indLabel(d.m))}</b>` +
-        `<small>${periodLine(d.m)}</small></div>` +
-        `<div class="cardval">${l ? fmtInd(d.m, l.value) + " <small>" +
-          esc(unitLabel(d.m)) + "</small>" : "—"}</div>` +
-        chipsHtml(d.m, d.ser, code, l, d.all) + `</div>`;
-    }).join("");
-    const stable = location.origin + location.pathname +
-      `?soato=${code}&lang=${LANG}`;
-    host.innerHTML =
-      `<section class="compare"><h2>${esc(T("compare_title"))}</h2>` +
-      `<p class="note">${esc(T("compare_intro"))}</p>` +
-      `<div class="compare-controls">` +
-      (chosen.length < 2
-        ? `<label>${esc(T("compare_add"))} <select id="compare-add">` +
-          `<option value=""></option>${options}</select></label>` : "") +
-      chosen.map(c => `<button type="button" class="chipbtn" ` +
-        `data-remove="${c}">${esc(districtName(c))} · ${esc(T("compare_remove"))} ×</button>`).join("") +
-      `<button type="button" class="reportbtn" id="card-toggle">` +
-      `${esc(T("card_btn"))}</button></div>` +
-      `<div class="tablewrap comparewrap"><table><thead><tr>` +
-      `<th>${esc(T("indicator"))}</th>` +
-      cols.map(c => `<th class="num">${esc(c.label)}</th>`).join("") +
-      `</tr></thead><tbody>${rows}</tbody></table></div></section>` +
-      `<section class="district-card" id="district-card" hidden>` +
-      `<h2>${esc(title)}</h2><p class="note">${esc(regionName(regionCode))} · ` +
-      `${esc(T("card_title"))}</p>${cardRows}` +
-      `<p class="note">${esc(T("card_url"))}: ${esc(stable)}<br>` +
-      `${esc(T("independent_note"))} · ${sourcesLink()}</p>` +
-      `<p class="no-print"><button type="button" class="reportbtn" ` +
-      `id="card-print">${esc(T("print_card"))}</button></p></section>`;
-    const add = $("compare-add");
-    if (add) add.addEventListener("change", () => {
-      if (add.value) { chosen = [...chosen, add.value].slice(0, 2); sync(); }
-    });
-    host.querySelectorAll("[data-remove]").forEach(b =>
-      b.addEventListener("click", () => {
-        chosen = chosen.filter(c => c !== b.dataset.remove); sync();
-      }));
-    $("card-toggle").addEventListener("click", () => {
-      const card = $("district-card");
-      card.hidden = !card.hidden;
-      if (!card.hidden) card.scrollIntoView({behavior: "smooth"});
-    });
-    $("card-print").addEventListener("click", () => {
-      document.body.classList.add("printing-card");
-      window.print();
-      setTimeout(() => document.body.classList.remove("printing-card"), 500);
-    });
-  }
-  function sync() {
-    const url = new URL(location.href);
-    if (chosen.length) url.searchParams.set("compare", chosen.join(","));
-    else url.searchParams.delete("compare");
-    history.replaceState(null, "", url);
-    render();
-  }
-  render();
-}
-
-/* ---------- district / region profile ---------- */
-/* Context strip only (scope rule): population, area, PM2.5 + live
-   temperature. Everything else lives in the theme rows below. */
-const HEADLINE = ["population_context", "district_area_context",
-                  "pm25_exposure_population_weighted"];
-async function profile(code) {
-  renderChrome("index.html");
-  const isDistrict = code.length === 7;
-  const regionCode = isDistrict ? code.slice(0, 4) : code;
-  const title = isDistrict ? districtName(code) : regionName(code);
-  document.title = `${title} — ${T("site_name")}`;
-  $("app").innerHTML =
-    `<p class="backline"><a href="index.html?lang=${LANG}">${esc(T("back"))}</a></p>` +
-    locatorHtml(title, regionCode, isDistrict) +
-    (LANG === "kaa" ? `<p class="note">${esc(T("kaa_names_note"))}</p>` : "") +
-    `<p class="reportline"><a class="reportbtn" href="report.html?soato=${code}&report=analytical&lang=${LANG}">${esc(T("report_btn"))}</a> ` +
-    copyCitationHtml(`Sobir Shukurov (2026). Ochiq EcoAtlas — ${title} ` +
-      `(${code}). Version ${BUILD}. ${SITE_URL}index.html?soato=${code}` +
-      `&lang=${LANG}`) + `</p>` +
-    `<div class="context" id="tiles"></div>` +
-    (isDistrict ? `<div id="compare-card"></div>` : "") +
-    `<div class="themes" role="tablist">` + THEMES.map(th =>
-      `<button type="button" role="tab" data-tab="${th}" aria-pressed="${th === (THEMES.includes(qs.get("tab")) ? qs.get("tab") : "water")}">${esc(T("theme_" + th))}</button>`).join("") + `</div>` +
-    `<div id="tabbody"></div>` +
-    (isDistrict ? "" : `<h2>${esc(T("districts_in_region"))}</h2><div class="tablewrap" id="regtable"></div>`) +
-    `<p class="note"><a href="${TUMAN}?soato=${code}&lang=${TUMAN_LANG}">${esc(T("see_tuman"))}</a></p>`;
-  drawLocator(code, regionCode);
-
-  /* headline tiles from carry-over data */
-  const tileIds = isDistrict ? HEADLINE
-    : ["protected_areas", "forest_area"];
-  $("tiles").innerHTML = (await Promise.all(tileIds.map(async id => {
-    const m = meta(id), s = await series(id);
-    const geoCode = m.spatial_support === "regional_context" ? regionCode
-                  : m.spatial_support === "national_context" ? "1700" : code;
-    const l = latest(s, geoCode);
-    return `<div class="ctx"><div class="lab">${esc(indLabel(m))}</div>` +
-      `<strong>${l ? fmtInd(m, l.value) + " <small>" + esc(unitLabel(m)) + "</small>" : "—"}</strong>` +
-      `<div class="meta">${l && !/see series/i.test(whenLabel(m, l)) ? esc(whenLabel(m, l)) : l ? "" : esc(T("no_data"))}` +
-      (resolveKey(s, geoCode).includes("+")
-        ? " · " + esc(T("combined_namangan")) : "") +
-      `${periodOf(m) ? " · " + periodLine(m) : ""}</div></div>`;
-  }))).join("");
-
-  /* temperature context tile (allowed context, live Open-Meteo point) */
-  if (isDistrict) {
-    const feat = GEO.features.find(f => f.properties.map_group.split("+").includes(code));
-    if (feat) {
-      const ring = rings(feat.geometry)[0];
-      const lat = ring.reduce((a,p)=>a+p[1],0)/ring.length;
-      const lon = ring.reduce((a,p)=>a+p[0],0)/ring.length;
-      $("tiles").insertAdjacentHTML("afterbegin",
-        `<div class="ctx"><div class="lab">${esc(T("context_temp"))}</div><strong id="ctemp">—</strong></div>`);
-      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=Asia%2FTashkent`)
-        .then(r=>r.json()).then(d=>{ const el=$("ctemp");
-          if (el && Number.isFinite(d.current?.temperature_2m))
-            el.innerHTML = fmt.format(d.current.temperature_2m) + " <small>°C</small>"; })
-        .catch(()=>{});
-    }
-  }
-  if (isDistrict) compareAndCard(code, regionCode, title).then(() => {
-    if (location.hash === "#compare-card") $("compare-card").scrollIntoView();
-  });
-  async function showTab(theme) {
-    if (!THEMES.includes(theme)) theme = "water";
-    syncUrl({soato: code, tab: theme === "water" ? null : theme,
-             compare: new URLSearchParams(location.search).get("compare") || null});
-    document.querySelectorAll("[data-tab]").forEach(b =>
-      b.setAttribute("aria-pressed", String(b.dataset.tab === theme)));
-    const inds = themeIndicators(theme);
-    const cards = await Promise.all(inds.map(m => cardHtml(m, code, regionCode)));
-    $("tabbody").innerHTML = `<div class="rows">${cards.join("")}</div>`;
-  }
-  document.querySelectorAll("[data-tab]").forEach(b =>
-    b.addEventListener("click", () => showTab(b.dataset.tab)));
-  await showTab(THEMES.includes(qs.get("tab")) ? qs.get("tab") : "water");
-
-  if (!isDistrict) {
-    const cols = ["vegetation_fraction_sentinel", "climatic_water_deficit", "land_degradation_share_sdg1531"];
-    const data = await Promise.all(cols.map(async id =>
-      latestAll(await series(id))));
-    const rows = NAMES.districts.filter(d => d.region_code === regionCode)
-      .map(d => `<tr><td><a href="${profileUrl(d.soato_code)}">${esc(pickName(d))}</a></td>` +
-        data.map(mp => `<td class="num">${fmtVal(mp.get(d.soato_code))}</td>`).join("") + `</tr>`)
-      .join("");
-    $("regtable").innerHTML = `<table><thead><tr><th>${esc(T("district"))}</th>` +
-      cols.map(id => `<th class="num">${esc(indLabel(meta(id)))} (${esc(unitLabel(meta(id)))})<br><small>${periodLine(meta(id))}</small></th>`).join("") +
-      `</tr></thead><tbody>${rows}</tbody></table>`;
-  }
-}
-
 /* ---------- Aral atlas plate ---------- */
 async function aral() {
   renderChrome("aral.html");
@@ -2251,7 +1519,6 @@ function aralChartSvg(krav, chang) {
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(T("aral_chart_title"))}" style="display:block;width:100%;height:auto;background:#fff">` +
     grid + line(krav, "#1d5f8a", false) + line(chang, "#c96a1e", true) + legend + `</svg>`;
 }
-
 
 /* ---------- atlas plates (mirror UNEP/IMRS chapters) ---------- */
 /* Plate IX hazard choropleth: fixed 0-100 index scale, same district
@@ -2955,7 +2222,6 @@ async function rankings() {
   await render();
 }
 
-
 /* ---------- Phases 8/9/13: analysis (inequality, exposure,
    hotspots, spatial clustering) + Phase 3 data status ---------- */
 const quantile = (sorted, f) => {
@@ -2998,20 +2264,6 @@ function inequalityStats(vals, eligible = true) {
     ratio: eligible && quantile(a, .1) > 0
       ? quantile(a, .9) / quantile(a, .1) : null,
     cv: eligible && mean ? sd / Math.abs(mean) : null, gini, theil};
-}
-function moransI(vals, adjacency) {
-  const keys = [...vals.keys()].filter(k => adjacency[k]?.some(nb => vals.has(nb)));
-  const mean = keys.reduce((a, k) => a + vals.get(k), 0) / keys.length;
-  let num = 0, den = 0, W = 0;
-  for (const k of keys) {
-    den += (vals.get(k) - mean) ** 2;
-    for (const nb of adjacency[k]) if (vals.has(nb)) {
-      num += (vals.get(k) - mean) * (vals.get(nb) - mean); W++;
-    }
-  }
-  if (!den || !W) return null;
-  return {I: (keys.length / W) * num / den, n: keys.length,
-          expected: -1 / (keys.length - 1)};
 }
 /* v1.1 spatial inference: seeded permutation (999, mulberry32 seed
    20261226, reproducible), Local Moran + Getis-Ord Gi* with
@@ -3416,283 +2668,6 @@ async function analysis() {
   await renderHotspots();
 }
 
-async function dataCentre() {
-  renderChrome("data.html");
-  document.title = `${T("data_centre")} — ${T("site_name")}`;
-  const records = {};
-  if (CATALOGUE) for (const r of CATALOGUE.series) records[r.id] = r;
-  const langKey = {"uz": "uz-Latn", "uz-Cyrl": "uz-Cyrl",
-                   "kaa": "kaa", "ru": "ru", "en": "en"}[LANG];
-  const nr = v => v == null || v === "" ? T("not_recorded") : v;
-  const dirLabel = m => T("dir_" + directionOf(m));
-  const field = (label, value) =>
-    `<div><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
-  const textField = (label, value) => field(label, esc(nr(value)));
-  const translate = window.OESourceText || (value => value);
-  const alternatives = new Map([
-    ["https://doi.org/10.1038/s41597-023-02549-6", "https://www.nature.com/articles/s41597-023-02549-6.pdf"],
-    ["https://doi.org/10.1093/biosci/bix014", "https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017"]
-  ]);
-  function sourceLinks(urls) {
-    const link = (url, label) =>
-      `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">` +
-      `<strong>${esc(T(label))} ↗</strong> ${esc(url)}</a>`;
-    return (urls || []).filter(url => url.startsWith("https://")).map(url => {
-      let html = link(url, "src_external");
-      if (alternatives.has(url)) html += link(alternatives.get(url), "src_alternative");
-      if (url.startsWith("https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/"))
-        html += link(url.replace("raw.githubusercontent.com", "github.com")
-          .replace("/main/", "/blob/main/"), "src_github_file");
-      return html;
-    }).join("") || esc(T("not_recorded"));
-  }
-  function passportHtml(m) {
-    const r = records[m.id];
-    if (!r) return "";
-    const cov = r.coverage || {};
-    const dims = r.quality_dimensions || {};
-    const dimKeys = [["provenance", "quality_provenance"],
-      ["measurement_method", "quality_method"],
-      ["spatial_representativeness", "quality_spatial"],
-      ["temporal_completeness", "quality_temporal"],
-      ["spatial_coverage", "quality_coverage"],
-      ["validation_evidence", "quality_validation"],
-      ["comparability", "quality_comparability"],
-      ["observation_recency", "quality_recency"]];
-    const caveat = m.id === "summer_lst_population_weighted"
-      ? T("lst_note") : m.note_key ? T(m.note_key) : null;
-    const dl = (label, info) => info
-      ? `<a href="${esc(info.path)}" download>${esc(label)}</a> ` +
-        `(${info.bytes} ${esc(T("bytes_label"))}, SHA-256 ` +
-        `<code>${esc(info.sha256)}</code>)` : esc(T("not_recorded"));
-    return `<details class="passport"><summary>${esc(T("passport"))}</summary>` +
-      `<dl class="passport-fields">` +
-      field(T("source") + " URL", `<div class="source-links">${sourceLinks(r.source_urls)}</div>`) +
-      textField(T("definition_label"),
-        r.definition && (r.definition[langKey] || r.definition.en)) +
-      textField(T("scope_label"), T("scope_" + r.scope_class)) +
-      field(T("col_unit"), esc(unitLabel(m)) +
-        ` <span class="meta">(${esc(m.unit)})</span>`) +
-      textField(T("direction_label"), dirLabel(m)) +
-      textField(T("col_geo"), T("geo_" + m.spatial_support)) +
-      textField(T("measurement_label"), sourceCode(r.measurement_type)) +
-      textField(T("col_period"), periodOf(m)) +
-      textField(T("temporal_label"), periodOf({period:r.temporal_support})) +
-      textField(T("dataset_type_label"), sourceCode(r.dataset_type)) +
-      textField(T("scenario_label"), translate(r.scenario)) +
-      textField(T("coverage_label"),
-        `${cov.geographies_with_data}/${cov.geographies_total} ` +
-        `${T("geographies_label")} · ` +
-        `${cov.observations_present}/${cov.observations_total} ` +
-        `${T("observations_label")} · ${cov.observations_missing} ` +
-        `${T("missing_label")}` +
-        (cov.note ? ` · ${translate(cov.note)}` : "")) +
-      textField(T("years_label"),
-        (cov.years && cov.years.length)
-          ? cov.years.join(", ") : periodOf(m)) +
-      textField(T("aggregation_label"), translate(r.method.aggregation)) +
-      textField(T("weighting_label"), translate(r.method.weighting)) +
-      textField(T("denominator_label"), translate(r.method.denominator)) +
-      textField(T("calculation_label"), translate(r.method.calculation)) +
-      textField(T("caveat_label"), caveat) +
-      field(T("evidence_quality"),
-        esc(T("conf_" + (r.evidence_quality || "medium"))) +
-        `<br><span class="meta">` + dimKeys
-          .filter(([k]) => dims[k])
-          .map(([k, tk]) => `${esc(T(tk))}: ${esc(T("conf_" + dims[k]))}`)
-          .join(" · ") + `</span>`) +
-      textField(T("precision_label"),
-        `${T("reporting_precision_label")}: ${nr(r.precision.reporting)} · ` +
-        `${T("ranking_precision_label")}: ${nr(r.precision.ranking)}`) +
-      textField(T("limitations_label"), translate(r.known_limitations)) +
-      textField(T("source"), r.source) +
-      textField(T("source_version_label"), r.source_version) +
-      textField(T("publication_date_label"), r.publication_date) +
-      textField(T("retrieval_date_label"), r.retrieval_date) +
-      textField(T("last_checked_label"), r.last_checked) +
-      textField(T("licence_label"), r.licence) +
-      textField(T("cadence_label"),
-        r.update.cadence_class
-          ? T("cadence_" + r.update.cadence_class) : null) +
-      textField(T("trigger_label"),
-        r.update.cadence_class
-          ? T("trigger_" + r.update.cadence_class) : null) +
-      textField(T("reference_period_label"),
-        periodOf({period:r.update.reference_period})) +
-      textField(T("update_status_label"),
-        r.update.status === "last known good retained"
-          ? T("status_last_known_good") : r.update.status) +
-      textField(T("update_frequency_label"), translate(sourceCode(r.update.frequency))) +
-      textField(T("update_path_label"), translate(r.update.path)) +
-      field(T("downloads"),
-        dl("JSON", r.downloads.json) + "<br>" +
-        dl("CSV", r.downloads.csv)) +
-      field(T("copy_citation"),
-        `<span class="citation-text">${esc(r.citation)}</span><br>` +
-        copyCitationHtml(r.citation)) +
-      `</dl>` +
-      `<details class="original-source"><summary>${esc(T("src_original"))}</summary>` +
-      `<dl class="passport-fields">` +
-      textField(T("temporal_label"), r.temporal_support) +
-      textField(T("col_geo"), m.spatial_support) +
-      textField(T("aggregation_label"), r.method.aggregation) +
-      textField(T("weighting_label"), r.method.weighting) +
-      textField(T("denominator_label"), r.method.denominator) +
-      textField(T("calculation_label"), r.method.calculation) +
-      textField(T("limitations_label"), r.known_limitations) +
-      `</dl></details></details>`;
-  }
-  const srcEntry = (id, title, short, body) =>
-    `<article class="srcitem" id="src-${id}"><h3>${esc(title)}</h3>` +
-    (short ? `<p class="meta">${esc(short)}</p>` : "") + body + `</article>`;
-  const fullEntry = m => srcEntry(m.id, indLabel(m),
-    `${sourceShort(m)}${periodOf(m) ? " · " + periodOf(m) : ""} · ` +
-    `${T("geo_" + m.spatial_support)} · ${unitLabel(m)}`,
-    passportHtml(m));
-  const geoTypes = [...new Set(REGISTRY.indicators
-    .map(m => m.spatial_support))].sort();
-  $("app").innerHTML =
-    `<h1>${esc(T("data_centre"))}</h1><div class="rule"></div>` +
-    `<p class="tagline">${esc(T("data_intro"))}</p>` +
-    sectionLinks(dataViews,"data_centre") +
-    `<div class="data-controls" id="data-filters">` +
-    `<label>${esc(T("col_indicator"))} ` +
-    `<input id="data-q" type="search" placeholder="${esc(T("data_search_ph"))}"></label>` +
-    `<label>${esc(T("col_theme"))} <select id="themefilter">` +
-    `<option value="">${esc(T("all_themes"))}</option>` +
-    [...THEMES, "context"].map(th =>
-      `<option value="${th}">${esc(T("theme_" + th))}</option>`).join("") +
-    `</select></label>` +
-    `<label>${esc(T("col_geo"))} <select id="geofilter">` +
-    `<option value="">${esc(T("all_geographies"))}</option>` +
-    geoTypes.map(g =>
-      `<option value="${esc(g)}">${esc(T("geo_" + g))}</option>`).join("") +
-    `</select></label>` +
-    `<span id="data-count" role="status"></span></div>` +
-    `<div class="tablewrap" id="indicators"><table><thead><tr><th>${esc(T("col_indicator"))}</th>` +
-    `<th>${esc(T("col_theme"))}</th><th>${esc(T("col_geo"))}</th><th>${esc(T("col_period"))}</th>` +
-    `<th>${esc(T("col_unit"))}</th><th>${esc(T("source"))}</th><th>${esc(T("col_download"))}</th></tr></thead>` +
-    `<tbody id="catalogue"></tbody></table></div>` +
-    `<section id="downloads"><h2>${esc(T("downloads"))}</h2><p class="downloads">` +
-    ["data/catalogue.json", "data/release_history.json",
-     "data/all_series.csv", "data/all_series_codebook.csv",
-     "data/environment.csv", "data/registry.json", "data/indicator_registry.json",
-     "data/district_names.json", "data/boundaries.geojson", "data/aral_rivers.json",
-     "data/gsw_district_surface_water.csv", "data/aqueduct_district_water_stress.csv",
-     "data/aqueduct_district_water_stress.json",
-     "data/aral_area_published.csv", "data/aral_gsw_window.csv",
-     "data/climate_hazards.json", "data/groundwater_g3p.json", "data/manifest.json",
-     "data/atlas/provenance.json", "data/atlas/qa_checks.json",
-     "data/source_manifest.json", "data/data_dictionary.json",
-     "data/geography_crosswalk.json", "data/spatial_adjacency.json"]
-      .map(href => `<a href="${href}" download>${esc(href.split("/").pop())}</a>`).join(" · ") +
-    `</p><p class="note">${esc(T("downloads_attribution_note"))}</p></section>` +
-    `<section id="about"><h2>${esc(T("nav_method"))}</h2>` +
-    `<p class="note">${esc(T("about_intro"))}</p>` +
-    `<p class="note">${esc(T("cite_this"))} ${authorshipLink()}<br>` +
-    copyCitationHtml(T("cite_this") + " " + SITE_URL +
-      `data.html?lang=${LANG}`) + `</p>` +
-    `<p class="note">${esc(T("excluded_note"))} <a href="${TUMAN}?lang=${TUMAN_LANG}">${esc(T("see_tuman"))}</a></p>` +
-    `<h3>${esc(T("crosswalk_title"))}</h3>` +
-    `<p class="note">${esc(T("crosswalk_intro"))}</p>` +
-    `<ul class="crosswalk">` +
-    ["crosswalk_sdg6", "crosswalk_sdg13", "crosswalk_sdg15",
-     "crosswalk_rio", "crosswalk_ndc"]
-      .map(k => `<li>${esc(T(k))}</li>`).join("") + `</ul></section>` +
-    `<section id="sources"><h2>${esc(T("full_citations"))}</h2>` +
-    `<p class="note">${esc(T("sources_intro"))}</p>` +
-    `<div id="src-entries"></div>` +
-    `<p class="note">${esc(T("licences"))}: ` +
-    `<a href="LICENSE-DATA.md">LICENSE-DATA.md</a> · ` +
-    `<a href="CITATION.cff">CITATION.cff</a></p></section>`;
-  const siteEntries =
-    srcEntry("boundaries", T("boundaries_attribution"), "OpenStreetMap + HDX (ODbL)",
-      `<p>${esc(T("footer_note"))}</p>` +
-      `<p><a href="data/boundaries.geojson" download>boundaries.geojson</a> · ` +
-      `<a href="LICENSE-DATA.md">LICENSE-DATA.md</a></p>`) +
-    srcEntry("unep", "UNEP (2025)", "",
-      `<p>${esc(T("unep_attribution"))}</p>` +
-      `<p><a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))}</a></p>` +
-      `<p><a href="data/atlas/provenance.json" download>provenance.json</a> · ` +
-      `<a href="LICENSE-DATA.md">LICENSE-DATA.md</a></p>`) +
-    srcEntry("imrs-hse", "IMRS/HSE Atlas (2026)", "",
-      `<p>${esc(T("imrs_attribution"))}</p>` +
-      `<p><a href="data/climate_hazards.json" download>climate_hazards.json</a></p>`) +
-    srcEntry("open-meteo", "Open-Meteo", T("openmeteo_attribution"),
-      `<p><a href="https://open-meteo.com/">https://open-meteo.com/</a> ` +
-      `(Copernicus/ECMWF, CC BY 4.0)</p>`);
-  const qInput = $("data-q"), themeSel = $("themefilter"),
-        geoSel = $("geofilter");
-  if (qs.get("q")) qInput.value = qs.get("q");
-  if ([...THEMES, "context"].includes(qs.get("theme")))
-    themeSel.value = qs.get("theme");
-  if (geoTypes.includes(qs.get("geo"))) geoSel.value = qs.get("geo");
-  function matches(m) {
-    if (themeSel.value && m.theme !== themeSel.value &&
-        !(m.also_in || []).includes(themeSel.value)) return false;
-    if (geoSel.value && m.spatial_support !== geoSel.value)
-      return false;
-    const q = norm(qInput.value);
-    if (!q) return true;
-    const hay = norm([m.id, ...Object.values(m.labels || {}),
-      m.source_short, m.source, m.theme, m.spatial_support,
-      m.unit, m.period].join(" "));
-    return q.split(" ").every(w => hay.includes(w));
-  }
-  function render(scrollToHash) {
-    const list = REGISTRY.indicators.filter(matches);
-    /* A #src-<id> deep link always resolves, even under filters. */
-    const view = location.hash.startsWith("#src-") ? "sources" :
-      dataViews.find(([id]) => "#"+id === location.hash)?.[0] || "indicators";
-    markView(view);
-    $("data-filters").hidden = view !== "indicators" && view !== "sources";
-    dataViews.forEach(([id]) => { $(id).hidden = id !== view; });
-    const hashId = location.hash.startsWith("#src-")
-      ? location.hash.slice(5) : null;
-    const shown = [...list];
-    if (hashId && !shown.some(m => m.id === hashId)) {
-      const target = REGISTRY.indicators.find(m => m.id === hashId);
-      if (target) shown.push(target);
-    }
-    $("data-count").textContent =
-      T("results_count").replace("{n}", list.length);
-    $("catalogue").innerHTML = list
-      .map(m => `<tr><td>${esc(indLabel(m))}` + noteLine(m) + `</td>` +
-        `<td>${esc(T("theme_" + m.theme))}</td>` +
-        `<td>${esc(T("geo_" + m.spatial_support))}</td>` +
-        `<td>${esc(periodOf(m))}</td><td>${esc(unitLabel(m))}</td>` +
-        `<td><a class="srclink" href="#src-${esc(m.id)}">${esc(sourceShort(m))}</a></td>` +
-        `<td><a href="${esc(m.series_file)}" download>JSON</a> · ` +
-        `<a href="data/series/${esc(m.id)}.csv" download>CSV</a></td></tr>`).join("");
-    $("src-entries").innerHTML = siteEntries +
-      shown.map(fullEntry).join("");
-    syncUrl({q: qInput.value.trim() || null,
-             theme: themeSel.value || null,
-             geo: geoSel.value || null},
-            location.hash || undefined);
-    if (hashId) {
-      const el = document.getElementById("src-" + hashId);
-      if (el) {
-        const det = el.querySelector("details.passport");
-        if (det) det.open = true;
-        if (scrollToHash) requestAnimationFrame(() =>
-          requestAnimationFrame(() =>
-            el.scrollIntoView({block: "start"})));
-      }
-    }
-  }
-  qInput.addEventListener("input", () => render(false));
-  themeSel.addEventListener("change", () => render(false));
-  geoSel.addEventListener("change", () => render(false));
-  function showData() {
-    render(true);
-    if (location.hash && !location.hash.startsWith("#src-"))
-      document.querySelector(".section-links").scrollIntoView({block:"nearest"});
-  }
-  window.addEventListener("hashchange", showData);
-  showData();
-}
-
 /* ---------- authorship and rights (v1.1.1) ---------- */
 function authorshipPage() {
   renderChrome("authorship.html");
@@ -3727,39 +2702,11 @@ function authorshipPage() {
     `</div>`;
 }
 
-
-/* ---------- About page (v1.4.0) ----------
-   Introductory page in five languages; discreet homepage/footer
-   link only, top navigation unchanged (single row). No author
-   name in the body — authorship is linked, not repeated. */
-function aboutPage() {
-  renderChrome("about.html");
-  document.title = `${T("about_link")} — ${T("site_name")}`;
-  const sec = (t, b) => `<h2 id="${t}">${esc(T(t))}</h2><p>${esc(T(b))}</p>`;
-  $("app").innerHTML =
-    `<div class="about-body"><h1>${esc(T("about_link"))}</h1>` +
-    `<div class="rule"></div><p class="tagline">${esc(T("about_lead"))}</p>` +
-    sec("about_what_t", "about_what_b") +
-    sec("about_why_t", "about_why_b") +
-    sec("about_who_t", "about_who_b") +
-    sec("about_levels_t", "about_levels_b") +
-    sec("about_scope_t", "about_scope_b") +
-    `<p class="note"><a href="${TUMAN}?lang=${TUMAN_LANG}">Ochiq Tuman</a></p>` +
-    sec("about_read_t", "about_read_b") +
-    sec("about_update_t", "about_update_b") +
-    sec("about_sources_t", "about_sources_b") +
-    `<p class="note"><a href="data.html?lang=${LANG}#sources">${esc(T("sources"))}</a> · ` +
-    `<a href="unep.html?lang=${LANG}">${esc(T("unep_companion"))} (UNEP 2025)</a> · ` +
-    `${authorshipLink()}</p>` +
-    sec("about_limits_t", "about_limits_b") +
-    `</div>`;
-}
-
 /* ---------- analytical report module (assets/report.js) ---------- */
 /* Ecological-only report builder, lazy-loaded on
    ?soato=<code>&report=analytical so profiles stay light. */
 window.OE = {
-  loadCore, registry: () => REGISTRY, aral: () => ARAL, sourceShort, experimental,
+  wireSearch, loadCore, registry: () => REGISTRY, aral: () => ARAL, sourceShort, experimental,
   T, LANG, esc, fmt, fmtVal, fmtInd, BUILD, loadText, pickName,
   locale: () => LOCALES[LANG] || "en-GB",
   names: () => NAMES, geo: () => GEO,
@@ -3818,29 +2765,18 @@ window.OIApp = {
   },
   async render(kind) {
     try {
-      /* Data centre needs only the registry (v0.9.0): skip names /
-         boundaries / Aral geometry (~268k raw / ~56k gz). */
       if (kind === "authorship") return authorshipPage();
-      if (kind === "about") return aboutPage();
       if (kind === "unep") return unepPage();
-      if (kind === "data") {
-        [REGISTRY, CATALOGUE] = await Promise.all([
-          loadJSON("data/registry.json"),
-          loadJSON("data/catalogue.json").catch(() => null)]);
-        return dataCentre();
-      }
       await loadCore();
       if (kind === "aral") return aral();
       if (kind === "plates") return plates();
       if (kind === "rankings") return rankings();
       if (kind === "analysis") return analysis();
-      const soato = qs.get("soato") || (qs.has("theme") || qs.has("indicator") || qs.has("class") ? "" : qs.get("region")) || "";
-      const report = qs.get("report") === "analytical";
-      if (/^\d{7}$/.test(soato) && districtObj(soato))
-        return report ? await analyticalReport(soato) : await profile(soato);
-      if (/^\d{4}$/.test(soato) && regionObj(soato))
-        return report ? await analyticalReport(soato) : await profile(soato);
-      return landing();
+      /* report.html; every other territory page is territory.html */
+      const soato = qs.get("soato") || "";
+      if ((/^\d{7}$/.test(soato) && districtObj(soato)) || (/^\d{4}$/.test(soato) && regionObj(soato)))
+        return await analyticalReport(soato);
+      location.replace(`territory.html?lang=${LANG}`);
     } catch (e) {
       $("app").innerHTML = `<p class="note">${esc(T("no_data"))}: ${esc(e.message)}</p>`;
     }

@@ -49,7 +49,7 @@ const gaps = V.THEMES.filter(t => t.id !== "context").flatMap(t => t.fam.map(f =
   if (!m) return null; const r = get(m); if (r.v == null) return null;
   const vs = [...V.valuesFor(m, D[m.id], "d")].map(a => a[1]), lo = vs.filter(v => v < r.v).length / vs.length * 100, hi = vs.filter(v => v > r.v).length / vs.length * 100;
   return {m, r, up: lo >= hi, p: Math.round(Math.max(lo, hi))}; }).filter(Boolean)).sort((a, b) => b.p - a.p).slice(0, 3);
-$("app").innerHTML = `<aside class="side"><input class="find" id="find" list="fl" placeholder="${x("find")}" aria-label="${x("find")}"><datalist id="fl"></datalist><h1>${esc(n)}</h1><p class="sub">${isR ? `${x("lvl_d")}: ${nd}` : `<a href="${V.territoryUrl(R)}">${esc(OE.regionName(R))}</a>`}</p>
+$("app").innerHTML = `<aside class="side">${V.searchBox("find", x("find"))}<h1>${esc(n)}</h1><p class="sub">${isR ? `${x("lvl_d")}: ${nd}` : `<a href="${V.territoryUrl(R)}">${esc(OE.regionName(R))}</a>`}</p>
 <div class="host" id="host"></div><div class="mcap" id="mcap"></div></aside>
 <section class="main"><div class="facts">${facts}</div>
 <div class="diff"><h2>${x("stands")}</h2><ul>${gaps.map(g => `<li><b>${esc(OE.indLabel(g.m))}</b>${V.fmt(g.m, g.r.v)} ${esc(V.unitOf(g.m))}, ${x(g.up ? "above" : "below", {p: g.p})}</li>`).join("")}</ul></div>
@@ -78,17 +78,17 @@ function row(m) {
 const draw = () => $("rows").innerHTML = groups.map(g => `<section class="grp" id="g-${g.t.id}"><h2>${x("t_" + g.t.id)}</h2>${g.ms.map(row).join("")}</section>`).join("");
 function compareBar() { const on = C.length > 1;
   $("compare").innerHTML = `<h2>${x("compare")}</h2>${on ? `<ul>${C.map((c, i) => `<li><i style="background:${COL[i]}"></i>${i ? `<a href="${V.territoryUrl(c)}">${esc(V.nameOf(c))}</a><button data-rm="${c}" aria-label="${esc(x("remove", {n: V.nameOf(c)}))}">×</button>` : esc(V.nameOf(c))}</li>`).join("")}</ul>` : ""}` +
-    (C.length < 4 ? `<input class="find" id="cf" list="cl" placeholder="${x("cmp_add")}" aria-label="${x("cmp_add")}"><datalist id="cl"></datalist>` : `<span class="soft">${x("cmp_max")}</span>`) + (on ? `<button class="lnk" id="cs">${x("cmp_save")}</button>` : "");
+    (C.length < 4 ? `${V.searchBox("cf", x("cmp_add"))}` : `<span class="soft">${x("cmp_max")}</span>`) + (on ? `<button class="lnk" id="cs">${x("cmp_save")}</button>` : "");
   $("exp").textContent = on ? x("cmp_note") : `${x("section")}. ${x(isR ? "dark_r" : "dark_d")}.`;
   $("hd").className = on ? "hd c" : "hd"; $("hd").style.setProperty("--n", C.length);
   $("hd").innerHTML = on ? `<span>${x("col_ind")}</span><span>${x("col_dist")}</span>${C.map((c, i) => `<span><i style="background:${COL[i]}"></i>${esc(V.listName(c))}</span>`).join("")}<span>${x("col_med")}</span>` : `<span>${x("col_ind")}</span><span>${x("col_val")}</span><span>${x("col_dist")}</span><span>${x("col_med")}</span><span class="p">${x("col_trend")}</span>`;
   const set = n => { C = n; const u = new URL(location.href); u.searchParams.delete("cmp"); if (C.length > 1) u.searchParams.set("cmp", C.slice(1).map(c => c.split("+")[0]).join(",")); history.replaceState(null, "", u); const act = document.querySelector(".grp.on"); draw(); wire(); compareBar(); if (act) tab(act.id); };
   $("compare").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => set(C.filter(c => c !== b.dataset.rm)));
-  if ($("cf")) V.wireSearch($("cf"), $("cl"), c => { const g = groupOf(c); if (g && !C.includes(g)) { set([...C, g]); if ($("cf")) $("cf").focus({preventScroll: true}); } }, c => same(c) && !C.includes(groupOf(c)));
+  if ($("cf")) V.wireSearch($("cf"), c => { const g = groupOf(c); if (g && !C.includes(g)) { set([...C, g]); if ($("cf")) $("cf").focus({preventScroll: true}); } }, c => same(c) && !C.includes(groupOf(c)));
   if ($("cs")) $("cs").onclick = () => V.saveCsv(`ecoatlas-compare-${C.map(c => c.split("+")[0]).join("-")}.csv`, [["indicator_id", "indicator", "territory_code", "territory", "value", "unit", "period", "value_rule", "data_type", "source", "licence"],
     ...shown.filter(m => !V.isNational(m)).flatMap(m => C.map(c => { const r = valueOf(c, m), ys = V.yearsOf(D[m.id]); return [m.id, OE.indLabel(m), c, V.nameOf(c), r.v, m.unit, ys.length > 1 ? ys[ys.length - 1] : m.period, {regional: "published regional value", region_val: "value of the containing region", med_n: `median of ${r.n} districts`, sum_n: `sum of ${r.n} districts`, mode_n: `most common in ${r.n} districts`}[r.how] || "district value", m.measurement_type, m.source, m.licence]; }))]);
 }
-draw(); compareBar(); V.wireSearch($("find"), $("fl"), c => location.href = V.territoryUrl(c));
+draw(); compareBar(); V.wireSearch($("find"), c => location.href = V.territoryUrl(c));
 const map = V.Sheet($("host"), {region: R, onPick: c => { if (c) location.href = V.territoryUrl(isR && cur && V.isRegional(cur) ? R : c, cur.id); },
   onHover(c) { hov(c); }});
 let cur, vals;
