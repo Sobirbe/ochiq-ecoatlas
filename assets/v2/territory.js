@@ -10,13 +10,6 @@ V.add({
   cmp_max: ["Eng köpi bilan 4 ta hudud.", "Энг кўпи билан 4 та ҳудуд.", "Eń kóbi menen 4 aymaq.", "Не более четырёх территорий.", "Four territories at most."],
   all: ["Hammasi", "Ҳаммаси", "Barlıǵı", "Все", "All"],
   themes: ["Mavzular", "Мавзулар", "Temalar", "Темы", "Themes"],
-  tr_change: ["{a}–{b} yillarda özgariş: {v}", "{a}–{b} йилларда ўзгариш: {v}", "{a}–{b} jıllardaǵı ózgeris: {v}", "Изменение за {a}–{b} гг.: {v}", "Change {a}–{b}: {v}"],
-  tr_slope: ["Yiliga örtaça {v} (Teyl–Sen usuli)", "Йилига ўртача {v} (Тейл–Сен усули)", "Jılına ortasha {v} (Teyl–Sen usılı)", "В среднем {v} в год (метод Тейла — Сена)", "{v} per year (Theil–Sen)"],
-  tr_up: ["Statistik işonçli ösiş", "Статистик ишончли ўсиш", "Statistikalıq isenimli ósiw", "Статистически значимый рост", "Statistically clear increase"],
-  tr_down: ["Statistik işonçli kamayiş", "Статистик ишончли камайиш", "Statistikalıq isenimli kemeyiw", "Статистически значимое снижение", "Statistically clear decrease"],
-  tr_none: ["Aniq trend yöq", "Аниқ тренд йўқ", "Anıq trend joq", "Явного тренда нет", "No clear trend"],
-  tr_test: ["{t} (Mann–Kendall testi, p {p})", "{t} (Манн–Кендалл тести, p {p})", "{t} (Mann–Kendall testi, p {p})", "{t} (тест Манна — Кендалла, p {p})", "{t} (Mann–Kendall test, p {p})"],
-  tr_short: ["Trendni tekşiriş uçun yillar kam (kamida 10 ta kerak).", "Трендни текшириш учун йиллар кам (камида 10 та керак).", "Trendti tekseriw ushın jıllar az (keminde 10 kerek).", "Для проверки тренда мало лет (нужно не менее 10).", "Too few years to test for a trend (10 needed)."],
   remove: ["{n}: olib taşlaş", "{n}: олиб ташлаш", "{n}: alıp taslaw", "Убрать: {n}", "Remove {n}"],
 });
 const isR = code.length === 4, group = isR ? null : OE.geo().features.map(f => f.properties.map_group).find(g => g.split("+").includes(code));
@@ -51,15 +44,9 @@ const facts = fact(`${x("pop")}, ${py}`, OE.fmt ? V.fmt(M("population_context"),
   fact(x("elev"), Math.round(get(M("elevation_mean_copernicus_dem_glo90")).v) + " m", isR ? x("med_n", {n: get(M("elevation_mean_copernicus_dem_glo90")).n}) : "") +
   fact(x("janjul"), one("chelsa_temperature_january_1981_2010") + " / " + one("chelsa_temperature_july_1981_2010") + " °C", "1981–2010") +
   fact(x("f_koppen"), one("koppen_geiger_dominant_class_1991_2020"), "1991–2020");
-/* Largest gaps from the national district median: one indicator per
-   family, numeric, rankable, no geography context. Descriptive only. */
-const gaps = V.THEMES.filter(t => t.id !== "context").flatMap(t => t.fam.map(f => {
-  const m = f.ids.map(M).find(a => shown.includes(a) && !OE.isCategorical(a) && a.rankable !== false && !V.isNational(a) && !V.isRegional(a) && !OE.experimental(a) && !/_share_ge|dominant_class_share/.test(a.id));
-  if (!m) return null; const r = get(m); if (r.v == null) return null;
-  const vs = [...V.valuesFor(m, D[m.id], "d")].map(a => a[1]), lo = vs.filter(v => v < r.v).length / vs.length * 100, hi = vs.filter(v => v > r.v).length / vs.length * 100;
-  return {m, r, up: lo >= hi, p: Math.round(Math.max(lo, hi))}; }).filter(Boolean)).sort((a, b) => b.p - a.p).slice(0, 3);
+const gaps = V.gaps(shown, D, get);
 $("app").innerHTML = `<aside class="side">${V.searchBox("find", x("find"))}<h1>${esc(n)}</h1><p class="sub">${isR ? `${x("lvl_d")}: ${nd}` : `<a href="${V.territoryUrl(R)}">${esc(OE.regionName(R))}</a>`}</p>
-<p class="rep"><a class="go" href="report.html?soato=${code}&report=analytical&lang=${OE.LANG}">${esc(OE.T("report_btn"))}</a></p>
+<p class="rep"><a class="go" id="mk">${x("rep_make")}</a> <a href="report.html?soato=${code}&report=analytical&lang=${OE.LANG}">${esc(OE.T("report_btn"))}</a></p>
 <div class="host" id="host"></div><div class="mcap" id="mcap"></div></aside>
 <section class="main"><div class="facts">${facts}</div>
 <div class="diff"><h2>${x("stands")}</h2><ul>${gaps.map(g => `<li><b>${esc(OE.indLabel(g.m))}</b>${V.fmt(g.m, g.r.v)} ${esc(V.unitOf(g.m))}, ${x(g.up ? "above" : "below", {p: g.p})}</li>`).join("")}</ul></div>
@@ -84,19 +71,9 @@ function row(m) {
     `<span class="v${cat ? " t" : ""}">${V.fmt(m, r.v)}<small>${r.v == null ? x("no_data") : esc(V.unitOf(m))}${note(r) ? ` ${cat ? "" : "<br>"}${note(r)}` : ""}</small></span><span class="s">${sv}</span>` +
     `<span class="m">${vs && vs.size ? `<small>${x(reg ? "med_r" : "col_med")}</small>${V.fmt(m, V.median([...vs.values()]))}${reg ? `<em>${x("med_r")}</em>` : ""}` : ""}</span><span class="p">${pts.length > 2 ? V.spark(pts, 92, 30) : ""}</span></button></article>`;
 }
-/* Direction is claimed only for ten or more years and p < 0.05. */
-function trendText(m, pts) {
-  if (m.trend_eligible === false || pts.length < 3) return "";
-  const t = OE.trendOf(pts); if (!t) return "";
-  const u = V.unitOf(m) ? " " + esc(V.unitOf(m)) : "", num = (v, o) => v.toLocaleString(OE.locale(), o), sig = v => (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), {maximumSignificantDigits: 2}) + u;
-  let c = OE.fmtChange(m, t.endpoint, /°C|%/.test(m.unit) || t.min <= 0 ? null : t.first[1]); if (c.includes("<")) c = sig(t.endpoint);
-  const out = [x("tr_change", {a: t.first[0], b: t.last[0], v: esc(c).replace(/^-/, "−")})];
-  if (t.slope) out.push(x("tr_slope", {v: sig(t.slope)}));
-  out.push(t.mk ? x("tr_test", {t: x(t.mk.p < .05 && t.slope ? t.slope > 0 ? "tr_up" : "tr_down" : "tr_none"), p: t.mk.p < .001 ? "< " + num(.001) : "= " + num(t.mk.p, {minimumFractionDigits: 3, maximumFractionDigits: 3})}) : x("tr_short"));
-  return `<ul class="stat">${out.map(a => `<li>${a.replace(/\.$/, "")}.</li>`).join("")}</ul>`;
-}
+const trendText = (m, pts) => { const l = V.trendLines(m, pts); return l.length ? `<ul class="stat">${l.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""; };
 const draw = () => $("rows").innerHTML = groups.map(g => `<section class="grp" id="g-${g.t.id}"><h2>${x("t_" + g.t.id)}</h2>${g.ms.map(row).join("")}</section>`).join("");
-function compareBar() { const on = C.length > 1;
+function compareBar() { const on = C.length > 1; $("mk").href = `reports.html?type=${on ? "compare" : "brief"}&t=${C.map(c => c.split("+")[0]).join(",")}&lang=${OE.LANG}`;
   $("compare").innerHTML = `<h2>${x("compare")}</h2>${on ? `<ul>${C.map((c, i) => `<li><i style="background:${COL[i]}"></i>${i ? `<a href="${V.territoryUrl(c)}">${esc(V.nameOf(c))}</a><button data-rm="${c}" aria-label="${esc(x("remove", {n: V.nameOf(c)}))}">×</button>` : esc(V.nameOf(c))}</li>`).join("")}</ul>` : ""}` +
     (C.length < 4 ? `${V.searchBox("cf", x("cmp_add"))}` : `<span class="soft">${x("cmp_max")}</span>`) + (on ? `<button class="lnk" id="cs">${x("cmp_save")}</button>` : "");
   $("exp").textContent = on ? x("cmp_note") : `${x("section")}. ${x(isR ? "dark_r" : "dark_d")}.`;

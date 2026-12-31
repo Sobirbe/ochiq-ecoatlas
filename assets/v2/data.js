@@ -8,6 +8,10 @@ V.add({
   none: ["Tozalaş", "Тозалаш", "Tazalaw", "Очистить", "Clear"],
   terr: ["Hudud", "Ҳудуд", "Aymaq", "Территория", "Territory"],
   all_uz: ["Butun mamlakat", "Бутун мамлакат", "Pútkil mámleket", "Вся страна", "Whole country"],
+  t_add: ["Tuman yoki viloyat qöşiş", "Туман ёки вилоят қўшиш", "Rayon yamasa wálayat qosıw", "Добавить район или регион", "Add a district or region"],
+  r_add: ["Viloyat qöşiş…", "Вилоят қўшиш…", "Wálayat qosıw…", "Добавить регион…", "Add a region…"],
+  t_rm: ["{n}: olib taşlaş", "{n}: олиб ташлаш", "{n}: alıp taslaw", "Убрать: {n}", "Remove {n}"],
+  t_none: ["Tanlangan tumanlar uçun eʼlon qilinmagan: {l}. Viloyat yoki mamlakat qiymati tuman qiymati sifatida berilmaydi.", "Танланган туманлар учун эълон қилинмаган: {l}. Вилоят ёки мамлакат қиймати туман қиймати сифатида берилмайди.", "Tańlanǵan rayonlar ushın járiyalanbaǵan: {l}. Wálayat yamasa mámleket mánisi rayon mánisi retinde berilmeydi.", "Для выбранных районов не публикуется: {l}. Значение региона или страны не выдаётся за районное.", "Not published for the chosen districts: {l}. A regional or national value is not given as a district value."],
   from: ["Yildan", "Йилдан", "Jıldan", "С года", "From year"], to: ["Yilgaça", "Йилгача", "Jılǵa shekem", "По год", "To year"],
   shape: ["Jadval şakli", "Жадвал шакли", "Keste forması", "Форма таблицы", "Table shape"],
   s_long: ["Uzun: har qatorda bitta qiymat", "Узун: ҳар қаторда битта қиймат", "Uzın: hár qatarda bir mánis", "Длинная: одно значение в строке", "Long: one value per row"],
@@ -32,10 +36,11 @@ V.add({
 });
 await V.start(); V.chrome("nav_data"); document.title = x("h") + " | EcoAtlas";
 const q = new URLSearchParams(location.search), regs = OE.registry().indicators, M = OE.meta, ORDER = V.THEMES.flatMap(t => t.fam.flatMap(f => f.ids));
-const S = {ids: new Set((q.get("ids") || "pm25_exposure_population_weighted").split(",").filter(i => regs.some(m => m.id === i))), reg: V.regions().includes(q.get("region")) ? q.get("region") : "", a: q.get("from") || "", b: q.get("to") || "", shape: ["panel", "cross"].includes(q.get("shape")) ? q.get("shape") : "long"};
+const S = {ids: new Set((q.get("ids") || "pm25_exposure_population_weighted").split(",").filter(i => regs.some(m => m.id === i))), t: new Set([q.get("region"), ...(q.get("t") || "").split(",")].filter(c => /^17\d{2}(\d{3})?$/.test(c || "")).map(V.groupOf).filter(Boolean)), a: q.get("from") || "", b: q.get("to") || "", shape: ["panel", "cross"].includes(q.get("shape")) ? q.get("shape") : "long"};
 $("app").innerHTML = `<div class="dw"><aside class="ctl"><input class="find" id="f" type="search" placeholder="${x("flt")}" aria-label="${x("flt")}"><p class="pickd"><b id="cnt" role="status"></b><button class="lnk" id="clr">${x("none")}</button></p>
 <div class="picks">${V.THEMES.map(t => `<details${t.fam.some(f => f.ids.some(i => S.ids.has(i))) ? " open" : ""}><summary>${x("t_" + t.id)} <small></small></summary>${t.fam.flatMap(f => f.ids).map(i => `<label data-n="${esc((OE.indLabel(M(i)) + " " + i).toLowerCase())}"><input type="checkbox" value="${i}"${S.ids.has(i) ? " checked" : ""}><span>${esc(OE.indLabel(M(i)))}</span></label>`).join("")}</details>`).join("")}</div></aside>
-<section class="main"><h1>${x("h")}</h1><div class="opts"><label>${x("terr")}<select class="sel-in" id="reg"><option value="">${x("all_uz")}</option>${OE.names().regions.map(r => `<option value="${r.code}">${esc(OE.pickName(r))}</option>`).join("")}</select></label>
+<section class="main"><h1>${x("h")}</h1><div class="terr"><label>${x("terr")}<select class="sel-in" id="reg"></select></label>${V.searchBox("tf", x("t_add"))}<ul class="chips2" id="chips"></ul></div>
+<div class="opts">
 <label>${x("from")}<select class="sel-in" id="a"></select></label><label>${x("to")}<select class="sel-in" id="b"></select></label>
 <label>${x("shape")}<select class="sel-in" id="shape">${["long", "panel", "cross"].map(k => `<option value="${k}">${x("s_" + k)}</option>`).join("")}</select></label></div>
 <div class="xp"><span class="soft" id="n" role="status"></span><div class="btns">${[["csv", "CSV"], ["xlsx", "Excel"], ["json", "JSON"], ["geo", "GeoJSON"]].map(([k, l]) => `<button class="go" data-x="${k}">${l}</button>`).join("")}<button class="lnk" data-x="book">${x("book")}</button></div></div>
@@ -63,8 +68,10 @@ async function build() {
   const lo = S.a && S.b && S.a > S.b ? S.b : S.a, hi = S.a && S.b && S.a > S.b ? S.a : S.b;
   /* A regional choice keeps that region's districts and its own
      published rows; national series stay out. */
-  const keep = r => (!S.reg || r[I.region_code] === S.reg) && (!isY(r[I.year_or_period]) || ((!lo || r[I.year_or_period] >= lo) && (!hi || r[I.year_or_period] <= hi)));
+  const inT = r => !S.t.size || [...S.t].some(c => c.length === 4 ? r[I.region_code] === c : r[I.geography_code] === c || c.split("+").includes(r[I.geography_code]));
+  const keep = r => inT(r) && (!isY(r[I.year_or_period]) || ((!lo || r[I.year_or_period] >= lo) && (!hi || r[I.year_or_period] <= hi)));
   const sel = raw.map(a => a.filter(keep)); let msg = "";
+  const out = ids.filter((id, k) => S.t.size && !raw[k].some(inT)); if (out.length) msg += x("t_none", {l: out.map(i => OE.indLabel(M(i))).join("; ")}) + " ";
   if (S.shape === "long") T = {head: HEADC || [], rows: sel.flat()};
   else {
     const map = new Map(), skip = []; let aral = false;
@@ -87,24 +94,32 @@ async function build() {
   else if (S.shape === "long") $("tbl").innerHTML = `<table><thead><tr>${ids.length > 1 ? `<th>${x("col_ind")}</th>` : ""}<th>${x("col_t")}</th><th>${x("col_y")}</th><th class="num">${x("col_val")}</th><th>${esc(OE.T("col_unit"))}</th></tr></thead><tbody>${show.map(r => { const m = M(r[I.indicator_id]), c = r[I.geography_code], v = r[I.value];
     const met = r[I.metric] ? `, ${esc(r[I.metric])}` : ""; return `<tr>${ids.length > 1 ? `<td>${esc(OE.indLabel(m))}${met}</td>` : ""}<td>${esc(/^17\d\d$|^17\d{5}/.test(c) && c !== "1700" ? V.nameOf(c) : c === "1700" || c === "aral" ? x("uz") : r[I.geography_name_en])}${ids.length > 1 ? "" : met}</td><td>${esc(r[I.year_or_period])}</td><td class="num">${v !== "" ? V.fmt(m, +v) : r[I.value_text] ? esc(OE.fmtInd(m, r[I.value_text])) : x("no_data")}</td><td>${esc(V.unitOf(m))}</td></tr>`; }).join("")}</tbody></table>`;
   else $("tbl").innerHTML = `<table><thead><tr>${T.head.map((h, i) => `<th${i > 3 ? ' class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${show.map(r => `<tr>${r.map((v, i) => `<td${i > 3 ? ' class="num"' : ""}>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-  const u = new URL(location.href); u.search = ""; for (const [k, v] of [["ids", ids.join(",")], ["region", S.reg], ["from", S.a], ["to", S.b], ["shape", S.shape === "long" ? "" : S.shape], ["lang", OE.LANG]]) if (v) u.searchParams.set(k, v); u.hash = location.hash; history.replaceState(null, "", u);
+  const u = new URL(location.href); u.search = ""; for (const [k, v] of [["ids", ids.join(",")], ["t", [...S.t].map(c => c.split("+")[0]).join(",")], ["from", S.a], ["to", S.b], ["shape", S.shape === "long" ? "" : S.shape], ["lang", OE.LANG]]) if (v) u.searchParams.set(k, v); u.hash = location.hash; history.replaceState(null, "", u);
 }
 const save = (name, blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 const csv = rows => new Blob(["\ufeff" + rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${String(c).replace(/"/g, '""')}"` : c).join(",")).join("\n") + "\n"], {type: "text/csv;charset=utf-8"});
 const NUM = new Set(["value", "year", ...Object.entries(VN).filter(([i]) => !OE.isCategorical(M(i))).map(e => e[1])]);
 const typed = () => T.rows.map(r => r.map((v, i) => v !== "" && NUM.has(T.head[i]) ? +v : v));
 const book = () => [["variable", "indicator_id", "label_en", "label", "unit", "level", "data_type", "period", "source", "source_urls", "licence"], ...ORDER.filter(i => S.ids.has(i)).map(i => { const m = M(i); return [VN[i], i, m.labels.en, OE.indLabel(m), m.unit, m.spatial_support, m.measurement_type, m.period || "", m.source, (m.source_urls || []).join(" "), m.licence || ""]; })];
-document.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => { const k = b.dataset.x, ids = [...S.ids], base = `ecoatlas-${ids.length === 1 ? VN[ids[0]] : ids.length + "-indicators"}${S.reg ? "-" + S.reg : ""}-${S.shape}`;
+const tName = () => S.t.size > 3 ? `-${S.t.size}-territories` : [...S.t].map(c => "-" + c.split("+")[0]).join("");
+document.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => { const k = b.dataset.x, ids = [...S.ids], base = `ecoatlas-${ids.length === 1 ? VN[ids[0]] : ids.length + "-indicators"}${tName()}-${S.shape}`;
   if (k === "csv") save(base + ".csv", csv([T.head, ...T.rows]));
   if (k === "book") save(base + "-codebook.csv", csv(book()));
   if (k === "json") save(base + ".json", new Blob([JSON.stringify({codebook: book().slice(1).map(r => Object.fromEntries(r.map((v, i) => [book()[0][i], v]))), columns: T.head, rows: typed().map(r => r.map(v => v === "" ? null : v))})], {type: "application/json"}));
   if (k === "xlsx") save(base + ".xlsx", await window.V2XLSX([{name: "data", rows: [T.head, ...typed()]}, {name: "codebook", rows: book(), widths: [22, 34, 44, 44, 18, 26, 20, 24, 60, 40, 60]}]));
   if (k === "geo") { const m = M(ids[0]), s = await OE.series(m.id), ys = V.yearsOf(s).filter(y => (!S.a || y >= S.a) && (!S.b || y <= S.b)), y = ys.length ? ys[ys.length - 1] : null, vals = V.valuesFor(m, s, "d", y);
-    save(`ecoatlas-${VN[m.id]}${S.reg ? "-" + S.reg : ""}-${y || "latest"}.geojson`, new Blob([JSON.stringify({type: "FeatureCollection", name: VN[m.id], attribution: "Boundaries: OpenStreetMap contributors + HDX COD-AB (ODbL 1.0), candidate research geometry, not official. Values: " + m.source, licence_values: m.licence, features: OE.geo().features.filter(f => !S.reg || f.properties.map_group.startsWith(S.reg)).map(f => { const c = f.properties.map_group; return {type: "Feature", properties: {geography_code: c, name_en: c.split("+").map(d => OE.names().districts.find(a => a.soato_code === d).name_en).join(" + "), region_code: c.slice(0, 4), indicator_id: m.id, period: y || m.period, value: vals.get(c) ?? null, unit: m.unit}, geometry: f.geometry}; })})], {type: "application/geo+json"})); } });
+    save(`ecoatlas-${VN[m.id]}${tName()}-${y || "latest"}.geojson`, new Blob([JSON.stringify({type: "FeatureCollection", name: VN[m.id], attribution: "Boundaries: OpenStreetMap contributors + HDX COD-AB (ODbL 1.0), candidate research geometry, not official. Values: " + m.source, licence_values: m.licence, features: OE.geo().features.filter(f => !S.t.size || [...S.t].some(c => c.length === 4 ? f.properties.map_group.startsWith(c) : f.properties.map_group === c)).map(f => { const c = f.properties.map_group; return {type: "Feature", properties: {geography_code: c, name_en: c.split("+").map(d => OE.names().districts.find(a => a.soato_code === d).name_en).join(" + "), region_code: c.slice(0, 4), indicator_id: m.id, period: y || m.period, value: vals.get(c) ?? null, unit: m.unit}, geometry: f.geometry}; })})], {type: "application/geo+json"})); } });
 document.querySelectorAll(".picks input").forEach(i => i.onchange = () => { i.checked ? S.ids.add(i.value) : S.ids.delete(i.value); build(); });
 $("clr").onclick = () => { S.ids.clear(); document.querySelectorAll(".picks input").forEach(i => i.checked = false); build(); };
 $("f").oninput = e => { const t = e.target.value.trim().toLowerCase(); document.querySelectorAll(".picks details").forEach(d => { let n = 0; d.querySelectorAll("label").forEach(l => { const ok = !t || l.dataset.n.includes(t); l.hidden = !ok; n += ok; }); d.hidden = !n; if (t) d.open = true; }); };
-$("reg").value = S.reg; $("shape").value = S.shape; for (const [k, p] of [["reg", "reg"], ["a", "a"], ["b", "b"], ["shape", "shape"]]) $(k).onchange = e => { S[p] = e.target.value; build(); };
+/* Several territories at once: a region stands for its districts and
+   its own published rows, a district only for itself. */
+function terr() { $("reg").innerHTML = `<option value="">${x(S.t.size ? "r_add" : "all_uz")}</option>` + OE.names().regions.filter(r => !S.t.has(r.code)).map(r => `<option value="${r.code}">${esc(OE.pickName(r))}</option>`).join("");
+  $("chips").innerHTML = [...S.t].map(c => `<li>${esc(V.nameOf(c))}<button data-c="${c}" aria-label="${esc(x("t_rm", {n: V.nameOf(c)}))}">×</button></li>`).join("") + (S.t.size > 1 ? `<li><button class="lnk" data-c="">${x("none")}</button></li>` : "");
+  $("chips").querySelectorAll("button").forEach(b => b.onclick = () => { b.dataset.c ? S.t.delete(b.dataset.c) : S.t.clear(); terr(); build(); $("tf").focus({preventScroll: true}); }); }
+const addT = c => { const g = V.groupOf(c); if (g) S.t.add(g); terr(); build(); };
+$("reg").onchange = e => e.target.value && addT(e.target.value); V.wireSearch($("tf"), addT); terr();
+$("shape").value = S.shape; for (const [k, p] of [["a", "a"], ["b", "b"], ["shape", "shape"]]) $(k).onchange = e => { S[p] = e.target.value; build(); };
 /* Source record of each series, from data/catalogue.json: every field
    of the version 1.x passport, filled in when a record is opened. */
 const nr = v => v == null || v === "" ? OE.T("not_recorded") : v, tr = window.OESourceText || (v => v), code = v => v ? OE.T("src_" + v) : null;
