@@ -92,8 +92,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "low",
     "temporal_completeness": "high",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -174,7 +174,7 @@
     "spatial_representativeness": "low",
     "temporal_completeness": "high",
     "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "medium"
    },
@@ -240,11 +240,11 @@
    "comparability_group": "land:district_aggregated_grid:%",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -310,11 +310,11 @@
    "comparability_group": "land:district_aggregated_grid:percentage points",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "medium",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -383,11 +383,11 @@
    "comparability_group": "air:district_aggregated_grid:°C",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -460,7 +460,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "high",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "medium"
    },
@@ -529,11 +529,11 @@
    "comparability_group": "water:district_aggregated_grid:% of district area",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -602,11 +602,11 @@
    "comparability_group": "water:district_aggregated_grid:% of district area",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -679,7 +679,7 @@
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -763,11 +763,11 @@
    "comparability_group": "water:national_context:km2",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "low",
     "temporal_completeness": "high",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -842,11 +842,11 @@
    "comparability_group": "water:national_context:km2",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "low",
     "temporal_completeness": "medium",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -916,11 +916,11 @@
    "comparability_group": "water:aral_window_context:km2",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -982,11 +982,11 @@
    "trend_eligible": false,
    "comparability_group": "hazards:district_aggregated_modelled_basin:score 0-5",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -1048,16 +1048,16 @@
    "trend_eligible": false,
    "comparability_group": "land:district_aggregated_grid:% of district",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "2000"
@@ -1115,11 +1115,11 @@
    "trend_eligible": false,
    "comparability_group": "land:district_aggregated_grid:% of district",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
@@ -1182,11 +1182,11 @@
    "trend_eligible": false,
    "comparability_group": "land:district_aggregated_grid:% land degraded",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "medium"
@@ -1249,11 +1249,11 @@
    "trend_eligible": false,
    "comparability_group": "land:district_aggregated_grid:% area ECe>4 dS/m",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
@@ -1312,8 +1312,8 @@
    "trend_eligible": false,
    "comparability_group": "land:district_aggregated_grid:t/ha",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "medium",
@@ -1379,11 +1379,11 @@
    "trend_eligible": false,
    "comparability_group": "biodiversity:district_aggregated_grid:MSA 0-1",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -1442,11 +1442,11 @@
    "trend_eligible": false,
    "comparability_group": "hazards:district_aggregated_grid:% area high/very high",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -1509,11 +1509,11 @@
    "trend_eligible": true,
    "comparability_group": "air:district_aggregated_grid:µg/m³",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "high",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
@@ -1575,16 +1575,16 @@
    "trend_eligible": true,
    "comparability_group": "context:district_measured:people",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "high",
     "spatial_representativeness": "high",
     "temporal_completeness": "high",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "high",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "2010-2026"
@@ -1638,16 +1638,16 @@
    "trend_eligible": false,
    "comparability_group": "context:district_aggregated_grid:km²",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "candidate geometry"
@@ -1710,8 +1710,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -1778,8 +1778,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -1846,8 +1846,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -1914,8 +1914,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -1982,8 +1982,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -2050,8 +2050,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -2113,15 +2113,15 @@
    "comparability_group": "hazards:district_aggregated_grid:% of district area",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "modelled undefended, 10-year return period, assessment 2022"
@@ -2179,15 +2179,15 @@
    "comparability_group": "hazards:district_aggregated_grid:% of district area",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "modelled undefended, 100-year return period, assessment 2022"
@@ -2245,15 +2245,15 @@
    "comparability_group": "hazards:district_aggregated_grid:% of district area",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "modelled undefended, 500-year return period, assessment 2022"
@@ -2311,15 +2311,15 @@
    "comparability_group": "hazards:district_aggregated_grid:% of district area",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "modelled undefended, 100-year return period, depth >=1 m, assessment 2022"
@@ -2381,8 +2381,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -2448,8 +2448,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -2514,11 +2514,11 @@
    "comparability_group": "air:point_station:dimensionless",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -2583,11 +2583,11 @@
    "comparability_group": "air:point_station:µg/m³",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -2652,11 +2652,11 @@
    "comparability_group": "air:point_station:days/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -2721,11 +2721,11 @@
    "comparability_group": "air:point_station:days/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -2786,15 +2786,15 @@
    "comparability_group": "hazards:point_station:days/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
@@ -2851,15 +2851,15 @@
    "comparability_group": "hazards:point_station:days/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
@@ -2916,15 +2916,15 @@
    "comparability_group": "hazards:point_station:days",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
@@ -2981,15 +2981,15 @@
    "comparability_group": "hazards:point_station:days",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
@@ -3046,15 +3046,15 @@
    "comparability_group": "hazards:point_station:mm/day",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP"
@@ -3111,15 +3111,15 @@
    "comparability_group": "hazards:point_station:mm/day",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP"
@@ -3177,15 +3177,15 @@
    "comparability_group": "water:district_aggregated_grid:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp245"
@@ -3243,15 +3243,15 @@
    "comparability_group": "water:district_aggregated_grid:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585"
@@ -3309,15 +3309,15 @@
    "comparability_group": "water:district_aggregated_grid:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 1995–2014 mean"
@@ -3375,15 +3375,15 @@
    "comparability_group": "water:district_aggregated_grid:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp245 minus 1995–2014"
@@ -3441,15 +3441,15 @@
    "comparability_group": "water:district_aggregated_grid:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp585 minus 1995–2014"
@@ -3507,15 +3507,15 @@
    "comparability_group": "water:district_aggregated_grid:%",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp245 vs 1995–2014"
@@ -3573,15 +3573,15 @@
    "comparability_group": "water:district_aggregated_grid:%",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp585 vs 1995–2014"
@@ -3642,7 +3642,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3707,7 +3707,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3772,7 +3772,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3869,15 +3869,15 @@
    "comparability_group": "context:point_station:°C",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
@@ -3970,15 +3970,15 @@
    "comparability_group": "water:point_station:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
@@ -4036,11 +4036,11 @@
    "comparability_group": "water:point_station:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
-    "temporal_completeness": "low",
+    "temporal_completeness": "high",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4137,15 +4137,15 @@
    "comparability_group": "water:point_station:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)"
@@ -4203,11 +4203,11 @@
    "comparability_group": "water:point_station:mm/year",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
-    "temporal_completeness": "low",
+    "temporal_completeness": "high",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4280,15 +4280,15 @@
    "comparability_group": "water:point_station:m³/m³",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)"
@@ -4357,15 +4357,15 @@
    "comparability_group": "water:point_station:m³/m³",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)"
@@ -4423,11 +4423,11 @@
    "comparability_group": "land:district_aggregated_grid:% of district area",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
+    "temporal_completeness": "high",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4489,15 +4489,15 @@
    "comparability_group": "land:district_aggregated_grid:% of district area",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": "SSP scenario — see period/source",
    "reference_period": "2041–2070 SSP2-4.5 (CMIP6-constrained projection) share of dominant class"
@@ -4558,7 +4558,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4623,7 +4623,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4696,8 +4696,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4760,16 +4760,16 @@
    "trend_eligible": false,
    "comparability_group": "context:district_aggregated_grid:°C",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
@@ -4828,16 +4828,16 @@
    "trend_eligible": false,
    "comparability_group": "context:district_aggregated_grid:°C",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
@@ -4895,16 +4895,16 @@
    "trend_eligible": false,
    "comparability_group": "water:district_aggregated_grid:mm/month",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
@@ -4962,16 +4962,16 @@
    "trend_eligible": false,
    "comparability_group": "water:district_aggregated_grid:mm/month",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)"
@@ -5026,11 +5026,11 @@
    "trend_eligible": false,
    "comparability_group": "water:national_context:mm",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -5090,16 +5090,16 @@
    "trend_eligible": false,
    "comparability_group": "land:district_aggregated_grid:Köppen-Geiger class (categorical)",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only"
@@ -5157,11 +5157,11 @@
    "trend_eligible": false,
    "comparability_group": "land:district_aggregated_grid:Köppen-Geiger class (categorical)",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -5224,16 +5224,16 @@
    "trend_eligible": false,
    "comparability_group": "biodiversity:district_aggregated_grid:ecoregion (categorical)",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "known_limitations": "See source/methodology record; spatial support and period qualify every value. Missing is never zero.",
    "scenario": null,
    "reference_period": "2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name"

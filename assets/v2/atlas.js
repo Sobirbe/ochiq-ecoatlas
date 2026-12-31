@@ -94,7 +94,7 @@ function info(lv) {
     const pr = c.length > 4 ? V.regionValue(m, s, c.slice(0, 4), S.year) : null;
     h = `<h2>${esc(V.nameOf(c))}</h2>${c.length > 4 ? `<p class="soft">${esc(OE.regionName(c.slice(0, 4)))}</p>` : ""}<p class="big${num ? "" : " txt"}">${V.fmt(m, v)} <small>${v == null ? x("no_data") : esc(V.unitOf(m))}</small></p>${c.length === 4 && how(r) ? `<p class="soft">${how(r)}</p>` : ""}` +
       (num && v != null ? `${m.rankable === false ? "" : `<p>${x("rank", {r: greater + 1, n: order.length})}</p>`}<dl>${pr && pr.v != null && !V.isSum(m) ? `<dt>${esc(V.short(OE.regionName(c.slice(0, 4))))}, ${x("med_n", {n: pr.n})}</dt><dd>${V.fmt(m, pr.v)}</dd>` : ""}<dt>${x(lv === "r" ? "med_r" : "med_d")}</dt><dd>${V.fmt(m, med)}</dd></dl>` : "") +
-      (pts.length > 2 ? `<div class="tr">${V.spark(pts, 280, 62)}<div><span>${pts[0][0]}: ${V.fmt(m, pts[0][1])}</span><span>${pts[pts.length - 1][0]}: ${V.fmt(m, pts[pts.length - 1][1])}</span></div></div>` : "") +
+      (pts.length > 2 ? `<div class="tr">${V.spark(pts, 280, 62)}<div><span>${pts[0][0]}: ${V.fmt(m, pts[0][1])}</span><span>${pts[pts.length - 1][0]}: ${V.fmt(m, pts[pts.length - 1][1])}</span></div></div>${V.caution(m, pts) ? `<p class="soft">${esc(V.caution(m, pts))}</p>` : ""}` : "") +
       `<div class="acts"><a class="go" href="${V.territoryUrl(c, S.id)}">${x("open")}</a><a class="lnk" style="line-height:32px" href="${V.territoryUrl(c, S.id)}#compare">${x("compare")}</a><button class="lnk" id="clr">${x("clear")}</button>${save}</div>`;
   } else {
     const li = a => a.map(([k, v]) => `<li><button data-c="${k}"><span>${esc(V.listName(k))}</span><span>${V.fmt(m, v)}</span></button></li>`).join("");

@@ -76,10 +76,31 @@ def dataset_type(m):
         return "periodic_product"
     return "historical_snapshot"
 
+# Owner decision 2026-12-31: a rating may not rise above this level.
+QUALITY_CAP = {
+    # Experimental; about 15 percentage points above the reported
+    # UNCCD share (docs/UPSTREAM_VERIFICATION.md).
+    "land_degradation_share_sdg1531": "low",
+}
+
+
+def geographies(m):
+    """Share of the series' own geographies that carry a value."""
+    path = os.path.join(ROOT, "data/catalogue.json")
+    with open(path, encoding="utf-8") as fh:
+        rows = {r["id"]: r["coverage"] for r in json.load(fh)["series"]}
+    c = rows[m["id"]]
+    return c["geographies_with_data"] / c["geographies_total"]
+
+
 def quality(m):
-    sup, qf = m["spatial_support"], m.get("quality_flag") or ""
+    """Rules corrected 2026-12-31 (v2.1.1): a source link counts for
+    provenance only, never as validation; modelled estimates score low
+    on method whatever their quality_flag; coverage is the share of the
+    series' own geographies; a published climate normal is complete in
+    time by definition."""
+    sup = m["spatial_support"]
     cov = m.get("coverage") or {}
-    n = cov.get("districts_with_data") or cov.get("n") or cov.get("districts")
     spatial = {"district_measured": "high", "district_aggregated_grid": "medium",
                "feature_polygon": "medium", "point_station": "low",
                "district_aggregated_modelled_basin": "low",
@@ -87,13 +108,15 @@ def quality(m):
                "aral_window_context": "low"}.get(sup, "medium")
     # Official provenance alone never makes evidence "high".
     provenance = "high" if (m.get("source") and m.get("source_urls")) else "medium"
-    method = "high" if sup == "district_measured" else \
-        "low" if "modelled" in sup or qf == "modelled" else "medium"
+    kind = measurement_type(m)
+    method = "high" if kind == "measured" else \
+        "low" if kind == "modelled_estimate" or m["id"].startswith("koppen_") \
+        else "medium"
     yrs = m.get("years") or (list(range(cov["years"][0], cov["years"][1]+1)) if cov.get("years") else [])
-    temporal = "high" if len(yrs) >= 10 else "medium" if len(yrs) >= 3 else "low"
-    coverage = "high" if n and n >= 200 else "medium" if n and n >= 100 else \
-        "low" if n else "medium"
-    validation = "medium" if (m.get("source_urls") and m.get("licence")) else "low"
+    temporal = "high" if len(yrs) >= 10 or dataset_type(m) == "climate_normal" else "medium" if len(yrs) >= 3 else "low"
+    share = geographies(m)
+    coverage = "high" if share >= 0.97 else "medium" if share >= 0.5 else "low"
+    validation = "medium" if m.get("validation_record") else "low"
     comparability = "medium" if len(yrs) >= 2 else "low"
     end = max(yrs) if yrs else None
     recency = "high" if end and end >= 2024 else "medium" if end and end >= 2020 \
@@ -105,7 +128,9 @@ def quality(m):
             "observation_recency": recency}
     score = sum({"high": 2, "medium": 1, "low": 0}[v] for v in dims.values())
     summary = "high" if score >= 12 else "medium" if score >= 6 else "low"
-    return dims, summary
+    order = ("low", "medium", "high")
+    cap = QUALITY_CAP.get(m["id"], "high")
+    return dims, min(summary, cap, key=order.index)
 
 def _trend_eligible(m, unit):
     try:
@@ -161,7 +186,8 @@ def main():
                 ("area-weighted district aggregation" if
                  m["spatial_support"] == "district_aggregated_grid" else
                  "as published at stated spatial support"),
-            "weighting_method": ("population-weighted" if
+            "weighting_method": m.get("weighting_method") or
+                ("population-weighted" if
                 "population_weighted" in m["id"] else
                 "area-weighted" if m["spatial_support"] ==
                 "district_aggregated_grid" else "none"),

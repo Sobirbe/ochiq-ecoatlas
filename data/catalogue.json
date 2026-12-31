@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "catalogue_version": "2.1.0",
+ "catalogue_version": "2.1.1",
  "release_date": "2026-12-31",
  "site": "https://sobirbe.github.io/ochiq-ecoatlas/",
  "title": "Ochiq EcoAtlas — Environment and climate of Uzbekistan's districts and regions",
@@ -163,8 +163,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "low",
     "temporal_completeness": "high",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -230,7 +230,7 @@
      "rows": 224
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Protected natural areas (2010–2025). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-protected_areas. Underlying source: SIAT — National Statistics Agency of Uzbekistan. Licence: Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Protected natural areas (2010–2025). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-protected_areas. Underlying source: SIAT — National Statistics Agency of Uzbekistan. Licence: Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
    "passport_url": "data.html#src-protected_areas"
   },
   {
@@ -319,7 +319,7 @@
     "spatial_representativeness": "low",
     "temporal_completeness": "high",
     "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "medium"
    },
@@ -380,7 +380,7 @@
      "rows": 154
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Forest area (2013–2023). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-forest_area. Underlying source: SIAT — National Statistics Agency of Uzbekistan. Licence: Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Forest area (2013–2023). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-forest_area. Underlying source: SIAT — National Statistics Agency of Uzbekistan. Licence: Official aggregate statistics reusable with attribution (see LICENSE-DATA.md and docs/METHODS.md)",
    "passport_url": "data.html#src-forest_area"
   },
   {
@@ -440,11 +440,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -493,7 +493,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Vegetation cover share (Sentinel-2, summer) (summer 2025). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-vegetation_fraction_sentinel. Underlying source: Sentinel-2 vegetation fraction via Ochiq Mahalla stage 11.2b3 (20/100 m sampling); includes crops. Licence: Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Vegetation cover share (Sentinel-2, summer) (summer 2025). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-vegetation_fraction_sentinel. Underlying source: Sentinel-2 vegetation fraction via Ochiq Mahalla stage 11.2b3 (20/100 m sampling); includes crops. Licence: Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
    "passport_url": "data.html#src-vegetation_fraction_sentinel"
   },
   {
@@ -553,11 +553,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "medium",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -606,7 +606,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Vegetation cover change (2019–20 vs 2024–26). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-vegetation_change. Underlying source: Sentinel-2 vegetation fraction change via Ochiq Mahalla stage 11.2b4; includes crops. Licence: Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Vegetation cover change (2019–20 vs 2024–26). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-vegetation_change. Underlying source: Sentinel-2 vegetation fraction change via Ochiq Mahalla stage 11.2b4; includes crops. Licence: Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
    "passport_url": "data.html#src-vegetation_change"
   },
   {
@@ -669,11 +669,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -722,7 +722,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Summer land-surface temperature (population-weighted) (summer 2025). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-summer_lst_population_weighted. Underlying source: Landsat summer land-surface temperature (mean of pixel temporal medians) via Ochiq Mahalla stage 11.2b3; surface, not air, temperature. Licence: Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Summer land-surface temperature (population-weighted) (summer 2025). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-summer_lst_population_weighted. Underlying source: Landsat summer land-surface temperature (mean of pixel temporal medians) via Ochiq Mahalla stage 11.2b3; surface, not air, temperature. Licence: Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
    "passport_url": "data.html#src-summer_lst_population_weighted"
   },
   {
@@ -788,7 +788,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "high",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "medium"
    },
@@ -837,7 +837,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Climatic water deficit (1991–2020) (1991–2020 baseline). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-climatic_water_deficit. Underlying source: TerraClimate climatic water deficit via Ochiq Mahalla stage 10.7; modelled water balance, not irrigation/drinking-water availability. Licence: Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Climatic water deficit (1991–2020) (1991–2020 baseline). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-climatic_water_deficit. Underlying source: TerraClimate climatic water deficit via Ochiq Mahalla stage 10.7; modelled water balance, not irrigation/drinking-water availability. Licence: Ochiq Mahalla CC BY 4.0; underlying provider terms apply (see LICENSE-DATA.md)",
    "passport_url": "data.html#src-climatic_water_deficit"
   },
   {
@@ -901,11 +901,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -956,7 +956,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Share of district area with water at least once, 1984–2024 (1984–2024). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-surface_water_extent_share. Underlying source: EC JRC / Google Global Surface Water v1.5 (1984–2024, ~30 m); Source: EC JRC/Google. Licence: Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Share of district area with water at least once, 1984–2024 (1984–2024). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-surface_water_extent_share. Underlying source: EC JRC / Google Global Surface Water v1.5 (1984–2024, ~30 m); Source: EC JRC/Google. Licence: Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
    "passport_url": "data.html#src-surface_water_extent_share"
   },
   {
@@ -1020,11 +1020,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -1075,7 +1075,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Permanent water share (2022–2024, 12 months a year) (2022–2024). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-surface_water_permanent_share. Underlying source: EC JRC / Google Global Surface Water v1.5 seasonality epoch 2022–2024 (~30 m); Source: EC JRC/Google. Licence: Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Permanent water share (2022–2024, 12 months a year) (2022–2024). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-surface_water_permanent_share. Underlying source: EC JRC / Google Global Surface Water v1.5 seasonality epoch 2022–2024 (~30 m); Source: EC JRC/Google. Licence: Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
    "passport_url": "data.html#src-surface_water_permanent_share"
   },
   {
@@ -1143,7 +1143,7 @@
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -1194,7 +1194,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Baseline water stress score (0–5, modelled basin) (1979–2019 baseline). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-baseline_water_stress. Underlying source: WRI Aqueduct 4.0 baseline annual, HydroBASINS level 6 (modelled 1979–2019, PCR-GLOBWB 2); Source: WRI Aqueduct. Licence: CC BY 4.0 (WRI Aqueduct); attribution: Source: WRI Aqueduct, accessed 2026-12-23",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Baseline water stress score (0–5, modelled basin) (1979–2019 baseline). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-baseline_water_stress. Underlying source: WRI Aqueduct 4.0 baseline annual, HydroBASINS level 6 (modelled 1979–2019, PCR-GLOBWB 2); Source: WRI Aqueduct. Licence: CC BY 4.0 (WRI Aqueduct); attribution: Source: WRI Aqueduct, accessed 2026-12-23",
    "passport_url": "data.html#src-baseline_water_stress"
   },
   {
@@ -1286,11 +1286,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "low",
     "temporal_completeness": "high",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -1355,7 +1355,7 @@
      "rows": 15
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Aral Sea water area (Kravtsova 2005) (1957–2003). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-aral_sea_remaining_water_area_kravtsova_2005. Underlying source: Kravtsova (2005), shoreline interpretation from space images, ISPRS Table 1 — published series, not spliced with Chang et al.. Licence: Published values transcribed with citation (Kravtsova 2005, ISPRS)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Aral Sea water area (Kravtsova 2005) (1957–2003). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-aral_sea_remaining_water_area_kravtsova_2005. Underlying source: Kravtsova (2005), shoreline interpretation from space images, ISPRS Table 1 — published series, not spliced with Chang et al.. Licence: Published values transcribed with citation (Kravtsova 2005, ISPRS)",
    "passport_url": "data.html#src-aral_sea_remaining_water_area_kravtsova_2005"
   },
   {
@@ -1429,11 +1429,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "low",
     "temporal_completeness": "medium",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -1489,7 +1489,7 @@
      "rows": 6
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Aral Sea water area (Chang et al. 2025) (2000–2019). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-aral_sea_remaining_water_area_chang_2025. Underlying source: Chang et al. (2025), Landsat-7 water extraction via Google Earth Engine, Water 17, 804, Table 1 — published series, not spliced with Kravtsova. Licence: CC BY 4.0 article; values transcribed with citation (Chang et al. 2025)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Aral Sea water area (Chang et al. 2025) (2000–2019). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-aral_sea_remaining_water_area_chang_2025. Underlying source: Chang et al. (2025), Landsat-7 water extraction via Google Earth Engine, Water 17, 804, Table 1 — published series, not spliced with Kravtsova. Licence: CC BY 4.0 article; values transcribed with citation (Chang et al. 2025)",
    "passport_url": "data.html#src-aral_sea_remaining_water_area_chang_2025"
   },
   {
@@ -1549,11 +1549,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "low",
+    "measurement_method": "medium",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
    },
@@ -1602,7 +1602,7 @@
      "rows": 23
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Exposed-bed proxy in the Aral+delta window (GSW) (1984–2024 vs 2022–2024). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-aral_exposed_bed_area. Underlying source: EC JRC / Google Global Surface Water v1.5 window metrics (57.0–62.5E, 43.2–47.0N); Source: EC JRC/Google. Licence: Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Exposed-bed proxy in the Aral+delta window (GSW) (1984–2024 vs 2022–2024). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-aral_exposed_bed_area. Underlying source: EC JRC / Google Global Surface Water v1.5 window metrics (57.0–62.5E, 43.2–47.0N); Source: EC JRC/Google. Licence: Copernicus, free without restriction; acknowledgement: Source: EC JRC/Google; cite Pekel et al. 2016",
    "passport_url": "data.html#src-aral_exposed_bed_area"
   },
   {
@@ -1665,11 +1665,11 @@
    },
    "evidence_quality": "low",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -1721,7 +1721,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Riverine flood risk (score) (baseline 1979-2019 modelled). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_risk_score. Underlying source: WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded. Licence: CC BY 4.0 (WRI Aqueduct 4.0; attribution: Source: WRI Aqueduct)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Riverine flood risk (score) (baseline 1979-2019 modelled). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_risk_score. Underlying source: WRI Aqueduct 4.0 riverine flood risk, baseline 1979-2019 modelled basin, area-weighted; not % area flooded. Licence: CC BY 4.0 (WRI Aqueduct 4.0; attribution: Source: WRI Aqueduct)",
    "passport_url": "data.html#src-flood_risk_score"
   },
   {
@@ -1782,13 +1782,13 @@
    "caveat": {
     "note_key": null
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -1840,7 +1840,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Tree cover ≥30% share, 2000 (2000). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-tree_cover_ge30_share_2000. Underlying source: Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0. Licence: CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Tree cover ≥30% share, 2000 (2000). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-tree_cover_ge30_share_2000. Underlying source: Hansen Global Forest Change 2025 v1.13, canopy >=30% share 2000, CC BY 4.0. Licence: CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "passport_url": "data.html#src-tree_cover_ge30_share_2000"
   },
   {
@@ -1903,11 +1903,11 @@
    },
    "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
@@ -1959,7 +1959,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Tree-cover gross loss 2001–2025 (2001-2025 gross loss). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-tree_cover_loss_share_2001_2025. Underlying source: Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly. Licence: CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Tree-cover gross loss 2001–2025 (2001-2025 gross loss). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-tree_cover_loss_share_2001_2025. Underlying source: Hansen GFC 2025 v1.13 gross loss 2001-2025; annual pattern has detection artefact 2015-18, do not chart yearly. Licence: CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "passport_url": "data.html#src-tree_cover_loss_share_2001_2025"
   },
   {
@@ -2022,11 +2022,11 @@
    },
    "evidence_quality": "low",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "medium"
@@ -2078,7 +2078,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Land degradation share (SDG 15.3.1) (2008-2023 window). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-land_degradation_share_sdg1531. Underlying source: SDG 15.3.1 land degradation, 2008-2023 window, modelled. Licence: CC BY 4.0 (Trends.Earth SDG 15.3.1 datasets v1.2, Zenodo 10.5281/zenodo.17514520; modelled default data, not official UNCCD reporting)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Land degradation share (SDG 15.3.1) (2008-2023 window). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-land_degradation_share_sdg1531. Underlying source: SDG 15.3.1 land degradation, 2008-2023 window, modelled. Licence: CC BY 4.0 (Trends.Earth SDG 15.3.1 datasets v1.2, Zenodo 10.5281/zenodo.17514520; modelled default data, not official UNCCD reporting)",
    "passport_url": "data.html#src-land_degradation_share_sdg1531"
   },
   {
@@ -2141,11 +2141,11 @@
    },
    "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "high"
@@ -2197,7 +2197,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Saline soil share (ECe>4) (2024 modelled). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-soil_salinity_share_ece_gt4. Underlying source: Soil salinity ECe>4 dS/m share 2024 modelled. Licence: CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Saline soil share (ECe>4) (2024 modelled). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-soil_salinity_share_ece_gt4. Underlying source: Soil salinity ECe>4 dS/m share 2024 modelled. Licence: CC BY 4.0 (Wang et al. soil salinity ECe maps, Zenodo 10.5281/zenodo.16430116 v2.0; modelled cross-section)",
    "passport_url": "data.html#src-soil_salinity_share_ece_gt4"
   },
   {
@@ -2256,8 +2256,8 @@
    },
    "evidence_quality": "low",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "medium",
@@ -2310,7 +2310,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Soil organic carbon stock 0–30 cm (SoilGrids 2.0 baseline). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-soc_stock_0_30cm. Underlying source: ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%. Licence: CC BY 4.0 (ISRIC SoilGrids 2.0)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Soil organic carbon stock 0–30 cm (SoilGrids 2.0 baseline). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-soc_stock_0_30cm. Underlying source: ISRIC SoilGrids 2.0 SOC stock 0-30cm modelled, CC BY 4.0; suppressed where valid cells <50%. Licence: CC BY 4.0 (ISRIC SoilGrids 2.0)",
    "passport_url": "data.html#src-soc_stock_0_30cm"
   },
   {
@@ -2373,11 +2373,11 @@
    },
    "evidence_quality": "low",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -2429,7 +2429,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Biodiversity intactness (MSA) (2015 modelled). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-biodiversity_intactness_msa. Underlying source: GLOBIO mean species abundance 2015 modelled, not observed richness. Licence: CC BY 4.0 (GLOBIO4 mean species abundance 2015, Schipper et al. 2020)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Biodiversity intactness (MSA) (2015 modelled). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-biodiversity_intactness_msa. Underlying source: GLOBIO mean species abundance 2015 modelled, not observed richness. Licence: CC BY 4.0 (GLOBIO4 mean species abundance 2015, Schipper et al. 2020)",
    "passport_url": "data.html#src-biodiversity_intactness_msa"
   },
   {
@@ -2488,11 +2488,11 @@
    },
    "evidence_quality": "low",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -2542,7 +2542,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — High landslide susceptibility share (modelled susceptibility). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landslide_susceptibility_high_share. Underlying source: Landslide susceptibility modelled, high/very-high share. Licence: NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — High landslide susceptibility share (modelled susceptibility). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landslide_susceptibility_high_share. Underlying source: Landslide susceptibility modelled, high/very-high share. Licence: NASA open data (LHASA global landslide susceptibility; cite NASA; susceptibility, not probability)",
    "passport_url": "data.html#src-landslide_susceptibility_high_share"
   },
   {
@@ -2623,11 +2623,11 @@
    },
    "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "high",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
@@ -2688,7 +2688,7 @@
      "rows": 2050
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — PM2.5 exposure (population-weighted) (2015-2024 modelled). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-pm25_exposure_population_weighted. Underlying source: ACAG V6.GL.03 satellite-derived annual PM2.5 via Ochiq Mahalla and Ochiq Tuman, population-weighted within mapped groups. Licence: CC BY 4.0 (ACAG satellite PM2.5, Washington University in St. Louis, via Ochiq Mahalla; exact citation/DOI unverified)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — PM2.5 exposure (population-weighted) (2015-2024 modelled). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-pm25_exposure_population_weighted. Underlying source: ACAG V6.GL.03 satellite-derived annual PM2.5 via Ochiq Mahalla and Ochiq Tuman, population-weighted within mapped groups. Licence: CC BY 4.0 (ACAG satellite PM2.5, Washington University in St. Louis, via Ochiq Mahalla; exact citation/DOI unverified)",
    "passport_url": "data.html#src-pm25_exposure_population_weighted"
   },
   {
@@ -2781,13 +2781,13 @@
    "caveat": {
     "note_key": null
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "high",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "high",
     "spatial_representativeness": "high",
     "temporal_completeness": "high",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
@@ -2855,7 +2855,7 @@
      "rows": 3502
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Population (context) (2010-2026). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-population_context. Underlying source: SIAT population, context only — allowed non-ecological context. Licence: Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Population (context) (2010-2026). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-population_context. Underlying source: SIAT population, context only — allowed non-ecological context. Licence: Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)",
    "passport_url": "data.html#src-population_context"
   },
   {
@@ -2912,13 +2912,13 @@
    "caveat": {
     "note_key": "note_area_candidate"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -2968,7 +2968,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Territory area (context) (candidate geometry). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-district_area_context. Underlying source: Candidate boundary geometry area, context only. Licence: ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Territory area (context) (candidate geometry). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-district_area_context. Underlying source: Candidate boundary geometry area, context only. Licence: ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
    "passport_url": "data.html#src-district_area_context"
   },
   {
@@ -3039,8 +3039,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3095,7 +3095,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Bare ground share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_bare_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Bare ground share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_bare_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
    "passport_url": "data.html#src-landcover_bare_share_esri"
   },
   {
@@ -3166,8 +3166,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3222,7 +3222,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flooded vegetation share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_flooded_vegetation_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flooded vegetation share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_flooded_vegetation_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
    "passport_url": "data.html#src-landcover_flooded_vegetation_share_esri"
   },
   {
@@ -3293,8 +3293,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3349,7 +3349,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Rangeland share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_rangeland_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Rangeland share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_rangeland_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
    "passport_url": "data.html#src-landcover_rangeland_share_esri"
   },
   {
@@ -3420,8 +3420,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3476,7 +3476,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Snow/ice share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_snow_ice_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Snow/ice share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_snow_ice_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
    "passport_url": "data.html#src-landcover_snow_ice_share_esri"
   },
   {
@@ -3547,8 +3547,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3603,7 +3603,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Tree cover share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_trees_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Tree cover share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_trees_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
    "passport_url": "data.html#src-landcover_trees_share_esri"
   },
   {
@@ -3674,8 +3674,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3730,7 +3730,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Water cover share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_water_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Water cover share (Esri) (2017, 2020, 2025 annual maps; 10 m source aggregated from 160 m overview sample). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-landcover_water_share_esri. Underlying source: Esri / Impact Observatory / Microsoft Sentinel-2 10 m Annual Land Use Land Cover (9-class), AWS Open Data bucket io-10m-annual-lulc. Licence: CC BY 4.0 (Esri/Impact Observatory/Microsoft; contains modified Copernicus Sentinel data)",
    "passport_url": "data.html#src-landcover_water_share_esri"
   },
   {
@@ -3787,14 +3787,14 @@
    "caveat": {
     "note_key": "note_flood_undefended"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3843,7 +3843,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flood hazard: area share flooded in the 10-year return period (modelled undefended, 10-year return period, assessment 2022). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_hazard_undefended_10y_area_share. Underlying source: World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED). Licence: Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flood hazard: area share flooded in the 10-year return period (modelled undefended, 10-year return period, assessment 2022). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_hazard_undefended_10y_area_share. Underlying source: World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED). Licence: Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "passport_url": "data.html#src-flood_hazard_undefended_10y_area_share"
   },
   {
@@ -3900,14 +3900,14 @@
    "caveat": {
     "note_key": "note_flood_undefended"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -3956,7 +3956,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flood hazard: area share flooded in the 100-year return period (modelled undefended, 100-year return period, assessment 2022). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_hazard_undefended_100y_area_share. Underlying source: World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED). Licence: Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flood hazard: area share flooded in the 100-year return period (modelled undefended, 100-year return period, assessment 2022). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_hazard_undefended_100y_area_share. Underlying source: World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED). Licence: Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "passport_url": "data.html#src-flood_hazard_undefended_100y_area_share"
   },
   {
@@ -4013,14 +4013,14 @@
    "caveat": {
     "note_key": "note_flood_undefended"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4069,7 +4069,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flood hazard: area share flooded in the 500-year return period (modelled undefended, 500-year return period, assessment 2022). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_hazard_undefended_500y_area_share. Underlying source: World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED). Licence: Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flood hazard: area share flooded in the 500-year return period (modelled undefended, 500-year return period, assessment 2022). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_hazard_undefended_500y_area_share. Underlying source: World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED). Licence: Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "passport_url": "data.html#src-flood_hazard_undefended_500y_area_share"
   },
   {
@@ -4126,14 +4126,14 @@
    "caveat": {
     "note_key": "note_flood_undefended"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4182,7 +4182,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flood hazard: area share with depth at least 1 m in the 100-year return period (modelled undefended, 100-year return period, depth >=1 m, assessment 2022). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_hazard_undefended_100y_depth_ge1m_area_share. Underlying source: World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED). Licence: Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Flood hazard: area share with depth at least 1 m in the 100-year return period (modelled undefended, 100-year return period, depth >=1 m, assessment 2022). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-flood_hazard_undefended_100y_depth_ge1m_area_share. Underlying source: World Bank Data Catalog 0064236 — Central Asia flood hazard: fluvial flood hazard maps UNDEFENDED (SFRARR, EU-funded, GFDRR/World Bank; RED). Licence: Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "passport_url": "data.html#src-flood_hazard_undefended_100y_depth_ge1m_area_share"
   },
   {
@@ -4245,8 +4245,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4296,7 +4296,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Lake and reservoir area share (HydroLAKES) (HydroLAKES v1.0, >=10 ha, 2016-era shorelines). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-lake_reservoir_area_share_hydrolakes. Underlying source: HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS. Licence: CC BY 4.0 (verified on official HydroLAKES page + technical documentation). The inventory/task non-commercial assumption is NOT borne out for HydroLAKES itself; no NC restriction found. Attribute HydroLAKES/Messager et al. 2016.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Lake and reservoir area share (HydroLAKES) (HydroLAKES v1.0, >=10 ha, 2016-era shorelines). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-lake_reservoir_area_share_hydrolakes. Underlying source: HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS. Licence: CC BY 4.0 (verified on official HydroLAKES page + technical documentation). The inventory/task non-commercial assumption is NOT borne out for HydroLAKES itself; no NC restriction found. Attribute HydroLAKES/Messager et al. 2016.",
    "passport_url": "data.html#src-lake_reservoir_area_share_hydrolakes"
   },
   {
@@ -4359,8 +4359,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -4410,7 +4410,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Lakes and reservoirs intersecting the district (HydroLAKES) (HydroLAKES v1.0, >=10 ha). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-lake_reservoir_count_hydrolakes. Underlying source: HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS. Licence: CC BY 4.0 (verified on official HydroLAKES page + technical documentation). The inventory/task non-commercial assumption is NOT borne out for HydroLAKES itself; no NC restriction found. Attribute HydroLAKES/Messager et al. 2016.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Lakes and reservoirs intersecting the district (HydroLAKES) (HydroLAKES v1.0, >=10 ha). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-lake_reservoir_count_hydrolakes. Underlying source: HydroLAKES v1.0 (Messager et al. 2016, Nature Communications 7:13603), HydroSHEDS. Licence: CC BY 4.0 (verified on official HydroLAKES page + technical documentation). The inventory/task non-commercial assumption is NOT borne out for HydroLAKES itself; no NC restriction found. Attribute HydroLAKES/Messager et al. 2016.",
    "passport_url": "data.html#src-lake_reservoir_count_hydrolakes"
   },
   {
@@ -4478,11 +4478,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -4535,7 +4535,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Aerosol optical depth (CAMS), point (2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cams_aerosol_optical_depth_mean_annual_point. Underlying source: Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.. Licence: CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Aerosol optical depth (CAMS), point (2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cams_aerosol_optical_depth_mean_annual_point. Underlying source: Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.. Licence: CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
    "passport_url": "data.html#src-cams_aerosol_optical_depth_mean_annual_point"
   },
   {
@@ -4603,11 +4603,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -4660,7 +4660,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Modelled dust concentration (CAMS), point (2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cams_dust_concentration_mean_annual_point. Underlying source: Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.. Licence: CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Modelled dust concentration (CAMS), point (2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cams_dust_concentration_mean_annual_point. Underlying source: Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.. Licence: CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
    "passport_url": "data.html#src-cams_dust_concentration_mean_annual_point"
   },
   {
@@ -4728,11 +4728,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -4785,7 +4785,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Days with modelled dust >100 µg/m³ (CAMS), point (2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cams_dust_days_daily_mean_gt100ug_annual_point. Underlying source: Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.. Licence: CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Days with modelled dust >100 µg/m³ (CAMS), point (2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cams_dust_days_daily_mean_gt100ug_annual_point. Underlying source: Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.. Licence: CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
    "passport_url": "data.html#src-cams_dust_days_daily_mean_gt100ug_annual_point"
   },
   {
@@ -4853,11 +4853,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "high"
    },
@@ -4910,7 +4910,7 @@
      "rows": 615
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Days with modelled dust >50 µg/m³ (CAMS), point (2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cams_dust_days_daily_mean_gt50ug_annual_point. Underlying source: Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.. Licence: CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Days with modelled dust >50 µg/m³ (CAMS), point (2023–2025 annual, CAMS global (~45 km) modelled at district representative point via Open-Meteo; NOT MODIS dust-storm frequency, NOT a station measurement). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cams_dust_days_daily_mean_gt50ug_annual_point. Underlying source: Copernicus CAMS global atmospheric composition model (~45 km) via Open-Meteo Air Quality API, at district representative point; modelled, NOT NASA MODIS dust-storm frequency and not a station measurement. Dust thresholds 50/100 µg/m³ are descriptive cut-offs chosen for this batch, not official dust-storm criteria.. Licence: CC BY 4.0 (Open-Meteo; Copernicus CAMS attribution required).",
    "passport_url": "data.html#src-cams_dust_days_daily_mean_gt50ug_annual_point"
   },
   {
@@ -4967,14 +4967,14 @@
    "caveat": {
     "note_key": "note_highresmip_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5023,7 +5023,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Days >20 mm precipitation, 2031–2050 RCP8.5-like CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Days >20 mm precipitation, 2031–2050 RCP8.5-like CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "passport_url": "data.html#src-cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point"
   },
   {
@@ -5080,14 +5080,14 @@
    "caveat": {
     "note_key": "note_highresmip_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5136,7 +5136,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Days >20 mm precipitation, historical CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Days >20 mm precipitation, historical CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "passport_url": "data.html#src-cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point"
   },
   {
@@ -5193,14 +5193,14 @@
    "caveat": {
     "note_key": "note_highresmip_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5249,7 +5249,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Longest dry spell, 2031–2050 RCP8.5-like CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Longest dry spell, 2031–2050 RCP8.5-like CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "passport_url": "data.html#src-cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point"
   },
   {
@@ -5306,14 +5306,14 @@
    "caveat": {
     "note_key": "note_highresmip_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5362,7 +5362,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Longest dry spell, historical CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Longest dry spell, historical CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "passport_url": "data.html#src-cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point"
   },
   {
@@ -5419,14 +5419,14 @@
    "caveat": {
     "note_key": "note_highresmip_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5475,7 +5475,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Wettest day of year (Rx1day), 2031–2050 RCP8.5-like CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Wettest day of year (Rx1day), 2031–2050 RCP8.5-like CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); 2031_2050_rcp85like; modelled point, not district mean, not NEX-GDDP). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "passport_url": "data.html#src-cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point"
   },
   {
@@ -5532,14 +5532,14 @@
    "caveat": {
     "note_key": "note_highresmip_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5588,7 +5588,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Wettest day of year (Rx1day), historical CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Wettest day of year (Rx1day), historical CMIP6 (CMIP6 HighResMIP 7-model median daily precipitation extremes at district representative point (Open-Meteo Climate API, ERA5-Land bias-corrected/downscaled ~10 km, RCP8.5-like); historical_1995_2014; modelled point, not district mean, not NEX-GDDP). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point. Underlying source: CMIP6 HighResMIP 7 models via Open-Meteo Climate API, bias-corrected/downscaled to ERA5-Land ~10 km, RCP8.5-like forcing, at district representative point; 7-model median. Modelled point extremes, not district means and not NEX-GDDP.. Licence: CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "passport_url": "data.html#src-cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point"
   },
   {
@@ -5645,14 +5645,14 @@
    "caveat": {
     "note_key": "note_nex_coarse"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5702,7 +5702,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Annual precipitation 2041–2060, SSP2-4.5 (NEX-GDDP) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp245). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_annual_2041_2060_ssp245_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Annual precipitation 2041–2060, SSP2-4.5 (NEX-GDDP) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp245). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_annual_2041_2060_ssp245_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "passport_url": "data.html#src-cmip6_precipitation_annual_2041_2060_ssp245_nex"
   },
   {
@@ -5759,14 +5759,14 @@
    "caveat": {
     "note_key": "note_nex_coarse"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5816,7 +5816,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Annual precipitation 2041–2060, SSP5-8.5 (NEX-GDDP) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_annual_2041_2060_ssp585_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Annual precipitation 2041–2060, SSP5-8.5 (NEX-GDDP) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 2041–2060 mean ssp585). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_annual_2041_2060_ssp585_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "passport_url": "data.html#src-cmip6_precipitation_annual_2041_2060_ssp585_nex"
   },
   {
@@ -5873,14 +5873,14 @@
    "caveat": {
     "note_key": "note_nex_coarse"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -5930,7 +5930,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Annual precipitation 1995–2014, CMIP6 ensemble (NEX-GDDP) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 1995–2014 mean). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_annual_historical_1995_2014_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Annual precipitation 1995–2014, CMIP6 ensemble (NEX-GDDP) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; 1995–2014 mean). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_annual_historical_1995_2014_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "passport_url": "data.html#src-cmip6_precipitation_annual_historical_1995_2014_nex"
   },
   {
@@ -5987,14 +5987,14 @@
    "caveat": {
     "note_key": "note_nex_coarse"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -6044,7 +6044,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation change 2041–2060 vs 1995–2014, SSP2-4.5 (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp245 minus 1995–2014). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation change 2041–2060 vs 1995–2014, SSP2-4.5 (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp245 minus 1995–2014). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "passport_url": "data.html#src-cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex"
   },
   {
@@ -6101,14 +6101,14 @@
    "caveat": {
     "note_key": "note_nex_coarse"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -6158,7 +6158,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation change 2041–2060 vs 1995–2014, SSP5-8.5 (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp585 minus 1995–2014). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation change 2041–2060 vs 1995–2014, SSP5-8.5 (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; change 2041–2060 ssp585 minus 1995–2014). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "passport_url": "data.html#src-cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex"
   },
   {
@@ -6215,14 +6215,14 @@
    "caveat": {
     "note_key": "note_nex_coarse"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -6272,7 +6272,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation change 2041–2060 vs 1995–2014, SSP2-4.5 (%) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp245 vs 1995–2014). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation change 2041–2060 vs 1995–2014, SSP2-4.5 (%) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp245 vs 1995–2014). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "passport_url": "data.html#src-cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex"
   },
   {
@@ -6329,14 +6329,14 @@
    "caveat": {
     "note_key": "note_nex_coarse"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -6386,7 +6386,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation change 2041–2060 vs 1995–2014, SSP5-8.5 (%) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp585 vs 1995–2014). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation change 2041–2060 vs 1995–2014, SSP5-8.5 (%) (NEX-GDDP-CMIP6 ensemble-median monthly precip, 0.25° coarse grid area-weighted to district; modelled projection, do not rank districts; % change 2041–2060 ssp585 vs 1995–2014). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex. Underlying source: NASA NEX-GDDP-CMIP6 downscaled CMIP6 (0.25°), AWS public bucket / NCCS THREDDS; coarse grid area-weighted to districts — modelled projection context, never rank districts on this. Extremes: 3-model median of district area-weighted daily series (smoothed extremes).. Licence: CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "passport_url": "data.html#src-cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex"
   },
   {
@@ -6450,7 +6450,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -6499,7 +6499,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Maximum elevation, 250 m cells (Copernicus DEM GLO-90) (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; maximum of 250 m cells, not summit elevation). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-elevation_max_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Maximum elevation, 250 m cells (Copernicus DEM GLO-90) (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; maximum of 250 m cells, not summit elevation). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-elevation_max_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
    "passport_url": "data.html#src-elevation_max_copernicus_dem_glo90"
   },
   {
@@ -6563,7 +6563,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -6612,7 +6612,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean elevation (Copernicus DEM GLO-90) (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-elevation_mean_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean elevation (Copernicus DEM GLO-90) (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-elevation_mean_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
    "passport_url": "data.html#src-elevation_mean_copernicus_dem_glo90"
   },
   {
@@ -6676,7 +6676,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -6725,7 +6725,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Minimum elevation (Copernicus DEM GLO-90) (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-elevation_min_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Minimum elevation (Copernicus DEM GLO-90) (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-elevation_min_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
    "passport_url": "data.html#src-elevation_min_copernicus_dem_glo90"
   },
   {
@@ -6852,14 +6852,14 @@
    "caveat": {
     "note_key": "note_era5_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -6944,7 +6944,7 @@
      "rows": 6970
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean air temperature, ERA5 point (context) (1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_air_temperature_mean_annual_point_context. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean air temperature, ERA5 point (context) (1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_air_temperature_mean_annual_point_context. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "passport_url": "data.html#src-era5_air_temperature_mean_annual_point_context"
   },
   {
@@ -7071,14 +7071,14 @@
    "caveat": {
     "note_key": "note_era5_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -7163,7 +7163,7 @@
      "rows": 6970
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Annual precipitation, ERA5 point (1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_precipitation_annual_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Annual precipitation, ERA5 point (1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_precipitation_annual_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "passport_url": "data.html#src-era5_precipitation_annual_point"
   },
   {
@@ -7223,11 +7223,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
-    "temporal_completeness": "low",
+    "temporal_completeness": "high",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -7277,7 +7277,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation normal 1991–2020, ERA5 point (1991–2020 mean of annual totals, ERA5 point (modelled)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_precipitation_normal_1991_2020_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Precipitation normal 1991–2020, ERA5 point (1991–2020 mean of annual totals, ERA5 point (modelled)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_precipitation_normal_1991_2020_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "passport_url": "data.html#src-era5_precipitation_normal_1991_2020_point"
   },
   {
@@ -7404,14 +7404,14 @@
    "caveat": {
     "note_key": "note_era5_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -7496,7 +7496,7 @@
      "rows": 6970
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Reference evapotranspiration ET₀, ERA5 point (1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_reference_evapotranspiration_et0_annual_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Reference evapotranspiration ET₀, ERA5 point (1991–2024 annual, ERA5 0.25° grid cell at district representative point (modelled point, not district mean)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_reference_evapotranspiration_et0_annual_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "passport_url": "data.html#src-era5_reference_evapotranspiration_et0_annual_point"
   },
   {
@@ -7556,11 +7556,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
-    "temporal_completeness": "low",
+    "temporal_completeness": "high",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -7610,7 +7610,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Reference evapotranspiration ET₀ normal 1991–2020, ERA5 point (1991–2020 mean of annual totals, ERA5 point (modelled)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_reference_evapotranspiration_et0_normal_1991_2020_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Reference evapotranspiration ET₀ normal 1991–2020, ERA5 point (1991–2020 mean of annual totals, ERA5 point (modelled)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_reference_evapotranspiration_et0_normal_1991_2020_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "passport_url": "data.html#src-era5_reference_evapotranspiration_et0_normal_1991_2020_point"
   },
   {
@@ -7689,14 +7689,14 @@
    "caveat": {
     "note_key": "note_era5_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -7757,7 +7757,7 @@
      "rows": 2050
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Soil moisture 0–7 cm, ERA5 point (2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_soil_moisture_0_7cm_annual_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Soil moisture 0–7 cm, ERA5 point (2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_soil_moisture_0_7cm_annual_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "passport_url": "data.html#src-era5_soil_moisture_0_7cm_annual_point"
   },
   {
@@ -7836,14 +7836,14 @@
    "caveat": {
     "note_key": "note_era5_point"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "medium",
     "observation_recency": "low"
    },
@@ -7904,7 +7904,7 @@
      "rows": 2050
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Soil moisture 7–28 cm, ERA5 point (2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_soil_moisture_7_28cm_annual_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Soil moisture 7–28 cm, ERA5 point (2015–2024 annual mean of hourly ERA5 soil moisture at district point (modelled)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-era5_soil_moisture_7_28cm_annual_point. Underlying source: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo Historical Weather API, models=era5, 0.25° grid cell at district representative point; modelled point value, not a district-area mean and not a station observation. ET0 is FAO-56 reference evapotranspiration, not ERA5 evaporation.. Licence: CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "passport_url": "data.html#src-era5_soil_moisture_7_28cm_annual_point"
   },
   {
@@ -7964,11 +7964,11 @@
    "evidence_quality": "medium",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
+    "temporal_completeness": "high",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -8018,7 +8018,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Share of dominant Köppen-Geiger class 1991–2020 (1991–2020 share of dominant class). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-koppen_geiger_dominant_class_share_1991_2020. Underlying source: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.. Licence: CC BY 4.0 (Beck et al. 2023).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Share of dominant Köppen-Geiger class 1991–2020 (1991–2020 share of dominant class). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-koppen_geiger_dominant_class_share_1991_2020. Underlying source: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.. Licence: CC BY 4.0 (Beck et al. 2023).",
    "passport_url": "data.html#src-koppen_geiger_dominant_class_share_1991_2020"
   },
   {
@@ -8075,14 +8075,14 @@
    "caveat": {
     "note_key": "note_dominant_by_area"
    },
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "quality_dimensions": {
     "provenance": "high",
-    "measurement_method": "medium",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -8132,7 +8132,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Share of dominant Köppen-Geiger class 2041–2070 SSP2-4.5 (2041–2070 SSP2-4.5 (CMIP6-constrained projection) share of dominant class). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-koppen_geiger_dominant_class_share_2041_2070_ssp245. Underlying source: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.. Licence: CC BY 4.0 (Beck et al. 2023).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Share of dominant Köppen-Geiger class 2041–2070 SSP2-4.5 (2041–2070 SSP2-4.5 (CMIP6-constrained projection) share of dominant class). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-koppen_geiger_dominant_class_share_2041_2070_ssp245. Underlying source: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Class is derived from temperature+precipitation climatology; context label only.. Licence: CC BY 4.0 (Beck et al. 2023).",
    "passport_url": "data.html#src-koppen_geiger_dominant_class_share_2041_2070_ssp245"
   },
   {
@@ -8196,7 +8196,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -8245,7 +8245,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean slope, 250 m grid (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; slope computed on 250 m grid). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-slope_mean_250m_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean slope, 250 m grid (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; slope computed on 250 m grid). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-slope_mean_250m_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
    "passport_url": "data.html#src-slope_mean_250m_copernicus_dem_glo90"
   },
   {
@@ -8309,7 +8309,7 @@
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
     "spatial_coverage": "high",
-    "validation_evidence": "medium",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -8358,7 +8358,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Area share with slope ≥15°, 250 m grid (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; share of 250 m cells with slope >=15 degrees). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-slope_share_ge15deg_250m_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Area share with slope ≥15°, 250 m grid (Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), 3x3 block-mean to ~250 m then 250 m equal-area grid; share of 250 m cells with slope >=15 degrees). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-slope_share_ge15deg_250m_copernicus_dem_glo90. Underlying source: Copernicus DEM GLO-90 (2021 release, DSM incl. buildings/vegetation), public AWS tiles s3://copernicus-dem-90m, aggregated to 250 m equal-area (EPSG:6933) grid over 205 district groups; slope computed on the 250 m grid.. Licence: Free and open under Copernicus DEM licence; attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.",
    "passport_url": "data.html#src-slope_share_ge15deg_250m_copernicus_dem_glo90"
   },
   {
@@ -8421,8 +8421,8 @@
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
-    "validation_evidence": "medium",
+    "spatial_coverage": "high",
+    "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
    },
@@ -8472,7 +8472,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Dominant ecoregion share (context) (2017 static ecoregion map). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-ecoregion_dominant_share. Underlying source: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017). Licence: CC BY 4.0 (LICENSE attribute = 'CC-BY 4.0' on every feature)",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Dominant ecoregion share (context) (2017 static ecoregion map). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-ecoregion_dominant_share. Underlying source: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017). Licence: CC BY 4.0 (LICENSE attribute = 'CC-BY 4.0' on every feature)",
    "passport_url": "data.html#src-ecoregion_dominant_share"
   },
   {
@@ -8532,13 +8532,13 @@
    "caveat": {
     "note_key": "note_chelsa_baseline"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -8588,7 +8588,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean January temperature 1981–2010 (CHELSA) (1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-chelsa_temperature_january_1981_2010. Underlying source: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.. Licence: CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean January temperature 1981–2010 (CHELSA) (1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-chelsa_temperature_january_1981_2010. Underlying source: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.. Licence: CC0 1.0 (CHELSA V2.1, EnviDat).",
    "passport_url": "data.html#src-chelsa_temperature_january_1981_2010"
   },
   {
@@ -8648,13 +8648,13 @@
    "caveat": {
     "note_key": "note_chelsa_baseline"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -8704,7 +8704,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean July temperature 1981–2010 (CHELSA) (1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-chelsa_temperature_july_1981_2010. Underlying source: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.. Licence: CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Mean July temperature 1981–2010 (CHELSA) (1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-chelsa_temperature_july_1981_2010. Underlying source: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.. Licence: CC0 1.0 (CHELSA V2.1, EnviDat).",
    "passport_url": "data.html#src-chelsa_temperature_july_1981_2010"
   },
   {
@@ -8763,13 +8763,13 @@
    "caveat": {
     "note_key": "note_chelsa_baseline"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -8819,7 +8819,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — January precipitation 1981–2010 (CHELSA) (1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-chelsa_precipitation_january_1981_2010. Underlying source: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.. Licence: CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — January precipitation 1981–2010 (CHELSA) (1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-chelsa_precipitation_january_1981_2010. Underlying source: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.. Licence: CC0 1.0 (CHELSA V2.1, EnviDat).",
    "passport_url": "data.html#src-chelsa_precipitation_january_1981_2010"
   },
   {
@@ -8878,13 +8878,13 @@
    "caveat": {
     "note_key": "note_chelsa_baseline"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -8934,7 +8934,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — July precipitation 1981–2010 (CHELSA) (1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-chelsa_precipitation_july_1981_2010. Underlying source: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.. Licence: CC0 1.0 (CHELSA V2.1, EnviDat).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — July precipitation 1981–2010 (CHELSA) (1981–2010 climatology, CHELSA V2.1 30 arc-second grid, district-area mean (modelled/downscaled, not station observation)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-chelsa_precipitation_july_1981_2010. Underlying source: CHELSA V2.1 climatologies 1981–2010 (Karger et al., EnviDat doi:10.16904/envidat.228), 30 arc-second grid, district-area mean; modelled/downscaled, not a station observation. Baseline differs from the ERA5 1991–2020 annual normals on this site.. Licence: CC0 1.0 (CHELSA V2.1, EnviDat).",
    "passport_url": "data.html#src-chelsa_precipitation_july_1981_2010"
   },
   {
@@ -9017,11 +9017,11 @@
    },
    "evidence_quality": "low",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "low",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -9083,7 +9083,7 @@
      "rows": 11
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Groundwater storage anomaly (G3P, national) (2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-groundwater_storage_anomaly_g3p. Underlying source: Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.. Licence: CC BY 4.0 (GFZ Data Services).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Groundwater storage anomaly (G3P, national) (2003–2022 annual mean anomaly, Uzbekistan-territory mean of G3P grid (basin/national context, not district values)). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-groundwater_storage_anomaly_g3p. Underlying source: Güntner et al. (2024) Global Gravity-based Groundwater Product (G3P) V.1.12, GFZ Data Services, doi:10.5880/G3P.2024.001; Uzbekistan-territory mean of the 0.5° / 250 km-filtered grid. Basin/national context only — no district values.. Licence: CC BY 4.0 (GFZ Data Services).",
    "passport_url": "data.html#src-groundwater_storage_anomaly_g3p"
   },
   {
@@ -9140,13 +9140,13 @@
    "caveat": {
     "note_key": "note_dominant_by_area"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
-    "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "temporal_completeness": "high",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -9196,7 +9196,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Köppen-Geiger climate class 1991–2020 (dominant) (1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-koppen_geiger_dominant_class_1991_2020. Underlying source: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.. Licence: CC BY 4.0 (Beck et al. 2023).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Köppen-Geiger climate class 1991–2020 (dominant) (1991–2020 dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-koppen_geiger_dominant_class_1991_2020. Underlying source: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups). Context label only.. Licence: CC BY 4.0 (Beck et al. 2023).",
    "passport_url": "data.html#src-koppen_geiger_dominant_class_1991_2020"
   },
   {
@@ -9257,11 +9257,11 @@
    },
    "evidence_quality": "low",
    "quality_dimensions": {
-    "provenance": "medium",
-    "measurement_method": "medium",
+    "provenance": "high",
+    "measurement_method": "low",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -9311,7 +9311,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Köppen-Geiger class 2041–2070 SSP2-4.5 (dominant, projected) (2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-koppen_geiger_dominant_class_2041_2070_ssp245. Underlying source: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.. Licence: CC BY 4.0 (Beck et al. 2023).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Köppen-Geiger class 2041–2070 SSP2-4.5 (dominant, projected) (2041–2070 SSP2-4.5 (CMIP6-constrained projection) dominant (modal) 1 km class by district area; temperature+precipitation-derived class label, context only). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-koppen_geiger_dominant_class_2041_2070_ssp245. Underlying source: Beck et al. (2023) High-resolution (1 km) Köppen-Geiger maps, figshare 21789074 v2; dominant class = modal 1 km class by district area (205 groups), CMIP6-constrained projection. Context label only.. Licence: CC BY 4.0 (Beck et al. 2023).",
    "passport_url": "data.html#src-koppen_geiger_dominant_class_2041_2070_ssp245"
   },
   {
@@ -9370,13 +9370,13 @@
    "caveat": {
     "note_key": "note_dominant_by_area"
    },
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "quality_dimensions": {
-    "provenance": "medium",
+    "provenance": "high",
     "measurement_method": "medium",
     "spatial_representativeness": "medium",
     "temporal_completeness": "low",
-    "spatial_coverage": "medium",
+    "spatial_coverage": "high",
     "validation_evidence": "low",
     "comparability": "low",
     "observation_recency": "low"
@@ -9426,7 +9426,7 @@
      "rows": 205
     }
    },
-   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Dominant ecoregion (name) (2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name). Version 2.1.0. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-ecoregion_dominant_name. Underlying source: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.. Licence: CC BY 4.0 (RESOLVE Ecoregions 2017).",
+   "citation": "Sobir Shukurov (2026). Ochiq EcoAtlas — Dominant ecoregion (name) (2017 static ecoregion map (RESOLVE Ecoregions 2017); dominant ecoregion by district area, English source name). Version 2.1.1. https://sobirbe.github.io/ochiq-ecoatlas/data.html?lang=en#src-ecoregion_dominant_name. Underlying source: RESOLVE Ecoregions 2017 (Dinerstein et al. 2017); dominant ecoregion by district area. English source names; Uzbek/Russian renderings on Plate XII, Karakalpak falls back to Uzbek Latin pending native review.. Licence: CC BY 4.0 (RESOLVE Ecoregions 2017).",
    "passport_url": "data.html#src-ecoregion_dominant_name"
   }
  ],
@@ -9435,15 +9435,15 @@
    "id": "registry",
    "description": "Published site registry (75 series).",
    "path": "data/registry.json",
-   "bytes": 242744,
-   "sha256": "c2f5e123638a401bb25649a58333a2ac4f765488f87a0f2dfec4b36ede099c36"
+   "bytes": 242327,
+   "sha256": "5ee420a195b08723bc51992462381610f186465972df5ef56836dccafa17d9a6"
   },
   {
    "id": "indicator_registry",
    "description": "Canonical registry (all statuses, definitions, licences).",
    "path": "data/indicator_registry.json",
-   "bytes": 549504,
-   "sha256": "e4f61e50b7981d306709a208738e8994c629822af8ed87ddbd742c27b23f5495"
+   "bytes": 549472,
+   "sha256": "213ffbe9cb36988a4787183446c9a464e2daad5b4675aea7480f169ae731117b"
   },
   {
    "id": "district_names",
@@ -9554,8 +9554,8 @@
    "id": "data_dictionary",
    "description": "Field dictionary for the published series.",
    "path": "data/data_dictionary.json",
-   "bytes": 94906,
-   "sha256": "7ffc546ca314b46742f1941abbe0b9c68de593c60165a540c523e96bfc256a6e"
+   "bytes": 94859,
+   "sha256": "a7823f11bd08511f8eafdb71bdfc0745120b0ac2511fb75b11a60f5f93b1da82"
   },
   {
    "id": "geography_crosswalk",
@@ -9575,8 +9575,8 @@
    "id": "release_history",
    "description": "Release history summaries feeding the catalogue changelog.",
    "path": "data/release_history.json",
-   "bytes": 4888,
-   "sha256": "5cf7676ffa4edf21a0740a3fc6f43576efdc684b2973c8e7d5da53efeba94460"
+   "bytes": 5134,
+   "sha256": "6a241a0953478e8833f17c630f96a4acc2c6869bd0c7ee8e1e5c89c8a1c6d976"
   },
   {
    "id": "unep_provenance",
@@ -10246,6 +10246,11 @@
   }
  },
  "changelog": [
+  {
+   "date": "2026-12-31",
+   "version": "2.1.1",
+   "summary": "Evidence quality ratings follow a corrected rule: 9 raised and 23 lowered. PM2.5 trends carry a warning about the unconfirmed 2019-2020 rise. No observation values changed."
+  },
   {
    "date": "2026-12-31",
    "version": "2.1.0",

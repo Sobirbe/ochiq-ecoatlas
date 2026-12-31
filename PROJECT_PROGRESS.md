@@ -275,8 +275,13 @@ Never mark v1.0 production-ready while critical correctness issues remain.
 - P07: open: publication date for 55 series, retrieval date for 69,
   source version for 45; 14 evidence ratings need the owner.
 
-## 2.1.0 — prepared 2026-12-31, awaiting approval to publish
+## 2.1.0 — published 2026-12-31 (`b45770f`)
 - P04 report builder and P05 multi-territory selection done.
 - Checked: 2,034 report values against `data/all_series.csv`; Word files
   opened in LibreOffice and python-docx; five languages, phone and desktop.
 - Not checked: Microsoft Word itself, and a real phone.
+
+## 2.1.1 — evidence ratings and PM2.5 warning (2026-12-31)
+- Owner approved the corrected rating rule, including 23 reductions.
+- Open: retrieval dates (69 series), Karakalpak review, custom domain,
+  scheduled source check of 2027-01-04, Microsoft Word and phone checks.

@@ -341,7 +341,7 @@
    "licence": "CC BY 4.0 (Hansen Global Forest Change, Hansen/UMD/Google/USGS/NASA)",
    "direction": "context_dependent",
    "reporting_precision": 2,
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/tree_cover_ge30_share_2000.json",
    "labels": {
@@ -533,7 +533,7 @@
    "licence": "Official aggregate statistics reusable with attribution (SIAT; see LICENSE-DATA.md)",
    "direction": "descriptive",
    "reporting_precision": 0,
-   "evidence_quality": "medium",
+   "evidence_quality": "high",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/population_context.json",
    "labels": {
@@ -557,7 +557,7 @@
    "licence": "ODbL 1.0 derivative (area derived directly from candidate OSM/HDX boundary geometry; see LICENSE-DATA.md)",
    "direction": "descriptive",
    "reporting_precision": 0,
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "dataset_type": "static_geography",
    "series_file": "data/series/district_area_context.json",
    "labels": {
@@ -737,7 +737,7 @@
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "direction": "higher_worse",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/flood_hazard_undefended_10y_area_share.json",
    "labels": {
@@ -761,7 +761,7 @@
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "direction": "higher_worse",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/flood_hazard_undefended_100y_area_share.json",
    "labels": {
@@ -785,7 +785,7 @@
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "direction": "higher_worse",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/flood_hazard_undefended_500y_area_share.json",
    "labels": {
@@ -809,7 +809,7 @@
    "licence": "Creative Commons Attribution 4.0 (verified on dataset page 2026-12-24)",
    "direction": "higher_worse",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/flood_hazard_undefended_100y_depth_ge1m_area_share.json",
    "labels": {
@@ -979,7 +979,7 @@
    "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "direction": "not_rankable",
    "reporting_precision": 0,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_2031_2050_rcp85like_point.json",
    "labels": {
@@ -1003,7 +1003,7 @@
    "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "direction": "not_rankable",
    "reporting_precision": 0,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_days_gt20mm_historical_1995_2014_point.json",
    "labels": {
@@ -1027,7 +1027,7 @@
    "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "direction": "not_rankable",
    "reporting_precision": 0,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_2031_2050_rcp85like_point.json",
    "labels": {
@@ -1051,7 +1051,7 @@
    "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "direction": "not_rankable",
    "reporting_precision": 0,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_max_dry_spell_historical_1995_2014_point.json",
    "labels": {
@@ -1075,7 +1075,7 @@
    "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_2031_2050_rcp85like_point.json",
    "labels": {
@@ -1099,7 +1099,7 @@
    "licence": "CC BY 4.0 (Open-Meteo; CMIP6 model data CC BY 4.0 per API docs).",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/cmip6_highresmip_precip_extreme_rx1day_historical_1995_2014_point.json",
    "labels": {
@@ -1124,7 +1124,7 @@
    "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_precipitation_annual_2041_2060_ssp245_nex.json",
    "labels": {
@@ -1149,7 +1149,7 @@
    "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_precipitation_annual_2041_2060_ssp585_nex.json",
    "labels": {
@@ -1174,7 +1174,7 @@
    "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_precipitation_annual_historical_1995_2014_nex.json",
    "labels": {
@@ -1199,7 +1199,7 @@
    "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp245_nex.json",
    "labels": {
@@ -1224,7 +1224,7 @@
    "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_precipitation_change_2041_2060_vs_1995_2014_ssp585_nex.json",
    "labels": {
@@ -1249,7 +1249,7 @@
    "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "direction": "not_rankable",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp245_nex.json",
    "labels": {
@@ -1274,7 +1274,7 @@
    "licence": "CC0 (NEX-GDDP-CMIP6 outputs, blanket licence since Sep 2022 per AWS registry).",
    "direction": "not_rankable",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/cmip6_precipitation_change_pct_2041_2060_vs_1995_2014_ssp585_nex.json",
    "labels": {
@@ -1371,7 +1371,7 @@
    "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/era5_air_temperature_mean_annual_point_context.json",
    "labels": {
@@ -1396,7 +1396,7 @@
    "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/era5_precipitation_annual_point.json",
    "labels": {
@@ -1446,7 +1446,7 @@
    "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "direction": "not_rankable",
    "reporting_precision": 1,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/era5_reference_evapotranspiration_et0_annual_point.json",
    "labels": {
@@ -1496,7 +1496,7 @@
    "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "direction": "not_rankable",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/era5_soil_moisture_0_7cm_annual_point.json",
    "labels": {
@@ -1521,7 +1521,7 @@
    "licence": "CC BY 4.0 (Open-Meteo data licence; Copernicus/ECMWF attribution required). Free API non-commercial terms apply to the API service.",
    "direction": "not_rankable",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/era5_soil_moisture_7_28cm_annual_point.json",
    "labels": {
@@ -1571,7 +1571,7 @@
    "licence": "CC BY 4.0 (Beck et al. 2023).",
    "direction": "descriptive",
    "reporting_precision": 2,
-   "evidence_quality": "medium",
+   "evidence_quality": "low",
    "dataset_type": "future_scenario",
    "series_file": "data/series/koppen_geiger_dominant_class_share_2041_2070_ssp245.json",
    "labels": {
@@ -1668,7 +1668,7 @@
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "direction": "descriptive",
    "reporting_precision": 1,
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "dataset_type": "climate_normal",
    "series_file": "data/series/chelsa_temperature_january_1981_2010.json",
    "labels": {
@@ -1692,7 +1692,7 @@
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "direction": "descriptive",
    "reporting_precision": 1,
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "dataset_type": "climate_normal",
    "series_file": "data/series/chelsa_temperature_july_1981_2010.json",
    "labels": {
@@ -1716,7 +1716,7 @@
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "direction": "descriptive",
    "reporting_precision": 1,
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "dataset_type": "climate_normal",
    "series_file": "data/series/chelsa_precipitation_january_1981_2010.json",
    "labels": {
@@ -1740,7 +1740,7 @@
    "licence": "CC0 1.0 (CHELSA V2.1, EnviDat).",
    "direction": "descriptive",
    "reporting_precision": 1,
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "dataset_type": "climate_normal",
    "series_file": "data/series/chelsa_precipitation_july_1981_2010.json",
    "labels": {
@@ -1788,7 +1788,7 @@
    "licence": "CC BY 4.0 (Beck et al. 2023).",
    "direction": "descriptive",
    "reporting_precision": 2,
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "dataset_type": "climate_normal",
    "series_file": "data/series/koppen_geiger_dominant_class_1991_2020.json",
    "labels": {
@@ -1836,7 +1836,7 @@
    "licence": "CC BY 4.0 (RESOLVE Ecoregions 2017).",
    "direction": "descriptive",
    "reporting_precision": 2,
-   "evidence_quality": "low",
+   "evidence_quality": "medium",
    "dataset_type": "historical_snapshot",
    "series_file": "data/series/ecoregion_dominant_name.json",
    "labels": {
