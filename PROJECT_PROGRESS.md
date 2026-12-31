@@ -246,7 +246,7 @@ Never mark v1.0 production-ready while critical correctness issues remain.
 - Later: native review of new Karakalpak text; removal of unused 1.x
   page code in assets/app.js; decision on 14 evidence ratings.
 
-## After 2.0.0 — version 1 code removed (2026-12-31, branch, not deployed)
+## After 2.0.0 — released as 2.0.1 (2026-12-31)
 - Removed 18 unused version 1 parts from `assets/app.js`
   (201,303 to about 146,000 bytes): old home page, profile, Data and About
   renderers. Shared functions used by plates, rankings, analysis, Aral,

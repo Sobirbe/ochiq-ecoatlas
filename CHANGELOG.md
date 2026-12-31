@@ -1,5 +1,16 @@
 # Changelog — Ochiq EcoAtlas
 
+## 2.0.1 — 2026-12-31
+
+No observation values changed.
+
+- Place search accepts names in all five languages, old and new Uzbek
+  spelling, and h/x variants. Version 2.0.0 matched only the current
+  language and spelling.
+- The Atlas saves the map as PNG or SVG again, with legend, period,
+  source, licence and version.
+- Unused version 1 code removed; the main script is 27% smaller.
+
 ## 2.0.0 — 2026-12-30
 
 New interface. No observation values changed.

@@ -2,6 +2,11 @@
  "note": "Release history for the versioned static catalogue (data/catalogue.json). Summaries only; full notes in CHANGELOG.md. Past values are never revised silently: any change to a published value is recorded here and in the changelog.",
  "releases": [
   {
+   "date": "2026-12-31",
+   "version": "2.0.1",
+   "summary": "Place search accepts all five languages and old and new Uzbek spelling again, the Atlas saves maps as PNG and SVG again, and unused version 1 code is removed. No observation values changed."
+  },
+  {
    "date": "2026-12-30",
    "version": "2.0.0",
    "summary": "New interface with five destinations (Overview, Atlas, Territories, Data, About), comparison of up to four territories, selection and export to CSV, Excel, JSON and GeoJSON, one complete data file with codebook, and region values summarised from districts. 50 data-type labels corrected. No observation values changed."
