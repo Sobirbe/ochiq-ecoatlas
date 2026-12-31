@@ -60,10 +60,12 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
+RETRY_WAIT = 20  # seconds
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FREQUENCIES = {"live", "annual", "periodic", "historical", "normal",
                "scenario", "static"}
@@ -286,6 +288,10 @@ def check_online(entries, timeout):
     failures, warnings, results = [], [], []
     for url in sorted(by_url):
         result = probe(url, timeout)
+        if result.get("status") in (None, 500, 502, 503, 504):
+            time.sleep(RETRY_WAIT)  # one repeat for a passing fault
+            result = probe(url, timeout)
+            result["retried"] = True
         result["indicators"] = by_url[url]
         results.append(result)
         status = result.get("status")

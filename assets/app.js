@@ -31,7 +31,7 @@ const LANG = window.OI.lang;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const BUILD = "2.0.1";  /* cache-busting, matches version.json */
+const BUILD = "2.0.2";  /* cache-busting, matches version.json */
 const LOCALES = {uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ",
                  kaa: ["kaa", "uz-Latn-UZ"], ru: "ru-RU", en: "en-GB"};
 const fmt = new Intl.NumberFormat(LOCALES[LANG] || "en-GB",
@@ -365,8 +365,10 @@ function tieKey(v, rp) {
   if (r === 0 && v !== 0) return v > 0 ? "0+" : "0-";
   return String(r);
 }
-function trendStats(m, s, geoCode) {
-  const pts = points(s, geoCode)
+function trendStats(m, s, geoCode) { return trendOf(points(s, geoCode)); }
+/* Same statistics for any list of [year, value] points. */
+function trendOf(list) {
+  const pts = list
     .filter(p => /^\d{4}$/.test(String(p[0])) && typeof p[1] === "number")
     .map(p => [+p[0], p[1]]).sort((a, b) => a[0] - b[0]);
   if (!pts.length) return null;
@@ -2706,7 +2708,7 @@ function authorshipPage() {
 /* Ecological-only report builder, lazy-loaded on
    ?soato=<code>&report=analytical so profiles stay light. */
 window.OE = {
-  wireSearch, loadCore, registry: () => REGISTRY, aral: () => ARAL, sourceShort, experimental,
+  trendOf, fmtChange, wireSearch, loadCore, registry: () => REGISTRY, aral: () => ARAL, sourceShort, experimental,
   T, LANG, esc, fmt, fmtVal, fmtInd, BUILD, loadText, pickName,
   locale: () => LOCALES[LANG] || "en-GB",
   names: () => NAMES, geo: () => GEO,

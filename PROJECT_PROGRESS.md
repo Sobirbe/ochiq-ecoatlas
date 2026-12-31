@@ -261,3 +261,16 @@ Never mark v1.0 production-ready while critical correctness issues remain.
   removed on 2026-12-29 (v1.4.0). Online runs on 2026-12-30 passed; the next
   scheduled run (2027-01-04) must confirm it.
 - Checks that looked for removed code now look for its 2.0 equivalent.
+
+## 2.0.2 — prepared 2026-12-31, awaiting approval to publish
+- 2.0.1 published at `03bde94` (first deployment failed at GitHub; a new
+  run succeeded).
+- P01: the 2026-12-28 failure was two addresses: the dead World Bank page
+  (removed) and HTTP 503 from a Nature DOI (now a warning). A failed
+  request is repeated once. Scheduled run of 2027-01-04 must confirm.
+- P02: phone navigation checked at 320, 360 and 390 px in five languages
+  (75 taps, language kept, no clipped labels, targets 44 px or more).
+- P03: fonts split; P06: theme tabs, lasting comparison panel, report
+  button, trend statistics.
+- P07: open: publication date for 55 series, retrieval date for 69,
+  source version for 45; 14 evidence ratings need the owner.
